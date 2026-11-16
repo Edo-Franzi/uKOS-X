@@ -329,7 +329,7 @@ MODULE(
 static bool vKillRequest[KNB_CORES] = MCSET(false);
 
 #if (!defined(KTEMPERATURE_ZERO_KELVIN))
-#define    KTEMPERATURE_ZERO_KELVIN    ((float64_t)(-273.16))
+#define    KTEMPERATURE_ZERO_KELVIN  (-273.15))
 #endif
 
 #define    KTIME_ACQ      200u       // 200-ms

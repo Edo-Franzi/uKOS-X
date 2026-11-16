@@ -140,6 +140,8 @@ At the heart of this interface is the **console**, which is responsible for **co
 
 The console supports a set of **CLI modules**, each providing a specific command or service. These modules enable interaction with system components, control of application processes, and monitoring of runtime behaviour.
 
+See @ref downloadable_applications for application development and runtime loading with `hexloader`, `sloader` and `run`.
+
 The following is a list of supported CLI modules (non-exhaustive), as µKOS-X is a **modular and extensible system**, allowing new modules to be added as needed to suit specific applications or development requirements.
 
 <div class="full_width_table">

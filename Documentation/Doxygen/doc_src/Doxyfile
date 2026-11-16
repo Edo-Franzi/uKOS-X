@@ -48,7 +48,7 @@ PROJECT_NAME           = "uKOS-X"
 # could be handy for archiving the generated documentation or if some version
 # control system is used.
 
-PROJECT_NUMBER         = 0.6.16
+PROJECT_NUMBER         = 0.6.17
 
 # Using the PROJECT_BRIEF tag one can provide an optional one line description
 # for a project that appears at the top of each page and should give viewer a
@@ -247,7 +247,7 @@ MULTILINE_CPP_IS_BRIEF = NO
 # documentation blocks is shown as doxygen documentation.
 # The default value is: YES.
 
-PYTHON_DOCSTRING       = YES
+PYTHON_DOCSTRING       = NO
 
 # If the INHERIT_DOCS tag is set to YES then an undocumented member inherits the
 # documentation from any documented member that it re-implements.
@@ -961,16 +961,17 @@ INPUT                  = $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Ch
                          $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/c_The_uKOS_System/The_uKOS_System.md \
                          $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/d_The_system_calls/The_system_calls.md \
                          $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/e_The_uKernel/The_uKernel.md \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/f_The_cortex_h7f/The_cortex_h7f.md \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/g_Annex_A/Annex_A.md \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/h_Annex_B/Annex_B.md \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/i_Annex_C/Annex_C.md \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/j_Annex_D/Annex_D.md \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/k_Annex_E/Annex_E.md \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/l_Annex_F/Annex_F.md \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/m_Annex_G/Annex_G.md \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/n_Annex_H/Annex_H.md \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/o_Annex_I/Annex_I.md \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/f_Downloadable_applications/Downloadable_applications.md \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/g_The_cortex_h7f/The_cortex_h7f.md \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/h_Annex_A/Annex_A.md \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/i_Annex_B/Annex_B.md \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/j_Annex_C/Annex_C.md \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/k_Annex_D/Annex_D.md \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/l_Annex_E/Annex_E.md \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/m_Annex_F/Annex_F.md \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/n_Annex_G/Annex_G.md \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/o_Annex_H/Annex_H.md \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/p_Annex_I/Annex_I.md \
                          $(PATH_UKOS_X_PACKAGE)/OS/Boots \
                          $(PATH_UKOS_X_PACKAGE)/OS/CLI \
                          $(PATH_UKOS_X_PACKAGE)/OS/Daemons \
@@ -1117,7 +1118,7 @@ EXCLUDE_SYMLINKS       = NO
 # Note that the wildcards are matched against the file with absolute path, so to
 # exclude all test directories for example use the pattern */test/*
 
-EXCLUDE_PATTERNS       =
+EXCLUDE_PATTERNS       = */_Training/*
 
 # The EXCLUDE_SYMBOLS tag can be used to specify one or more symbol names
 # (namespaces, classes, functions, etc.) that should be excluded from the
@@ -1157,16 +1158,16 @@ IMAGE_PATH             = $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/im
                          $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/c_The_uKOS_System \
                          $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/d_The_system_calls \
                          $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/e_The_uKernel \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/f_The_cortex_h7f \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/g_Annex_A \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/h_Annex_B \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/i_Annex_C \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/j_Annex_D \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/k_Annex_E \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/l_Annex_F \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/m_Annex_G \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/n_Annex_H \
-                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/o_Annex_I
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/g_The_cortex_h7f \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/h_Annex_A \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/i_Annex_B \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/j_Annex_C \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/k_Annex_D \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/l_Annex_E \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/m_Annex_F \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/n_Annex_G \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/o_Annex_H \
+                         $(PATH_UKOS_X_PACKAGE)/Documentation/Doxygen/doc_src/Chapters/p_Annex_I
 
 # The INPUT_FILTER tag can be used to specify a program that doxygen should
 # invoke to filter for each input file. Doxygen will invoke the filter program

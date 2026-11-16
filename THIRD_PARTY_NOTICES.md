@@ -1,6 +1,6 @@
 # Third-Party Notices — uKOS-X
 
-(c) 2025-2026, Edo. Franzi, 2026-11-12
+(c) 2025-2026, Edo. Franzi, 2026-11-16
 
 
 
@@ -37,7 +37,7 @@ the third-party components shipped in this repository.
 ### 2.2) decnumber
 - Location: `Third_Parties/decnumber/`
 - Upstream: https://github.com/raitechnology/libdecnumber.git
-- Version: 3.68 / commit f8d97fc
+- Version: 3.68 / commit c9941e5
 - License: See `,LICENSES/License_DecNumbers.txt`
 - Copyright:
   -  See upstream project copyright notices in source headers
@@ -97,7 +97,7 @@ the third-party components shipped in this repository.
 
 - Location: `Third_Parties/Tflite-micro/`
 - Upstream: https://github.com/tensorflow/tflite-micro.git
-- Version: commit b8d75cb
+- Version: commit 2c13ceb
 - License: Apache-2.0
 - Copyright:
   -  Copyright (c) 2020 The TensorFlow Authors. All rights reserved.
@@ -105,7 +105,7 @@ the third-party components shipped in this repository.
 ### 2.10) TinyUSB-micro
 - Location: `Third_Parties/TinyUSB/`
 - Upstream: https://github.com/hathach/tinyusb.git
-- Version: 0.21.0 / commit 43991c2
+- Version: 0.21.0 / commit 052ae5a
 - License: MIT
 - Copyright:
   -  Copyright (c) 2018, hathach (tinyusb.org)

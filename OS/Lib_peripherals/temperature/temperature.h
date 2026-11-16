@@ -69,7 +69,7 @@
 
 #define	KTEMPERATURE_MUTEX_RESERVE	"Reserve_temperature"
 
-#define	KTEMPERATURE_ZERO_KELVIN	((float64_t)(-273.16))
+#define	KTEMPERATURE_ZERO_KELVIN	(-273.15)
 
 // Prototypes
 
