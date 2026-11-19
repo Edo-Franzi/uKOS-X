@@ -81,7 +81,7 @@ fi
 # Packages
 # --------
 
-readonly hash=2c13ceb
+readonly hash=9611ed2
 
 printf '\n%bDownload the Tflite-micro package ...%b\n\n' "${BOLD}" "${NC}"
 

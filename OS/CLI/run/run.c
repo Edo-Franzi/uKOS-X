@@ -60,7 +60,7 @@ STRG_LOC_CONST(aStrHelp[])		  = "Launch a function module\n"
 
 									"This tool runs a downloaded code.\n\n"
 
-									"Input format:  run\n"
+									"Input format:  run [address]\n"
 									"Output format: [result]\n\n"
 
 									"Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
@@ -95,6 +95,13 @@ static	bool	local_isApplication(int32_t (*code)(uint32_t argc, const char_t *arg
 static	int32_t	prgm(uint32_t argc, const char_t *argv[]) {
 	int32_t		status, (*code)(uint32_t argc, const char_t *argv[]);
 
+	if (argc == 2u) {
+		code = (int32_t (*)(uint32_t, const char_t *[]))(uintptr_t)strtoul(argv[1], nullptr, 16u);
+
+		status = (*code)(argc, argv);
+		return (status);
+	}
+	
 	(void)dprintf(KSYST, "Execute the downloaded application.\n");
 
 	system_getDownloadCodeAddress((void **)&code);
@@ -159,6 +166,7 @@ static	bool	local_isApplication(int32_t (*code)(uint32_t argc, const char_t *arg
 			if (*ptr == 0u) {
 				return (true);
 			}
+
 		}
 		else {
 

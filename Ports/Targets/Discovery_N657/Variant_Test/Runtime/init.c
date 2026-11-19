@@ -96,29 +96,29 @@ extern	uint32_t					linker_lnLCD_F_BUFFER[];
 
 #undef	APSRAM_READ_REGISTER
 #define	APSRAM_WRITE_REGISTER
-#define	XSPI_UNIT					REG(XSPI1)
+#define	XSPI_APSRAM					REG(XSPI1)
 #define	xspi_apsram_init			model_xspi_apsram_init
 
 // Prototypes
 
-static			void	local_StackLimit_Configuration(void);
-static			void	local_Boot_thirdStageBoot(void);
-static			void	local_PWR_Configuration(void);
-static			void	local_GPIO_Compensation(void);
-static			void	local_GPIO_Configuration(void);
-static			void	local_RCC_Configuration(void);
-static			void	local_MPU_Configuration(void);
-static			void	local_FPE_Configuration(void);
-static			void	local_USB_Configuration(void);
-static			void	local_Protection_Configuration(void);
-static			void	local_MCO2_Configuration(void);
-static			void	local_CACHE_Enable(void);
-static			void	local_write_TCPP0203(uint8_t addresse, uint8_t value);
-static			void	local_writeByte(uint8_t byte);
-static			void	local_waitingForFlagOn(uint32_t flag);
-static			void	local_waitingForFlagOff(uint32_t flag);
-static			void	local_wait_us(uint32_t us);
-extern			void	model_xspi_apsram_init(void);
+static	void	local_StackLimit_Configuration(void);
+static	void	local_Boot_thirdStageBoot(void);
+static	void	local_PWR_Configuration(void);
+static	void	local_GPIO_Compensation(void);
+static	void	local_GPIO_Configuration(void);
+static	void	local_RCC_Configuration(void);
+static	void	local_MPU_Configuration(void);
+static	void	local_FPE_Configuration(void);
+static	void	local_USB_Configuration(void);
+static	void	local_Protection_Configuration(void);
+static	void	local_MCO2_Configuration(void);
+static	void	local_CACHE_Enable(void);
+static	void	local_write_TCPP0203(uint8_t addresse, uint8_t value);
+static	void	local_writeByte(uint8_t byte);
+static	void	local_waitingForFlagOn(uint32_t flag);
+static	void	local_waitingForFlagOff(uint32_t flag);
+static	void	local_wait_us(uint32_t us);
+extern	void	model_xspi_apsram_init(void);
 
 /*
  * \brief init_init
@@ -1117,12 +1117,12 @@ static	void	local_CACHE_Enable(void) {
 }
 
 /*
- * \brief cb_enable
+ * \brief cb_enableAPSRAM
  *
  * - Enable the the necessary harware
  *
  */
-static	void	cb_enable(void) {
+static	void	cb_enableAPSRAM(void) {
 
 	REG(RCC)->AHB5ENR	|=  RCC_AHB5ENR_XSPI1EN;
 	REG(RCC)->AHB5ENR	|=  RCC_AHB5ENR_XSPIMEN;
@@ -1247,4 +1247,4 @@ static	void	local_wait_us(uint32_t us) {
 	for (time = 0; time < us; time++) { NOP; }
 }
 
-#include	"model_xpi_apsram.c_inc"
+#include	"model_xspi_apsram.c_inc"
