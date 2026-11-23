@@ -66,6 +66,7 @@ PATH_INCLUDES		+= -isystem $(LIB_SYS_DIR)
 
 SRC					=  $(LIB_SYS_DIR)/headerFatFs.c
 SRC					+= $(LIB_SYS_DIR)/diskio.c
+SRC					+= $(LIB_SYS_DIR)/ffsystem.c
 SRC					+= $(shell find $(LIB_SRC_DIR) -name '*.c')
 OBJ					=  $(patsubst %.c,%.o,$(SRC))
 

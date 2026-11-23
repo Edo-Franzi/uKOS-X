@@ -123,7 +123,7 @@ static	int32_t	prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_
 		0,									// Index
 		specification,						// Specifications (just use specification_x)
 		aStrText,							// Info string (nullptr if anonymous)
-		KKERN_SZ_STACK_MM,					// KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
+		KKERN_SZ_STACK_XL,					// KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
 		local_process,						// Code of the process
 		aStrIden,							// Identifier (nullptr if anonymous)
 		KSYST,								// Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)

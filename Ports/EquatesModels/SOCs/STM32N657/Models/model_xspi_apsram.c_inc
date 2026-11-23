@@ -91,7 +91,7 @@
 
 // Command setup
 
-#define	KAPS_XSPI_MR_OPCODE(op, shift)	(op<<shift)
+#define	KAPS_XSPI_MR_OPCODE(op, shift)	((op)<<(shift))
 #define	KAPS_XSPI_PROGRAM_BURST_COMMANDS()																											\
 										XSPI_APSRAM->IR  = KAPS_XSPI_READ_INSTRUCTION;																\
 										XSPI_APSRAM->WIR = KAPS_XSPI_WRITE_INSTRUCTION
@@ -145,8 +145,8 @@
 										XSPI_APSRAM->DCR4 = dcr4
 
 #define	KAPS_XSPI_DUMMY_PAIR(read_cycles, write_cycles)																								\
-										XSPI_APSRAM->TCR  = (read_cycles * XSPI_TCR_DCYC_0);														\
-										XSPI_APSRAM->WTCR = (write_cycles * XSPI_WTCR_DCYC_0)
+										XSPI_APSRAM->TCR  = ((read_cycles) * XSPI_TCR_DCYC_0);														\
+										XSPI_APSRAM->WTCR = ((write_cycles) * XSPI_WTCR_DCYC_0)
 
 #define	KAPS_XSPI_MODE_REGISTERS(a0, mr0, a4, mr4, a8, mr8)																							\
 										local_APSRamWriteRegister(a0, mr0);																			\

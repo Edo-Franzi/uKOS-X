@@ -79,6 +79,7 @@ static_assert((KLCD_WIDTH == LCD_W) && (KLCD_HEIGHT == LCD_H), "The banner does 
  * - Callback for flushing an image in the LCD display
  *
  */
+// NOLINTNEXTLINE(readability-non-const-parameter)
 void	stub_splash_flush_cb(lv_display_t *lv_display, const lv_area_t *area, uint8_t *pixelMapping) {
 			uint8_t		*frameBuffer = (uint8_t *)FB_ADDR;
 			int32_t		w = area->x2 - area->x1 + 1;

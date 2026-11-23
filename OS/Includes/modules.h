@@ -235,6 +235,7 @@ enum {
 			KNUM_ECHO			   = (((uint32_t)'0'<<8) + (uint32_t)'9'),									// echo module
 			KNUM_ESP32			   = (((uint32_t)'1'<<8) + (uint32_t)'0'),									// esp32 module
 			KNUM_FILL			   = (((uint32_t)'1'<<8) + (uint32_t)'1'),									// fill module
+			KNUM_FS				   = (((uint32_t)'1'<<8) + (uint32_t)'2'),									// semaphore module
 			KNUM_GDB			   = (((uint32_t)'1'<<8) + (uint32_t)'3'),									// gdb management
 			KNUM_HEX_LOADER	       = (((uint32_t)'1'<<8) + (uint32_t)'4'),									// hexloader module
 			KNUM_KILL			   = (((uint32_t)'1'<<8) + (uint32_t)'5'),									// kill module

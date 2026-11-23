@@ -357,7 +357,7 @@ static	void	local_GPIO_Configuration(void) {
 // PG11, OU,  50-MHz, Push-pull	OI_W_5		AF15
 // PG12, AL,  50-MHz, Push-pull	SPI6_MISO	AF05
 // PG13, IN,  50-MHz, Pull-up	IO_DBGCOMR	AF15
-// PG14, IN,  50-MHz, Pull-up	CD			AF15	/BNO_SDCARD
+// PG14, IN,  50-MHz, Pull-up	CD			AF15	/BSDCARD_INSERTED
 // PG15, AL,  99-MHz, Push-pull	SDNCAS		AF12
 
 //			   15  14  13  12  11  10   9   8   7   6   5   4   3   2   1   0

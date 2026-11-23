@@ -70,3 +70,4 @@
 #define	BLCD_NRST			1u												// PORT E 1, LCD reset
 #define	BLCD_POWER			3u												// PORT Q 3, LCD power
 #define	BBL_CTRL			6u												// PORT Q 6, LCD backlignt
+#define	BSDCARD_INSERTED	12u												// PORT N 12, sdcard inside the slot

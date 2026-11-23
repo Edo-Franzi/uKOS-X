@@ -89,6 +89,11 @@ FAMILY					=  n6
 SPEED					=  HS
 PROFILE					=  cdc_cdc
 
+PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/FatFs/Construction/System
+PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/FatFs/FatFs-current/source
+PATH_LIB_FATFS			=  $(PATH_UKOS)/Third_Parties/FatFs/Library/$(CORE)
+FATFS					=  libFatFs
+
 PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/TinyUSB/Construction/Interface/Includes/mcu/$(PROVIDER)
 PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/TinyUSB/Library/Family/$(FAMILY)/$(SOC)/$(PROFILE)
 PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/TinyUSB/Construction/Interface/OSAL
@@ -234,6 +239,12 @@ LIBX_P			+= $(PATH_OSYS)/Lib_serials/serial/serial.c
 # With the URT0 communication manager
 CONF_SYSTEM		+= -DCONFIG_MAN_URT0_S
 LIBX_P			+= $(PATH_OSYS)/Lib_serials/urt0/urt0.c
+# With the SDCARD manager
+CONF_SYSTEM		+= -DCONFIG_MAN_SDCARD_S
+LIBX_P			+= $(PATH_OSYS)/Lib_storages/sdcard/sdcard.c
+# With the STORAGE manager
+CONF_SYSTEM		+= -DCONFIG_MAN_STORAGE_S
+LIBX_P			+= $(PATH_OSYS)/Lib_storages/storage/storage.c
 LIBX_P			+= 												$(PATH_BASE)/Lib_cryptographics/random/stub_random.c
 LIBX_P			+= 												$(PATH_BASE)/Lib_generics/machine/stub_machine.c
 LIBX_P			+= 												$(PATH_BASE)/Lib_peripherals/i2c0/stub_i2c0_si2c2.c
@@ -243,6 +254,7 @@ LIBX_P			+= 												$(PATH_BASE)/Lib_peripherals/spi0/stub_spi0_sspi4.c
 LIBX_P			+= 												$(PATH_BASE)/Lib_peripherals/switch/stub_switch.c
 LIBX_P			+= 												$(PATH_BASE)/Lib_peripherals/watchdog/stub_watchdog.c
 LIBX_P			+= 												$(PATH_BASE)/Lib_serials/urt0/stub_urt0_usart1.c
+LIBX_P			+=												$(PATH_BASE)/Lib_storages/sdcard/stub_sdcard.c
 
 # The Lib_xxxx components (user)
 
@@ -304,6 +316,7 @@ CLI_U			+= $(PATH_OSYS)/CLI/dumplog/dumplog.c
 CLI_U			+= $(PATH_OSYS)/CLI/dumptrace/dumptrace.c
 CLI_U			+= $(PATH_OSYS)/CLI/echo/echo.c
 CLI_U			+= $(PATH_OSYS)/CLI/fill/fill.c
+CLI_U			+= $(PATH_OSYS)/CLI/fs/fs.c
 CLI_U			+= $(PATH_OSYS)/CLI/gdb/gdb.c
 CLI_U			+= $(PATH_OSYS)/CLI/hexloader/hexloader.c
 CLI_U			+= $(PATH_OSYS)/CLI/kill/kill.c
@@ -323,6 +336,7 @@ CLI_U			+= $(PATH_OSYS)/CLI/sloader/sloader.c
 CLI_U			+= $(PATH_OSYS)/CLI/szkern/szkern.c
 CLI_U			+= $(PATH_OSYS)/CLI/test_malloc/test_malloc.c
 CLI_U			+= $(PATH_OSYS)/CLI/test_ram/test_ram.c
+CLI_U			+= $(PATH_OSYS)/CLI/test_sdcard/test_sdcard.c
 CLI_U			+= $(PATH_OSYS)/CLI/uKOS/uKOS.c
 CLI_U			+= $(PATH_OSYS)/CLI/wki2c/wki2c.c
 CLI_U			+= $(PATH_OSYS)/CLI/wkserial/wkserial.c
@@ -342,6 +356,9 @@ UKOS_COMPONENTS	+= $(MICROPYTHON).a
 # With the LVGL library
 CONF_SYSTEM		+= -DSYSTEM_LVGL_S
 UKOS_COMPONENTS	+= $(LVGL).a
+# With the FATFS manager (File system)
+CONF_SYSTEM		+= -DCONFIG_MAN_FATFS_S
+UKOS_COMPONENTS	+= $(FATFS).a
 
 # The included makefiles
 
@@ -356,4 +373,3 @@ CONF_SYSTEM		+= -DKKERN_WITH_STATISTICS_S=true
 CONF_SYSTEM		+= -DKDAEMONS_WITH_STACK_INT_S=false
 CONF_SYSTEM		+= -DKDAEMONS_ALERT_STACK_INT_S=false
 CONF_SYSTEM		+= -DKDAEMONS_TIME_STACK_INT=10000
-

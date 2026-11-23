@@ -108,7 +108,7 @@
 #define	BOI_W_4				10u									// PORT G 10, OI_W_4
 #define	BOI_W_5				11u									// PORT G 11, OI_W_5
 #define	BDBG_COM_REQ		13u									// PORT G 13, DBGCOMREQ
-#define	BNO_SDCARD			14u									// PORT G 14, sdcard inside the slot
+#define	BSDCARD_INSERTED	14u									// PORT G 14, sdcard inside the slot
 
 #define	BEN_CLK				2u									// PORT H 2, Enable the Aptina clock
 #define	BDEN_AG				3u									// PORT H 3, BDEN_AG IMU

@@ -80,4 +80,6 @@ MEMORY {
 	prgm_data (rwx)	: ORIGIN = 0x2009C000, LENGTH = 16K
 }
 
+PROVIDE(aStart = ORIGIN(prgm_code));
+
 INCLUDE		application.ld

@@ -315,7 +315,7 @@ static	void	local_USB_Configuration(void) {
 	REG(RCC)->AHB5RSTSR = RCC_AHB5RSTSR_OTG1RSTS;
 	REG(RCC)->AHB5RSTSR = RCC_AHB5RSTSR_OTGPHY1RSTS;
 
-	REG(RCC)->HSECFGR  |= RCC_HSECFGR_HSEDIV2BYP;
+	REG(RCC)->HSECFGR |= RCC_HSECFGR_HSEDIV2BYP;
 	(void)(REG(RCC)->HSECFGR);
 
 	REG(RCC)->AHB5RSTCR = RCC_AHB5RSTSR_SYSCFGOTGHSPHY1RSTS;
@@ -439,12 +439,13 @@ static	void	local_GPIO_Configuration(void) {
 					   |  RCC_AHB4ENR_GPIOFEN
 					   |  RCC_AHB4ENR_GPIOGEN
 					   |  RCC_AHB4ENR_GPIOHEN
+					   |  RCC_AHB4ENR_GPIONEN
 					   |  RCC_AHB4ENR_GPIOOEN
 					   |  RCC_AHB4ENR_GPIOPEN
 					   |  RCC_AHB4ENR_GPIOQEN);
 	STRONG_BARRIER;
 
-// Init all the GPIO A, B, C, D, E, F, G, H, I, J
+// Init all the GPIO A, B, C, D, E, F, G, H, N, O, P, Q
 
 // PA00, AL,  99-MHz, Push-pull	RGB.G3		AF14
 // PA01, AL,  99-MHz, Push-pull	RGB.G2		AF14	AF15, but Cube initialise AF14
@@ -496,12 +497,12 @@ static	void	local_GPIO_Configuration(void) {
 			  KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,
 			  0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
 
-// PC00, AL,  99-MHz, Push-pull	SDMMC1_D2	AF11
+// PC00, AL,  99-MHz, Push-pull	SDMMC2_D2	AF11
 // PC01, AL,  50-MHz, Open-D	I2C1_SDA	AF04
-// PC02, AL,  99-MHz, Push-pull	SDMMC1_CLK	AF11
-// PC03, AL,  99-MHz, Push-pull	SDMMC1_CMD	AF11
-// PC04, AL,  99-MHz, Push-pull	SDMMC1_D0	AF11
-// PC05, AL,  99-MHz, Push-pull	SDMMC1_D1	AF11
+// PC02, AL,  99-MHz, Push-pull	SDMMC2_CLK	AF11
+// PC03, AL,  99-MHz, Push-pull	SDMMC2_CMD	AF11
+// PC04, AL,  99-MHz, Push-pull	SDMMC2_D0	AF11
+// PC05, AL,  99-MHz, Push-pull	SDMMC2_D1	AF11
 // PC06, IN,  50-MHz, Pull-down	--------	AF15
 // PC07, IN,  50-MHz, Pull-down	--------	AF15
 // PC08, IN,  50-MHz, Pull-down	--------	AF15
@@ -550,7 +551,7 @@ static	void	local_GPIO_Configuration(void) {
 // PE01, OU,  50-MHz, Push_pul	--------	AF15	LCD_RST
 // PE02, IN,  50-MHz, Pull-down	--------	AF15
 // PE03, IN,  50-MHz, Pull-down	--------	AF15
-// PE04, AL,  99-MHz, Push-pull	SDMMC1_D3	AF11
+// PE04, AL,  99-MHz, Push-pull	SDMMC2_D3	AF11
 // PE05, AL,  50-MHz, Push-pull	USART1_TX	AF07
 // PE06, AL,  50-MHz, Pull-up	USART1_RX	AF07
 // PE07, IN,  50-MHz, Pull-down	--------	AF15
@@ -646,12 +647,37 @@ static	void	local_GPIO_Configuration(void) {
 			  KPP,KPP,KPP,KPP,KPP,KPP,KOD,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,
 			  0u, 0u, 0u, 0u, 0u, 0u, 1u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
 
+// PN00, AL,  99-MHz, Push_pull	OCTOSPI_DQS	AF09
+// PN01, AL,  99-MHz, Push-pull	OCTOSPI_NCS	AF09
+// PN02, AL,  99-MHz, Push_pull	OCTOSPI_IO0	AF09
+// PN03, AL,  99-MHz, Push_pull	OCTOSPI_IO1	AF09
+// PN04, AL,  99-MHz, Push_pull	OCTOSPI_IO2	AF09
+// PN05, AL,  99-MHz, Pull-down	OCTOSPI_IO3	AF09
+// PN06, AL,  99-MHz, Pull-down	OCTOSPI_CLK	AF09
+// PN07, IN,  50-MHz, Pull-down	--------	AF15
+// PN08, AL,  99-MHz, Pull-down	OCTOSPI_IO4	AF09
+// PN09, AL,  99-MHz, Pull-down	OCTOSPI_IO5	AF09
+// PN10, AL,  99-MHz, Pull-down	OCTOSPI_IO6	AF09
+// PN11, AL,  99-MHz, Pull-down	OCTOSPI_IO7	AF09
+// PN12, IN,  50-MHz, Pull-up	--------	AF15	SD_DET
+// PN13, IN,  50-MHz, Pull-down	--------	AF15
+// PN14, IN,  50-MHz, Pull-down	--------	AF15
+// PN15, IN,  50-MHz, Pull-down	--------	AF15
+
+//			   15  14  13  12  11  10   9   8   7   6   5   4   3   2   1   0
+	CNFGPIO(N,KIN,KIN,KIN,KIN,KAL,KAL,KAL,KAL,KIN,KAL,KAL,KAL,KAL,KAL,KAL,KAL,
+			  K50,K50,K50,K50,K99,K99,K99,K99,K50,K99,K99,K99,K99,K99,K99,K99,
+			  KPD,KPD,KPD,KPU,KNO,KNO,KNO,KNO,KPD,KNO,KNO,KNO,KNO,KNO,KNO,KNO,
+			  A15,A15,A15,A15,A09,A09,A09,A09,A15,A09,A09,A09,A09,A09,A09,A09,
+			  KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,
+			  0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
+
 // PO00, AL,  99-MHz, Push_pull	XSPI_IO		AF09
 // PO01, OU,  50-MHz, Push-pull	GPIO		AF15	Led 1
 // PO02, AL,  99-MHz, Push_pull	XSPI_IO		AF09
 // PO03, AL,  99-MHz, Push_pull	XSPI_IO		AF09
 // PO04, AL,  99-MHz, Push_pull	XSPI_IO		AF09
-// PO05, IN,  50-MHz, Pull-down	--------	AF15
+// PO05, OU,  50-MHz, Push_pull	GPIO		AF15	SD_SEL = 0, 3v3
 // PO06, IN,  50-MHz, Pull-down	--------	AF15
 // PO07, IN,  50-MHz, Pull-down	--------	AF15
 // PO08, IN,  50-MHz, Pull-down	--------	AF15
@@ -664,9 +690,9 @@ static	void	local_GPIO_Configuration(void) {
 // PO15, IN,  50-MHz, Pull-down	--------	AF15
 
 //			   15  14  13  12  11  10   9   8   7   6   5   4   3   2   1   0
-	CNFGPIO(O,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KAL,KAL,KAL,KOU,KAL,
+	CNFGPIO(O,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KOU,KAL,KAL,KAL,KOU,KAL,
 			  K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K99,K99,K99,K50,K99,
-			  KPD,KPD,KPD,KPD,KPD,KPD,KPD,KPD,KPD,KPD,KPD,KNO,KNO,KNO,KNO,KNO,
+			  KPD,KPD,KPD,KPD,KPD,KPD,KPD,KPD,KPD,KPD,KNO,KNO,KNO,KNO,KNO,KNO,
 			  A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A09,A09,A09,A15,A09,
 			  KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,
 			  0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
@@ -699,11 +725,11 @@ static	void	local_GPIO_Configuration(void) {
 // PQ00, IN,  50-MHz, Pull-down	--------	AF15
 // PQ01, IN,  50-MHz, Pull-down	--------	AF15
 // PQ02, IN,  50-MHz, Pull-down	--------	AF15
-// PQ03, OU,  50-MHz, Pull-down	GPIO		AF15	LCD_POWER
+// PQ03, OU,  50-MHz, Push_pull	GPIO		AF15	LCD_POWER
 // PQ04, IN,  50-MHz, Pull-down	--------	AF15
 // PQ05, IN,  50-MHz, Pull-down	--------	AF15
-// PQ06, OU,  50-MHz, Pull-down	GPIO		AF15	BBL_CTRL
-// PQ07, IN,  50-MHz, Pull-down	--------	AF15
+// PQ06, OU,  50-MHz, Push_pull	GPIO		AF15	BBL_CTRL
+// PQ07, OU,  50-MHz, Push_pull	GPIO		AF15	PWR_SDEN = 1
 // PQ08, IN,  50-MHz, Pull-down	--------	AF15
 // PQ09, IN,  50-MHz, Pull-down	--------	AF15
 // PQ10, IN,  50-MHz, Pull-down	--------	AF15
@@ -714,12 +740,12 @@ static	void	local_GPIO_Configuration(void) {
 // PQ15, IN,  50-MHz, Pull-down	--------	AF15
 
 //			   15  14  13  12  11  10   9   8   7   6   5   4   3   2   1   0
-	CNFGPIO(Q,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KOU,KIN,KIN,KOU,KIN,KIN,KIN,
+	CNFGPIO(Q,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KIN,KOU,KOU,KIN,KIN,KOU,KIN,KIN,KIN,
 			  K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,
-			  KPD,KPD,KPD,KPD,KPD,KPD,KPD,KPD,KPD,KNO,KPD,KPD,KNO,KPD,KPD,KPD,
+			  KPD,KPD,KPD,KPD,KPD,KPD,KPD,KNO,KPD,KNO,KPD,KPD,KNO,KPD,KPD,KPD,
 			  A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,
 			  KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,
-			  0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
+			  0u, 0u, 0u, 0u, 0u, 0u, 0u, 1u, 1u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
 }
 
 /*
@@ -980,6 +1006,8 @@ static	void	local_RCC_Configuration(void) {
 	STRONG_BARRIER;														//
 	REG(RCC)->DIVENR |= RCC_DIVENR_IC11EN;								//
 	(void)(REG(RCC)->DIVENR);											//
+
+	REG(RCC)->CCIPR8 &= ~RCC_CCIPR8_SDMMC2SEL;
 
 // Bus speeds
 // ----------

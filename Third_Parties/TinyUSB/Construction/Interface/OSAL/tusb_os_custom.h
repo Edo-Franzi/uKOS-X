@@ -76,7 +76,7 @@
 
 #pragma	once
 
-#include	"osal_kern_interface.h"
+#include	"osal_ukos_interface.h"
 
 extern	uint32_t	SystemCoreClock;
 

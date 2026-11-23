@@ -1,4 +1,4 @@
-From 12701234e205df16938a70e93cbbfebd37e21523 Mon Sep 17 00:00:00 2001
+From 06e8af3dce7b9221343b46ff602682b6e80848f8 Mon Sep 17 00:00:00 2001
 From: Laur59 <148864407+Laur59@users.noreply.github.com>
 Date: Fri, 17 Jul 2026 12:10:34 +0300
 Subject: [PATCH 5/5] build: Suppress aarch64* libraries

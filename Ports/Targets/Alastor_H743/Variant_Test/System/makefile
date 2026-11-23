@@ -82,6 +82,8 @@ PATH_PORT				=  $(PATH_UKOS)/Ports
 PATH_LIB_MICROPYTHON	=  $(PATH_UKOS)/Third_Parties/MicroPython/Library/$(CORE)
 MICROPYTHON				=  libMicroPython
 
+PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/FatFs/Construction/System
+PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/FatFs/FatFs-current/source
 PATH_LIB_FATFS			=  $(PATH_UKOS)/Third_Parties/FatFs/Library/$(CORE)
 FATFS					=  libFatFs
 
@@ -316,6 +318,7 @@ CLI_U			+= $(PATH_OSYS)/CLI/dumplog/dumplog.c
 CLI_U			+= $(PATH_OSYS)/CLI/dumptrace/dumptrace.c
 CLI_U			+= $(PATH_OSYS)/CLI/echo/echo.c
 CLI_U			+= $(PATH_OSYS)/CLI/fill/fill.c
+CLI_U			+= $(PATH_OSYS)/CLI/fs/fs.c
 CLI_U			+= $(PATH_OSYS)/CLI/gdb/gdb.c
 CLI_U			+= $(PATH_OSYS)/CLI/hexloader/hexloader.c
 CLI_U			+= $(PATH_OSYS)/CLI/kill/kill.c

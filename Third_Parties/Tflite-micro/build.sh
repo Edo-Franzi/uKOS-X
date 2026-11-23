@@ -81,7 +81,7 @@ fi
 # Packages
 # --------
 
-readonly hash=9611ed2
+readonly hash=38a8f0f
 
 printf '\n%bDownload the Tflite-micro package ...%b\n\n' "${BOLD}" "${NC}"
 
@@ -150,7 +150,7 @@ do
 			DISABLE_PRINTF=true \
 			microlite -j8 FLOAT="${fpu}" BUILD_TYPE=debug \
 			CFLAGS_EXTRA='-march=rv64imafdc -mabi=lp64d' \
-			CXXFLAGS_EXTRA='-march=rv64imafdc -mabi=lp64d' \
+			RISCV_EXTRA_CFLAGS='-march=rv64imafdc -mabi=lp64d -Wno-attributes' \
 			LDFLAGS_EXTRA='-march=rv64imafdc -mabi=lp64d'
 		mkdir -p "../Library/${core}"
 		cp "./gen/riscv32_generic_${target_arch}_debug_gcc/lib/libtensorflow-microlite.a" \

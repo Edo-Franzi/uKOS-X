@@ -135,7 +135,7 @@ linker_ST_RAM_INT_1			= stm_stAXISRAM1;														/* 0x34000000: Privileged/U
 linker_EN_RAM_INT_1			= (stm_stAXISRAM1 + stm_lnAXISRAM1 - 1);								/* 0x341C1FFF: 1800-K										*/
 
 linker_ST_RAM_INT_2			= (linker_stPrgmData);													/* 0x341C2000: Privileged/User RAM							*/
-linker_EN_RAM_INT_2			= (stm_stAXISRAM2 + 256K + 256K - 1);									/* 0x34241FFF: 512-K										*/
+linker_EN_RAM_INT_2         = (linker_stHeap + linker_lnHeap - 1);									/* 0x34241FFF: 512-K                                        */
 
 linker_ST_RAM_INT_3			= linker_stLCD_F_BUFFER;												/* 0x34242000: Privileged/User RAM							*/
 linker_EN_RAM_INT_3			= (linker_stLCD_F_BUFFER + 1500K - 1);									/* 0x343BFFFF: 1500-K										*/

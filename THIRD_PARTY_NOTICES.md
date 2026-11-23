@@ -1,6 +1,6 @@
 # Third-Party Notices — uKOS-X
 
-(c) 2025-2026, Edo. Franzi, 2026-11-18
+(c) 2025-2026, Edo. Franzi, 2026-11-23
 
 
 
@@ -54,7 +54,7 @@ the third-party components shipped in this repository.
 
 - Location: `Third_Parties/Tflite-micro/`
 - Upstream: https://github.com/espressif/esp-idf.git
-- Version: 6.1
+- Version: 6.1.1
 - License: Apache-2.0
 - Copyright:
   -  Copyright (c) 2016-2024, Espressif Systems (Shanghai) Co., Ltd.
@@ -97,7 +97,7 @@ the third-party components shipped in this repository.
 
 - Location: `Third_Parties/Tflite-micro/`
 - Upstream: https://github.com/tensorflow/tflite-micro.git
-- Version: commit 9611ed2
+- Version: commit 38a8f0f
 - License: Apache-2.0
 - Copyright:
   -  Copyright (c) 2020 The TensorFlow Authors. All rights reserved.
@@ -105,7 +105,7 @@ the third-party components shipped in this repository.
 ### 2.10) TinyUSB-micro
 - Location: `Third_Parties/TinyUSB/`
 - Upstream: https://github.com/hathach/tinyusb.git
-- Version: 0.21.0 / commit db48be6
+- Version: 0.21.0 / commit 490eb4e
 - License: MIT
 - Copyright:
   -  Copyright (c) 2018, hathach (tinyusb.org)

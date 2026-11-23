@@ -45,7 +45,7 @@
 #
 #------------------------------------------------------------------------
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 # uKOS-X CMake module setup
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../../../Mkfiles/cmake")
@@ -281,11 +281,20 @@ target_sources(tool_u PRIVATE
 	${PATH_OSYS}/CLI/wkspi/wkspi.c
 	${PATH_BASE}/CLI/esp32/esp32.c
 )
+target_link_libraries(tool_u PUBLIC system_compiler_flags)
+# Command line to manage file system
+target_sources(tool_u PRIVATE
+	${PATH_OSYS}/CLI/fs/fs.c
+)
+target_include_directories(tool_u PUBLIC
+    ${PATH_UKOS}/Third_Parties/FatFs/Construction/System
+    ${PATH_UKOS}/Third_Parties/FatFs/FatFs-current/source
+)
+
 if(DEFINED WITHAPP AND WITHAPP STREQUAL "class_Py")
     target_sources(tool_u PRIVATE ${PATH_UKOS}/Applications/uKOS_Appls_Downloadable/l_MLPs/class_Py/class_Py.c)
     add_compile_definitions(WITHAPP_S)
 endif()
-target_link_libraries(tool_u PUBLIC system_compiler_flags)
 
 # All library components
 set(UKOS_COMPONENTS rtcb_p kern_p kern_u libx_p libx_u shar_p proc_p proc_u tool_u)

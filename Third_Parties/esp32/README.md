@@ -1,6 +1,6 @@
 # ESP32 tools
 
-(c) 2025-2026, Edo. Franzi, 2026-04-30
+(c) 2025-2026, Edo. Franzi, 2026-11-23
 
 ## Packages used for building ESP32 applications
 
@@ -146,8 +146,5 @@ cd ${PATH_UKOS_X_PACKAGE}/Third_Parties/esp32/Construction/Interface/ble_to_uart
 
 # wifi_to_uart
 cd ${PATH_UKOS_X_PACKAGE}/Third_Parties/esp32/Construction/Interface/wifi_to_uart
-
-# wifi_to_uart_client
-cd ${PATH_UKOS_X_PACKAGE}/Third_Parties/esp32/Construction/Interface/wifi_to_uart_client
 ```
 

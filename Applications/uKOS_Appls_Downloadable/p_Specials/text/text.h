@@ -1,0 +1,12 @@
+"Configuration file                                                        \n"
+"------------------                                                        \n"
+"                                                                          \n"
+"Device number         123A                                                \n"
+"Tested by             Edo. Franzi 2026/11/22                              \n"
+"                                                                          \n"
+"                                                                          \n"
+"Device settings                                                           \n"
+"                                                                          \n"
+"Voltage Max           1.6                                                 \n"
+"Voltage min           0.0                                                 \n"
+"Voltage offset        0.00015                                             \n";

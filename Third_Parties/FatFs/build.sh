@@ -105,6 +105,7 @@ ln -s "FatFs-${package}" FatFs-current
 
 rm -rf "${PATH_UKOS_X_PACKAGE}/Third_Parties/FatFs/FatFs-${package}/source/ffconf.h"
 rm -rf "${PATH_UKOS_X_PACKAGE}/Third_Parties/FatFs/FatFs-${package}/source/diskio.c"
+rm -rf "${PATH_UKOS_X_PACKAGE}/Third_Parties/FatFs/FatFs-${package}/source/ffsystem.c"
 
 build_core() {
 	cd "${PATH_UKOS_X_PACKAGE}/Third_Parties/FatFs/Library/${1}"

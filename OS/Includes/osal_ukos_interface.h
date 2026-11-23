@@ -1,5 +1,5 @@
 /*
-; osal_kern_interface.
+; osal_ukos_interface.
 ; ====================
 ;
 ; SPDX-License-Identifier: MIT
@@ -12,8 +12,8 @@
 ; Project:	uKOS-X
 ; Goal:		Osal kernel interface for standalone libraries.
 ;
-;			This file export the major kernel components necessary to
-;			build standalone libraries that use the kernel.
+;			This file export the major kernel and uKOS-X components necessary to
+;			build standalone libraries that use the kernel (i.e. TinyUSB, FatFs, etc.).
 ;
 ;			Tipically, the following components are needed:
 ;			mbox
@@ -79,6 +79,16 @@ typedef	enum {
 			KWFI0 = (((uint32_t)'w'<<24u) | ((uint32_t)'f'<<16u) | ((uint32_t)'i'<<8u) | (uint32_t)'0'),	// wfi0 manager
 			KBLE0 = (((uint32_t)'b'<<24u) | ((uint32_t)'l'<<16u) | ((uint32_t)'e'<<8u) | (uint32_t)'0')		// ble0 manager
 } serialManager_t;
+
+// The memo
+// --------
+
+typedef	enum {
+			KMEMO_ALIGN_4 = 0u,									// Alignment 4-bytes
+			KMEMO_ALIGN_8,										// Alignment 8-bytes (default)
+			KMEMO_ALIGN_16,										// Alignment 16-bytes
+			KMEMO_ALIGN_32										// Alignment 32-bytes
+} memoAlignement_t;
 
 // Some necessary equates
 // ----------------------
@@ -377,6 +387,16 @@ extern	int32_t	kern_killMailbox(mbox_t *handle);
 extern	int32_t	kern_readMailbox(mbox_t *handle, void **message, uint32_t *size, uint32_t timeout);
 extern	int32_t	kern_writeMailbox(mbox_t *handle, void *message, uint32_t size, uint32_t timeout);
 extern	int32_t	kern_killMailbox(mbox_t *handle);
+
+extern	void	memo_free(void *address);
+
+#if	((uKOS_COMPILER_VERSION > 110200) && (!defined(__clang__)))
+[[gnu::malloc, gnu::malloc(memo_free, 1), gnu::alloc_size(2)]]
+extern	void	*memo_malloc(memoAlignement_t memoAlignement, uint32_t size, const char_t *identifier);
+
+#else
+extern	void	*memo_malloc(memoAlignement_t memoAlignement, uint32_t size, const char_t *identifier);
+#endif
 #endif
 
 #endif
