@@ -274,7 +274,7 @@ static	void	local_setBaudRate(serialManager_t serialManager, uint8_t baudRate) {
 					.oStopBits = KSERIAL_STOPBITS_1,
 					.oParity   = KSERIAL_PARITY_NONE,
 					.oBaudRate = baudRate,
-					.oKernSync = (uint8_t)(1u<<BSERIAL_SEMAPHORE_RX)
+					.oKernSync = (1u<<BSERIAL_SEMAPHORE_RX)
 				};
 
 	kern_suspendProcess(500u);

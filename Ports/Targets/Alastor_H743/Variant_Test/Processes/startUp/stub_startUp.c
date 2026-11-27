@@ -115,6 +115,7 @@ void	stub_startUp_launch(void) {
 			bool			error = false;
 			urtxCnf_t		configureURTx;
 			proc_t			*process;
+			char_t			ascii[32];
 	const	uKOS_module_t	*module;
 	const	char_t			*identifier, *signature;
 
@@ -132,7 +133,7 @@ void	stub_startUp_launch(void) {
 	configureURTx.oStopBits = KSERIAL_STOPBITS_1;
 	configureURTx.oParity   = KSERIAL_PARITY_NONE;
 	configureURTx.oBaudRate = aFunction[mode].oBaudrate;
-	configureURTx.oKernSync = (uint8_t)(1u<<BSERIAL_SEMAPHORE_RX);
+	configureURTx.oKernSync = (1u<<BSERIAL_SEMAPHORE_RX);
 	serial_configure(KURT0, &configureURTx);
 	serial_configure(KURT1, &configureURTx);
 	serial_configure(KURT2, &configureURTx);
@@ -162,7 +163,10 @@ void	stub_startUp_launch(void) {
 	localtime_r(&now, &localTime);
 
 	calendar_readUnixTime(KFROM_TIMER, &unixTime);
-	(void)dprintf(KSYST, "Epoch = %"PRIu64", Local time: %s", unixTime, asctime(&localTime));
+	if (strftime(ascii, sizeof(ascii), "%a %b %e %H:%M:%S %Y\n", &localTime) == 0u) {
+		ascii[0] = '\0';
+	}
+	(void)dprintf(KSYST, "Epoch = %"PRIu64", Local time: %s", unixTime, ascii);
 
 	kern_suspendProcess(500u);
 

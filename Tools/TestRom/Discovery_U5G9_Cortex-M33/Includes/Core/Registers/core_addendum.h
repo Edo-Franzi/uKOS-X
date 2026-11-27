@@ -131,7 +131,7 @@
 #define	KMPU_FLASH_ATTR					((0xAu<<KMPU_OUTER) | (0xAu<<KMPU_INNER))
 #define	KMPU_RAM_CACHE_ATTR				((0xBu<<KMPU_OUTER) | (0xBu<<KMPU_INNER))
 #define	KMPU_RAM_NOT_CACHE_ATTR			((0x4u<<KMPU_OUTER) | (0x4u<<KMPU_INNER))
-#define	KMPU_PERIPH_ATTR				((0x0u<<4)			| (KMPU_DEVICE_nGnRnE<<0))
+#define	KMPU_PERIPH_ATTR				((0x0u<<4u)			| (KMPU_DEVICE_nGnRnE<<0u))
 
 #define	KMPU_INDEX0						0u
 #define	KMPU_INDEX1						8u

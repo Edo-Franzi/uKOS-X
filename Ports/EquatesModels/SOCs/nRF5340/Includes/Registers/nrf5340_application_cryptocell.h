@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -56,7 +56,7 @@ typedef struct {
 	volatile	uint32_t	ENABLE;
 } CRYPTOCELL_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	CRYPTOCELL_S	reinterpret_cast<CRYPTOCELL_TypeDef *>(0x50844000u)
 
 #else
@@ -65,6 +65,7 @@ typedef struct {
 
 // ENABLE Configuration
 
-#define	CRYPTOCELL_ENABLE_ENABLE			(0x1u<<0)
-#define	CRYPTOCELL_ENABLE_ENABLE_DISABLED	(0x0u<<0)
-#define	CRYPTOCELL_ENABLE_ENABLE_ENABLED	(0x1u<<0)
+#define	CRYPTOCELL_ENABLE_ENABLE			(0x1u<<0u)
+
+#define	CRYPTOCELL_ENABLE_ENABLE_DISABLED	(0x0u<<0u)
+#define	CRYPTOCELL_ENABLE_ENABLE_ENABLED	(0x1u<<0u)

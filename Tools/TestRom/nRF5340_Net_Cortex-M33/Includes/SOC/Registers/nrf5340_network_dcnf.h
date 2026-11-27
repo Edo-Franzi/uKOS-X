@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -56,7 +56,7 @@ typedef struct {
 	volatile	uint32_t	CPUID;
 } DCNF_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	DCNF_NS	reinterpret_cast<DCNF_TypeDef *>(0x41000000u)
 
 #else
@@ -65,5 +65,5 @@ typedef struct {
 
 // CPUID Configuration
 
-#define	DCNF_CPUID_CPUID	(0xFFu<<0)
-#define	DCNF_CPUID_CPUID_0	(0x1u<<0)
+#define	DCNF_CPUID_CPUID	(0xFFu<<0u)
+#define	DCNF_CPUID_CPUID_0	(0x1u<<0u)

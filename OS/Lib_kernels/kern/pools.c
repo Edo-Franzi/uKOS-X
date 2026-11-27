@@ -290,6 +290,8 @@ int32_t	kern_setPool(pool_t *handle, const pcnf_t *configure) {
  * \return		KERR_KERN_BKFUL	No more block
  *
  */
+// Intentional bounded recursion with a zero timeout
+// NOLINTNEXTLINE(misc-no-recursion)
 int32_t	kern_allocateBlock(pool_t *handle, void **address, uint32_t timeout) {
 	uint32_t	core, i;
 

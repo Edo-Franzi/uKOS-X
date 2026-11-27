@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -60,7 +60,7 @@ typedef struct {
 	volatile	uint32_t	IE;
 } CAN_CCU_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	CAN_CCU	reinterpret_cast<CAN_CCU_TypeDef *>(0x4000A800u)
 
 #else
@@ -69,53 +69,53 @@ typedef struct {
 
 // CREL Configuration
 
-#define	CAN_CCU_CREL_REL		(0xFu<<28)
-#define	CAN_CCU_CREL_REL_0		(0x1u<<28)
-#define	CAN_CCU_CREL_STEP		(0xFu<<24)
-#define	CAN_CCU_CREL_STEP_0		(0x1u<<24)
-#define	CAN_CCU_CREL_SUBSTEP	(0xFu<<20)
-#define	CAN_CCU_CREL_SUBSTEP_0	(0x1u<<20)
-#define	CAN_CCU_CREL_YEAR		(0xFu<<16)
-#define	CAN_CCU_CREL_YEAR_0		(0x1u<<16)
-#define	CAN_CCU_CREL_MON		(0xFFu<<8)
-#define	CAN_CCU_CREL_MON_0		(0x1u<<8)
-#define	CAN_CCU_CREL_DAY		(0xFFu<<0)
-#define	CAN_CCU_CREL_DAY_0		(0x1u<<0)
+#define	CAN_CCU_CREL_REL		(0xFu<<28u)
+#define	CAN_CCU_CREL_REL_0		(0x1u<<28u)
+#define	CAN_CCU_CREL_STEP		(0xFu<<24u)
+#define	CAN_CCU_CREL_STEP_0		(0x1u<<24u)
+#define	CAN_CCU_CREL_SUBSTEP	(0xFu<<20u)
+#define	CAN_CCU_CREL_SUBSTEP_0	(0x1u<<20u)
+#define	CAN_CCU_CREL_YEAR		(0xFu<<16u)
+#define	CAN_CCU_CREL_YEAR_0		(0x1u<<16u)
+#define	CAN_CCU_CREL_MON		(0xFFu<<8u)
+#define	CAN_CCU_CREL_MON_0		(0x1u<<8u)
+#define	CAN_CCU_CREL_DAY		(0xFFu<<0u)
+#define	CAN_CCU_CREL_DAY_0		(0x1u<<0u)
 
 // CCFG Configuration
 
-#define	CAN_CCU_CCFG_SWR		(0x1u<<31)
-#define	CAN_CCU_CCFG_CDIV		(0xFu<<16)
-#define	CAN_CCU_CCFG_CDIV_0		(0x1u<<16)
-#define	CAN_CCU_CCFG_OCPM		(0xFFu<<8)
-#define	CAN_CCU_CCFG_OCPM_0		(0x1u<<8)
-#define	CAN_CCU_CCFG_CFL		(0x1u<<7)
-#define	CAN_CCU_CCFG_BCC		(0x1u<<6)
-#define	CAN_CCU_CCFG_TQBT		(0x1Fu<<0)
-#define	CAN_CCU_CCFG_TQBT_0		(0x1u<<0)
+#define	CAN_CCU_CCFG_SWR		(0x1u<<31u)
+#define	CAN_CCU_CCFG_CDIV		(0xFu<<16u)
+#define	CAN_CCU_CCFG_CDIV_0		(0x1u<<16u)
+#define	CAN_CCU_CCFG_OCPM		(0xFFu<<8u)
+#define	CAN_CCU_CCFG_OCPM_0		(0x1u<<8u)
+#define	CAN_CCU_CCFG_CFL		(0x1u<<7u)
+#define	CAN_CCU_CCFG_BCC		(0x1u<<6u)
+#define	CAN_CCU_CCFG_TQBT		(0x1Fu<<0u)
+#define	CAN_CCU_CCFG_TQBT_0		(0x1u<<0u)
 
 // CSTAT Configuration
 
-#define	CAN_CCU_CSTAT_CALS		(0x3u<<30)
-#define	CAN_CCU_CSTAT_CALS_0	(0x1u<<30)
-#define	CAN_CCU_CSTAT_TQC		(0x7FFu<<18)
-#define	CAN_CCU_CSTAT_TQC_0		(0x1u<<18)
-#define	CAN_CCU_CSTAT_OCPC		(0x3FFFFu<<0)
-#define	CAN_CCU_CSTAT_OCPC_0	(0x1u<<0)
+#define	CAN_CCU_CSTAT_CALS		(0x3u<<30u)
+#define	CAN_CCU_CSTAT_CALS_0	(0x1u<<30u)
+#define	CAN_CCU_CSTAT_TQC		(0x7FFu<<18u)
+#define	CAN_CCU_CSTAT_TQC_0		(0x1u<<18u)
+#define	CAN_CCU_CSTAT_OCPC		(0x3FFFFu<<0u)
+#define	CAN_CCU_CSTAT_OCPC_0	(0x1u<<0u)
 
 // CWD Configuration
 
-#define	CAN_CCU_CWD_WDV			(0xFFFFu<<16)
-#define	CAN_CCU_CWD_WDV_0		(0x1u<<16)
-#define	CAN_CCU_CWD_WDC			(0xFFFFu<<0)
-#define	CAN_CCU_CWD_WDC_0		(0x1u<<0)
+#define	CAN_CCU_CWD_WDV			(0xFFFFu<<16u)
+#define	CAN_CCU_CWD_WDV_0		(0x1u<<16u)
+#define	CAN_CCU_CWD_WDC			(0xFFFFu<<0u)
+#define	CAN_CCU_CWD_WDC_0		(0x1u<<0u)
 
 // IR Configuration
 
-#define	CAN_CCU_IR_CSC			(0x1u<<1)
-#define	CAN_CCU_IR_CWE			(0x1u<<0)
+#define	CAN_CCU_IR_CSC			(0x1u<<1u)
+#define	CAN_CCU_IR_CWE			(0x1u<<0u)
 
 // IE Configuration
 
-#define	CAN_CCU_IE_CSCE			(0x1u<<1)
-#define	CAN_CCU_IE_CWEE			(0x1u<<0)
+#define	CAN_CCU_IE_CSCE			(0x1u<<1u)
+#define	CAN_CCU_IE_CWEE			(0x1u<<0u)

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -62,7 +62,7 @@ typedef struct {
 	volatile	uint32_t	CNT;
 } LPTIM_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	LPTIM1	reinterpret_cast<LPTIM_TypeDef *>(0x40007C00u)
 #define	LPTIM2	reinterpret_cast<LPTIM_TypeDef *>(0x40009400u)
 
@@ -73,73 +73,73 @@ typedef struct {
 
 // ISR Configuration
 
-#define	LPTIM_ISR_CMPM			(0x1u<<0)
-#define	LPTIM_ISR_ARRM			(0x1u<<1)
-#define	LPTIM_ISR_EXTTRIG		(0x1u<<2)
-#define	LPTIM_ISR_CMPOK			(0x1u<<3)
-#define	LPTIM_ISR_ARROK			(0x1u<<4)
-#define	LPTIM_ISR_UP			(0x1u<<5)
-#define	LPTIM_ISR_DOWN			(0x1u<<6)
+#define	LPTIM_ISR_CMPM			(0x1u<<0u)
+#define	LPTIM_ISR_ARRM			(0x1u<<1u)
+#define	LPTIM_ISR_EXTTRIG		(0x1u<<2u)
+#define	LPTIM_ISR_CMPOK			(0x1u<<3u)
+#define	LPTIM_ISR_ARROK			(0x1u<<4u)
+#define	LPTIM_ISR_UP			(0x1u<<5u)
+#define	LPTIM_ISR_DOWN			(0x1u<<6u)
 
 // ICR Configuration
 
-#define	LPTIM_ICR_CMPMCF		(0x1u<<0)
-#define	LPTIM_ICR_ARRMCF		(0x1u<<1)
-#define	LPTIM_ICR_EXTTRIGCF		(0x1u<<2)
-#define	LPTIM_ICR_CMPOKCF		(0x1u<<3)
-#define	LPTIM_ICR_ARROKCF		(0x1u<<4)
-#define	LPTIM_ICR_UPCF			(0x1u<<5)
-#define	LPTIM_ICR_DOWNCF		(0x1u<<6)
+#define	LPTIM_ICR_CMPMCF		(0x1u<<0u)
+#define	LPTIM_ICR_ARRMCF		(0x1u<<1u)
+#define	LPTIM_ICR_EXTTRIGCF		(0x1u<<2u)
+#define	LPTIM_ICR_CMPOKCF		(0x1u<<3u)
+#define	LPTIM_ICR_ARROKCF		(0x1u<<4u)
+#define	LPTIM_ICR_UPCF			(0x1u<<5u)
+#define	LPTIM_ICR_DOWNCF		(0x1u<<6u)
 
 // IER Configuration
 
-#define	LPTIM_IER_CMPMIE		(0x1u<<0)
-#define	LPTIM_IER_ARRMIE		(0x1u<<1)
-#define	LPTIM_IER_EXTTRIGIE		(0x1u<<2)
-#define	LPTIM_IER_CMPOKIE		(0x1u<<3)
-#define	LPTIM_IER_ARROKIE		(0x1u<<4)
-#define	LPTIM_IER_UPIE			(0x1u<<5)
-#define	LPTIM_IER_DOWNIE		(0x1u<<6)
+#define	LPTIM_IER_CMPMIE		(0x1u<<0u)
+#define	LPTIM_IER_ARRMIE		(0x1u<<1u)
+#define	LPTIM_IER_EXTTRIGIE		(0x1u<<2u)
+#define	LPTIM_IER_CMPOKIE		(0x1u<<3u)
+#define	LPTIM_IER_ARROKIE		(0x1u<<4u)
+#define	LPTIM_IER_UPIE			(0x1u<<5u)
+#define	LPTIM_IER_DOWNIE		(0x1u<<6u)
 
 // CFGR Configuration
 
-#define	LPTIM_CFGR_CKSEL		(0x1u<<0)
-#define	LPTIM_CFGR_CKPOL		(0x3u<<1)
-#define	LPTIM_CFGR_CKPOL_0		(0x1u<<1)
-#define	LPTIM_CFGR_CKFLT		(0x3u<<3)
-#define	LPTIM_CFGR_CKFLT_0		(0x1u<<3)
-#define	LPTIM_CFGR_TRGFLT		(0x3u<<6)
-#define	LPTIM_CFGR_TRGFLT_0		(0x1u<<6)
-#define	LPTIM_CFGR_PRESC		(0x7u<<9)
-#define	LPTIM_CFGR_PRESC_0		(0x1u<<9)
-#define	LPTIM_CFGR_TRIGSEL		(0x7u<<13)
-#define	LPTIM_CFGR_TRIGSEL_0	(0x1u<<13)
-#define	LPTIM_CFGR_TRIGEN		(0x3u<<17)
-#define	LPTIM_CFGR_TRIGEN_0		(0x1u<<17)
-#define	LPTIM_CFGR_TIMOUT		(0x1u<<19)
-#define	LPTIM_CFGR_WAVE			(0x1u<<20)
-#define	LPTIM_CFGR_WAVPOL		(0x1u<<21)
-#define	LPTIM_CFGR_PRELOAD		(0x1u<<22)
-#define	LPTIM_CFGR_COUNTMODE	(0x1u<<23)
-#define	LPTIM_CFGR_ENC			(0x1u<<24)
+#define	LPTIM_CFGR_CKSEL		(0x1u<<0u)
+#define	LPTIM_CFGR_CKPOL		(0x3u<<1u)
+#define	LPTIM_CFGR_CKPOL_0		(0x1u<<1u)
+#define	LPTIM_CFGR_CKFLT		(0x3u<<3u)
+#define	LPTIM_CFGR_CKFLT_0		(0x1u<<3u)
+#define	LPTIM_CFGR_TRGFLT		(0x3u<<6u)
+#define	LPTIM_CFGR_TRGFLT_0		(0x1u<<6u)
+#define	LPTIM_CFGR_PRESC		(0x7u<<9u)
+#define	LPTIM_CFGR_PRESC_0		(0x1u<<9u)
+#define	LPTIM_CFGR_TRIGSEL		(0x7u<<13u)
+#define	LPTIM_CFGR_TRIGSEL_0	(0x1u<<13u)
+#define	LPTIM_CFGR_TRIGEN		(0x3u<<17u)
+#define	LPTIM_CFGR_TRIGEN_0		(0x1u<<17u)
+#define	LPTIM_CFGR_TIMOUT		(0x1u<<19u)
+#define	LPTIM_CFGR_WAVE			(0x1u<<20u)
+#define	LPTIM_CFGR_WAVPOL		(0x1u<<21u)
+#define	LPTIM_CFGR_PRELOAD		(0x1u<<22u)
+#define	LPTIM_CFGR_COUNTMODE	(0x1u<<23u)
+#define	LPTIM_CFGR_ENC			(0x1u<<24u)
 
 // CR Configuration
 
-#define	LPTIM_CR_ENABLE			(0x1u<<0)
-#define	LPTIM_CR_SNGSTRT		(0x1u<<1)
-#define	LPTIM_CR_CNTSTRT		(0x1u<<2)
+#define	LPTIM_CR_ENABLE			(0x1u<<0u)
+#define	LPTIM_CR_SNGSTRT		(0x1u<<1u)
+#define	LPTIM_CR_CNTSTRT		(0x1u<<2u)
 
 // CMP Configuration
 
-#define	LPTIM_CMP_CMP			(0xFFFFu<<0)
-#define	LPTIM_CMP_CMP_0			(0x1u<<0)
+#define	LPTIM_CMP_CMP			(0xFFFFu<<0u)
+#define	LPTIM_CMP_CMP_0			(0x1u<<0u)
 
 // ARR Configuration
 
-#define	LPTIM_ARR_ARR			(0xFFFFu<<0)
-#define	LPTIM_ARR_ARR_0			(0x1u<<0)
+#define	LPTIM_ARR_ARR			(0xFFFFu<<0u)
+#define	LPTIM_ARR_ARR_0			(0x1u<<0u)
 
 // CNT Configuration
 
-#define	LPTIM_CNT_CNT			(0xFFFFu<<0)
-#define	LPTIM_CNT_CNT_0			(0x1u<<0)
+#define	LPTIM_CNT_CNT			(0xFFFFu<<0u)
+#define	LPTIM_CNT_CNT_0			(0x1u<<0u)

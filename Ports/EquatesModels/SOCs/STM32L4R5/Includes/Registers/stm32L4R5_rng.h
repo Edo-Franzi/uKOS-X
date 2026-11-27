@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -57,7 +57,7 @@ typedef struct {
 	volatile	uint32_t	DR;
 } RNG_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	RNG	reinterpret_cast<RNG_TypeDef *>(0x50060800u)
 
 #else
@@ -66,18 +66,18 @@ typedef struct {
 
 // CR Configuration
 
-#define	RNG_CR_RNGEN	(0x1u<<2)
-#define	RNG_CR_IE		(0x1u<<3)
+#define	RNG_CR_RNGEN	(0x1u<<2u)
+#define	RNG_CR_IE		(0x1u<<3u)
 
 // SR Configuration
 
-#define	RNG_SR_DRDY		(0x1u<<0)
-#define	RNG_SR_CECS		(0x1u<<1)
-#define	RNG_SR_SECS		(0x1u<<2)
-#define	RNG_SR_CEIS		(0x1u<<5)
-#define	RNG_SR_SEIS		(0x1u<<6)
+#define	RNG_SR_DRDY		(0x1u<<0u)
+#define	RNG_SR_CECS		(0x1u<<1u)
+#define	RNG_SR_SECS		(0x1u<<2u)
+#define	RNG_SR_CEIS		(0x1u<<5u)
+#define	RNG_SR_SEIS		(0x1u<<6u)
 
 // DR Configuration
 
-#define	RNG_DR_RNDATA	(0xFFFFFFFFu<<0)
-#define	RNG_DR_RNDATA_0	(0x1u<<0)
+#define	RNG_DR_RNDATA	(0xFFFFFFFFu<<0u)
+#define	RNG_DR_RNDATA_0	(0x1u<<0u)

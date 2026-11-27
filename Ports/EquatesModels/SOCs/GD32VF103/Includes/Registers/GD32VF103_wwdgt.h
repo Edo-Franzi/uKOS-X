@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -57,7 +57,7 @@ typedef struct {
 	volatile	uint32_t	STAT;
 } WWDGT_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	WWDGT	reinterpret_cast<WWDGT_TypeDef *>(0x40002C00u)
 
 #else
@@ -66,18 +66,18 @@ typedef struct {
 
 // CTL Configuration
 
-#define	WWDGT_CTL_CNT		(0x7Fu<<0)
-#define	WWDGT_CTL_CNT_0		(0x1u<<0)
-#define	WWDGT_CTL_WDGTEN	(0x1u<<7)
+#define	WWDGT_CTL_CNT		(0x7Fu<<0u)
+#define	WWDGT_CTL_CNT_0		(0x1u<<0u)
+#define	WWDGT_CTL_WDGTEN	(0x1u<<7u)
 
 // CFG Configuration
 
-#define	WWDGT_CFG_WIN		(0x7Fu<<0)
-#define	WWDGT_CFG_WIN_0		(0x1u<<0)
-#define	WWDGT_CFG_PSC		(0x3u<<7)
-#define	WWDGT_CFG_PSC_0		(0x1u<<7)
-#define	WWDGT_CFG_EWIE		(0x1u<<9)
+#define	WWDGT_CFG_WIN		(0x7Fu<<0u)
+#define	WWDGT_CFG_WIN_0		(0x1u<<0u)
+#define	WWDGT_CFG_PSC		(0x3u<<7u)
+#define	WWDGT_CFG_PSC_0		(0x1u<<7u)
+#define	WWDGT_CFG_EWIE		(0x1u<<9u)
 
 // STAT Configuration
 
-#define	WWDGT_STAT_EWIF		(0x1u<<0)
+#define	WWDGT_STAT_EWIF		(0x1u<<0u)

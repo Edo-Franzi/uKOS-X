@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -59,7 +59,7 @@ typedef struct {
 	volatile	uint32_t	HTCR;
 } RNG_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	RNG_NS	reinterpret_cast<RNG_TypeDef *>(0x420C0800u)
 #define	RNG_S	reinterpret_cast<RNG_TypeDef *>(0x520C0800u)
 
@@ -70,36 +70,36 @@ typedef struct {
 
 // CR Configuration
 
-#define	RNG_CR_RNGEN			(0x1u<<2)
-#define	RNG_CR_IE				(0x1u<<3)
-#define	RNG_CR_CED				(0x1u<<5)
-#define	RNG_CR_ARDIS			(0x1u<<7)
-#define	RNG_CR_RNG_CONFIG3		(0xFu<<8)
-#define	RNG_CR_RNG_CONFIG3_0	(0x1u<<8)
-#define	RNG_CR_NISTC			(0x1u<<12)
-#define	RNG_CR_RNG_CONFIG2		(0x7u<<13)
-#define	RNG_CR_RNG_CONFIG2_0	(0x1u<<13)
-#define	RNG_CR_CLKDIV			(0xFu<<16)
-#define	RNG_CR_CLKDIV_0			(0x1u<<16)
-#define	RNG_CR_RNG_CONFIG1		(0x3Fu<<20)
-#define	RNG_CR_RNG_CONFIG1_0	(0x1u<<20)
-#define	RNG_CR_CONDRST			(0x1u<<30)
-#define	RNG_CR_CONFIGLOCK		(0x1u<<31)
+#define	RNG_CR_RNGEN			(0x1u<<2u)
+#define	RNG_CR_IE				(0x1u<<3u)
+#define	RNG_CR_CED				(0x1u<<5u)
+#define	RNG_CR_ARDIS			(0x1u<<7u)
+#define	RNG_CR_RNG_CONFIG3		(0xFu<<8u)
+#define	RNG_CR_RNG_CONFIG3_0	(0x1u<<8u)
+#define	RNG_CR_NISTC			(0x1u<<12u)
+#define	RNG_CR_RNG_CONFIG2		(0x7u<<13u)
+#define	RNG_CR_RNG_CONFIG2_0	(0x1u<<13u)
+#define	RNG_CR_CLKDIV			(0xFu<<16u)
+#define	RNG_CR_CLKDIV_0			(0x1u<<16u)
+#define	RNG_CR_RNG_CONFIG1		(0x3Fu<<20u)
+#define	RNG_CR_RNG_CONFIG1_0	(0x1u<<20u)
+#define	RNG_CR_CONDRST			(0x1u<<30u)
+#define	RNG_CR_CONFIGLOCK		(0x1u<<31u)
 
 // SR Configuration
 
-#define	RNG_SR_DRDY				(0x1u<<0)
-#define	RNG_SR_CECS				(0x1u<<1)
-#define	RNG_SR_SECS				(0x1u<<2)
-#define	RNG_SR_CEIS				(0x1u<<5)
-#define	RNG_SR_SEIS				(0x1u<<6)
+#define	RNG_SR_DRDY				(0x1u<<0u)
+#define	RNG_SR_CECS				(0x1u<<1u)
+#define	RNG_SR_SECS				(0x1u<<2u)
+#define	RNG_SR_CEIS				(0x1u<<5u)
+#define	RNG_SR_SEIS				(0x1u<<6u)
 
 // DR Configuration
 
-#define	RNG_DR_RNDATA			(0xFFFFFFFFu<<0)
-#define	RNG_DR_RNDATA_0			(0x1u<<0)
+#define	RNG_DR_RNDATA			(0xFFFFFFFFu<<0u)
+#define	RNG_DR_RNDATA_0			(0x1u<<0u)
 
 // HTCR Configuration
 
-#define	RNG_HTCR_HTCFG			(0xFFFFFFFFu<<0)
-#define	RNG_HTCR_HTCFG_0		(0x1u<<0)
+#define	RNG_HTCR_HTCFG			(0xFFFFFFFFu<<0u)
+#define	RNG_HTCR_HTCFG_0		(0x1u<<0u)

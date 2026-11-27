@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -69,7 +69,7 @@ typedef struct {
 	volatile	uint16_t	CAR;
 } TIMER6_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	TIMER6	reinterpret_cast<TIMER6_TypeDef *>(0x40001400u)
 
 #else
@@ -78,41 +78,41 @@ typedef struct {
 
 // CTL0 Configuration
 
-#define	TIMER6_CTL0_CEN			(0x1u<<0)
-#define	TIMER6_CTL0_UPDIS		(0x1u<<1)
-#define	TIMER6_CTL0_UPS			(0x1u<<2)
-#define	TIMER6_CTL0_SPM			(0x1u<<3)
-#define	TIMER6_CTL0_ARSE		(0x1u<<7)
+#define	TIMER6_CTL0_CEN			(0x1u<<0u)
+#define	TIMER6_CTL0_UPDIS		(0x1u<<1u)
+#define	TIMER6_CTL0_UPS			(0x1u<<2u)
+#define	TIMER6_CTL0_SPM			(0x1u<<3u)
+#define	TIMER6_CTL0_ARSE		(0x1u<<7u)
 
 // CTL1 Configuration
 
-#define	TIMER6_CTL1_MMC			(0x7u<<4)
-#define	TIMER6_CTL1_MMC_0		(0x1u<<4)
+#define	TIMER6_CTL1_MMC			(0x7u<<4u)
+#define	TIMER6_CTL1_MMC_0		(0x1u<<4u)
 
 // DMAINTEN Configuration
 
-#define	TIMER6_DMAINTEN_UPIE	(0x1u<<0)
-#define	TIMER6_DMAINTEN_UPDEN	(0x1u<<8)
+#define	TIMER6_DMAINTEN_UPIE	(0x1u<<0u)
+#define	TIMER6_DMAINTEN_UPDEN	(0x1u<<8u)
 
 // INTF Configuration
 
-#define	TIMER6_INTF_UPIF		(0x1u<<0)
+#define	TIMER6_INTF_UPIF		(0x1u<<0u)
 
 // SWEVG Configuration
 
-#define	TIMER6_SWEVG_UPG		(0x1u<<0)
+#define	TIMER6_SWEVG_UPG		(0x1u<<0u)
 
 // CNT Configuration
 
-#define	TIMER6_CNT_CNT			(0xFFFFu<<0)
-#define	TIMER6_CNT_CNT_0		(0x1u<<0)
+#define	TIMER6_CNT_CNT			(0xFFFFu<<0u)
+#define	TIMER6_CNT_CNT_0		(0x1u<<0u)
 
 // PSC Configuration
 
-#define	TIMER6_PSC_PSC			(0xFFFFu<<0)
-#define	TIMER6_PSC_PSC_0		(0x1u<<0)
+#define	TIMER6_PSC_PSC			(0xFFFFu<<0u)
+#define	TIMER6_PSC_PSC_0		(0x1u<<0u)
 
 // CAR Configuration
 
-#define	TIMER6_CAR_CARL			(0xFFFFu<<0)
-#define	TIMER6_CAR_CARL_0		(0x1u<<0)
+#define	TIMER6_CAR_CARL			(0xFFFFu<<0u)
+#define	TIMER6_CAR_CARL_0		(0x1u<<0u)

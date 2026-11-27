@@ -59,6 +59,8 @@
 #pragma GCC diagnostic ignored "-Wpedantic"
 #include	"tusb.h"
 
+extern	mutx_t	*vTinyUSB_API[KNB_CORES];
+
 #if (defined(__clang__))
 
 // Ignore the GCC diagnostic

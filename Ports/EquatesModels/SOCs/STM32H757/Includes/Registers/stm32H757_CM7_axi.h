@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -125,7 +125,7 @@ typedef struct {
 	volatile	uint32_t	INI6_FN_MOD;
 } AXI_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	AXI	reinterpret_cast<AXI_TypeDef *>(0x51000000u)
 
 #else
@@ -134,234 +134,234 @@ typedef struct {
 
 // PERIPH_ID_4 Configuration
 
-#define	AXI_PERIPH_ID_4_KCOUNT4						(0xFu<<4)
-#define	AXI_PERIPH_ID_4_KCOUNT4_0					(0x1u<<4)
-#define	AXI_PERIPH_ID_4_JEP106CON					(0xFu<<0)
-#define	AXI_PERIPH_ID_4_JEP106CON_0					(0x1u<<0)
+#define	AXI_PERIPH_ID_4_KCOUNT4						(0xFu<<4u)
+#define	AXI_PERIPH_ID_4_KCOUNT4_0					(0x1u<<4u)
+#define	AXI_PERIPH_ID_4_JEP106CON					(0xFu<<0u)
+#define	AXI_PERIPH_ID_4_JEP106CON_0					(0x1u<<0u)
 
 // PERIPH_ID_0 Configuration
 
-#define	AXI_PERIPH_ID_0_PARTNUM						(0xFFu<<0)
-#define	AXI_PERIPH_ID_0_PARTNUM_0					(0x1u<<0)
+#define	AXI_PERIPH_ID_0_PARTNUM						(0xFFu<<0u)
+#define	AXI_PERIPH_ID_0_PARTNUM_0					(0x1u<<0u)
 
 // PERIPH_ID_1 Configuration
 
-#define	AXI_PERIPH_ID_1_JEP106I						(0xFu<<4)
-#define	AXI_PERIPH_ID_1_JEP106I_0					(0x1u<<4)
-#define	AXI_PERIPH_ID_1_PARTNUM						(0xFu<<0)
-#define	AXI_PERIPH_ID_1_PARTNUM_0					(0x1u<<0)
+#define	AXI_PERIPH_ID_1_JEP106I						(0xFu<<4u)
+#define	AXI_PERIPH_ID_1_JEP106I_0					(0x1u<<4u)
+#define	AXI_PERIPH_ID_1_PARTNUM						(0xFu<<0u)
+#define	AXI_PERIPH_ID_1_PARTNUM_0					(0x1u<<0u)
 
 // PERIPH_ID_2 Configuration
 
-#define	AXI_PERIPH_ID_2_REVISION					(0xFu<<4)
-#define	AXI_PERIPH_ID_2_REVISION_0					(0x1u<<4)
-#define	AXI_PERIPH_ID_2_JEDEC						(0x1u<<3)
-#define	AXI_PERIPH_ID_2_JEP106ID					(0x7u<<0)
-#define	AXI_PERIPH_ID_2_JEP106ID_0					(0x1u<<0)
+#define	AXI_PERIPH_ID_2_REVISION					(0xFu<<4u)
+#define	AXI_PERIPH_ID_2_REVISION_0					(0x1u<<4u)
+#define	AXI_PERIPH_ID_2_JEDEC						(0x1u<<3u)
+#define	AXI_PERIPH_ID_2_JEP106ID					(0x7u<<0u)
+#define	AXI_PERIPH_ID_2_JEP106ID_0					(0x1u<<0u)
 
 // PERIPH_ID_3 Configuration
 
-#define	AXI_PERIPH_ID_3_REV_AND						(0xFu<<4)
-#define	AXI_PERIPH_ID_3_REV_AND_0					(0x1u<<4)
-#define	AXI_PERIPH_ID_3_CUST_MOD_NUM				(0xFu<<0)
-#define	AXI_PERIPH_ID_3_CUST_MOD_NUM_0				(0x1u<<0)
+#define	AXI_PERIPH_ID_3_REV_AND						(0xFu<<4u)
+#define	AXI_PERIPH_ID_3_REV_AND_0					(0x1u<<4u)
+#define	AXI_PERIPH_ID_3_CUST_MOD_NUM				(0xFu<<0u)
+#define	AXI_PERIPH_ID_3_CUST_MOD_NUM_0				(0x1u<<0u)
 
 // COMP_ID_0 Configuration
 
-#define	AXI_COMP_ID_0_PREAMBLE						(0xFFu<<0)
-#define	AXI_COMP_ID_0_PREAMBLE_0					(0x1u<<0)
+#define	AXI_COMP_ID_0_PREAMBLE						(0xFFu<<0u)
+#define	AXI_COMP_ID_0_PREAMBLE_0					(0x1u<<0u)
 
 // COMP_ID_1 Configuration
 
-#define	AXI_COMP_ID_1_CLASS							(0xFu<<4)
-#define	AXI_COMP_ID_1_CLASS_0						(0x1u<<4)
-#define	AXI_COMP_ID_1_PREAMBLE						(0xFu<<0)
-#define	AXI_COMP_ID_1_PREAMBLE_0					(0x1u<<0)
+#define	AXI_COMP_ID_1_CLASS							(0xFu<<4u)
+#define	AXI_COMP_ID_1_CLASS_0						(0x1u<<4u)
+#define	AXI_COMP_ID_1_PREAMBLE						(0xFu<<0u)
+#define	AXI_COMP_ID_1_PREAMBLE_0					(0x1u<<0u)
 
 // COMP_ID_2 Configuration
 
-#define	AXI_COMP_ID_2_PREAMBLE						(0xFFu<<0)
-#define	AXI_COMP_ID_2_PREAMBLE_0					(0x1u<<0)
+#define	AXI_COMP_ID_2_PREAMBLE						(0xFFu<<0u)
+#define	AXI_COMP_ID_2_PREAMBLE_0					(0x1u<<0u)
 
 // COMP_ID_3 Configuration
 
-#define	AXI_COMP_ID_3_PREAMBLE						(0xFFu<<0)
-#define	AXI_COMP_ID_3_PREAMBLE_0					(0x1u<<0)
+#define	AXI_COMP_ID_3_PREAMBLE						(0xFFu<<0u)
+#define	AXI_COMP_ID_3_PREAMBLE_0					(0x1u<<0u)
 
 // TARG1_FN_MOD_ISS_BM Configuration
 
-#define	AXI_TARG1_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1)
-#define	AXI_TARG1_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0)
+#define	AXI_TARG1_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1u)
+#define	AXI_TARG1_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0u)
 
 // TARG1_FN_MOD2 Configuration
 
-#define	AXI_TARG1_FN_MOD2_BYPASS_MERGE				(0x1u<<0)
+#define	AXI_TARG1_FN_MOD2_BYPASS_MERGE				(0x1u<<0u)
 
 // TARG1_FN_MOD_LB Configuration
 
-#define	AXI_TARG1_FN_MOD_LB_FN_MOD_LB				(0x1u<<0)
+#define	AXI_TARG1_FN_MOD_LB_FN_MOD_LB				(0x1u<<0u)
 
 // TARG1_FN_MOD Configuration
 
-#define	AXI_TARG1_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1)
-#define	AXI_TARG1_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0)
+#define	AXI_TARG1_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1u)
+#define	AXI_TARG1_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0u)
 
 // TARG2_FN_MOD_ISS_BM Configuration
 
-#define	AXI_TARG2_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1)
-#define	AXI_TARG2_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0)
+#define	AXI_TARG2_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1u)
+#define	AXI_TARG2_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0u)
 
 // TARG2_FN_MOD2 Configuration
 
-#define	AXI_TARG2_FN_MOD2_BYPASS_MERGE				(0x1u<<0)
+#define	AXI_TARG2_FN_MOD2_BYPASS_MERGE				(0x1u<<0u)
 
 // TARG2_FN_MOD_LB Configuration
 
-#define	AXI_TARG2_FN_MOD_LB_FN_MOD_LB				(0x1u<<0)
+#define	AXI_TARG2_FN_MOD_LB_FN_MOD_LB				(0x1u<<0u)
 
 // TARG2_FN_MOD Configuration
 
-#define	AXI_TARG2_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1)
-#define	AXI_TARG2_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0)
+#define	AXI_TARG2_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1u)
+#define	AXI_TARG2_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0u)
 
 // TARG3_FN_MOD_ISS_BM Configuration
 
-#define	AXI_TARG3_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1)
-#define	AXI_TARG3_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0)
+#define	AXI_TARG3_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1u)
+#define	AXI_TARG3_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0u)
 
 // TARG4_FN_MOD_ISS_BM Configuration
 
-#define	AXI_TARG4_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1)
-#define	AXI_TARG4_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0)
+#define	AXI_TARG4_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1u)
+#define	AXI_TARG4_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0u)
 
 // TARG5_FN_MOD_ISS_BM Configuration
 
-#define	AXI_TARG5_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1)
-#define	AXI_TARG5_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0)
+#define	AXI_TARG5_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1u)
+#define	AXI_TARG5_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0u)
 
 // TARG6_FN_MOD_ISS_BM Configuration
 
-#define	AXI_TARG6_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1)
-#define	AXI_TARG6_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0)
+#define	AXI_TARG6_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1u)
+#define	AXI_TARG6_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0u)
 
 // TARG7_FN_MOD_ISS_BM Configuration
 
-#define	AXI_TARG7_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1)
-#define	AXI_TARG7_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0)
+#define	AXI_TARG7_FN_MOD_ISS_BM_WRITE_ISS_OVERRIDE	(0x1u<<1u)
+#define	AXI_TARG7_FN_MOD_ISS_BM_READ_ISS_OVERRIDE	(0x1u<<0u)
 
 // TARG7_FN_MOD2 Configuration
 
-#define	AXI_TARG7_FN_MOD2_BYPASS_MERGE				(0x1u<<0)
+#define	AXI_TARG7_FN_MOD2_BYPASS_MERGE				(0x1u<<0u)
 
 // TARG7_FN_MOD Configuration
 
-#define	AXI_TARG7_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1)
-#define	AXI_TARG7_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0)
+#define	AXI_TARG7_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1u)
+#define	AXI_TARG7_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0u)
 
 // INI1_FN_MOD2 Configuration
 
-#define	AXI_INI1_FN_MOD2_BYPASS_MERGE				(0x1u<<0)
+#define	AXI_INI1_FN_MOD2_BYPASS_MERGE				(0x1u<<0u)
 
 // INI1_FN_MOD_AHB Configuration
 
-#define	AXI_INI1_FN_MOD_AHB_WR_INC_OVERRIDE			(0x1u<<1)
-#define	AXI_INI1_FN_MOD_AHB_RD_INC_OVERRIDE			(0x1u<<0)
+#define	AXI_INI1_FN_MOD_AHB_WR_INC_OVERRIDE			(0x1u<<1u)
+#define	AXI_INI1_FN_MOD_AHB_RD_INC_OVERRIDE			(0x1u<<0u)
 
 // INI1_READ_QOS Configuration
 
-#define	AXI_INI1_READ_QOS_AR_QOS					(0xFu<<0)
-#define	AXI_INI1_READ_QOS_AR_QOS_0					(0x1u<<0)
+#define	AXI_INI1_READ_QOS_AR_QOS					(0xFu<<0u)
+#define	AXI_INI1_READ_QOS_AR_QOS_0					(0x1u<<0u)
 
 // INI1_WRITE_QOS Configuration
 
-#define	AXI_INI1_WRITE_QOS_AW_QOS					(0xFu<<0)
-#define	AXI_INI1_WRITE_QOS_AW_QOS_0					(0x1u<<0)
+#define	AXI_INI1_WRITE_QOS_AW_QOS					(0xFu<<0u)
+#define	AXI_INI1_WRITE_QOS_AW_QOS_0					(0x1u<<0u)
 
 // INI1_FN_MOD Configuration
 
-#define	AXI_INI1_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1)
-#define	AXI_INI1_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0)
+#define	AXI_INI1_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1u)
+#define	AXI_INI1_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0u)
 
 // INI2_READ_QOS Configuration
 
-#define	AXI_INI2_READ_QOS_AR_QOS					(0xFu<<0)
-#define	AXI_INI2_READ_QOS_AR_QOS_0					(0x1u<<0)
+#define	AXI_INI2_READ_QOS_AR_QOS					(0xFu<<0u)
+#define	AXI_INI2_READ_QOS_AR_QOS_0					(0x1u<<0u)
 
 // INI2_WRITE_QOS Configuration
 
-#define	AXI_INI2_WRITE_QOS_AW_QOS					(0xFu<<0)
-#define	AXI_INI2_WRITE_QOS_AW_QOS_0					(0x1u<<0)
+#define	AXI_INI2_WRITE_QOS_AW_QOS					(0xFu<<0u)
+#define	AXI_INI2_WRITE_QOS_AW_QOS_0					(0x1u<<0u)
 
 // INI2_FN_MOD Configuration
 
-#define	AXI_INI2_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1)
-#define	AXI_INI2_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0)
+#define	AXI_INI2_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1u)
+#define	AXI_INI2_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0u)
 
 // INI3_FN_MOD2 Configuration
 
-#define	AXI_INI3_FN_MOD2_BYPASS_MERGE				(0x1u<<0)
+#define	AXI_INI3_FN_MOD2_BYPASS_MERGE				(0x1u<<0u)
 
 // INI3_FN_MOD_AHB Configuration
 
-#define	AXI_INI3_FN_MOD_AHB_WR_INC_OVERRIDE			(0x1u<<1)
-#define	AXI_INI3_FN_MOD_AHB_RD_INC_OVERRIDE			(0x1u<<0)
+#define	AXI_INI3_FN_MOD_AHB_WR_INC_OVERRIDE			(0x1u<<1u)
+#define	AXI_INI3_FN_MOD_AHB_RD_INC_OVERRIDE			(0x1u<<0u)
 
 // INI3_READ_QOS Configuration
 
-#define	AXI_INI3_READ_QOS_AR_QOS					(0xFu<<0)
-#define	AXI_INI3_READ_QOS_AR_QOS_0					(0x1u<<0)
+#define	AXI_INI3_READ_QOS_AR_QOS					(0xFu<<0u)
+#define	AXI_INI3_READ_QOS_AR_QOS_0					(0x1u<<0u)
 
 // INI3_WRITE_QOS Configuration
 
-#define	AXI_INI3_WRITE_QOS_AW_QOS					(0xFu<<0)
-#define	AXI_INI3_WRITE_QOS_AW_QOS_0					(0x1u<<0)
+#define	AXI_INI3_WRITE_QOS_AW_QOS					(0xFu<<0u)
+#define	AXI_INI3_WRITE_QOS_AW_QOS_0					(0x1u<<0u)
 
 // INI3_FN_MOD Configuration
 
-#define	AXI_INI3_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1)
-#define	AXI_INI3_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0)
+#define	AXI_INI3_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1u)
+#define	AXI_INI3_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0u)
 
 // INI4_READ_QOS Configuration
 
-#define	AXI_INI4_READ_QOS_AR_QOS					(0xFu<<0)
-#define	AXI_INI4_READ_QOS_AR_QOS_0					(0x1u<<0)
+#define	AXI_INI4_READ_QOS_AR_QOS					(0xFu<<0u)
+#define	AXI_INI4_READ_QOS_AR_QOS_0					(0x1u<<0u)
 
 // INI4_WRITE_QOS Configuration
 
-#define	AXI_INI4_WRITE_QOS_AW_QOS					(0xFu<<0)
-#define	AXI_INI4_WRITE_QOS_AW_QOS_0					(0x1u<<0)
+#define	AXI_INI4_WRITE_QOS_AW_QOS					(0xFu<<0u)
+#define	AXI_INI4_WRITE_QOS_AW_QOS_0					(0x1u<<0u)
 
 // INI4_FN_MOD Configuration
 
-#define	AXI_INI4_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1)
-#define	AXI_INI4_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0)
+#define	AXI_INI4_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1u)
+#define	AXI_INI4_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0u)
 
 // INI5_READ_QOS Configuration
 
-#define	AXI_INI5_READ_QOS_AR_QOS					(0xFu<<0)
-#define	AXI_INI5_READ_QOS_AR_QOS_0					(0x1u<<0)
+#define	AXI_INI5_READ_QOS_AR_QOS					(0xFu<<0u)
+#define	AXI_INI5_READ_QOS_AR_QOS_0					(0x1u<<0u)
 
 // INI5_WRITE_QOS Configuration
 
-#define	AXI_INI5_WRITE_QOS_AW_QOS					(0xFu<<0)
-#define	AXI_INI5_WRITE_QOS_AW_QOS_0					(0x1u<<0)
+#define	AXI_INI5_WRITE_QOS_AW_QOS					(0xFu<<0u)
+#define	AXI_INI5_WRITE_QOS_AW_QOS_0					(0x1u<<0u)
 
 // INI5_FN_MOD Configuration
 
-#define	AXI_INI5_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1)
-#define	AXI_INI5_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0)
+#define	AXI_INI5_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1u)
+#define	AXI_INI5_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0u)
 
 // INI6_READ_QOS Configuration
 
-#define	AXI_INI6_READ_QOS_AR_QOS					(0xFu<<0)
-#define	AXI_INI6_READ_QOS_AR_QOS_0					(0x1u<<0)
+#define	AXI_INI6_READ_QOS_AR_QOS					(0xFu<<0u)
+#define	AXI_INI6_READ_QOS_AR_QOS_0					(0x1u<<0u)
 
 // INI6_WRITE_QOS Configuration
 
-#define	AXI_INI6_WRITE_QOS_AW_QOS					(0xFu<<0)
-#define	AXI_INI6_WRITE_QOS_AW_QOS_0					(0x1u<<0)
+#define	AXI_INI6_WRITE_QOS_AW_QOS					(0xFu<<0u)
+#define	AXI_INI6_WRITE_QOS_AW_QOS_0					(0x1u<<0u)
 
 // INI6_FN_MOD Configuration
 
-#define	AXI_INI6_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1)
-#define	AXI_INI6_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0)
+#define	AXI_INI6_FN_MOD_WRITE_ISS_OVERRIDE			(0x1u<<1u)
+#define	AXI_INI6_FN_MOD_READ_ISS_OVERRIDE			(0x1u<<0u)

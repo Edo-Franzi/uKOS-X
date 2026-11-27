@@ -132,14 +132,14 @@ static	bool	local_readRegister(uint16_t command, uint16_t *value) {
 	uint8_t		buffer[2];
 	bool		status;
 
-	buffer[0] = (uint8_t)(command>>8);
+	buffer[0] = (uint8_t)(command>>8u);
 
 	RESERVE(I2C0, KMODE_READ_WRITE);
 	status = (i2c_read(KI2C0, KI2C_ADD_BQ27510G3, &buffer[0], 2u) == KERR_I2C_NOERR) ? (false) : (true);
 	kern_suspendProcess(10u);
 	RELEASE(I2C0, KMODE_READ_WRITE);
 
-	*value = (uint16_t)((buffer[1]<<8) | buffer[0]);
+	*value = (uint16_t)(((uint32_t)buffer[1]<<8u) | (uint32_t)buffer[0]);
 	return (status);
 }
 
@@ -151,23 +151,23 @@ static	bool	local_readRegister(uint16_t command, uint16_t *value) {
  */
 static	bool	local_readSubRegister(uint16_t command, uint16_t subCommand, uint16_t *value) {
 	uint8_t		buffer[3];
-	bool		status;
+	bool		status_1, status_2;
 
-	buffer[0] = (uint8_t)(command>>8u);
+	buffer[0] = (uint8_t)((uint32_t)command>>8u);
 	buffer[1] = (uint8_t)(subCommand);
-	buffer[2] = (uint8_t)(subCommand>>8u);
+	buffer[2] = (uint8_t)((uint32_t)subCommand>>8u);
 
 	RESERVE(I2C0, KMODE_READ_WRITE);
-	status = (i2c_write(KI2C0, KI2C_ADD_BQ27510G3, &buffer[0], 3u) == KERR_I2C_NOERR) ? (false) : (true);
+	status_1 = (i2c_write(KI2C0, KI2C_ADD_BQ27510G3, &buffer[0], 3u) == KERR_I2C_NOERR) ? (false) : (true);
 	kern_suspendProcess(10u);
 
-	buffer[0] = (uint8_t)(command>>8u);
-	status |= (i2c_read(KI2C0, KI2C_ADD_BQ27510G3, &buffer[0], 2u) == KERR_I2C_NOERR) ? (false) : (true);
+	buffer[0] = (uint8_t)((uint32_t)command>>8u);
+	status_2 = (i2c_read(KI2C0, KI2C_ADD_BQ27510G3, &buffer[0], 2u) == KERR_I2C_NOERR) ? (false) : (true);
 	kern_suspendProcess(10u);
 	RELEASE(I2C0, KMODE_READ_WRITE);
 
-	*value =(uint16_t)((buffer[1]<<8u) | buffer[0]);
-	return (status);
+	*value = (uint16_t)(((uint32_t)buffer[1]<<8u) | (uint32_t)buffer[0]);
+	return (status_1 || status_2);
 }
 
 #include	"model_bq27510g3.c_inc"

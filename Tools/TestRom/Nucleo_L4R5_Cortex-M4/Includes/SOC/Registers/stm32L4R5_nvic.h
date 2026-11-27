@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -100,7 +100,7 @@ typedef struct {
 	volatile	uint32_t	IPR25;
 } NVIC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	NVIC	reinterpret_cast<NVIC_TypeDef *>(0xE000E100u)
 
 #else
@@ -109,361 +109,361 @@ typedef struct {
 
 // ISER0 Configuration
 
-#define	NVIC_ISER0_SETENA		(0xFFFFFFFFu<<0)
-#define	NVIC_ISER0_SETENA_0		(0x1u<<0)
+#define	NVIC_ISER0_SETENA		(0xFFFFFFFFu<<0u)
+#define	NVIC_ISER0_SETENA_0		(0x1u<<0u)
 
 // ISER1 Configuration
 
-#define	NVIC_ISER1_SETENA		(0xFFFFFFFFu<<0)
-#define	NVIC_ISER1_SETENA_0		(0x1u<<0)
+#define	NVIC_ISER1_SETENA		(0xFFFFFFFFu<<0u)
+#define	NVIC_ISER1_SETENA_0		(0x1u<<0u)
 
 // ISER2 Configuration
 
-#define	NVIC_ISER2_SETENA		(0xFFFFFFFFu<<0)
-#define	NVIC_ISER2_SETENA_0		(0x1u<<0)
+#define	NVIC_ISER2_SETENA		(0xFFFFFFFFu<<0u)
+#define	NVIC_ISER2_SETENA_0		(0x1u<<0u)
 
 // ICER0 Configuration
 
-#define	NVIC_ICER0_CLRENA		(0xFFFFFFFFu<<0)
-#define	NVIC_ICER0_CLRENA_0		(0x1u<<0)
+#define	NVIC_ICER0_CLRENA		(0xFFFFFFFFu<<0u)
+#define	NVIC_ICER0_CLRENA_0		(0x1u<<0u)
 
 // ICER1 Configuration
 
-#define	NVIC_ICER1_CLRENA		(0xFFFFFFFFu<<0)
-#define	NVIC_ICER1_CLRENA_0		(0x1u<<0)
+#define	NVIC_ICER1_CLRENA		(0xFFFFFFFFu<<0u)
+#define	NVIC_ICER1_CLRENA_0		(0x1u<<0u)
 
 // ICER2 Configuration
 
-#define	NVIC_ICER2_CLRENA		(0xFFFFFFFFu<<0)
-#define	NVIC_ICER2_CLRENA_0		(0x1u<<0)
+#define	NVIC_ICER2_CLRENA		(0xFFFFFFFFu<<0u)
+#define	NVIC_ICER2_CLRENA_0		(0x1u<<0u)
 
 // ISPR0 Configuration
 
-#define	NVIC_ISPR0_SETPEND		(0xFFFFFFFFu<<0)
-#define	NVIC_ISPR0_SETPEND_0	(0x1u<<0)
+#define	NVIC_ISPR0_SETPEND		(0xFFFFFFFFu<<0u)
+#define	NVIC_ISPR0_SETPEND_0	(0x1u<<0u)
 
 // ISPR1 Configuration
 
-#define	NVIC_ISPR1_SETPEND		(0xFFFFFFFFu<<0)
-#define	NVIC_ISPR1_SETPEND_0	(0x1u<<0)
+#define	NVIC_ISPR1_SETPEND		(0xFFFFFFFFu<<0u)
+#define	NVIC_ISPR1_SETPEND_0	(0x1u<<0u)
 
 // ISPR2 Configuration
 
-#define	NVIC_ISPR2_SETPEND		(0xFFFFFFFFu<<0)
-#define	NVIC_ISPR2_SETPEND_0	(0x1u<<0)
+#define	NVIC_ISPR2_SETPEND		(0xFFFFFFFFu<<0u)
+#define	NVIC_ISPR2_SETPEND_0	(0x1u<<0u)
 
 // ICPR0 Configuration
 
-#define	NVIC_ICPR0_CLRPEND		(0xFFFFFFFFu<<0)
-#define	NVIC_ICPR0_CLRPEND_0	(0x1u<<0)
+#define	NVIC_ICPR0_CLRPEND		(0xFFFFFFFFu<<0u)
+#define	NVIC_ICPR0_CLRPEND_0	(0x1u<<0u)
 
 // ICPR1 Configuration
 
-#define	NVIC_ICPR1_CLRPEND		(0xFFFFFFFFu<<0)
-#define	NVIC_ICPR1_CLRPEND_0	(0x1u<<0)
+#define	NVIC_ICPR1_CLRPEND		(0xFFFFFFFFu<<0u)
+#define	NVIC_ICPR1_CLRPEND_0	(0x1u<<0u)
 
 // ICPR2 Configuration
 
-#define	NVIC_ICPR2_CLRPEND		(0xFFFFFFFFu<<0)
-#define	NVIC_ICPR2_CLRPEND_0	(0x1u<<0)
+#define	NVIC_ICPR2_CLRPEND		(0xFFFFFFFFu<<0u)
+#define	NVIC_ICPR2_CLRPEND_0	(0x1u<<0u)
 
 // IABR0 Configuration
 
-#define	NVIC_IABR0_ACTIVE		(0xFFFFFFFFu<<0)
-#define	NVIC_IABR0_ACTIVE_0		(0x1u<<0)
+#define	NVIC_IABR0_ACTIVE		(0xFFFFFFFFu<<0u)
+#define	NVIC_IABR0_ACTIVE_0		(0x1u<<0u)
 
 // IABR1 Configuration
 
-#define	NVIC_IABR1_ACTIVE		(0xFFFFFFFFu<<0)
-#define	NVIC_IABR1_ACTIVE_0		(0x1u<<0)
+#define	NVIC_IABR1_ACTIVE		(0xFFFFFFFFu<<0u)
+#define	NVIC_IABR1_ACTIVE_0		(0x1u<<0u)
 
 // IABR2 Configuration
 
-#define	NVIC_IABR2_ACTIVE		(0xFFFFFFFFu<<0)
-#define	NVIC_IABR2_ACTIVE_0		(0x1u<<0)
+#define	NVIC_IABR2_ACTIVE		(0xFFFFFFFFu<<0u)
+#define	NVIC_IABR2_ACTIVE_0		(0x1u<<0u)
 
 // IPR0 Configuration
 
-#define	NVIC_IPR0_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR0_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR0_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR0_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR0_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR0_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR0_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR0_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR0_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR0_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR0_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR0_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR0_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR0_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR0_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR0_IPR_N0_0		(0x1u<<0u)
 
 // IPR1 Configuration
 
-#define	NVIC_IPR1_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR1_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR1_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR1_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR1_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR1_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR1_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR1_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR1_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR1_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR1_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR1_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR1_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR1_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR1_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR1_IPR_N0_0		(0x1u<<0u)
 
 // IPR2 Configuration
 
-#define	NVIC_IPR2_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR2_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR2_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR2_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR2_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR2_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR2_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR2_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR2_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR2_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR2_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR2_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR2_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR2_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR2_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR2_IPR_N0_0		(0x1u<<0u)
 
 // IPR3 Configuration
 
-#define	NVIC_IPR3_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR3_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR3_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR3_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR3_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR3_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR3_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR3_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR3_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR3_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR3_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR3_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR3_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR3_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR3_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR3_IPR_N0_0		(0x1u<<0u)
 
 // IPR4 Configuration
 
-#define	NVIC_IPR4_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR4_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR4_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR4_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR4_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR4_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR4_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR4_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR4_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR4_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR4_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR4_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR4_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR4_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR4_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR4_IPR_N0_0		(0x1u<<0u)
 
 // IPR5 Configuration
 
-#define	NVIC_IPR5_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR5_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR5_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR5_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR5_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR5_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR5_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR5_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR5_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR5_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR5_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR5_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR5_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR5_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR5_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR5_IPR_N0_0		(0x1u<<0u)
 
 // IPR6 Configuration
 
-#define	NVIC_IPR6_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR6_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR6_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR6_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR6_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR6_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR6_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR6_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR6_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR6_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR6_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR6_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR6_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR6_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR6_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR6_IPR_N0_0		(0x1u<<0u)
 
 // IPR7 Configuration
 
-#define	NVIC_IPR7_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR7_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR7_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR7_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR7_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR7_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR7_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR7_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR7_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR7_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR7_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR7_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR7_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR7_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR7_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR7_IPR_N0_0		(0x1u<<0u)
 
 // IPR8 Configuration
 
-#define	NVIC_IPR8_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR8_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR8_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR8_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR8_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR8_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR8_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR8_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR8_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR8_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR8_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR8_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR8_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR8_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR8_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR8_IPR_N0_0		(0x1u<<0u)
 
 // IPR9 Configuration
 
-#define	NVIC_IPR9_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR9_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR9_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR9_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR9_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR9_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR9_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR9_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR9_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR9_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR9_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR9_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR9_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR9_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR9_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR9_IPR_N0_0		(0x1u<<0u)
 
 // IPR10 Configuration
 
-#define	NVIC_IPR10_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR10_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR10_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR10_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR10_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR10_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR10_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR10_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR10_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR10_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR10_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR10_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR10_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR10_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR10_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR10_IPR_N0_0		(0x1u<<0u)
 
 // IPR11 Configuration
 
-#define	NVIC_IPR11_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR11_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR11_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR11_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR11_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR11_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR11_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR11_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR11_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR11_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR11_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR11_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR11_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR11_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR11_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR11_IPR_N0_0		(0x1u<<0u)
 
 // IPR12 Configuration
 
-#define	NVIC_IPR12_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR12_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR12_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR12_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR12_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR12_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR12_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR12_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR12_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR12_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR12_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR12_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR12_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR12_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR12_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR12_IPR_N0_0		(0x1u<<0u)
 
 // IPR13 Configuration
 
-#define	NVIC_IPR13_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR13_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR13_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR13_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR13_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR13_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR13_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR13_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR13_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR13_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR13_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR13_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR13_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR13_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR13_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR13_IPR_N0_0		(0x1u<<0u)
 
 // IPR14 Configuration
 
-#define	NVIC_IPR14_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR14_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR14_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR14_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR14_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR14_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR14_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR14_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR14_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR14_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR14_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR14_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR14_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR14_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR14_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR14_IPR_N0_0		(0x1u<<0u)
 
 // IPR15 Configuration
 
-#define	NVIC_IPR15_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR15_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR15_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR15_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR15_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR15_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR15_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR15_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR15_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR15_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR15_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR15_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR15_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR15_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR15_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR15_IPR_N0_0		(0x1u<<0u)
 
 // IPR16 Configuration
 
-#define	NVIC_IPR16_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR16_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR16_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR16_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR16_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR16_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR16_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR16_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR16_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR16_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR16_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR16_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR16_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR16_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR16_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR16_IPR_N0_0		(0x1u<<0u)
 
 // IPR17 Configuration
 
-#define	NVIC_IPR17_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR17_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR17_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR17_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR17_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR17_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR17_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR17_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR17_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR17_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR17_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR17_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR17_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR17_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR17_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR17_IPR_N0_0		(0x1u<<0u)
 
 // IPR18 Configuration
 
-#define	NVIC_IPR18_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR18_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR18_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR18_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR18_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR18_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR18_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR18_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR18_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR18_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR18_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR18_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR18_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR18_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR18_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR18_IPR_N0_0		(0x1u<<0u)
 
 // IPR19 Configuration
 
-#define	NVIC_IPR19_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR19_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR19_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR19_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR19_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR19_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR19_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR19_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR19_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR19_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR19_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR19_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR19_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR19_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR19_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR19_IPR_N0_0		(0x1u<<0u)
 
 // IPR20 Configuration
 
-#define	NVIC_IPR20_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR20_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR20_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR20_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR20_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR20_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR20_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR20_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR20_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR20_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR20_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR20_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR20_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR20_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR20_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR20_IPR_N0_0		(0x1u<<0u)
 
 // IPR21 Configuration
 
-#define	NVIC_IPR21_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR21_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR21_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR21_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR21_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR21_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR21_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR21_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR21_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR21_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR21_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR21_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR21_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR21_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR21_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR21_IPR_N0_0		(0x1u<<0u)
 
 // IPR22 Configuration
 
-#define	NVIC_IPR22_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR22_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR22_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR22_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR22_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR22_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR22_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR22_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR22_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR22_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR22_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR22_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR22_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR22_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR22_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR22_IPR_N0_0		(0x1u<<0u)
 
 // IPR23 Configuration
 
-#define	NVIC_IPR23_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR23_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR23_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR23_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR23_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR23_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR23_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR23_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR23_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR23_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR23_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR23_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR23_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR23_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR23_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR23_IPR_N0_0		(0x1u<<0u)
 
 // IPR24 Configuration
 
-#define	NVIC_IPR24_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR24_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR24_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR24_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR24_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR24_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR24_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR24_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR24_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR24_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR24_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR24_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR24_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR24_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR24_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR24_IPR_N0_0		(0x1u<<0u)
 
 // IPR25 Configuration
 
-#define	NVIC_IPR25_IPR_N3		(0xFFu<<24)
-#define	NVIC_IPR25_IPR_N3_0		(0x1u<<24)
-#define	NVIC_IPR25_IPR_N2		(0xFFu<<16)
-#define	NVIC_IPR25_IPR_N2_0		(0x1u<<16)
-#define	NVIC_IPR25_IPR_N1		(0xFFu<<8)
-#define	NVIC_IPR25_IPR_N1_0		(0x1u<<8)
-#define	NVIC_IPR25_IPR_N0		(0xFFu<<0)
-#define	NVIC_IPR25_IPR_N0_0		(0x1u<<0)
+#define	NVIC_IPR25_IPR_N3		(0xFFu<<24u)
+#define	NVIC_IPR25_IPR_N3_0		(0x1u<<24u)
+#define	NVIC_IPR25_IPR_N2		(0xFFu<<16u)
+#define	NVIC_IPR25_IPR_N2_0		(0x1u<<16u)
+#define	NVIC_IPR25_IPR_N1		(0xFFu<<8u)
+#define	NVIC_IPR25_IPR_N1_0		(0x1u<<8u)
+#define	NVIC_IPR25_IPR_N0		(0xFFu<<0u)
+#define	NVIC_IPR25_IPR_N0_0		(0x1u<<0u)

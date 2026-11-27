@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -101,7 +101,7 @@ typedef struct {
 	volatile	uint32_t	L2CLUTWR;
 } LTDC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	LTDC	reinterpret_cast<LTDC_TypeDef *>(0x50001000u)
 
 #else
@@ -110,267 +110,267 @@ typedef struct {
 
 // SSCR Configuration
 
-#define	LTDC_SSCR_VSH			(0x7FFu<<0)
-#define	LTDC_SSCR_VSH_0			(0x1u<<0)
-#define	LTDC_SSCR_HSW			(0x3FFu<<16)
-#define	LTDC_SSCR_HSW_0			(0x1u<<16)
+#define	LTDC_SSCR_VSH			(0x7FFu<<0u)
+#define	LTDC_SSCR_VSH_0			(0x1u<<0u)
+#define	LTDC_SSCR_HSW			(0x3FFu<<16u)
+#define	LTDC_SSCR_HSW_0			(0x1u<<16u)
 
 // BPCR Configuration
 
-#define	LTDC_BPCR_AVBP			(0x7FFu<<0)
-#define	LTDC_BPCR_AVBP_0		(0x1u<<0)
-#define	LTDC_BPCR_AHBP			(0xFFFu<<16)
-#define	LTDC_BPCR_AHBP_0		(0x1u<<16)
+#define	LTDC_BPCR_AVBP			(0x7FFu<<0u)
+#define	LTDC_BPCR_AVBP_0		(0x1u<<0u)
+#define	LTDC_BPCR_AHBP			(0xFFFu<<16u)
+#define	LTDC_BPCR_AHBP_0		(0x1u<<16u)
 
 // AWCR Configuration
 
-#define	LTDC_AWCR_AAH			(0x7FFu<<0)
-#define	LTDC_AWCR_AAH_0			(0x1u<<0)
-#define	LTDC_AWCR_AAV			(0xFFFu<<16)
-#define	LTDC_AWCR_AAV_0			(0x1u<<16)
+#define	LTDC_AWCR_AAH			(0x7FFu<<0u)
+#define	LTDC_AWCR_AAH_0			(0x1u<<0u)
+#define	LTDC_AWCR_AAV			(0xFFFu<<16u)
+#define	LTDC_AWCR_AAV_0			(0x1u<<16u)
 
 // TWCR Configuration
 
-#define	LTDC_TWCR_TOTALH		(0x7FFu<<0)
-#define	LTDC_TWCR_TOTALH_0		(0x1u<<0)
-#define	LTDC_TWCR_TOTALW		(0xFFFu<<16)
-#define	LTDC_TWCR_TOTALW_0		(0x1u<<16)
+#define	LTDC_TWCR_TOTALH		(0x7FFu<<0u)
+#define	LTDC_TWCR_TOTALH_0		(0x1u<<0u)
+#define	LTDC_TWCR_TOTALW		(0xFFFu<<16u)
+#define	LTDC_TWCR_TOTALW_0		(0x1u<<16u)
 
 // GCR Configuration
 
-#define	LTDC_GCR_LTDCEN			(0x1u<<0)
-#define	LTDC_GCR_DBW			(0x7u<<4)
-#define	LTDC_GCR_DBW_0			(0x1u<<4)
-#define	LTDC_GCR_DGW			(0x7u<<8)
-#define	LTDC_GCR_DGW_0			(0x1u<<8)
-#define	LTDC_GCR_DRW			(0x7u<<12)
-#define	LTDC_GCR_DRW_0			(0x1u<<12)
-#define	LTDC_GCR_DEN			(0x1u<<16)
-#define	LTDC_GCR_PCPOL			(0x1u<<28)
-#define	LTDC_GCR_DEPOL			(0x1u<<29)
-#define	LTDC_GCR_VSPOL			(0x1u<<30)
-#define	LTDC_GCR_HSPOL			(0x1u<<31)
+#define	LTDC_GCR_LTDCEN			(0x1u<<0u)
+#define	LTDC_GCR_DBW			(0x7u<<4u)
+#define	LTDC_GCR_DBW_0			(0x1u<<4u)
+#define	LTDC_GCR_DGW			(0x7u<<8u)
+#define	LTDC_GCR_DGW_0			(0x1u<<8u)
+#define	LTDC_GCR_DRW			(0x7u<<12u)
+#define	LTDC_GCR_DRW_0			(0x1u<<12u)
+#define	LTDC_GCR_DEN			(0x1u<<16u)
+#define	LTDC_GCR_PCPOL			(0x1u<<28u)
+#define	LTDC_GCR_DEPOL			(0x1u<<29u)
+#define	LTDC_GCR_VSPOL			(0x1u<<30u)
+#define	LTDC_GCR_HSPOL			(0x1u<<31u)
 
 // SRCR Configuration
 
-#define	LTDC_SRCR_IMR			(0x1u<<0)
-#define	LTDC_SRCR_VBR			(0x1u<<1)
+#define	LTDC_SRCR_IMR			(0x1u<<0u)
+#define	LTDC_SRCR_VBR			(0x1u<<1u)
 
 // BCCR Configuration
 
-#define	LTDC_BCCR_BCRED			(0xFFu<<16)
-#define	LTDC_BCCR_BCRED_0		(0x1u<<16)
-#define	LTDC_BCCR_BCGREEN		(0xFFu<<8)
-#define	LTDC_BCCR_BCGREEN_0		(0x1u<<8)
-#define	LTDC_BCCR_BCBLUE		(0xFFu<<0)
-#define	LTDC_BCCR_BCBLUE_0		(0x1u<<0)
+#define	LTDC_BCCR_BCRED			(0xFFu<<16u)
+#define	LTDC_BCCR_BCRED_0		(0x1u<<16u)
+#define	LTDC_BCCR_BCGREEN		(0xFFu<<8u)
+#define	LTDC_BCCR_BCGREEN_0		(0x1u<<8u)
+#define	LTDC_BCCR_BCBLUE		(0xFFu<<0u)
+#define	LTDC_BCCR_BCBLUE_0		(0x1u<<0u)
 
 // IER Configuration
 
-#define	LTDC_IER_LIE			(0x1u<<0)
-#define	LTDC_IER_FUIE			(0x1u<<1)
-#define	LTDC_IER_TERRIE			(0x1u<<2)
-#define	LTDC_IER_RRIE			(0x1u<<3)
+#define	LTDC_IER_LIE			(0x1u<<0u)
+#define	LTDC_IER_FUIE			(0x1u<<1u)
+#define	LTDC_IER_TERRIE			(0x1u<<2u)
+#define	LTDC_IER_RRIE			(0x1u<<3u)
 
 // ISR Configuration
 
-#define	LTDC_ISR_LIF			(0x1u<<0)
-#define	LTDC_ISR_FUIF			(0x1u<<1)
-#define	LTDC_ISR_TERRIF			(0x1u<<2)
-#define	LTDC_ISR_RRIF			(0x1u<<3)
+#define	LTDC_ISR_LIF			(0x1u<<0u)
+#define	LTDC_ISR_FUIF			(0x1u<<1u)
+#define	LTDC_ISR_TERRIF			(0x1u<<2u)
+#define	LTDC_ISR_RRIF			(0x1u<<3u)
 
 // ICR Configuration
 
-#define	LTDC_ICR_CLIF			(0x1u<<0)
-#define	LTDC_ICR_CFUIF			(0x1u<<1)
-#define	LTDC_ICR_CTERRIF		(0x1u<<2)
-#define	LTDC_ICR_CRRIF			(0x1u<<3)
+#define	LTDC_ICR_CLIF			(0x1u<<0u)
+#define	LTDC_ICR_CFUIF			(0x1u<<1u)
+#define	LTDC_ICR_CTERRIF		(0x1u<<2u)
+#define	LTDC_ICR_CRRIF			(0x1u<<3u)
 
 // LIPCR Configuration
 
-#define	LTDC_LIPCR_LIPOS		(0x7FFu<<0)
-#define	LTDC_LIPCR_LIPOS_0		(0x1u<<0)
+#define	LTDC_LIPCR_LIPOS		(0x7FFu<<0u)
+#define	LTDC_LIPCR_LIPOS_0		(0x1u<<0u)
 
 // CPSR Configuration
 
-#define	LTDC_CPSR_CYPOS			(0xFFFFu<<0)
-#define	LTDC_CPSR_CYPOS_0		(0x1u<<0)
-#define	LTDC_CPSR_CXPOS			(0xFFFFu<<16)
-#define	LTDC_CPSR_CXPOS_0		(0x1u<<16)
+#define	LTDC_CPSR_CYPOS			(0xFFFFu<<0u)
+#define	LTDC_CPSR_CYPOS_0		(0x1u<<0u)
+#define	LTDC_CPSR_CXPOS			(0xFFFFu<<16u)
+#define	LTDC_CPSR_CXPOS_0		(0x1u<<16u)
 
 // CDSR Configuration
 
-#define	LTDC_CDSR_VDES			(0x1u<<0)
-#define	LTDC_CDSR_HDES			(0x1u<<1)
-#define	LTDC_CDSR_VSYNCS		(0x1u<<2)
-#define	LTDC_CDSR_HSYNCS		(0x1u<<3)
+#define	LTDC_CDSR_VDES			(0x1u<<0u)
+#define	LTDC_CDSR_HDES			(0x1u<<1u)
+#define	LTDC_CDSR_VSYNCS		(0x1u<<2u)
+#define	LTDC_CDSR_HSYNCS		(0x1u<<3u)
 
 // L1CR Configuration
 
-#define	LTDC_L1CR_LEN			(0x1u<<0)
-#define	LTDC_L1CR_COLKEN		(0x1u<<1)
-#define	LTDC_L1CR_CLUTEN		(0x1u<<4)
+#define	LTDC_L1CR_LEN			(0x1u<<0u)
+#define	LTDC_L1CR_COLKEN		(0x1u<<1u)
+#define	LTDC_L1CR_CLUTEN		(0x1u<<4u)
 
 // L1WHPCR Configuration
 
-#define	LTDC_L1WHPCR_WHSTPOS	(0xFFFu<<0)
-#define	LTDC_L1WHPCR_WHSTPOS_0	(0x1u<<0)
-#define	LTDC_L1WHPCR_WHSPPOS	(0xFFFu<<16)
-#define	LTDC_L1WHPCR_WHSPPOS_0	(0x1u<<16)
+#define	LTDC_L1WHPCR_WHSTPOS	(0xFFFu<<0u)
+#define	LTDC_L1WHPCR_WHSTPOS_0	(0x1u<<0u)
+#define	LTDC_L1WHPCR_WHSPPOS	(0xFFFu<<16u)
+#define	LTDC_L1WHPCR_WHSPPOS_0	(0x1u<<16u)
 
 // L1WVPCR Configuration
 
-#define	LTDC_L1WVPCR_WVSTPOS	(0x7FFu<<0)
-#define	LTDC_L1WVPCR_WVSTPOS_0	(0x1u<<0)
-#define	LTDC_L1WVPCR_WVSPPOS	(0x7FFu<<16)
-#define	LTDC_L1WVPCR_WVSPPOS_0	(0x1u<<16)
+#define	LTDC_L1WVPCR_WVSTPOS	(0x7FFu<<0u)
+#define	LTDC_L1WVPCR_WVSTPOS_0	(0x1u<<0u)
+#define	LTDC_L1WVPCR_WVSPPOS	(0x7FFu<<16u)
+#define	LTDC_L1WVPCR_WVSPPOS_0	(0x1u<<16u)
 
 // L1CKCR Configuration
 
-#define	LTDC_L1CKCR_CKBLUE		(0xFFu<<0)
-#define	LTDC_L1CKCR_CKBLUE_0	(0x1u<<0)
-#define	LTDC_L1CKCR_CKGREEN		(0xFFu<<8)
-#define	LTDC_L1CKCR_CKGREEN_0	(0x1u<<8)
-#define	LTDC_L1CKCR_CKRED		(0xFFu<<16)
-#define	LTDC_L1CKCR_CKRED_0		(0x1u<<16)
+#define	LTDC_L1CKCR_CKBLUE		(0xFFu<<0u)
+#define	LTDC_L1CKCR_CKBLUE_0	(0x1u<<0u)
+#define	LTDC_L1CKCR_CKGREEN		(0xFFu<<8u)
+#define	LTDC_L1CKCR_CKGREEN_0	(0x1u<<8u)
+#define	LTDC_L1CKCR_CKRED		(0xFFu<<16u)
+#define	LTDC_L1CKCR_CKRED_0		(0x1u<<16u)
 
 // L1PFCR Configuration
 
-#define	LTDC_L1PFCR_PF			(0x7u<<0)
-#define	LTDC_L1PFCR_PF_0		(0x1u<<0)
+#define	LTDC_L1PFCR_PF			(0x7u<<0u)
+#define	LTDC_L1PFCR_PF_0		(0x1u<<0u)
 
 // L1CACR Configuration
 
-#define	LTDC_L1CACR_CONSTA		(0xFFu<<0)
-#define	LTDC_L1CACR_CONSTA_0	(0x1u<<0)
+#define	LTDC_L1CACR_CONSTA		(0xFFu<<0u)
+#define	LTDC_L1CACR_CONSTA_0	(0x1u<<0u)
 
 // L1DCCR Configuration
 
-#define	LTDC_L1DCCR_DCBLUE		(0xFFu<<0)
-#define	LTDC_L1DCCR_DCBLUE_0	(0x1u<<0)
-#define	LTDC_L1DCCR_DCGREEN		(0xFFu<<8)
-#define	LTDC_L1DCCR_DCGREEN_0	(0x1u<<8)
-#define	LTDC_L1DCCR_DCRED		(0xFFu<<16)
-#define	LTDC_L1DCCR_DCRED_0		(0x1u<<16)
-#define	LTDC_L1DCCR_DCALPHA		(0xFFu<<24)
-#define	LTDC_L1DCCR_DCALPHA_0	(0x1u<<24)
+#define	LTDC_L1DCCR_DCBLUE		(0xFFu<<0u)
+#define	LTDC_L1DCCR_DCBLUE_0	(0x1u<<0u)
+#define	LTDC_L1DCCR_DCGREEN		(0xFFu<<8u)
+#define	LTDC_L1DCCR_DCGREEN_0	(0x1u<<8u)
+#define	LTDC_L1DCCR_DCRED		(0xFFu<<16u)
+#define	LTDC_L1DCCR_DCRED_0		(0x1u<<16u)
+#define	LTDC_L1DCCR_DCALPHA		(0xFFu<<24u)
+#define	LTDC_L1DCCR_DCALPHA_0	(0x1u<<24u)
 
 // L1BFCR Configuration
 
-#define	LTDC_L1BFCR_BF2			(0x7u<<0)
-#define	LTDC_L1BFCR_BF2_0		(0x1u<<0)
-#define	LTDC_L1BFCR_BF1			(0x7u<<8)
-#define	LTDC_L1BFCR_BF1_0		(0x1u<<8)
+#define	LTDC_L1BFCR_BF2			(0x7u<<0u)
+#define	LTDC_L1BFCR_BF2_0		(0x1u<<0u)
+#define	LTDC_L1BFCR_BF1			(0x7u<<8u)
+#define	LTDC_L1BFCR_BF1_0		(0x1u<<8u)
 
 // L1CFBAR Configuration
 
-#define	LTDC_L1CFBAR_CFBADD		(0xFFFFFFFFu<<0)
-#define	LTDC_L1CFBAR_CFBADD_0	(0x1u<<0)
+#define	LTDC_L1CFBAR_CFBADD		(0xFFFFFFFFu<<0u)
+#define	LTDC_L1CFBAR_CFBADD_0	(0x1u<<0u)
 
 // L1CFBLR Configuration
 
-#define	LTDC_L1CFBLR_CFBLL		(0x1FFFu<<0)
-#define	LTDC_L1CFBLR_CFBLL_0	(0x1u<<0)
-#define	LTDC_L1CFBLR_CFBP		(0x1FFFu<<16)
-#define	LTDC_L1CFBLR_CFBP_0		(0x1u<<16)
+#define	LTDC_L1CFBLR_CFBLL		(0x1FFFu<<0u)
+#define	LTDC_L1CFBLR_CFBLL_0	(0x1u<<0u)
+#define	LTDC_L1CFBLR_CFBP		(0x1FFFu<<16u)
+#define	LTDC_L1CFBLR_CFBP_0		(0x1u<<16u)
 
 // L1CFBLNR Configuration
 
-#define	LTDC_L1CFBLNR_CFBLNBR	(0x7FFu<<0)
-#define	LTDC_L1CFBLNR_CFBLNBR_0	(0x1u<<0)
+#define	LTDC_L1CFBLNR_CFBLNBR	(0x7FFu<<0u)
+#define	LTDC_L1CFBLNR_CFBLNBR_0	(0x1u<<0u)
 
 // L1CLUTWR Configuration
 
-#define	LTDC_L1CLUTWR_BLUE		(0xFFu<<0)
-#define	LTDC_L1CLUTWR_BLUE_0	(0x1u<<0)
-#define	LTDC_L1CLUTWR_GREEN		(0xFFu<<8)
-#define	LTDC_L1CLUTWR_GREEN_0	(0x1u<<8)
-#define	LTDC_L1CLUTWR_RED		(0xFFu<<16)
-#define	LTDC_L1CLUTWR_RED_0		(0x1u<<16)
-#define	LTDC_L1CLUTWR_CLUTADD	(0xFFu<<24)
-#define	LTDC_L1CLUTWR_CLUTADD_0	(0x1u<<24)
+#define	LTDC_L1CLUTWR_BLUE		(0xFFu<<0u)
+#define	LTDC_L1CLUTWR_BLUE_0	(0x1u<<0u)
+#define	LTDC_L1CLUTWR_GREEN		(0xFFu<<8u)
+#define	LTDC_L1CLUTWR_GREEN_0	(0x1u<<8u)
+#define	LTDC_L1CLUTWR_RED		(0xFFu<<16u)
+#define	LTDC_L1CLUTWR_RED_0		(0x1u<<16u)
+#define	LTDC_L1CLUTWR_CLUTADD	(0xFFu<<24u)
+#define	LTDC_L1CLUTWR_CLUTADD_0	(0x1u<<24u)
 
 // L2CR Configuration
 
-#define	LTDC_L2CR_LEN			(0x1u<<0)
-#define	LTDC_L2CR_COLKEN		(0x1u<<1)
-#define	LTDC_L2CR_CLUTEN		(0x1u<<4)
+#define	LTDC_L2CR_LEN			(0x1u<<0u)
+#define	LTDC_L2CR_COLKEN		(0x1u<<1u)
+#define	LTDC_L2CR_CLUTEN		(0x1u<<4u)
 
 // L2WHPCR Configuration
 
-#define	LTDC_L2WHPCR_WHSTPOS	(0xFFFu<<0)
-#define	LTDC_L2WHPCR_WHSTPOS_0	(0x1u<<0)
-#define	LTDC_L2WHPCR_WHSPPOS	(0xFFFu<<16)
-#define	LTDC_L2WHPCR_WHSPPOS_0	(0x1u<<16)
+#define	LTDC_L2WHPCR_WHSTPOS	(0xFFFu<<0u)
+#define	LTDC_L2WHPCR_WHSTPOS_0	(0x1u<<0u)
+#define	LTDC_L2WHPCR_WHSPPOS	(0xFFFu<<16u)
+#define	LTDC_L2WHPCR_WHSPPOS_0	(0x1u<<16u)
 
 // L2WVPCR Configuration
 
-#define	LTDC_L2WVPCR_WVSTPOS	(0x7FFu<<0)
-#define	LTDC_L2WVPCR_WVSTPOS_0	(0x1u<<0)
-#define	LTDC_L2WVPCR_WVSPPOS	(0x7FFu<<16)
-#define	LTDC_L2WVPCR_WVSPPOS_0	(0x1u<<16)
+#define	LTDC_L2WVPCR_WVSTPOS	(0x7FFu<<0u)
+#define	LTDC_L2WVPCR_WVSTPOS_0	(0x1u<<0u)
+#define	LTDC_L2WVPCR_WVSPPOS	(0x7FFu<<16u)
+#define	LTDC_L2WVPCR_WVSPPOS_0	(0x1u<<16u)
 
 // L2CKCR Configuration
 
-#define	LTDC_L2CKCR_CKBLUE		(0xFFu<<0)
-#define	LTDC_L2CKCR_CKBLUE_0	(0x1u<<0)
-#define	LTDC_L2CKCR_CKGREEN		(0xFFu<<8)
-#define	LTDC_L2CKCR_CKGREEN_0	(0x1u<<8)
-#define	LTDC_L2CKCR_CKRED		(0xFFu<<16)
-#define	LTDC_L2CKCR_CKRED_0		(0x1u<<16)
+#define	LTDC_L2CKCR_CKBLUE		(0xFFu<<0u)
+#define	LTDC_L2CKCR_CKBLUE_0	(0x1u<<0u)
+#define	LTDC_L2CKCR_CKGREEN		(0xFFu<<8u)
+#define	LTDC_L2CKCR_CKGREEN_0	(0x1u<<8u)
+#define	LTDC_L2CKCR_CKRED		(0xFFu<<16u)
+#define	LTDC_L2CKCR_CKRED_0		(0x1u<<16u)
 
 // L2PFCR Configuration
 
-#define	LTDC_L2PFCR_PF			(0x7u<<0)
-#define	LTDC_L2PFCR_PF_0		(0x1u<<0)
+#define	LTDC_L2PFCR_PF			(0x7u<<0u)
+#define	LTDC_L2PFCR_PF_0		(0x1u<<0u)
 
 // L2CACR Configuration
 
-#define	LTDC_L2CACR_CONSTA		(0xFFu<<0)
-#define	LTDC_L2CACR_CONSTA_0	(0x1u<<0)
+#define	LTDC_L2CACR_CONSTA		(0xFFu<<0u)
+#define	LTDC_L2CACR_CONSTA_0	(0x1u<<0u)
 
 // L2DCCR Configuration
 
-#define	LTDC_L2DCCR_DCBLUE		(0xFFu<<0)
-#define	LTDC_L2DCCR_DCBLUE_0	(0x1u<<0)
-#define	LTDC_L2DCCR_DCGREEN		(0xFFu<<8)
-#define	LTDC_L2DCCR_DCGREEN_0	(0x1u<<8)
-#define	LTDC_L2DCCR_DCRED		(0xFFu<<16)
-#define	LTDC_L2DCCR_DCRED_0		(0x1u<<16)
-#define	LTDC_L2DCCR_DCALPHA		(0xFFu<<24)
-#define	LTDC_L2DCCR_DCALPHA_0	(0x1u<<24)
+#define	LTDC_L2DCCR_DCBLUE		(0xFFu<<0u)
+#define	LTDC_L2DCCR_DCBLUE_0	(0x1u<<0u)
+#define	LTDC_L2DCCR_DCGREEN		(0xFFu<<8u)
+#define	LTDC_L2DCCR_DCGREEN_0	(0x1u<<8u)
+#define	LTDC_L2DCCR_DCRED		(0xFFu<<16u)
+#define	LTDC_L2DCCR_DCRED_0		(0x1u<<16u)
+#define	LTDC_L2DCCR_DCALPHA		(0xFFu<<24u)
+#define	LTDC_L2DCCR_DCALPHA_0	(0x1u<<24u)
 
 // L2BFCR Configuration
 
-#define	LTDC_L2BFCR_BF2			(0x7u<<0)
-#define	LTDC_L2BFCR_BF2_0		(0x1u<<0)
-#define	LTDC_L2BFCR_BF1			(0x7u<<8)
-#define	LTDC_L2BFCR_BF1_0		(0x1u<<8)
+#define	LTDC_L2BFCR_BF2			(0x7u<<0u)
+#define	LTDC_L2BFCR_BF2_0		(0x1u<<0u)
+#define	LTDC_L2BFCR_BF1			(0x7u<<8u)
+#define	LTDC_L2BFCR_BF1_0		(0x1u<<8u)
 
 // L2CFBAR Configuration
 
-#define	LTDC_L2CFBAR_CFBADD		(0xFFFFFFFFu<<0)
-#define	LTDC_L2CFBAR_CFBADD_0	(0x1u<<0)
+#define	LTDC_L2CFBAR_CFBADD		(0xFFFFFFFFu<<0u)
+#define	LTDC_L2CFBAR_CFBADD_0	(0x1u<<0u)
 
 // L2CFBLR Configuration
 
-#define	LTDC_L2CFBLR_CFBLL		(0x1FFFu<<0)
-#define	LTDC_L2CFBLR_CFBLL_0	(0x1u<<0)
-#define	LTDC_L2CFBLR_CFBP		(0x1FFFu<<16)
-#define	LTDC_L2CFBLR_CFBP_0		(0x1u<<16)
+#define	LTDC_L2CFBLR_CFBLL		(0x1FFFu<<0u)
+#define	LTDC_L2CFBLR_CFBLL_0	(0x1u<<0u)
+#define	LTDC_L2CFBLR_CFBP		(0x1FFFu<<16u)
+#define	LTDC_L2CFBLR_CFBP_0		(0x1u<<16u)
 
 // L2CFBLNR Configuration
 
-#define	LTDC_L2CFBLNR_CFBLNBR	(0x7FFu<<0)
-#define	LTDC_L2CFBLNR_CFBLNBR_0	(0x1u<<0)
+#define	LTDC_L2CFBLNR_CFBLNBR	(0x7FFu<<0u)
+#define	LTDC_L2CFBLNR_CFBLNBR_0	(0x1u<<0u)
 
 // L2CLUTWR Configuration
 
-#define	LTDC_L2CLUTWR_BLUE		(0xFFu<<0)
-#define	LTDC_L2CLUTWR_BLUE_0	(0x1u<<0)
-#define	LTDC_L2CLUTWR_GREEN		(0xFFu<<8)
-#define	LTDC_L2CLUTWR_GREEN_0	(0x1u<<8)
-#define	LTDC_L2CLUTWR_RED		(0xFFu<<16)
-#define	LTDC_L2CLUTWR_RED_0		(0x1u<<16)
-#define	LTDC_L2CLUTWR_CLUTADD	(0xFFu<<24)
-#define	LTDC_L2CLUTWR_CLUTADD_0	(0x1u<<24)
+#define	LTDC_L2CLUTWR_BLUE		(0xFFu<<0u)
+#define	LTDC_L2CLUTWR_BLUE_0	(0x1u<<0u)
+#define	LTDC_L2CLUTWR_GREEN		(0xFFu<<8u)
+#define	LTDC_L2CLUTWR_GREEN_0	(0x1u<<8u)
+#define	LTDC_L2CLUTWR_RED		(0xFFu<<16u)
+#define	LTDC_L2CLUTWR_RED_0		(0x1u<<16u)
+#define	LTDC_L2CLUTWR_CLUTADD	(0xFFu<<24u)
+#define	LTDC_L2CLUTWR_CLUTADD_0	(0x1u<<24u)

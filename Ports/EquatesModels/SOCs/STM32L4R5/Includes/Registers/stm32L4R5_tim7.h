@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -68,7 +68,7 @@ typedef struct {
 	volatile	uint16_t	ARR;
 } TIM7_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	TIM7	reinterpret_cast<TIM7_TypeDef *>(0x40001400u)
 
 #else
@@ -77,66 +77,71 @@ typedef struct {
 
 // CR1 Configuration
 
-#define	TIM7_CR1_UIFREMAP		(0x1u<<11)
-#define	TIM7_CR1_ARPE			(0x1u<<7)
-#define	TIM7_CR1_OPM			(0x1u<<3)
-#define	TIM7_CR1_URS			(0x1u<<2)
-#define	TIM7_CR1_UDIS			(0x1u<<1)
-#define	TIM7_CR1_CEN			(0x1u<<0)
-#define	TIM7_CR1_UIFREMAP_B_0X0	(0x0u<<11)
-#define	TIM7_CR1_UIFREMAP_B_0X1	(0x1u<<11)
-#define	TIM7_CR1_ARPE_B_0X0		(0x0u<<7)
-#define	TIM7_CR1_ARPE_B_0X1		(0x1u<<7)
-#define	TIM7_CR1_OPM_B_0X0		(0x0u<<3)
-#define	TIM7_CR1_OPM_B_0X1		(0x1u<<3)
-#define	TIM7_CR1_URS_B_0X0		(0x0u<<2)
-#define	TIM7_CR1_URS_B_0X1		(0x1u<<2)
-#define	TIM7_CR1_UDIS_B_0X0		(0x0u<<1)
-#define	TIM7_CR1_UDIS_B_0X1		(0x1u<<1)
-#define	TIM7_CR1_CEN_B_0X0		(0x0u<<0)
-#define	TIM7_CR1_CEN_B_0X1		(0x1u<<0)
+#define	TIM7_CR1_UIFREMAP		(0x1u<<11u)
+#define	TIM7_CR1_ARPE			(0x1u<<7u)
+#define	TIM7_CR1_OPM			(0x1u<<3u)
+#define	TIM7_CR1_URS			(0x1u<<2u)
+#define	TIM7_CR1_UDIS			(0x1u<<1u)
+#define	TIM7_CR1_CEN			(0x1u<<0u)
+
+#define	TIM7_CR1_UIFREMAP_B_0X0	(0x0u<<11u)
+#define	TIM7_CR1_UIFREMAP_B_0X1	(0x1u<<11u)
+#define	TIM7_CR1_ARPE_B_0X0		(0x0u<<7u)
+#define	TIM7_CR1_ARPE_B_0X1		(0x1u<<7u)
+#define	TIM7_CR1_OPM_B_0X0		(0x0u<<3u)
+#define	TIM7_CR1_OPM_B_0X1		(0x1u<<3u)
+#define	TIM7_CR1_URS_B_0X0		(0x0u<<2u)
+#define	TIM7_CR1_URS_B_0X1		(0x1u<<2u)
+#define	TIM7_CR1_UDIS_B_0X0		(0x0u<<1u)
+#define	TIM7_CR1_UDIS_B_0X1		(0x1u<<1u)
+#define	TIM7_CR1_CEN_B_0X0		(0x0u<<0u)
+#define	TIM7_CR1_CEN_B_0X1		(0x1u<<0u)
 
 // CR2 Configuration
 
-#define	TIM7_CR2_MMS			(0x7u<<4)
-#define	TIM7_CR2_MMS_0			(0x1u<<4)
-#define	TIM7_CR2_MMS_B_0X0		(0x0u<<4)
-#define	TIM7_CR2_MMS_B_0X1		(0x1u<<4)
-#define	TIM7_CR2_MMS_B_0X2		(0x2u<<4)
+#define	TIM7_CR2_MMS			(0x7u<<4u)
+#define	TIM7_CR2_MMS_0			(0x1u<<4u)
+
+#define	TIM7_CR2_MMS_B_0X0		(0x0u<<4u)
+#define	TIM7_CR2_MMS_B_0X1		(0x1u<<4u)
+#define	TIM7_CR2_MMS_B_0X2		(0x2u<<4u)
 
 // DIER Configuration
 
-#define	TIM7_DIER_UDE			(0x1u<<8)
-#define	TIM7_DIER_UIE			(0x1u<<0)
-#define	TIM7_DIER_UDE_B_0X0		(0x0u<<8)
-#define	TIM7_DIER_UDE_B_0X1		(0x1u<<8)
-#define	TIM7_DIER_UIE_B_0X0		(0x0u<<0)
-#define	TIM7_DIER_UIE_B_0X1		(0x1u<<0)
+#define	TIM7_DIER_UDE			(0x1u<<8u)
+#define	TIM7_DIER_UIE			(0x1u<<0u)
+
+#define	TIM7_DIER_UDE_B_0X0		(0x0u<<8u)
+#define	TIM7_DIER_UDE_B_0X1		(0x1u<<8u)
+#define	TIM7_DIER_UIE_B_0X0		(0x0u<<0u)
+#define	TIM7_DIER_UIE_B_0X1		(0x1u<<0u)
 
 // SR Configuration
 
-#define	TIM7_SR_UIF				(0x1u<<0)
-#define	TIM7_SR_UIF_B_0X0		(0x0u<<0)
-#define	TIM7_SR_UIF_B_0X1		(0x1u<<0)
+#define	TIM7_SR_UIF				(0x1u<<0u)
+
+#define	TIM7_SR_UIF_B_0X0		(0x0u<<0u)
+#define	TIM7_SR_UIF_B_0X1		(0x1u<<0u)
 
 // EGR Configuration
 
-#define	TIM7_EGR_UG				(0x1u<<0)
-#define	TIM7_EGR_UG_B_0X0		(0x0u<<0)
-#define	TIM7_EGR_UG_B_0X1		(0x1u<<0)
+#define	TIM7_EGR_UG				(0x1u<<0u)
+
+#define	TIM7_EGR_UG_B_0X0		(0x0u<<0u)
+#define	TIM7_EGR_UG_B_0X1		(0x1u<<0u)
 
 // CNT Configuration
 
-#define	TIM7_CNT_UIFCPY			(0x1u<<31)
-#define	TIM7_CNT_CNT			(0xFFFFu<<0)
-#define	TIM7_CNT_CNT_0			(0x1u<<0)
+#define	TIM7_CNT_UIFCPY			(0x1u<<31u)
+#define	TIM7_CNT_CNT			(0xFFFFu<<0u)
+#define	TIM7_CNT_CNT_0			(0x1u<<0u)
 
 // PSC Configuration
 
-#define	TIM7_PSC_PSC			(0xFFFFu<<0)
-#define	TIM7_PSC_PSC_0			(0x1u<<0)
+#define	TIM7_PSC_PSC			(0xFFFFu<<0u)
+#define	TIM7_PSC_PSC_0			(0x1u<<0u)
 
 // ARR Configuration
 
-#define	TIM7_ARR_ARR			(0xFFFFu<<0)
-#define	TIM7_ARR_ARR_0			(0x1u<<0)
+#define	TIM7_ARR_ARR			(0xFFFFu<<0u)
+#define	TIM7_ARR_ARR_0			(0x1u<<0u)

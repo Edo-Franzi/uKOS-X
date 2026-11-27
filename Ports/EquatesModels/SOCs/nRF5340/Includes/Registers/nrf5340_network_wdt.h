@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -82,7 +82,7 @@ typedef struct {
 	volatile	uint32_t	RR[8];
 } WDT_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	WDT_NS	reinterpret_cast<WDT_TypeDef *>(0x4100B000u)
 
 #else
@@ -91,187 +91,205 @@ typedef struct {
 
 // TASKS_START Configuration
 
-#define	WDT_TASKS_START_TASKS_START						(0x1u<<0)
-#define	WDT_TASKS_START_TASKS_START_TRIGGER				(0x1u<<0)
+#define	WDT_TASKS_START_TASKS_START						(0x1u<<0u)
+
+#define	WDT_TASKS_START_TASKS_START_TRIGGER				(0x1u<<0u)
 
 // TASKS_STOP Configuration
 
-#define	WDT_TASKS_STOP_TASKS_STOP						(0x1u<<0)
-#define	WDT_TASKS_STOP_TASKS_STOP_TRIGGER				(0x1u<<0)
+#define	WDT_TASKS_STOP_TASKS_STOP						(0x1u<<0u)
+
+#define	WDT_TASKS_STOP_TASKS_STOP_TRIGGER				(0x1u<<0u)
 
 // SUBSCRIBE_START Configuration
 
-#define	WDT_SUBSCRIBE_START_EN							(0x1u<<31)
-#define	WDT_SUBSCRIBE_START_CHIDX						(0xFFu<<0)
-#define	WDT_SUBSCRIBE_START_CHIDX_0						(0x1u<<0)
-#define	WDT_SUBSCRIBE_START_EN_DISABLED					(0x0u<<31)
-#define	WDT_SUBSCRIBE_START_EN_ENABLED					(0x1u<<31)
+#define	WDT_SUBSCRIBE_START_EN							(0x1u<<31u)
+#define	WDT_SUBSCRIBE_START_CHIDX						(0xFFu<<0u)
+#define	WDT_SUBSCRIBE_START_CHIDX_0						(0x1u<<0u)
+
+#define	WDT_SUBSCRIBE_START_EN_DISABLED					(0x0u<<31u)
+#define	WDT_SUBSCRIBE_START_EN_ENABLED					(0x1u<<31u)
 
 // SUBSCRIBE_STOP Configuration
 
-#define	WDT_SUBSCRIBE_STOP_EN							(0x1u<<31)
-#define	WDT_SUBSCRIBE_STOP_CHIDX						(0xFFu<<0)
-#define	WDT_SUBSCRIBE_STOP_CHIDX_0						(0x1u<<0)
-#define	WDT_SUBSCRIBE_STOP_EN_DISABLED					(0x0u<<31)
-#define	WDT_SUBSCRIBE_STOP_EN_ENABLED					(0x1u<<31)
+#define	WDT_SUBSCRIBE_STOP_EN							(0x1u<<31u)
+#define	WDT_SUBSCRIBE_STOP_CHIDX						(0xFFu<<0u)
+#define	WDT_SUBSCRIBE_STOP_CHIDX_0						(0x1u<<0u)
+
+#define	WDT_SUBSCRIBE_STOP_EN_DISABLED					(0x0u<<31u)
+#define	WDT_SUBSCRIBE_STOP_EN_ENABLED					(0x1u<<31u)
 
 // EVENTS_TIMEOUT Configuration
 
-#define	WDT_EVENTS_TIMEOUT_EVENTS_TIMEOUT				(0x1u<<0)
-#define	WDT_EVENTS_TIMEOUT_EVENTS_TIMEOUT_NOTGENERATED	(0x0u<<0)
-#define	WDT_EVENTS_TIMEOUT_EVENTS_TIMEOUT_GENERATED		(0x1u<<0)
+#define	WDT_EVENTS_TIMEOUT_EVENTS_TIMEOUT				(0x1u<<0u)
+
+#define	WDT_EVENTS_TIMEOUT_EVENTS_TIMEOUT_NOTGENERATED	(0x0u<<0u)
+#define	WDT_EVENTS_TIMEOUT_EVENTS_TIMEOUT_GENERATED		(0x1u<<0u)
 
 // EVENTS_STOPPED Configuration
 
-#define	WDT_EVENTS_STOPPED_EVENTS_STOPPED				(0x1u<<0)
-#define	WDT_EVENTS_STOPPED_EVENTS_STOPPED_NOTGENERATED	(0x0u<<0)
-#define	WDT_EVENTS_STOPPED_EVENTS_STOPPED_GENERATED		(0x1u<<0)
+#define	WDT_EVENTS_STOPPED_EVENTS_STOPPED				(0x1u<<0u)
+
+#define	WDT_EVENTS_STOPPED_EVENTS_STOPPED_NOTGENERATED	(0x0u<<0u)
+#define	WDT_EVENTS_STOPPED_EVENTS_STOPPED_GENERATED		(0x1u<<0u)
 
 // PUBLISH_TIMEOUT Configuration
 
-#define	WDT_PUBLISH_TIMEOUT_EN							(0x1u<<31)
-#define	WDT_PUBLISH_TIMEOUT_CHIDX						(0xFFu<<0)
-#define	WDT_PUBLISH_TIMEOUT_CHIDX_0						(0x1u<<0)
-#define	WDT_PUBLISH_TIMEOUT_EN_DISABLED					(0x0u<<31)
-#define	WDT_PUBLISH_TIMEOUT_EN_ENABLED					(0x1u<<31)
+#define	WDT_PUBLISH_TIMEOUT_EN							(0x1u<<31u)
+#define	WDT_PUBLISH_TIMEOUT_CHIDX						(0xFFu<<0u)
+#define	WDT_PUBLISH_TIMEOUT_CHIDX_0						(0x1u<<0u)
+
+#define	WDT_PUBLISH_TIMEOUT_EN_DISABLED					(0x0u<<31u)
+#define	WDT_PUBLISH_TIMEOUT_EN_ENABLED					(0x1u<<31u)
 
 // PUBLISH_STOPPED Configuration
 
-#define	WDT_PUBLISH_STOPPED_EN							(0x1u<<31)
-#define	WDT_PUBLISH_STOPPED_CHIDX						(0xFFu<<0)
-#define	WDT_PUBLISH_STOPPED_CHIDX_0						(0x1u<<0)
-#define	WDT_PUBLISH_STOPPED_EN_DISABLED					(0x0u<<31)
-#define	WDT_PUBLISH_STOPPED_EN_ENABLED					(0x1u<<31)
+#define	WDT_PUBLISH_STOPPED_EN							(0x1u<<31u)
+#define	WDT_PUBLISH_STOPPED_CHIDX						(0xFFu<<0u)
+#define	WDT_PUBLISH_STOPPED_CHIDX_0						(0x1u<<0u)
+
+#define	WDT_PUBLISH_STOPPED_EN_DISABLED					(0x0u<<31u)
+#define	WDT_PUBLISH_STOPPED_EN_ENABLED					(0x1u<<31u)
 
 // INTENSET Configuration
 
-#define	WDT_INTENSET_STOPPED							(0x1u<<1)
-#define	WDT_INTENSET_TIMEOUT							(0x1u<<0)
-#define	WDT_INTENSET_STOPPED_DISABLED					(0x0u<<1)
-#define	WDT_INTENSET_STOPPED_ENABLED					(0x1u<<1)
-#define	WDT_INTENSET_STOPPED_SET						(0x1u<<1)
-#define	WDT_INTENSET_TIMEOUT_DISABLED					(0x0u<<0)
-#define	WDT_INTENSET_TIMEOUT_ENABLED					(0x1u<<0)
-#define	WDT_INTENSET_TIMEOUT_SET						(0x1u<<0)
+#define	WDT_INTENSET_STOPPED							(0x1u<<1u)
+#define	WDT_INTENSET_TIMEOUT							(0x1u<<0u)
+
+#define	WDT_INTENSET_STOPPED_DISABLED					(0x0u<<1u)
+#define	WDT_INTENSET_STOPPED_ENABLED					(0x1u<<1u)
+#define	WDT_INTENSET_STOPPED_SET						(0x1u<<1u)
+#define	WDT_INTENSET_TIMEOUT_DISABLED					(0x0u<<0u)
+#define	WDT_INTENSET_TIMEOUT_ENABLED					(0x1u<<0u)
+#define	WDT_INTENSET_TIMEOUT_SET						(0x1u<<0u)
 
 // INTENCLR Configuration
 
-#define	WDT_INTENCLR_STOPPED							(0x1u<<1)
-#define	WDT_INTENCLR_TIMEOUT							(0x1u<<0)
-#define	WDT_INTENCLR_STOPPED_DISABLED					(0x0u<<1)
-#define	WDT_INTENCLR_STOPPED_ENABLED					(0x1u<<1)
-#define	WDT_INTENCLR_STOPPED_CLEAR						(0x1u<<1)
-#define	WDT_INTENCLR_TIMEOUT_DISABLED					(0x0u<<0)
-#define	WDT_INTENCLR_TIMEOUT_ENABLED					(0x1u<<0)
-#define	WDT_INTENCLR_TIMEOUT_CLEAR						(0x1u<<0)
+#define	WDT_INTENCLR_STOPPED							(0x1u<<1u)
+#define	WDT_INTENCLR_TIMEOUT							(0x1u<<0u)
+
+#define	WDT_INTENCLR_STOPPED_DISABLED					(0x0u<<1u)
+#define	WDT_INTENCLR_STOPPED_ENABLED					(0x1u<<1u)
+#define	WDT_INTENCLR_STOPPED_CLEAR						(0x1u<<1u)
+#define	WDT_INTENCLR_TIMEOUT_DISABLED					(0x0u<<0u)
+#define	WDT_INTENCLR_TIMEOUT_ENABLED					(0x1u<<0u)
+#define	WDT_INTENCLR_TIMEOUT_CLEAR						(0x1u<<0u)
 
 // NMIENSET Configuration
 
-#define	WDT_NMIENSET_STOPPED							(0x1u<<1)
-#define	WDT_NMIENSET_TIMEOUT							(0x1u<<0)
-#define	WDT_NMIENSET_STOPPED_DISABLED					(0x0u<<1)
-#define	WDT_NMIENSET_STOPPED_ENABLED					(0x1u<<1)
-#define	WDT_NMIENSET_STOPPED_SET						(0x1u<<1)
-#define	WDT_NMIENSET_TIMEOUT_DISABLED					(0x0u<<0)
-#define	WDT_NMIENSET_TIMEOUT_ENABLED					(0x1u<<0)
-#define	WDT_NMIENSET_TIMEOUT_SET						(0x1u<<0)
+#define	WDT_NMIENSET_STOPPED							(0x1u<<1u)
+#define	WDT_NMIENSET_TIMEOUT							(0x1u<<0u)
+
+#define	WDT_NMIENSET_STOPPED_DISABLED					(0x0u<<1u)
+#define	WDT_NMIENSET_STOPPED_ENABLED					(0x1u<<1u)
+#define	WDT_NMIENSET_STOPPED_SET						(0x1u<<1u)
+#define	WDT_NMIENSET_TIMEOUT_DISABLED					(0x0u<<0u)
+#define	WDT_NMIENSET_TIMEOUT_ENABLED					(0x1u<<0u)
+#define	WDT_NMIENSET_TIMEOUT_SET						(0x1u<<0u)
 
 // NMIENCLR Configuration
 
-#define	WDT_NMIENCLR_STOPPED							(0x1u<<1)
-#define	WDT_NMIENCLR_TIMEOUT							(0x1u<<0)
-#define	WDT_NMIENCLR_STOPPED_DISABLED					(0x0u<<1)
-#define	WDT_NMIENCLR_STOPPED_ENABLED					(0x1u<<1)
-#define	WDT_NMIENCLR_STOPPED_CLEAR						(0x1u<<1)
-#define	WDT_NMIENCLR_TIMEOUT_DISABLED					(0x0u<<0)
-#define	WDT_NMIENCLR_TIMEOUT_ENABLED					(0x1u<<0)
-#define	WDT_NMIENCLR_TIMEOUT_CLEAR						(0x1u<<0)
+#define	WDT_NMIENCLR_STOPPED							(0x1u<<1u)
+#define	WDT_NMIENCLR_TIMEOUT							(0x1u<<0u)
+
+#define	WDT_NMIENCLR_STOPPED_DISABLED					(0x0u<<1u)
+#define	WDT_NMIENCLR_STOPPED_ENABLED					(0x1u<<1u)
+#define	WDT_NMIENCLR_STOPPED_CLEAR						(0x1u<<1u)
+#define	WDT_NMIENCLR_TIMEOUT_DISABLED					(0x0u<<0u)
+#define	WDT_NMIENCLR_TIMEOUT_ENABLED					(0x1u<<0u)
+#define	WDT_NMIENCLR_TIMEOUT_CLEAR						(0x1u<<0u)
 
 // RUNSTATUS Configuration
 
-#define	WDT_RUNSTATUS_RUNSTATUSWDT						(0x1u<<0)
-#define	WDT_RUNSTATUS_RUNSTATUSWDT_NOTRUNNING			(0x0u<<0)
-#define	WDT_RUNSTATUS_RUNSTATUSWDT_RUNNING				(0x1u<<0)
+#define	WDT_RUNSTATUS_RUNSTATUSWDT						(0x1u<<0u)
+
+#define	WDT_RUNSTATUS_RUNSTATUSWDT_NOTRUNNING			(0x0u<<0u)
+#define	WDT_RUNSTATUS_RUNSTATUSWDT_RUNNING				(0x1u<<0u)
 
 // REQSTATUS Configuration
 
-#define	WDT_REQSTATUS_RR7								(0x1u<<7)
-#define	WDT_REQSTATUS_RR6								(0x1u<<6)
-#define	WDT_REQSTATUS_RR5								(0x1u<<5)
-#define	WDT_REQSTATUS_RR4								(0x1u<<4)
-#define	WDT_REQSTATUS_RR3								(0x1u<<3)
-#define	WDT_REQSTATUS_RR2								(0x1u<<2)
-#define	WDT_REQSTATUS_RR1								(0x1u<<1)
-#define	WDT_REQSTATUS_RR0								(0x1u<<0)
-#define	WDT_REQSTATUS_RR7_DISABLEDORREQUESTED			(0x0u<<7)
-#define	WDT_REQSTATUS_RR7_ENABLEDANDUNREQUESTED			(0x1u<<7)
-#define	WDT_REQSTATUS_RR6_DISABLEDORREQUESTED			(0x0u<<6)
-#define	WDT_REQSTATUS_RR6_ENABLEDANDUNREQUESTED			(0x1u<<6)
-#define	WDT_REQSTATUS_RR5_DISABLEDORREQUESTED			(0x0u<<5)
-#define	WDT_REQSTATUS_RR5_ENABLEDANDUNREQUESTED			(0x1u<<5)
-#define	WDT_REQSTATUS_RR4_DISABLEDORREQUESTED			(0x0u<<4)
-#define	WDT_REQSTATUS_RR4_ENABLEDANDUNREQUESTED			(0x1u<<4)
-#define	WDT_REQSTATUS_RR3_DISABLEDORREQUESTED			(0x0u<<3)
-#define	WDT_REQSTATUS_RR3_ENABLEDANDUNREQUESTED			(0x1u<<3)
-#define	WDT_REQSTATUS_RR2_DISABLEDORREQUESTED			(0x0u<<2)
-#define	WDT_REQSTATUS_RR2_ENABLEDANDUNREQUESTED			(0x1u<<2)
-#define	WDT_REQSTATUS_RR1_DISABLEDORREQUESTED			(0x0u<<1)
-#define	WDT_REQSTATUS_RR1_ENABLEDANDUNREQUESTED			(0x1u<<1)
-#define	WDT_REQSTATUS_RR0_DISABLEDORREQUESTED			(0x0u<<0)
-#define	WDT_REQSTATUS_RR0_ENABLEDANDUNREQUESTED			(0x1u<<0)
+#define	WDT_REQSTATUS_RR7								(0x1u<<7u)
+#define	WDT_REQSTATUS_RR6								(0x1u<<6u)
+#define	WDT_REQSTATUS_RR5								(0x1u<<5u)
+#define	WDT_REQSTATUS_RR4								(0x1u<<4u)
+#define	WDT_REQSTATUS_RR3								(0x1u<<3u)
+#define	WDT_REQSTATUS_RR2								(0x1u<<2u)
+#define	WDT_REQSTATUS_RR1								(0x1u<<1u)
+#define	WDT_REQSTATUS_RR0								(0x1u<<0u)
+
+#define	WDT_REQSTATUS_RR7_DISABLEDORREQUESTED			(0x0u<<7u)
+#define	WDT_REQSTATUS_RR7_ENABLEDANDUNREQUESTED			(0x1u<<7u)
+#define	WDT_REQSTATUS_RR6_DISABLEDORREQUESTED			(0x0u<<6u)
+#define	WDT_REQSTATUS_RR6_ENABLEDANDUNREQUESTED			(0x1u<<6u)
+#define	WDT_REQSTATUS_RR5_DISABLEDORREQUESTED			(0x0u<<5u)
+#define	WDT_REQSTATUS_RR5_ENABLEDANDUNREQUESTED			(0x1u<<5u)
+#define	WDT_REQSTATUS_RR4_DISABLEDORREQUESTED			(0x0u<<4u)
+#define	WDT_REQSTATUS_RR4_ENABLEDANDUNREQUESTED			(0x1u<<4u)
+#define	WDT_REQSTATUS_RR3_DISABLEDORREQUESTED			(0x0u<<3u)
+#define	WDT_REQSTATUS_RR3_ENABLEDANDUNREQUESTED			(0x1u<<3u)
+#define	WDT_REQSTATUS_RR2_DISABLEDORREQUESTED			(0x0u<<2u)
+#define	WDT_REQSTATUS_RR2_ENABLEDANDUNREQUESTED			(0x1u<<2u)
+#define	WDT_REQSTATUS_RR1_DISABLEDORREQUESTED			(0x0u<<1u)
+#define	WDT_REQSTATUS_RR1_ENABLEDANDUNREQUESTED			(0x1u<<1u)
+#define	WDT_REQSTATUS_RR0_DISABLEDORREQUESTED			(0x0u<<0u)
+#define	WDT_REQSTATUS_RR0_ENABLEDANDUNREQUESTED			(0x1u<<0u)
 
 // CRV Configuration
 
-#define	WDT_CRV_CRV										(0xFFFFFFFFu<<0)
-#define	WDT_CRV_CRV_0									(0x1u<<0)
+#define	WDT_CRV_CRV										(0xFFFFFFFFu<<0u)
+#define	WDT_CRV_CRV_0									(0x1u<<0u)
 
 // RREN Configuration
 
-#define	WDT_RREN_RR7									(0x1u<<7)
-#define	WDT_RREN_RR6									(0x1u<<6)
-#define	WDT_RREN_RR5									(0x1u<<5)
-#define	WDT_RREN_RR4									(0x1u<<4)
-#define	WDT_RREN_RR3									(0x1u<<3)
-#define	WDT_RREN_RR2									(0x1u<<2)
-#define	WDT_RREN_RR1									(0x1u<<1)
-#define	WDT_RREN_RR0									(0x1u<<0)
-#define	WDT_RREN_RR7_DISABLED							(0x0u<<7)
-#define	WDT_RREN_RR7_ENABLED							(0x1u<<7)
-#define	WDT_RREN_RR6_DISABLED							(0x0u<<6)
-#define	WDT_RREN_RR6_ENABLED							(0x1u<<6)
-#define	WDT_RREN_RR5_DISABLED							(0x0u<<5)
-#define	WDT_RREN_RR5_ENABLED							(0x1u<<5)
-#define	WDT_RREN_RR4_DISABLED							(0x0u<<4)
-#define	WDT_RREN_RR4_ENABLED							(0x1u<<4)
-#define	WDT_RREN_RR3_DISABLED							(0x0u<<3)
-#define	WDT_RREN_RR3_ENABLED							(0x1u<<3)
-#define	WDT_RREN_RR2_DISABLED							(0x0u<<2)
-#define	WDT_RREN_RR2_ENABLED							(0x1u<<2)
-#define	WDT_RREN_RR1_DISABLED							(0x0u<<1)
-#define	WDT_RREN_RR1_ENABLED							(0x1u<<1)
-#define	WDT_RREN_RR0_DISABLED							(0x0u<<0)
-#define	WDT_RREN_RR0_ENABLED							(0x1u<<0)
+#define	WDT_RREN_RR7									(0x1u<<7u)
+#define	WDT_RREN_RR6									(0x1u<<6u)
+#define	WDT_RREN_RR5									(0x1u<<5u)
+#define	WDT_RREN_RR4									(0x1u<<4u)
+#define	WDT_RREN_RR3									(0x1u<<3u)
+#define	WDT_RREN_RR2									(0x1u<<2u)
+#define	WDT_RREN_RR1									(0x1u<<1u)
+#define	WDT_RREN_RR0									(0x1u<<0u)
+
+#define	WDT_RREN_RR7_DISABLED							(0x0u<<7u)
+#define	WDT_RREN_RR7_ENABLED							(0x1u<<7u)
+#define	WDT_RREN_RR6_DISABLED							(0x0u<<6u)
+#define	WDT_RREN_RR6_ENABLED							(0x1u<<6u)
+#define	WDT_RREN_RR5_DISABLED							(0x0u<<5u)
+#define	WDT_RREN_RR5_ENABLED							(0x1u<<5u)
+#define	WDT_RREN_RR4_DISABLED							(0x0u<<4u)
+#define	WDT_RREN_RR4_ENABLED							(0x1u<<4u)
+#define	WDT_RREN_RR3_DISABLED							(0x0u<<3u)
+#define	WDT_RREN_RR3_ENABLED							(0x1u<<3u)
+#define	WDT_RREN_RR2_DISABLED							(0x0u<<2u)
+#define	WDT_RREN_RR2_ENABLED							(0x1u<<2u)
+#define	WDT_RREN_RR1_DISABLED							(0x0u<<1u)
+#define	WDT_RREN_RR1_ENABLED							(0x1u<<1u)
+#define	WDT_RREN_RR0_DISABLED							(0x0u<<0u)
+#define	WDT_RREN_RR0_ENABLED							(0x1u<<0u)
 
 // CONFIG Configuration
 
-#define	WDT_CONFIG_STOPEN								(0x1u<<6)
-#define	WDT_CONFIG_HALT									(0x1u<<3)
-#define	WDT_CONFIG_SLEEP								(0x1u<<0)
-#define	WDT_CONFIG_STOPEN_DISABLE						(0x0u<<6)
-#define	WDT_CONFIG_STOPEN_ENABLE						(0x1u<<6)
-#define	WDT_CONFIG_HALT_PAUSE							(0x0u<<3)
-#define	WDT_CONFIG_HALT_RUN								(0x1u<<3)
-#define	WDT_CONFIG_SLEEP_PAUSE							(0x0u<<0)
-#define	WDT_CONFIG_SLEEP_RUN							(0x1u<<0)
+#define	WDT_CONFIG_STOPEN								(0x1u<<6u)
+#define	WDT_CONFIG_HALT									(0x1u<<3u)
+#define	WDT_CONFIG_SLEEP								(0x1u<<0u)
+
+#define	WDT_CONFIG_STOPEN_DISABLE						(0x0u<<6u)
+#define	WDT_CONFIG_STOPEN_ENABLE						(0x1u<<6u)
+#define	WDT_CONFIG_HALT_PAUSE							(0x0u<<3u)
+#define	WDT_CONFIG_HALT_RUN								(0x1u<<3u)
+#define	WDT_CONFIG_SLEEP_PAUSE							(0x0u<<0u)
+#define	WDT_CONFIG_SLEEP_RUN							(0x1u<<0u)
 
 // TSEN Configuration
 
-#define	WDT_TSEN_TSEN									(0xFFFFFFFFu<<0)
-#define	WDT_TSEN_TSEN_0									(0x1u<<0)
-#define	WDT_TSEN_TSEN_ENABLE							(0x6E524635u<<0)
+#define	WDT_TSEN_TSEN									(0xFFFFFFFFu<<0u)
+#define	WDT_TSEN_TSEN_0									(0x1u<<0u)
+
+#define	WDT_TSEN_TSEN_ENABLE							(0x6E524635u<<0u)
 
 // RR Configuration
 
-#define	WDT_RR_RR										(0xFFFFFFFFu<<0)
-#define	WDT_RR_RR_0										(0x1u<<0)
-#define	WDT_RR_RR_RELOAD								(0x6E524635u<<0)
+#define	WDT_RR_RR										(0xFFFFFFFFu<<0u)
+#define	WDT_RR_RR_0										(0x1u<<0u)
+
+#define	WDT_RR_RR_RELOAD								(0x6E524635u<<0u)

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -58,7 +58,7 @@ typedef struct {
 	volatile	uint32_t	SR;
 } IWDG_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	IWDG	reinterpret_cast<IWDG_TypeDef *>(0x40003000u)
 
 #else
@@ -67,20 +67,20 @@ typedef struct {
 
 // KR Configuration
 
-#define	IWDG_KR_KEY		(0xFFFFu<<0)
-#define	IWDG_KR_KEY_0	(0x1u<<0)
+#define	IWDG_KR_KEY		(0xFFFFu<<0u)
+#define	IWDG_KR_KEY_0	(0x1u<<0u)
 
 // PR Configuration
 
-#define	IWDG_PR_PR		(0x7u<<0)
-#define	IWDG_PR_PR_0	(0x1u<<0)
+#define	IWDG_PR_PR		(0x7u<<0u)
+#define	IWDG_PR_PR_0	(0x1u<<0u)
 
 // RLR Configuration
 
-#define	IWDG_RLR_RL		(0xFFFu<<0)
-#define	IWDG_RLR_RL_0	(0x1u<<0)
+#define	IWDG_RLR_RL		(0xFFFu<<0u)
+#define	IWDG_RLR_RL_0	(0x1u<<0u)
 
 // SR Configuration
 
-#define	IWDG_SR_PVU		(0x1u<<0)
-#define	IWDG_SR_RVU		(0x1u<<1)
+#define	IWDG_SR_PVU		(0x1u<<0u)
+#define	IWDG_SR_RVU		(0x1u<<1u)

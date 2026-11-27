@@ -118,8 +118,8 @@ typedef struct {
 
 // CPACR register
 
-#define	SCB_CPACR_CP10					(0x3u<<20)
-#define	SCB_CPACR_CP11					(0x3u<<22)
+#define	SCB_CPACR_CP10					(0x3u<<20u)
+#define	SCB_CPACR_CP11					(0x3u<<22u)
 
 // CCR register
 

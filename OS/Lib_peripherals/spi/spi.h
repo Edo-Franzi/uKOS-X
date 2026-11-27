@@ -66,7 +66,7 @@
 
 #include	"Lib_peripherals/spi_common.h"
 
-typedef	enum {
+typedef	enum : uint32_t {
 			KSPI0 = (((uint32_t)'s'<<24u) | ((uint32_t)'p'<<16u) | ((uint32_t)'i'<<8u) | (uint32_t)'0'),	// spi0 manager
 			KSPI1 = (((uint32_t)'s'<<24u) | ((uint32_t)'p'<<16u) | ((uint32_t)'i'<<8u) | (uint32_t)'1'),	// spi1 manager
 			KSPI2 = (((uint32_t)'s'<<24u) | ((uint32_t)'p'<<16u) | ((uint32_t)'i'<<8u) | (uint32_t)'2'),	// spi2 manager

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -74,7 +74,7 @@ typedef struct {
 	volatile	uint32_t	CFGR;
 } FLASH_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	FLASH	reinterpret_cast<FLASH_TypeDef *>(0x40022000u)
 
 #else
@@ -83,149 +83,149 @@ typedef struct {
 
 // ACR Configuration
 
-#define	FLASH_ACR_SLEEP_PD				(0x1u<<14)
-#define	FLASH_ACR_RUN_PD				(0x1u<<13)
-#define	FLASH_ACR_DCRST					(0x1u<<12)
-#define	FLASH_ACR_ICRST					(0x1u<<11)
-#define	FLASH_ACR_DCEN					(0x1u<<10)
-#define	FLASH_ACR_ICEN					(0x1u<<9)
-#define	FLASH_ACR_PRFTEN				(0x1u<<8)
-#define	FLASH_ACR_LATENCY				(0xFu<<0)
-#define	FLASH_ACR_LATENCY_0				(0x1u<<0)
+#define	FLASH_ACR_SLEEP_PD				(0x1u<<14u)
+#define	FLASH_ACR_RUN_PD				(0x1u<<13u)
+#define	FLASH_ACR_DCRST					(0x1u<<12u)
+#define	FLASH_ACR_ICRST					(0x1u<<11u)
+#define	FLASH_ACR_DCEN					(0x1u<<10u)
+#define	FLASH_ACR_ICEN					(0x1u<<9u)
+#define	FLASH_ACR_PRFTEN				(0x1u<<8u)
+#define	FLASH_ACR_LATENCY				(0xFu<<0u)
+#define	FLASH_ACR_LATENCY_0				(0x1u<<0u)
 
 // PDKEYR Configuration
 
-#define	FLASH_PDKEYR_PDKEYR				(0xFFFFFFFFu<<0)
-#define	FLASH_PDKEYR_PDKEYR_0			(0x1u<<0)
+#define	FLASH_PDKEYR_PDKEYR				(0xFFFFFFFFu<<0u)
+#define	FLASH_PDKEYR_PDKEYR_0			(0x1u<<0u)
 
 // KEYR Configuration
 
-#define	FLASH_KEYR_KEYR					(0xFFFFFFFFu<<0)
-#define	FLASH_KEYR_KEYR_0				(0x1u<<0)
+#define	FLASH_KEYR_KEYR					(0xFFFFFFFFu<<0u)
+#define	FLASH_KEYR_KEYR_0				(0x1u<<0u)
 
 // OPTKEYR Configuration
 
-#define	FLASH_OPTKEYR_OPTKEYR			(0xFFFFFFFFu<<0)
-#define	FLASH_OPTKEYR_OPTKEYR_0			(0x1u<<0)
+#define	FLASH_OPTKEYR_OPTKEYR			(0xFFFFFFFFu<<0u)
+#define	FLASH_OPTKEYR_OPTKEYR_0			(0x1u<<0u)
 
 // SR Configuration
 
-#define	FLASH_SR_PEMPTY					(0x1u<<17)
-#define	FLASH_SR_BSY					(0x1u<<16)
-#define	FLASH_SR_OPTVERR				(0x1u<<15)
-#define	FLASH_SR_RDERR					(0x1u<<14)
-#define	FLASH_SR_FASTERR				(0x1u<<9)
-#define	FLASH_SR_MISERR					(0x1u<<8)
-#define	FLASH_SR_PGSERR					(0x1u<<7)
-#define	FLASH_SR_SIZERR					(0x1u<<6)
-#define	FLASH_SR_PGAERR					(0x1u<<5)
-#define	FLASH_SR_WRPERR					(0x1u<<4)
-#define	FLASH_SR_PROGERR				(0x1u<<3)
-#define	FLASH_SR_OPERR					(0x1u<<1)
-#define	FLASH_SR_EOP					(0x1u<<0)
+#define	FLASH_SR_PEMPTY					(0x1u<<17u)
+#define	FLASH_SR_BSY					(0x1u<<16u)
+#define	FLASH_SR_OPTVERR				(0x1u<<15u)
+#define	FLASH_SR_RDERR					(0x1u<<14u)
+#define	FLASH_SR_FASTERR				(0x1u<<9u)
+#define	FLASH_SR_MISERR					(0x1u<<8u)
+#define	FLASH_SR_PGSERR					(0x1u<<7u)
+#define	FLASH_SR_SIZERR					(0x1u<<6u)
+#define	FLASH_SR_PGAERR					(0x1u<<5u)
+#define	FLASH_SR_WRPERR					(0x1u<<4u)
+#define	FLASH_SR_PROGERR				(0x1u<<3u)
+#define	FLASH_SR_OPERR					(0x1u<<1u)
+#define	FLASH_SR_EOP					(0x1u<<0u)
 
 // CR Configuration
 
-#define	FLASH_CR_LOCK					(0x1u<<31)
-#define	FLASH_CR_OPTLOCK				(0x1u<<30)
-#define	FLASH_CR_OBL_LAUNCH				(0x1u<<27)
-#define	FLASH_CR_RDERRIE				(0x1u<<26)
-#define	FLASH_CR_ERRIE					(0x1u<<25)
-#define	FLASH_CR_EOPIE					(0x1u<<24)
-#define	FLASH_CR_FSTPG					(0x1u<<18)
-#define	FLASH_CR_OPTSTRT				(0x1u<<17)
-#define	FLASH_CR_START					(0x1u<<16)
-#define	FLASH_CR_MER2					(0x1u<<15)
-#define	FLASH_CR_BKER					(0x1u<<11)
-#define	FLASH_CR_PNB					(0xFFu<<3)
-#define	FLASH_CR_PNB_0					(0x1u<<3)
-#define	FLASH_CR_MER1					(0x1u<<2)
-#define	FLASH_CR_PER					(0x1u<<1)
-#define	FLASH_CR_PG						(0x1u<<0)
+#define	FLASH_CR_LOCK					(0x1u<<31u)
+#define	FLASH_CR_OPTLOCK				(0x1u<<30u)
+#define	FLASH_CR_OBL_LAUNCH				(0x1u<<27u)
+#define	FLASH_CR_RDERRIE				(0x1u<<26u)
+#define	FLASH_CR_ERRIE					(0x1u<<25u)
+#define	FLASH_CR_EOPIE					(0x1u<<24u)
+#define	FLASH_CR_FSTPG					(0x1u<<18u)
+#define	FLASH_CR_OPTSTRT				(0x1u<<17u)
+#define	FLASH_CR_START					(0x1u<<16u)
+#define	FLASH_CR_MER2					(0x1u<<15u)
+#define	FLASH_CR_BKER					(0x1u<<11u)
+#define	FLASH_CR_PNB					(0xFFu<<3u)
+#define	FLASH_CR_PNB_0					(0x1u<<3u)
+#define	FLASH_CR_MER1					(0x1u<<2u)
+#define	FLASH_CR_PER					(0x1u<<1u)
+#define	FLASH_CR_PG						(0x1u<<0u)
 
 // ECCR Configuration
 
-#define	FLASH_ECCR_ECCD					(0x1u<<31)
-#define	FLASH_ECCR_ECCC					(0x1u<<30)
-#define	FLASH_ECCR_ECCD2				(0x1u<<29)
-#define	FLASH_ECCR_ECCC2				(0x1u<<28)
-#define	FLASH_ECCR_ECCIE				(0x1u<<24)
-#define	FLASH_ECCR_SYSF_ECC				(0x1u<<22)
-#define	FLASH_ECCR_BK_ECC				(0x1u<<21)
-#define	FLASH_ECCR_ADDR_ECC				(0x1FFFFFu<<0)
-#define	FLASH_ECCR_ADDR_ECC_0			(0x1u<<0)
+#define	FLASH_ECCR_ECCD					(0x1u<<31u)
+#define	FLASH_ECCR_ECCC					(0x1u<<30u)
+#define	FLASH_ECCR_ECCD2				(0x1u<<29u)
+#define	FLASH_ECCR_ECCC2				(0x1u<<28u)
+#define	FLASH_ECCR_ECCIE				(0x1u<<24u)
+#define	FLASH_ECCR_SYSF_ECC				(0x1u<<22u)
+#define	FLASH_ECCR_BK_ECC				(0x1u<<21u)
+#define	FLASH_ECCR_ADDR_ECC				(0x1FFFFFu<<0u)
+#define	FLASH_ECCR_ADDR_ECC_0			(0x1u<<0u)
 
 // OPTR Configuration
 
-#define	FLASH_OPTR_NBOOT0				(0x1u<<27)
-#define	FLASH_OPTR_NSWBOOT0				(0x1u<<26)
-#define	FLASH_OPTR_SRAM2_RST			(0x1u<<25)
-#define	FLASH_OPTR_SRAM2_PE				(0x1u<<24)
-#define	FLASH_OPTR_NBOOT1				(0x1u<<23)
-#define	FLASH_OPTR_DBANK				(0x1u<<22)
-#define	FLASH_OPTR_DB1M					(0x1u<<21)
-#define	FLASH_OPTR_BFB2					(0x1u<<20)
-#define	FLASH_OPTR_WWDG_SW				(0x1u<<19)
-#define	FLASH_OPTR_IWDG_STDBY			(0x1u<<18)
-#define	FLASH_OPTR_IWDG_STOP			(0x1u<<17)
-#define	FLASH_OPTR_IWDG_SW				(0x1u<<16)
-#define	FLASH_OPTR_NRST_SHDW			(0x1u<<14)
-#define	FLASH_OPTR_NRST_STDBY			(0x1u<<13)
-#define	FLASH_OPTR_NRST_STOP			(0x1u<<12)
-#define	FLASH_OPTR_BOR_LEV				(0x7u<<8)
-#define	FLASH_OPTR_BOR_LEV_0			(0x1u<<8)
-#define	FLASH_OPTR_RDP					(0xFFu<<0)
-#define	FLASH_OPTR_RDP_0				(0x1u<<0)
+#define	FLASH_OPTR_NBOOT0				(0x1u<<27u)
+#define	FLASH_OPTR_NSWBOOT0				(0x1u<<26u)
+#define	FLASH_OPTR_SRAM2_RST			(0x1u<<25u)
+#define	FLASH_OPTR_SRAM2_PE				(0x1u<<24u)
+#define	FLASH_OPTR_NBOOT1				(0x1u<<23u)
+#define	FLASH_OPTR_DBANK				(0x1u<<22u)
+#define	FLASH_OPTR_DB1M					(0x1u<<21u)
+#define	FLASH_OPTR_BFB2					(0x1u<<20u)
+#define	FLASH_OPTR_WWDG_SW				(0x1u<<19u)
+#define	FLASH_OPTR_IWDG_STDBY			(0x1u<<18u)
+#define	FLASH_OPTR_IWDG_STOP			(0x1u<<17u)
+#define	FLASH_OPTR_IWDG_SW				(0x1u<<16u)
+#define	FLASH_OPTR_NRST_SHDW			(0x1u<<14u)
+#define	FLASH_OPTR_NRST_STDBY			(0x1u<<13u)
+#define	FLASH_OPTR_NRST_STOP			(0x1u<<12u)
+#define	FLASH_OPTR_BOR_LEV				(0x7u<<8u)
+#define	FLASH_OPTR_BOR_LEV_0			(0x1u<<8u)
+#define	FLASH_OPTR_RDP					(0xFFu<<0u)
+#define	FLASH_OPTR_RDP_0				(0x1u<<0u)
 
 // PCROP1SR Configuration
 
-#define	FLASH_PCROP1SR_PCROP1_STRT		(0x1FFFFu<<0)
-#define	FLASH_PCROP1SR_PCROP1_STRT_0	(0x1u<<0)
+#define	FLASH_PCROP1SR_PCROP1_STRT		(0x1FFFFu<<0u)
+#define	FLASH_PCROP1SR_PCROP1_STRT_0	(0x1u<<0u)
 
 // PCROP1ER Configuration
 
-#define	FLASH_PCROP1ER_PCROP_RDP		(0x1u<<31)
-#define	FLASH_PCROP1ER_PCROP1_END		(0x1FFFFu<<0)
-#define	FLASH_PCROP1ER_PCROP1_END_0		(0x1u<<0)
+#define	FLASH_PCROP1ER_PCROP_RDP		(0x1u<<31u)
+#define	FLASH_PCROP1ER_PCROP1_END		(0x1FFFFu<<0u)
+#define	FLASH_PCROP1ER_PCROP1_END_0		(0x1u<<0u)
 
 // WRP1AR Configuration
 
-#define	FLASH_WRP1AR_WRP1A_END			(0xFFu<<16)
-#define	FLASH_WRP1AR_WRP1A_END_0		(0x1u<<16)
-#define	FLASH_WRP1AR_WRP1A_STRT			(0xFFu<<0)
-#define	FLASH_WRP1AR_WRP1A_STRT_0		(0x1u<<0)
+#define	FLASH_WRP1AR_WRP1A_END			(0xFFu<<16u)
+#define	FLASH_WRP1AR_WRP1A_END_0		(0x1u<<16u)
+#define	FLASH_WRP1AR_WRP1A_STRT			(0xFFu<<0u)
+#define	FLASH_WRP1AR_WRP1A_STRT_0		(0x1u<<0u)
 
 // WRP2AR Configuration
 
-#define	FLASH_WRP2AR_WRP2A_STRT			(0xFFu<<0)
-#define	FLASH_WRP2AR_WRP2A_STRT_0		(0x1u<<0)
-#define	FLASH_WRP2AR_WRP2A_END			(0xFFu<<16)
-#define	FLASH_WRP2AR_WRP2A_END_0		(0x1u<<16)
+#define	FLASH_WRP2AR_WRP2A_STRT			(0xFFu<<0u)
+#define	FLASH_WRP2AR_WRP2A_STRT_0		(0x1u<<0u)
+#define	FLASH_WRP2AR_WRP2A_END			(0xFFu<<16u)
+#define	FLASH_WRP2AR_WRP2A_END_0		(0x1u<<16u)
 
 // PCROP2SR Configuration
 
-#define	FLASH_PCROP2SR_PCROP2_STRT		(0x1FFFFu<<0)
-#define	FLASH_PCROP2SR_PCROP2_STRT_0	(0x1u<<0)
+#define	FLASH_PCROP2SR_PCROP2_STRT		(0x1FFFFu<<0u)
+#define	FLASH_PCROP2SR_PCROP2_STRT_0	(0x1u<<0u)
 
 // PCROP2ER Configuration
 
-#define	FLASH_PCROP2ER_PCROP2_END		(0x1FFFFu<<0)
-#define	FLASH_PCROP2ER_PCROP2_END_0		(0x1u<<0)
+#define	FLASH_PCROP2ER_PCROP2_END		(0x1FFFFu<<0u)
+#define	FLASH_PCROP2ER_PCROP2_END_0		(0x1u<<0u)
 
 // WRP1BR Configuration
 
-#define	FLASH_WRP1BR_WRP1B_END			(0xFFu<<16)
-#define	FLASH_WRP1BR_WRP1B_END_0		(0x1u<<16)
-#define	FLASH_WRP1BR_WRP1B_STRT			(0xFFu<<0)
-#define	FLASH_WRP1BR_WRP1B_STRT_0		(0x1u<<0)
+#define	FLASH_WRP1BR_WRP1B_END			(0xFFu<<16u)
+#define	FLASH_WRP1BR_WRP1B_END_0		(0x1u<<16u)
+#define	FLASH_WRP1BR_WRP1B_STRT			(0xFFu<<0u)
+#define	FLASH_WRP1BR_WRP1B_STRT_0		(0x1u<<0u)
 
 // WRP2BR Configuration
 
-#define	FLASH_WRP2BR_WRP2B_END			(0xFFu<<16)
-#define	FLASH_WRP2BR_WRP2B_END_0		(0x1u<<16)
-#define	FLASH_WRP2BR_WRP2B_STRT			(0xFFu<<0)
-#define	FLASH_WRP2BR_WRP2B_STRT_0		(0x1u<<0)
+#define	FLASH_WRP2BR_WRP2B_END			(0xFFu<<16u)
+#define	FLASH_WRP2BR_WRP2B_END_0		(0x1u<<16u)
+#define	FLASH_WRP2BR_WRP2B_STRT			(0xFFu<<0u)
+#define	FLASH_WRP2BR_WRP2B_STRT_0		(0x1u<<0u)
 
 // CFGR Configuration
 
-#define	FLASH_CFGR_LVEN					(0x1u<<0)
+#define	FLASH_CFGR_LVEN					(0x1u<<0u)

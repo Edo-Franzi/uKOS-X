@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -66,7 +66,7 @@ typedef struct {
 	volatile	uint32_t	MCMP4R;
 } HRTIM_MASTER_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	HRTIM_MASTER	reinterpret_cast<HRTIM_MASTER_TypeDef *>(0x40017400u)
 
 #else
@@ -75,100 +75,100 @@ typedef struct {
 
 // MCR Configuration
 
-#define	HRTIM_MASTER_MCR_CK_PSC		(0x7u<<0)
-#define	HRTIM_MASTER_MCR_CK_PSC_0	(0x1u<<0)
-#define	HRTIM_MASTER_MCR_CONT		(0x1u<<3)
-#define	HRTIM_MASTER_MCR_RETRIG		(0x1u<<4)
-#define	HRTIM_MASTER_MCR_HALF		(0x1u<<5)
-#define	HRTIM_MASTER_MCR_SYNC_IN	(0x3u<<8)
-#define	HRTIM_MASTER_MCR_SYNC_IN_0	(0x1u<<8)
-#define	HRTIM_MASTER_MCR_SYNCRSTM	(0x1u<<10)
-#define	HRTIM_MASTER_MCR_SYNCSTRTM	(0x1u<<11)
-#define	HRTIM_MASTER_MCR_SYNC_OUT	(0x3u<<12)
-#define	HRTIM_MASTER_MCR_SYNC_OUT_0	(0x1u<<12)
-#define	HRTIM_MASTER_MCR_SYNC_SRC	(0x3u<<14)
-#define	HRTIM_MASTER_MCR_SYNC_SRC_0	(0x1u<<14)
-#define	HRTIM_MASTER_MCR_MCEN		(0x1u<<16)
-#define	HRTIM_MASTER_MCR_TACEN		(0x1u<<17)
-#define	HRTIM_MASTER_MCR_TBCEN		(0x1u<<18)
-#define	HRTIM_MASTER_MCR_TCCEN		(0x1u<<19)
-#define	HRTIM_MASTER_MCR_TDCEN		(0x1u<<20)
-#define	HRTIM_MASTER_MCR_TECEN		(0x1u<<21)
-#define	HRTIM_MASTER_MCR_DACSYNC	(0x3u<<25)
-#define	HRTIM_MASTER_MCR_DACSYNC_0	(0x1u<<25)
-#define	HRTIM_MASTER_MCR_PREEN		(0x1u<<27)
-#define	HRTIM_MASTER_MCR_MREPU		(0x1u<<29)
-#define	HRTIM_MASTER_MCR_BRSTDMA	(0x3u<<30)
-#define	HRTIM_MASTER_MCR_BRSTDMA_0	(0x1u<<30)
+#define	HRTIM_MASTER_MCR_CK_PSC		(0x7u<<0u)
+#define	HRTIM_MASTER_MCR_CK_PSC_0	(0x1u<<0u)
+#define	HRTIM_MASTER_MCR_CONT		(0x1u<<3u)
+#define	HRTIM_MASTER_MCR_RETRIG		(0x1u<<4u)
+#define	HRTIM_MASTER_MCR_HALF		(0x1u<<5u)
+#define	HRTIM_MASTER_MCR_SYNC_IN	(0x3u<<8u)
+#define	HRTIM_MASTER_MCR_SYNC_IN_0	(0x1u<<8u)
+#define	HRTIM_MASTER_MCR_SYNCRSTM	(0x1u<<10u)
+#define	HRTIM_MASTER_MCR_SYNCSTRTM	(0x1u<<11u)
+#define	HRTIM_MASTER_MCR_SYNC_OUT	(0x3u<<12u)
+#define	HRTIM_MASTER_MCR_SYNC_OUT_0	(0x1u<<12u)
+#define	HRTIM_MASTER_MCR_SYNC_SRC	(0x3u<<14u)
+#define	HRTIM_MASTER_MCR_SYNC_SRC_0	(0x1u<<14u)
+#define	HRTIM_MASTER_MCR_MCEN		(0x1u<<16u)
+#define	HRTIM_MASTER_MCR_TACEN		(0x1u<<17u)
+#define	HRTIM_MASTER_MCR_TBCEN		(0x1u<<18u)
+#define	HRTIM_MASTER_MCR_TCCEN		(0x1u<<19u)
+#define	HRTIM_MASTER_MCR_TDCEN		(0x1u<<20u)
+#define	HRTIM_MASTER_MCR_TECEN		(0x1u<<21u)
+#define	HRTIM_MASTER_MCR_DACSYNC	(0x3u<<25u)
+#define	HRTIM_MASTER_MCR_DACSYNC_0	(0x1u<<25u)
+#define	HRTIM_MASTER_MCR_PREEN		(0x1u<<27u)
+#define	HRTIM_MASTER_MCR_MREPU		(0x1u<<29u)
+#define	HRTIM_MASTER_MCR_BRSTDMA	(0x3u<<30u)
+#define	HRTIM_MASTER_MCR_BRSTDMA_0	(0x1u<<30u)
 
 // MISR Configuration
 
-#define	HRTIM_MASTER_MISR_MCMP1		(0x1u<<0)
-#define	HRTIM_MASTER_MISR_MCMP2		(0x1u<<1)
-#define	HRTIM_MASTER_MISR_MCMP3		(0x1u<<2)
-#define	HRTIM_MASTER_MISR_MCMP4		(0x1u<<3)
-#define	HRTIM_MASTER_MISR_MREP		(0x1u<<4)
-#define	HRTIM_MASTER_MISR_SYNC		(0x1u<<5)
-#define	HRTIM_MASTER_MISR_MUPD		(0x1u<<6)
+#define	HRTIM_MASTER_MISR_MCMP1		(0x1u<<0u)
+#define	HRTIM_MASTER_MISR_MCMP2		(0x1u<<1u)
+#define	HRTIM_MASTER_MISR_MCMP3		(0x1u<<2u)
+#define	HRTIM_MASTER_MISR_MCMP4		(0x1u<<3u)
+#define	HRTIM_MASTER_MISR_MREP		(0x1u<<4u)
+#define	HRTIM_MASTER_MISR_SYNC		(0x1u<<5u)
+#define	HRTIM_MASTER_MISR_MUPD		(0x1u<<6u)
 
 // MICR Configuration
 
-#define	HRTIM_MASTER_MICR_MCMP1C	(0x1u<<0)
-#define	HRTIM_MASTER_MICR_MCMP2C	(0x1u<<1)
-#define	HRTIM_MASTER_MICR_MCMP3C	(0x1u<<2)
-#define	HRTIM_MASTER_MICR_MCMP4C	(0x1u<<3)
-#define	HRTIM_MASTER_MICR_MREPC		(0x1u<<4)
-#define	HRTIM_MASTER_MICR_SYNCC		(0x1u<<5)
-#define	HRTIM_MASTER_MICR_MUPDC		(0x1u<<6)
+#define	HRTIM_MASTER_MICR_MCMP1C	(0x1u<<0u)
+#define	HRTIM_MASTER_MICR_MCMP2C	(0x1u<<1u)
+#define	HRTIM_MASTER_MICR_MCMP3C	(0x1u<<2u)
+#define	HRTIM_MASTER_MICR_MCMP4C	(0x1u<<3u)
+#define	HRTIM_MASTER_MICR_MREPC		(0x1u<<4u)
+#define	HRTIM_MASTER_MICR_SYNCC		(0x1u<<5u)
+#define	HRTIM_MASTER_MICR_MUPDC		(0x1u<<6u)
 
 // MDIER4 Configuration
 
-#define	HRTIM_MASTER_MDIER4_MCMP1IE	(0x1u<<0)
-#define	HRTIM_MASTER_MDIER4_MCMP2IE	(0x1u<<1)
-#define	HRTIM_MASTER_MDIER4_MCMP3IE	(0x1u<<2)
-#define	HRTIM_MASTER_MDIER4_MCMP4IE	(0x1u<<3)
-#define	HRTIM_MASTER_MDIER4_MREPIE	(0x1u<<4)
-#define	HRTIM_MASTER_MDIER4_SYNCIE	(0x1u<<5)
-#define	HRTIM_MASTER_MDIER4_MUPDIE	(0x1u<<6)
-#define	HRTIM_MASTER_MDIER4_MCMP1DE	(0x1u<<16)
-#define	HRTIM_MASTER_MDIER4_MCMP2DE	(0x1u<<17)
-#define	HRTIM_MASTER_MDIER4_MCMP3DE	(0x1u<<18)
-#define	HRTIM_MASTER_MDIER4_MCMP4DE	(0x1u<<19)
-#define	HRTIM_MASTER_MDIER4_MREPDE	(0x1u<<20)
-#define	HRTIM_MASTER_MDIER4_SYNCDE	(0x1u<<21)
-#define	HRTIM_MASTER_MDIER4_MUPDDE	(0x1u<<22)
+#define	HRTIM_MASTER_MDIER4_MCMP1IE	(0x1u<<0u)
+#define	HRTIM_MASTER_MDIER4_MCMP2IE	(0x1u<<1u)
+#define	HRTIM_MASTER_MDIER4_MCMP3IE	(0x1u<<2u)
+#define	HRTIM_MASTER_MDIER4_MCMP4IE	(0x1u<<3u)
+#define	HRTIM_MASTER_MDIER4_MREPIE	(0x1u<<4u)
+#define	HRTIM_MASTER_MDIER4_SYNCIE	(0x1u<<5u)
+#define	HRTIM_MASTER_MDIER4_MUPDIE	(0x1u<<6u)
+#define	HRTIM_MASTER_MDIER4_MCMP1DE	(0x1u<<16u)
+#define	HRTIM_MASTER_MDIER4_MCMP2DE	(0x1u<<17u)
+#define	HRTIM_MASTER_MDIER4_MCMP3DE	(0x1u<<18u)
+#define	HRTIM_MASTER_MDIER4_MCMP4DE	(0x1u<<19u)
+#define	HRTIM_MASTER_MDIER4_MREPDE	(0x1u<<20u)
+#define	HRTIM_MASTER_MDIER4_SYNCDE	(0x1u<<21u)
+#define	HRTIM_MASTER_MDIER4_MUPDDE	(0x1u<<22u)
 
 // MCNTR Configuration
 
-#define	HRTIM_MASTER_MCNTR_MCNT		(0xFFFFu<<0)
-#define	HRTIM_MASTER_MCNTR_MCNT_0	(0x1u<<0)
+#define	HRTIM_MASTER_MCNTR_MCNT		(0xFFFFu<<0u)
+#define	HRTIM_MASTER_MCNTR_MCNT_0	(0x1u<<0u)
 
 // MPER Configuration
 
-#define	HRTIM_MASTER_MPER_MPER		(0xFFFFu<<0)
-#define	HRTIM_MASTER_MPER_MPER_0	(0x1u<<0)
+#define	HRTIM_MASTER_MPER_MPER		(0xFFFFu<<0u)
+#define	HRTIM_MASTER_MPER_MPER_0	(0x1u<<0u)
 
 // MREP Configuration
 
-#define	HRTIM_MASTER_MREP_MREP		(0xFFu<<0)
-#define	HRTIM_MASTER_MREP_MREP_0	(0x1u<<0)
+#define	HRTIM_MASTER_MREP_MREP		(0xFFu<<0u)
+#define	HRTIM_MASTER_MREP_MREP_0	(0x1u<<0u)
 
 // MCMP1R Configuration
 
-#define	HRTIM_MASTER_MCMP1R_MCMP1	(0xFFFFu<<0)
-#define	HRTIM_MASTER_MCMP1R_MCMP1_0	(0x1u<<0)
+#define	HRTIM_MASTER_MCMP1R_MCMP1	(0xFFFFu<<0u)
+#define	HRTIM_MASTER_MCMP1R_MCMP1_0	(0x1u<<0u)
 
 // MCMP2R Configuration
 
-#define	HRTIM_MASTER_MCMP2R_MCMP2	(0xFFFFu<<0)
-#define	HRTIM_MASTER_MCMP2R_MCMP2_0	(0x1u<<0)
+#define	HRTIM_MASTER_MCMP2R_MCMP2	(0xFFFFu<<0u)
+#define	HRTIM_MASTER_MCMP2R_MCMP2_0	(0x1u<<0u)
 
 // MCMP3R Configuration
 
-#define	HRTIM_MASTER_MCMP3R_MCMP3	(0xFFFFu<<0)
-#define	HRTIM_MASTER_MCMP3R_MCMP3_0	(0x1u<<0)
+#define	HRTIM_MASTER_MCMP3R_MCMP3	(0xFFFFu<<0u)
+#define	HRTIM_MASTER_MCMP3R_MCMP3_0	(0x1u<<0u)
 
 // MCMP4R Configuration
 
-#define	HRTIM_MASTER_MCMP4R_MCMP4	(0xFFFFu<<0)
-#define	HRTIM_MASTER_MCMP4R_MCMP4_0	(0x1u<<0)
+#define	HRTIM_MASTER_MCMP4R_MCMP4	(0xFFFFu<<0u)
+#define	HRTIM_MASTER_MCMP4R_MCMP4_0	(0x1u<<0u)

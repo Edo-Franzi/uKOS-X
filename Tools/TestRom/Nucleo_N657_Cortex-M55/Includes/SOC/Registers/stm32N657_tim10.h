@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -74,7 +74,7 @@ typedef struct {
 	volatile	uint16_t	TISEL;
 } TIM10_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	TIM10_NS	reinterpret_cast<TIM10_TypeDef *>(0x40003000u)
 #define	TIM10_S		reinterpret_cast<TIM10_TypeDef *>(0x50003000u)
 
@@ -85,136 +85,136 @@ typedef struct {
 
 // CR1 Configuration
 
-#define	TIM10_CR1_DITHEN			(0x1u<<12)
-#define	TIM10_CR1_UIFREMAP			(0x1u<<11)
-#define	TIM10_CR1_CKD				(0x3u<<8)
-#define	TIM10_CR1_CKD_0				(0x1u<<8)
-#define	TIM10_CR1_ARPE				(0x1u<<7)
-#define	TIM10_CR1_OPM				(0x1u<<3)
-#define	TIM10_CR1_URS				(0x1u<<2)
-#define	TIM10_CR1_UDIS				(0x1u<<1)
-#define	TIM10_CR1_CEN				(0x1u<<0)
+#define	TIM10_CR1_DITHEN			(0x1u<<12u)
+#define	TIM10_CR1_UIFREMAP			(0x1u<<11u)
+#define	TIM10_CR1_CKD				(0x3u<<8u)
+#define	TIM10_CR1_CKD_0				(0x1u<<8u)
+#define	TIM10_CR1_ARPE				(0x1u<<7u)
+#define	TIM10_CR1_OPM				(0x1u<<3u)
+#define	TIM10_CR1_URS				(0x1u<<2u)
+#define	TIM10_CR1_UDIS				(0x1u<<1u)
+#define	TIM10_CR1_CEN				(0x1u<<0u)
 
-#define	TIM10_CR1_DITHEN_B_0X0		(0x0u<<12)
-#define	TIM10_CR1_DITHEN_B_0X1		(0x1u<<12)
-#define	TIM10_CR1_UIFREMAP_B_0X0	(0x0u<<11)
-#define	TIM10_CR1_UIFREMAP_B_0X1	(0x1u<<11)
-#define	TIM10_CR1_CKD_B_0X0			(0x0u<<8)
-#define	TIM10_CR1_CKD_B_0X1			(0x1u<<8)
-#define	TIM10_CR1_CKD_B_0X2			(0x2u<<8)
-#define	TIM10_CR1_ARPE_B_0X0		(0x0u<<7)
-#define	TIM10_CR1_ARPE_B_0X1		(0x1u<<7)
-#define	TIM10_CR1_OPM_B_0X0			(0x0u<<3)
-#define	TIM10_CR1_OPM_B_0X1			(0x1u<<3)
-#define	TIM10_CR1_URS_B_0X0			(0x0u<<2)
-#define	TIM10_CR1_URS_B_0X1			(0x1u<<2)
-#define	TIM10_CR1_UDIS_B_0X0		(0x0u<<1)
-#define	TIM10_CR1_UDIS_B_0X1		(0x1u<<1)
-#define	TIM10_CR1_CEN_B_0X0			(0x0u<<0)
-#define	TIM10_CR1_CEN_B_0X1			(0x1u<<0)
+#define	TIM10_CR1_DITHEN_B_0X0		(0x0u<<12u)
+#define	TIM10_CR1_DITHEN_B_0X1		(0x1u<<12u)
+#define	TIM10_CR1_UIFREMAP_B_0X0	(0x0u<<11u)
+#define	TIM10_CR1_UIFREMAP_B_0X1	(0x1u<<11u)
+#define	TIM10_CR1_CKD_B_0X0			(0x0u<<8u)
+#define	TIM10_CR1_CKD_B_0X1			(0x1u<<8u)
+#define	TIM10_CR1_CKD_B_0X2			(0x2u<<8u)
+#define	TIM10_CR1_ARPE_B_0X0		(0x0u<<7u)
+#define	TIM10_CR1_ARPE_B_0X1		(0x1u<<7u)
+#define	TIM10_CR1_OPM_B_0X0			(0x0u<<3u)
+#define	TIM10_CR1_OPM_B_0X1			(0x1u<<3u)
+#define	TIM10_CR1_URS_B_0X0			(0x0u<<2u)
+#define	TIM10_CR1_URS_B_0X1			(0x1u<<2u)
+#define	TIM10_CR1_UDIS_B_0X0		(0x0u<<1u)
+#define	TIM10_CR1_UDIS_B_0X1		(0x1u<<1u)
+#define	TIM10_CR1_CEN_B_0X0			(0x0u<<0u)
+#define	TIM10_CR1_CEN_B_0X1			(0x1u<<0u)
 
 // DIER Configuration
 
-#define	TIM10_DIER_CC1IE			(0x1u<<1)
-#define	TIM10_DIER_UIE				(0x1u<<0)
+#define	TIM10_DIER_CC1IE			(0x1u<<1u)
+#define	TIM10_DIER_UIE				(0x1u<<0u)
 
-#define	TIM10_DIER_CC1IE_B_0X0		(0x0u<<1)
-#define	TIM10_DIER_CC1IE_B_0X1		(0x1u<<1)
-#define	TIM10_DIER_UIE_B_0X0		(0x0u<<0)
-#define	TIM10_DIER_UIE_B_0X1		(0x1u<<0)
+#define	TIM10_DIER_CC1IE_B_0X0		(0x0u<<1u)
+#define	TIM10_DIER_CC1IE_B_0X1		(0x1u<<1u)
+#define	TIM10_DIER_UIE_B_0X0		(0x0u<<0u)
+#define	TIM10_DIER_UIE_B_0X1		(0x1u<<0u)
 
 // SR Configuration
 
-#define	TIM10_SR_CC1OF				(0x1u<<9)
-#define	TIM10_SR_CC1IF				(0x1u<<1)
-#define	TIM10_SR_UIF				(0x1u<<0)
+#define	TIM10_SR_CC1OF				(0x1u<<9u)
+#define	TIM10_SR_CC1IF				(0x1u<<1u)
+#define	TIM10_SR_UIF				(0x1u<<0u)
 
-#define	TIM10_SR_CC1OF_B_0X0		(0x0u<<9)
-#define	TIM10_SR_CC1OF_B_0X1		(0x1u<<9)
-#define	TIM10_SR_CC1IF_B_0X0		(0x0u<<1)
-#define	TIM10_SR_CC1IF_B_0X1		(0x1u<<1)
-#define	TIM10_SR_UIF_B_0X0			(0x0u<<0)
-#define	TIM10_SR_UIF_B_0X1			(0x1u<<0)
+#define	TIM10_SR_CC1OF_B_0X0		(0x0u<<9u)
+#define	TIM10_SR_CC1OF_B_0X1		(0x1u<<9u)
+#define	TIM10_SR_CC1IF_B_0X0		(0x0u<<1u)
+#define	TIM10_SR_CC1IF_B_0X1		(0x1u<<1u)
+#define	TIM10_SR_UIF_B_0X0			(0x0u<<0u)
+#define	TIM10_SR_UIF_B_0X1			(0x1u<<0u)
 
 // EGR Configuration
 
-#define	TIM10_EGR_CC1G				(0x1u<<1)
-#define	TIM10_EGR_UG				(0x1u<<0)
+#define	TIM10_EGR_CC1G				(0x1u<<1u)
+#define	TIM10_EGR_UG				(0x1u<<0u)
 
-#define	TIM10_EGR_CC1G_B_0X0		(0x0u<<1)
-#define	TIM10_EGR_CC1G_B_0X1		(0x1u<<1)
-#define	TIM10_EGR_UG_B_0X0			(0x0u<<0)
-#define	TIM10_EGR_UG_B_0X1			(0x1u<<0)
+#define	TIM10_EGR_CC1G_B_0X0		(0x0u<<1u)
+#define	TIM10_EGR_CC1G_B_0X1		(0x1u<<1u)
+#define	TIM10_EGR_UG_B_0X0			(0x0u<<0u)
+#define	TIM10_EGR_UG_B_0X1			(0x1u<<0u)
 
 // CCMR1 Configuration
 
-#define	TIM10_CCMR1_IC1F			(0xFu<<4)
-#define	TIM10_CCMR1_IC1F_0			(0x1u<<4)
-#define	TIM10_CCMR1_IC1PSC			(0x3u<<2)
-#define	TIM10_CCMR1_IC1PSC_0		(0x1u<<2)
-#define	TIM10_CCMR1_CC1S			(0x3u<<0)
-#define	TIM10_CCMR1_CC1S_0			(0x1u<<0)
+#define	TIM10_CCMR1_IC1F			(0xFu<<4u)
+#define	TIM10_CCMR1_IC1F_0			(0x1u<<4u)
+#define	TIM10_CCMR1_IC1PSC			(0x3u<<2u)
+#define	TIM10_CCMR1_IC1PSC_0		(0x1u<<2u)
+#define	TIM10_CCMR1_CC1S			(0x3u<<0u)
+#define	TIM10_CCMR1_CC1S_0			(0x1u<<0u)
 
-#define	TIM10_CCMR1_IC1F_B_0X0		(0x0u<<4)
-#define	TIM10_CCMR1_IC1F_B_0X1		(0x1u<<4)
-#define	TIM10_CCMR1_IC1F_B_0X2		(0x2u<<4)
-#define	TIM10_CCMR1_IC1F_B_0X3		(0x3u<<4)
-#define	TIM10_CCMR1_IC1F_B_0X4		(0x4u<<4)
-#define	TIM10_CCMR1_IC1F_B_0X5		(0x5u<<4)
-#define	TIM10_CCMR1_IC1F_B_0X6		(0x6u<<4)
-#define	TIM10_CCMR1_IC1F_B_0X7		(0x7u<<4)
-#define	TIM10_CCMR1_IC1F_B_0X8		(0x8u<<4)
-#define	TIM10_CCMR1_IC1F_B_0X9		(0x9u<<4)
-#define	TIM10_CCMR1_IC1F_B_0XA		(0xAu<<4)
-#define	TIM10_CCMR1_IC1F_B_0XB		(0xBu<<4)
-#define	TIM10_CCMR1_IC1F_B_0XC		(0xCu<<4)
-#define	TIM10_CCMR1_IC1F_B_0XD		(0xDu<<4)
-#define	TIM10_CCMR1_IC1F_B_0XE		(0xEu<<4)
-#define	TIM10_CCMR1_IC1F_B_0XF		(0xFu<<4)
-#define	TIM10_CCMR1_IC1PSC_B_0X0	(0x0u<<2)
-#define	TIM10_CCMR1_IC1PSC_B_0X1	(0x1u<<2)
-#define	TIM10_CCMR1_IC1PSC_B_0X2	(0x2u<<2)
-#define	TIM10_CCMR1_IC1PSC_B_0X3	(0x3u<<2)
-#define	TIM10_CCMR1_CC1S_B_0X0		(0x0u<<0)
-#define	TIM10_CCMR1_CC1S_B_0X1		(0x1u<<0)
+#define	TIM10_CCMR1_IC1F_B_0X0		(0x0u<<4u)
+#define	TIM10_CCMR1_IC1F_B_0X1		(0x1u<<4u)
+#define	TIM10_CCMR1_IC1F_B_0X2		(0x2u<<4u)
+#define	TIM10_CCMR1_IC1F_B_0X3		(0x3u<<4u)
+#define	TIM10_CCMR1_IC1F_B_0X4		(0x4u<<4u)
+#define	TIM10_CCMR1_IC1F_B_0X5		(0x5u<<4u)
+#define	TIM10_CCMR1_IC1F_B_0X6		(0x6u<<4u)
+#define	TIM10_CCMR1_IC1F_B_0X7		(0x7u<<4u)
+#define	TIM10_CCMR1_IC1F_B_0X8		(0x8u<<4u)
+#define	TIM10_CCMR1_IC1F_B_0X9		(0x9u<<4u)
+#define	TIM10_CCMR1_IC1F_B_0XA		(0xAu<<4u)
+#define	TIM10_CCMR1_IC1F_B_0XB		(0xBu<<4u)
+#define	TIM10_CCMR1_IC1F_B_0XC		(0xCu<<4u)
+#define	TIM10_CCMR1_IC1F_B_0XD		(0xDu<<4u)
+#define	TIM10_CCMR1_IC1F_B_0XE		(0xEu<<4u)
+#define	TIM10_CCMR1_IC1F_B_0XF		(0xFu<<4u)
+#define	TIM10_CCMR1_IC1PSC_B_0X0	(0x0u<<2u)
+#define	TIM10_CCMR1_IC1PSC_B_0X1	(0x1u<<2u)
+#define	TIM10_CCMR1_IC1PSC_B_0X2	(0x2u<<2u)
+#define	TIM10_CCMR1_IC1PSC_B_0X3	(0x3u<<2u)
+#define	TIM10_CCMR1_CC1S_B_0X0		(0x0u<<0u)
+#define	TIM10_CCMR1_CC1S_B_0X1		(0x1u<<0u)
 
 // CCER Configuration
 
-#define	TIM10_CCER_CC1NP			(0x1u<<3)
-#define	TIM10_CCER_CC1P				(0x1u<<1)
-#define	TIM10_CCER_CC1E				(0x1u<<0)
+#define	TIM10_CCER_CC1NP			(0x1u<<3u)
+#define	TIM10_CCER_CC1P				(0x1u<<1u)
+#define	TIM10_CCER_CC1E				(0x1u<<0u)
 
-#define	TIM10_CCER_CC1P_B_0X0		(0x0u<<1)
-#define	TIM10_CCER_CC1P_B_0X1		(0x1u<<1)
-#define	TIM10_CCER_CC1E_B_0X0		(0x0u<<0)
-#define	TIM10_CCER_CC1E_B_0X1		(0x1u<<0)
+#define	TIM10_CCER_CC1P_B_0X0		(0x0u<<1u)
+#define	TIM10_CCER_CC1P_B_0X1		(0x1u<<1u)
+#define	TIM10_CCER_CC1E_B_0X0		(0x0u<<0u)
+#define	TIM10_CCER_CC1E_B_0X1		(0x1u<<0u)
 
 // CNT Configuration
 
-#define	TIM10_CNT_UIFCPY			(0x1u<<31)
-#define	TIM10_CNT_CNT				(0xFFFFu<<0)
-#define	TIM10_CNT_CNT_0				(0x1u<<0)
+#define	TIM10_CNT_UIFCPY			(0x1u<<31u)
+#define	TIM10_CNT_CNT				(0xFFFFu<<0u)
+#define	TIM10_CNT_CNT_0				(0x1u<<0u)
 
 // PSC Configuration
 
-#define	TIM10_PSC_PSC				(0xFFFFu<<0)
-#define	TIM10_PSC_PSC_0				(0x1u<<0)
+#define	TIM10_PSC_PSC				(0xFFFFu<<0u)
+#define	TIM10_PSC_PSC_0				(0x1u<<0u)
 
 // ARR Configuration
 
-#define	TIM10_ARR_ARR				(0xFFFFFu<<0)
-#define	TIM10_ARR_ARR_0				(0x1u<<0)
+#define	TIM10_ARR_ARR				(0xFFFFFu<<0u)
+#define	TIM10_ARR_ARR_0				(0x1u<<0u)
 
 // CCR1 Configuration
 
-#define	TIM10_CCR1_CCR1				(0xFFFFFu<<0)
-#define	TIM10_CCR1_CCR1_0			(0x1u<<0)
+#define	TIM10_CCR1_CCR1				(0xFFFFFu<<0u)
+#define	TIM10_CCR1_CCR1_0			(0x1u<<0u)
 
 // TISEL Configuration
 
-#define	TIM10_TISEL_TI1SEL			(0xFu<<0)
-#define	TIM10_TISEL_TI1SEL_0		(0x1u<<0)
+#define	TIM10_TISEL_TI1SEL			(0xFu<<0u)
+#define	TIM10_TISEL_TI1SEL_0		(0x1u<<0u)
 
-#define	TIM10_TISEL_TI1SEL_B_0X0	(0x0u<<0)
-#define	TIM10_TISEL_TI1SEL_B_0X1	(0x1u<<0)
-#define	TIM10_TISEL_TI1SEL_B_0XF	(0xFu<<0)
+#define	TIM10_TISEL_TI1SEL_B_0X0	(0x0u<<0u)
+#define	TIM10_TISEL_TI1SEL_B_0X1	(0x1u<<0u)
+#define	TIM10_TISEL_TI1SEL_B_0XF	(0xFu<<0u)

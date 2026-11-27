@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -60,7 +60,7 @@ typedef struct {
 	volatile	uint32_t	CDR2;
 } ADC12_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	ADC12_NS	reinterpret_cast<ADC12_TypeDef *>(0x40022300u)
 #define	ADC12_S		reinterpret_cast<ADC12_TypeDef *>(0x50022300u)
 
@@ -71,62 +71,62 @@ typedef struct {
 
 // CSR Configuration
 
-#define	ADC12_CSR_AWD3_SLV		(0x1u<<25)
-#define	ADC12_CSR_AWD2_SLV		(0x1u<<24)
-#define	ADC12_CSR_AWD1_SLV		(0x1u<<23)
-#define	ADC12_CSR_JEOS_SLV		(0x1u<<22)
-#define	ADC12_CSR_JEOC_SLV		(0x1u<<21)
-#define	ADC12_CSR_OVR_SLV		(0x1u<<20)
-#define	ADC12_CSR_EOS_SLV		(0x1u<<19)
-#define	ADC12_CSR_EOC_SLV		(0x1u<<18)
-#define	ADC12_CSR_EOSMP_SLV		(0x1u<<17)
-#define	ADC12_CSR_ADRDY_SLV		(0x1u<<16)
-#define	ADC12_CSR_AWD3_MST		(0x1u<<9)
-#define	ADC12_CSR_AWD2_MST		(0x1u<<8)
-#define	ADC12_CSR_AWD1_MST		(0x1u<<7)
-#define	ADC12_CSR_JEOS_MST		(0x1u<<6)
-#define	ADC12_CSR_JEOC_MST		(0x1u<<5)
-#define	ADC12_CSR_OVR_MST		(0x1u<<4)
-#define	ADC12_CSR_EOS_MST		(0x1u<<3)
-#define	ADC12_CSR_EOC_MST		(0x1u<<2)
-#define	ADC12_CSR_EOSMP_MST		(0x1u<<1)
-#define	ADC12_CSR_ADRDY_MST		(0x1u<<0)
+#define	ADC12_CSR_AWD3_SLV		(0x1u<<25u)
+#define	ADC12_CSR_AWD2_SLV		(0x1u<<24u)
+#define	ADC12_CSR_AWD1_SLV		(0x1u<<23u)
+#define	ADC12_CSR_JEOS_SLV		(0x1u<<22u)
+#define	ADC12_CSR_JEOC_SLV		(0x1u<<21u)
+#define	ADC12_CSR_OVR_SLV		(0x1u<<20u)
+#define	ADC12_CSR_EOS_SLV		(0x1u<<19u)
+#define	ADC12_CSR_EOC_SLV		(0x1u<<18u)
+#define	ADC12_CSR_EOSMP_SLV		(0x1u<<17u)
+#define	ADC12_CSR_ADRDY_SLV		(0x1u<<16u)
+#define	ADC12_CSR_AWD3_MST		(0x1u<<9u)
+#define	ADC12_CSR_AWD2_MST		(0x1u<<8u)
+#define	ADC12_CSR_AWD1_MST		(0x1u<<7u)
+#define	ADC12_CSR_JEOS_MST		(0x1u<<6u)
+#define	ADC12_CSR_JEOC_MST		(0x1u<<5u)
+#define	ADC12_CSR_OVR_MST		(0x1u<<4u)
+#define	ADC12_CSR_EOS_MST		(0x1u<<3u)
+#define	ADC12_CSR_EOC_MST		(0x1u<<2u)
+#define	ADC12_CSR_EOSMP_MST		(0x1u<<1u)
+#define	ADC12_CSR_ADRDY_MST		(0x1u<<0u)
 
 // CCR Configuration
 
-#define	ADC12_CCR_VBATEN		(0x1u<<24)
-#define	ADC12_CCR_VREFEN		(0x1u<<22)
-#define	ADC12_CCR_DAMDF			(0x3u<<14)
-#define	ADC12_CCR_DAMDF_0		(0x1u<<14)
-#define	ADC12_CCR_DELAY			(0xFu<<8)
-#define	ADC12_CCR_DELAY_0		(0x1u<<8)
-#define	ADC12_CCR_DUAL			(0x1Fu<<0)
-#define	ADC12_CCR_DUAL_0		(0x1u<<0)
+#define	ADC12_CCR_VBATEN		(0x1u<<24u)
+#define	ADC12_CCR_VREFEN		(0x1u<<22u)
+#define	ADC12_CCR_DAMDF			(0x3u<<14u)
+#define	ADC12_CCR_DAMDF_0		(0x1u<<14u)
+#define	ADC12_CCR_DELAY			(0xFu<<8u)
+#define	ADC12_CCR_DELAY_0		(0x1u<<8u)
+#define	ADC12_CCR_DUAL			(0x1Fu<<0u)
+#define	ADC12_CCR_DUAL_0		(0x1u<<0u)
 
-#define	ADC12_CCR_VBATEN_B_0X0	(0x0u<<24)
-#define	ADC12_CCR_VBATEN_B_0X1	(0x1u<<24)
-#define	ADC12_CCR_VREFEN_B_0X0	(0x0u<<22)
-#define	ADC12_CCR_VREFEN_B_0X1	(0x1u<<22)
-#define	ADC12_CCR_DAMDF_B_0X0	(0x0u<<14)
-#define	ADC12_CCR_DAMDF_B_0X2	(0x2u<<14)
-#define	ADC12_CCR_DAMDF_B_0X3	(0x3u<<14)
-#define	ADC12_CCR_DUAL_B_0X0	(0x0u<<0)
-#define	ADC12_CCR_DUAL_B_0X1	(0x1u<<0)
-#define	ADC12_CCR_DUAL_B_0X2	(0x2u<<0)
-#define	ADC12_CCR_DUAL_B_0X3	(0x3u<<0)
-#define	ADC12_CCR_DUAL_B_0X5	(0x5u<<0)
-#define	ADC12_CCR_DUAL_B_0X6	(0x6u<<0)
-#define	ADC12_CCR_DUAL_B_0X7	(0x7u<<0)
-#define	ADC12_CCR_DUAL_B_0X9	(0x9u<<0)
+#define	ADC12_CCR_VBATEN_B_0X0	(0x0u<<24u)
+#define	ADC12_CCR_VBATEN_B_0X1	(0x1u<<24u)
+#define	ADC12_CCR_VREFEN_B_0X0	(0x0u<<22u)
+#define	ADC12_CCR_VREFEN_B_0X1	(0x1u<<22u)
+#define	ADC12_CCR_DAMDF_B_0X0	(0x0u<<14u)
+#define	ADC12_CCR_DAMDF_B_0X2	(0x2u<<14u)
+#define	ADC12_CCR_DAMDF_B_0X3	(0x3u<<14u)
+#define	ADC12_CCR_DUAL_B_0X0	(0x0u<<0u)
+#define	ADC12_CCR_DUAL_B_0X1	(0x1u<<0u)
+#define	ADC12_CCR_DUAL_B_0X2	(0x2u<<0u)
+#define	ADC12_CCR_DUAL_B_0X3	(0x3u<<0u)
+#define	ADC12_CCR_DUAL_B_0X5	(0x5u<<0u)
+#define	ADC12_CCR_DUAL_B_0X6	(0x6u<<0u)
+#define	ADC12_CCR_DUAL_B_0X7	(0x7u<<0u)
+#define	ADC12_CCR_DUAL_B_0X9	(0x9u<<0u)
 
 // CDR Configuration
 
-#define	ADC12_CDR_RDATA_SLV		(0xFFFFu<<16)
-#define	ADC12_CDR_RDATA_SLV_0	(0x1u<<16)
-#define	ADC12_CDR_RDATA_MST		(0xFFFFu<<0)
-#define	ADC12_CDR_RDATA_MST_0	(0x1u<<0)
+#define	ADC12_CDR_RDATA_SLV		(0xFFFFu<<16u)
+#define	ADC12_CDR_RDATA_SLV_0	(0x1u<<16u)
+#define	ADC12_CDR_RDATA_MST		(0xFFFFu<<0u)
+#define	ADC12_CDR_RDATA_MST_0	(0x1u<<0u)
 
 // CDR2 Configuration
 
-#define	ADC12_CDR2_RDATA_ALT	(0xFFFFFFFFu<<0)
-#define	ADC12_CDR2_RDATA_ALT_0	(0x1u<<0)
+#define	ADC12_CDR2_RDATA_ALT	(0xFFFFFFFFu<<0u)
+#define	ADC12_CDR2_RDATA_ALT_0	(0x1u<<0u)

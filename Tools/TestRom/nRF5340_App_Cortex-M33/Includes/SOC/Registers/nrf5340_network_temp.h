@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -88,7 +88,7 @@ typedef struct {
 	volatile	uint32_t	T4;
 } TEMP_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	TEMP_NS	reinterpret_cast<TEMP_TypeDef *>(0x41010000u)
 
 #else
@@ -97,144 +97,152 @@ typedef struct {
 
 // TASKS_START Configuration
 
-#define	TEMP_TASKS_START_TASKS_START					(0x1u<<0)
-#define	TEMP_TASKS_START_TASKS_START_TRIGGER			(0x1u<<0)
+#define	TEMP_TASKS_START_TASKS_START					(0x1u<<0u)
+
+#define	TEMP_TASKS_START_TASKS_START_TRIGGER			(0x1u<<0u)
 
 // TASKS_STOP Configuration
 
-#define	TEMP_TASKS_STOP_TASKS_STOP						(0x1u<<0)
-#define	TEMP_TASKS_STOP_TASKS_STOP_TRIGGER				(0x1u<<0)
+#define	TEMP_TASKS_STOP_TASKS_STOP						(0x1u<<0u)
+
+#define	TEMP_TASKS_STOP_TASKS_STOP_TRIGGER				(0x1u<<0u)
 
 // SUBSCRIBE_START Configuration
 
-#define	TEMP_SUBSCRIBE_START_EN							(0x1u<<31)
-#define	TEMP_SUBSCRIBE_START_CHIDX						(0xFFu<<0)
-#define	TEMP_SUBSCRIBE_START_CHIDX_0					(0x1u<<0)
-#define	TEMP_SUBSCRIBE_START_EN_DISABLED				(0x0u<<31)
-#define	TEMP_SUBSCRIBE_START_EN_ENABLED					(0x1u<<31)
+#define	TEMP_SUBSCRIBE_START_EN							(0x1u<<31u)
+#define	TEMP_SUBSCRIBE_START_CHIDX						(0xFFu<<0u)
+#define	TEMP_SUBSCRIBE_START_CHIDX_0					(0x1u<<0u)
+
+#define	TEMP_SUBSCRIBE_START_EN_DISABLED				(0x0u<<31u)
+#define	TEMP_SUBSCRIBE_START_EN_ENABLED					(0x1u<<31u)
 
 // SUBSCRIBE_STOP Configuration
 
-#define	TEMP_SUBSCRIBE_STOP_EN							(0x1u<<31)
-#define	TEMP_SUBSCRIBE_STOP_CHIDX						(0xFFu<<0)
-#define	TEMP_SUBSCRIBE_STOP_CHIDX_0						(0x1u<<0)
-#define	TEMP_SUBSCRIBE_STOP_EN_DISABLED					(0x0u<<31)
-#define	TEMP_SUBSCRIBE_STOP_EN_ENABLED					(0x1u<<31)
+#define	TEMP_SUBSCRIBE_STOP_EN							(0x1u<<31u)
+#define	TEMP_SUBSCRIBE_STOP_CHIDX						(0xFFu<<0u)
+#define	TEMP_SUBSCRIBE_STOP_CHIDX_0						(0x1u<<0u)
+
+#define	TEMP_SUBSCRIBE_STOP_EN_DISABLED					(0x0u<<31u)
+#define	TEMP_SUBSCRIBE_STOP_EN_ENABLED					(0x1u<<31u)
 
 // EVENTS_DATARDY Configuration
 
-#define	TEMP_EVENTS_DATARDY_EVENTS_DATARDY				(0x1u<<0)
-#define	TEMP_EVENTS_DATARDY_EVENTS_DATARDY_NOTGENERATED	(0x0u<<0)
-#define	TEMP_EVENTS_DATARDY_EVENTS_DATARDY_GENERATED	(0x1u<<0)
+#define	TEMP_EVENTS_DATARDY_EVENTS_DATARDY				(0x1u<<0u)
+
+#define	TEMP_EVENTS_DATARDY_EVENTS_DATARDY_NOTGENERATED	(0x0u<<0u)
+#define	TEMP_EVENTS_DATARDY_EVENTS_DATARDY_GENERATED	(0x1u<<0u)
 
 // PUBLISH_DATARDY Configuration
 
-#define	TEMP_PUBLISH_DATARDY_EN							(0x1u<<31)
-#define	TEMP_PUBLISH_DATARDY_CHIDX						(0xFFu<<0)
-#define	TEMP_PUBLISH_DATARDY_CHIDX_0					(0x1u<<0)
-#define	TEMP_PUBLISH_DATARDY_EN_DISABLED				(0x0u<<31)
-#define	TEMP_PUBLISH_DATARDY_EN_ENABLED					(0x1u<<31)
+#define	TEMP_PUBLISH_DATARDY_EN							(0x1u<<31u)
+#define	TEMP_PUBLISH_DATARDY_CHIDX						(0xFFu<<0u)
+#define	TEMP_PUBLISH_DATARDY_CHIDX_0					(0x1u<<0u)
+
+#define	TEMP_PUBLISH_DATARDY_EN_DISABLED				(0x0u<<31u)
+#define	TEMP_PUBLISH_DATARDY_EN_ENABLED					(0x1u<<31u)
 
 // INTENSET Configuration
 
-#define	TEMP_INTENSET_DATARDY							(0x1u<<0)
-#define	TEMP_INTENSET_DATARDY_DISABLED					(0x0u<<0)
-#define	TEMP_INTENSET_DATARDY_ENABLED					(0x1u<<0)
-#define	TEMP_INTENSET_DATARDY_SET						(0x1u<<0)
+#define	TEMP_INTENSET_DATARDY							(0x1u<<0u)
+
+#define	TEMP_INTENSET_DATARDY_DISABLED					(0x0u<<0u)
+#define	TEMP_INTENSET_DATARDY_ENABLED					(0x1u<<0u)
+#define	TEMP_INTENSET_DATARDY_SET						(0x1u<<0u)
 
 // INTENCLR Configuration
 
-#define	TEMP_INTENCLR_DATARDY							(0x1u<<0)
-#define	TEMP_INTENCLR_DATARDY_DISABLED					(0x0u<<0)
-#define	TEMP_INTENCLR_DATARDY_ENABLED					(0x1u<<0)
-#define	TEMP_INTENCLR_DATARDY_CLEAR						(0x1u<<0)
+#define	TEMP_INTENCLR_DATARDY							(0x1u<<0u)
+
+#define	TEMP_INTENCLR_DATARDY_DISABLED					(0x0u<<0u)
+#define	TEMP_INTENCLR_DATARDY_ENABLED					(0x1u<<0u)
+#define	TEMP_INTENCLR_DATARDY_CLEAR						(0x1u<<0u)
 
 // TEMP Configuration
 
-#define	TEMP_TEMP_TEMP									(0xFFFFFFFFu<<0)
-#define	TEMP_TEMP_TEMP_0								(0x1u<<0)
+#define	TEMP_TEMP_TEMP									(0xFFFFFFFFu<<0u)
+#define	TEMP_TEMP_TEMP_0								(0x1u<<0u)
 
 // A0 Configuration
 
-#define	TEMP_A0_A0										(0xFFFu<<0)
-#define	TEMP_A0_A0_0									(0x1u<<0)
+#define	TEMP_A0_A0										(0xFFFu<<0u)
+#define	TEMP_A0_A0_0									(0x1u<<0u)
 
 // A1 Configuration
 
-#define	TEMP_A1_A1										(0xFFFu<<0)
-#define	TEMP_A1_A1_0									(0x1u<<0)
+#define	TEMP_A1_A1										(0xFFFu<<0u)
+#define	TEMP_A1_A1_0									(0x1u<<0u)
 
 // A2 Configuration
 
-#define	TEMP_A2_A2										(0xFFFu<<0)
-#define	TEMP_A2_A2_0									(0x1u<<0)
+#define	TEMP_A2_A2										(0xFFFu<<0u)
+#define	TEMP_A2_A2_0									(0x1u<<0u)
 
 // A3 Configuration
 
-#define	TEMP_A3_A3										(0xFFFu<<0)
-#define	TEMP_A3_A3_0									(0x1u<<0)
+#define	TEMP_A3_A3										(0xFFFu<<0u)
+#define	TEMP_A3_A3_0									(0x1u<<0u)
 
 // A4 Configuration
 
-#define	TEMP_A4_A4										(0xFFFu<<0)
-#define	TEMP_A4_A4_0									(0x1u<<0)
+#define	TEMP_A4_A4										(0xFFFu<<0u)
+#define	TEMP_A4_A4_0									(0x1u<<0u)
 
 // A5 Configuration
 
-#define	TEMP_A5_A5										(0xFFFu<<0)
-#define	TEMP_A5_A5_0									(0x1u<<0)
+#define	TEMP_A5_A5										(0xFFFu<<0u)
+#define	TEMP_A5_A5_0									(0x1u<<0u)
 
 // B0 Configuration
 
-#define	TEMP_B0_B0										(0xFFFu<<0)
-#define	TEMP_B0_B0_0									(0x1u<<0)
+#define	TEMP_B0_B0										(0xFFFu<<0u)
+#define	TEMP_B0_B0_0									(0x1u<<0u)
 
 // B1 Configuration
 
-#define	TEMP_B1_B1										(0xFFFu<<0)
-#define	TEMP_B1_B1_0									(0x1u<<0)
+#define	TEMP_B1_B1										(0xFFFu<<0u)
+#define	TEMP_B1_B1_0									(0x1u<<0u)
 
 // B2 Configuration
 
-#define	TEMP_B2_B2										(0xFFFu<<0)
-#define	TEMP_B2_B2_0									(0x1u<<0)
+#define	TEMP_B2_B2										(0xFFFu<<0u)
+#define	TEMP_B2_B2_0									(0x1u<<0u)
 
 // B3 Configuration
 
-#define	TEMP_B3_B3										(0xFFFu<<0)
-#define	TEMP_B3_B3_0									(0x1u<<0)
+#define	TEMP_B3_B3										(0xFFFu<<0u)
+#define	TEMP_B3_B3_0									(0x1u<<0u)
 
 // B4 Configuration
 
-#define	TEMP_B4_B4										(0xFFFu<<0)
-#define	TEMP_B4_B4_0									(0x1u<<0)
+#define	TEMP_B4_B4										(0xFFFu<<0u)
+#define	TEMP_B4_B4_0									(0x1u<<0u)
 
 // B5 Configuration
 
-#define	TEMP_B5_B5										(0xFFFu<<0)
-#define	TEMP_B5_B5_0									(0x1u<<0)
+#define	TEMP_B5_B5										(0xFFFu<<0u)
+#define	TEMP_B5_B5_0									(0x1u<<0u)
 
 // T0 Configuration
 
-#define	TEMP_T0_T0										(0xFFu<<0)
-#define	TEMP_T0_T0_0									(0x1u<<0)
+#define	TEMP_T0_T0										(0xFFu<<0u)
+#define	TEMP_T0_T0_0									(0x1u<<0u)
 
 // T1 Configuration
 
-#define	TEMP_T1_T1										(0xFFu<<0)
-#define	TEMP_T1_T1_0									(0x1u<<0)
+#define	TEMP_T1_T1										(0xFFu<<0u)
+#define	TEMP_T1_T1_0									(0x1u<<0u)
 
 // T2 Configuration
 
-#define	TEMP_T2_T2										(0xFFu<<0)
-#define	TEMP_T2_T2_0									(0x1u<<0)
+#define	TEMP_T2_T2										(0xFFu<<0u)
+#define	TEMP_T2_T2_0									(0x1u<<0u)
 
 // T3 Configuration
 
-#define	TEMP_T3_T3										(0xFFu<<0)
-#define	TEMP_T3_T3_0									(0x1u<<0)
+#define	TEMP_T3_T3										(0xFFu<<0u)
+#define	TEMP_T3_T3_0									(0x1u<<0u)
 
 // T4 Configuration
 
-#define	TEMP_T4_T4										(0xFFu<<0)
-#define	TEMP_T4_T4_0									(0x1u<<0)
+#define	TEMP_T4_T4										(0xFFu<<0u)
+#define	TEMP_T4_T4_0									(0x1u<<0u)

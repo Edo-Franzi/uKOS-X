@@ -59,48 +59,48 @@
 
 // SR Configuration
 
-#define	USART_SR_PE						(0x1u<<0)
-#define	USART_SR_FE						(0x1u<<1)
-#define	USART_SR_NF						(0x1u<<2)
-#define	USART_SR_ORE					(0x1u<<3)
-#define	USART_SR_IDLE					(0x1u<<4)
-#define	USART_SR_RXNE					(0x1u<<5)
-#define	USART_SR_TC						(0x1u<<6)
-#define	USART_SR_TXE					(0x1u<<7)
-#define	USART_SR_LBD					(0x1u<<8)
-#define	USART_SR_CTS					(0x1u<<9)
+#define	USART_SR_PE						(0x1u<<0u)
+#define	USART_SR_FE						(0x1u<<1u)
+#define	USART_SR_NF						(0x1u<<2u)
+#define	USART_SR_ORE					(0x1u<<3u)
+#define	USART_SR_IDLE					(0x1u<<4u)
+#define	USART_SR_RXNE					(0x1u<<5u)
+#define	USART_SR_TC						(0x1u<<6u)
+#define	USART_SR_TXE					(0x1u<<7u)
+#define	USART_SR_LBD					(0x1u<<8u)
+#define	USART_SR_CTS					(0x1u<<9u)
 
 // CR1 Configuration
 
-#define	USART_CR1_SBK					(0x1u<<0)
-#define	USART_CR1_RWU					(0x1u<<1)
-#define	USART_CR1_RE					(0x1u<<2)
-#define	USART_CR1_TE					(0x1u<<3)
-#define	USART_CR1_IDLEIE				(0x1u<<4)
-#define	USART_CR1_RXNEIE				(0x1u<<5)
-#define	USART_CR1_TCIE					(0x1u<<6)
-#define	USART_CR1_TXEIE					(0x1u<<7)
-#define	USART_CR1_PEIE					(0x1u<<8)
-#define	USART_CR1_PS					(0x1u<<9)
-#define	USART_CR1_PCE					(0x1u<<10)
-#define	USART_CR1_WAKE					(0x1u<<11)
-#define	USART_CR1_M						(0x1u<<12)
-#define	USART_CR1_UE					(0x1u<<13)
-#define	USART_CR1_OVER8					(0x1u<<15)
+#define	USART_CR1_SBK					(0x1u<<0u)
+#define	USART_CR1_RWU					(0x1u<<1u)
+#define	USART_CR1_RE					(0x1u<<2u)
+#define	USART_CR1_TE					(0x1u<<3u)
+#define	USART_CR1_IDLEIE				(0x1u<<4u)
+#define	USART_CR1_RXNEIE				(0x1u<<5u)
+#define	USART_CR1_TCIE					(0x1u<<6u)
+#define	USART_CR1_TXEIE					(0x1u<<7u)
+#define	USART_CR1_PEIE					(0x1u<<8u)
+#define	USART_CR1_PS					(0x1u<<9u)
+#define	USART_CR1_PCE					(0x1u<<10u)
+#define	USART_CR1_WAKE					(0x1u<<11u)
+#define	USART_CR1_M						(0x1u<<12u)
+#define	USART_CR1_UE					(0x1u<<13u)
+#define	USART_CR1_OVER8					(0x1u<<15u)
 
 // CR2 Configuration
 
-#define	USART_CR2_ADD					(0xFu<<0)
-#define	USART_CR2_ADD_0					(0x1u<<0)
-#define	USART_CR2_LBDL					(0x1u<<5)
-#define	USART_CR2_LBDIE					(0x1u<<6)
-#define	USART_CR2_LBCL					(0x1u<<8)
-#define	USART_CR2_CPHA					(0x1u<<9)
-#define	USART_CR2_CPOL					(0x1u<<10)
-#define	USART_CR2_CLKEN					(0x1u<<11)
-#define	USART_CR2_STOP					(0x3u<<12)
-#define	USART_CR2_STOP_0				(0x1u<<12)
-#define	USART_CR2_LINEN					(0x1u<<14)
+#define	USART_CR2_ADD					(0xFu<<0u)
+#define	USART_CR2_ADD_0					(0x1u<<0u)
+#define	USART_CR2_LBDL					(0x1u<<5u)
+#define	USART_CR2_LBDIE					(0x1u<<6u)
+#define	USART_CR2_LBCL					(0x1u<<8u)
+#define	USART_CR2_CPHA					(0x1u<<9u)
+#define	USART_CR2_CPOL					(0x1u<<10u)
+#define	USART_CR2_CLKEN					(0x1u<<11u)
+#define	USART_CR2_STOP					(0x3u<<12u)
+#define	USART_CR2_STOP_0				(0x1u<<12u)
+#define	USART_CR2_LINEN					(0x1u<<14u)
 
 // mpu additional definitions
 // --------------------------
@@ -129,7 +129,7 @@
 // otg additional definitions
 // --------------------------
 
-#define	OTG_FS_GLOBAL_FS_GCCFG_VBDEN	(0x1u<<21)
+#define	OTG_FS_GLOBAL_FS_GCCFG_VBDEN	(0x1u<<21u)
 
 #define	USB_OTG_FS_PERIPH_BASE			0x50000000u
 #define	USB_OTG_GLOBAL_BASE				0x00000000u
@@ -212,34 +212,34 @@
 
 // GPIO configure macro
 
-#define	CNFGPIO(port, \
-				a15, a14, a13, a12, a11, a10, a9, a8, a7, a6, a5, a4, a3, a2, a1, a0, \
-				b15, b14, b13, b12, b11, b10, b9, b8, b7, b6, b5, b4, b3, b2, b1, b0, \
-				c15, c14, c13, c12, c11, c10, c9, c8, c7, c6, c5, c4, c3, c2, c1, c0, \
-				d15, d14, d13, d12, d11, d10, d9, d8, d7, d6, d5, d4, d3, d2, d1, d0, \
-				e15, e14, e13, e12, e11, e10, e9, e8, e7, e6, e5, e4, e3, e2, e1, e0, \
-				f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0) \
-				GPIO##port->AFRH =		(d15<<28) | (d14<<24) | (d13<<20) | (d12<<16) |	\
-										(d11<<12) | (d10<<8)  | (d9<<4)   | (d8<<0); \
-				GPIO##port->AFRL =		(d7<<28)  | (d6<<24)  | (d5<<20)  | (d4<<16)  |	\
-										(d3<<12)  | (d2<<8)   | (d1<<4)   | (d0<<0); \
-				GPIO##port->OSPEEDR =	(b15<<30) | (b14<<28) | (b13<<26) | (b12<<24) |	\
-										(b11<<22) | (b10<<20) | (b9<<18)  | (b8<<16)  |	\
-										(b7<<14)  | (b6<<12)  | (b5<<10)  | (b4<<8)   |	\
-										(b3<<6)   | (b2<<4)   | (b1<<2)   | (b0<<0); \
-				GPIO##port->OTYPER =	(e15<<15) | (e14<<14) | (e13<<13) | (e12<<12) |	\
-										(e11<<11) | (e10<<10) | (e9<<9)   | (e8<<8)   |	\
-										(e7<<7)   | (e6<<6)   | (e5<<5)   | (e4<<4)   |	\
-										(e3<<3)   | (e2<<2)   | (e1<<1)   | (e0<<0); \
-				GPIO##port->MODER =		(a15<<30) | (a14<<28) | (a13<<26) | (a12<<24) |	\
-										(a11<<22) | (a10<<20) | (a9<<18)  | (a8<<16)  |	\
-										(a7<<14)  | (a6<<12)  | (a5<<10)  | (a4<<8)   |	\
-										(a3<<6)   | (a2<<4)   | (a1<<2)   | (a0<<0); \
-				GPIO##port->PUPDR =		(c15<<30) | (c14<<28) | (c13<<26) | (c12<<24) |	\
-										(c11<<22) | (c10<<20) | (c9<<18)  | (c8<<16)  |	\
-										(c7<<14)  | (c6<<12)  | (c5<<10)  | (c4<<8)   |	\
-										(c3<<6)   | (c2<<4)   | (c1<<2)   | (c0<<0); \
-				GPIO##port->ODR |=		(f15<<15) | (f14<<14) | (f13<<13) | (f12<<12) |	\
-										(f11<<11) | (f10<<10) | (f9<<9)   | (f8<<8)   |	\
-										(f7<<7)   | (f6<<6)   | (f5<<5)   | (f4<<4)   |	\
-										(f3<<3)   | (f2<<2)   | (f1<<1)   | (f0<<0);
+#define	CNFGPIO(port,																		\
+				a15, a14, a13, a12, a11, a10, a9, a8, a7, a6, a5, a4, a3, a2, a1, a0,		\
+				b15, b14, b13, b12, b11, b10, b9, b8, b7, b6, b5, b4, b3, b2, b1, b0,		\
+				c15, c14, c13, c12, c11, c10, c9, c8, c7, c6, c5, c4, c3, c2, c1, c0,		\
+				d15, d14, d13, d12, d11, d10, d9, d8, d7, d6, d5, d4, d3, d2, d1, d0,		\
+				e15, e14, e13, e12, e11, e10, e9, e8, e7, e6, e5, e4, e3, e2, e1, e0,		\
+				f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0)		\
+				GPIO##port->AFRH =		(d15<<28u) | (d14<<24u) | (d13<<20u) | (d12<<16u) |	\
+										(d11<<12u) | (d10<<8u)  | (d9<<4u)   | (d8<<0u); 	\
+				GPIO##port->AFRL =		(d7<<28u)  | (d6<<24u)  | (d5<<20u)  | (d4<<16u)  |	\
+										(d3<<12u)  | (d2<<8u)   | (d1<<4u)   | (d0<<0u); 	\
+				GPIO##port->OSPEEDR =	(b15<<30u) | (b14<<28u) | (b13<<26u) | (b12<<24u) |	\
+										(b11<<22u) | (b10<<20u) | (b9<<18u)  | (b8<<16u)  |	\
+										(b7<<14u)  | (b6<<12u)  | (b5<<10u)  | (b4<<8u)   |	\
+										(b3<<6u)   | (b2<<4u)   | (b1<<2u)   | (b0<<0u); 	\
+				GPIO##port->OTYPER =	(e15<<15u) | (e14<<14u) | (e13<<13u) | (e12<<12u) |	\
+										(e11<<11u) | (e10<<10u) | (e9<<9u)   | (e8<<8u)   |	\
+										(e7<<7u)   | (e6<<6u)   | (e5<<5u)   | (e4<<4u)   |	\
+										(e3<<3u)   | (e2<<2u)   | (e1<<1u)   | (e0<<0u); 	\
+				GPIO##port->MODER =		(a15<<30u) | (a14<<28u) | (a13<<26u) | (a12<<24u) |	\
+										(a11<<22u) | (a10<<20u) | (a9<<18u)  | (a8<<16u)  |	\
+										(a7<<14u)  | (a6<<12u)  | (a5<<10u)  | (a4<<8u)   |	\
+										(a3<<6u)   | (a2<<4u)   | (a1<<2u)   | (a0<<0u); 	\
+				GPIO##port->PUPDR =		(c15<<30u) | (c14<<28u) | (c13<<26u) | (c12<<24u) |	\
+										(c11<<22u) | (c10<<20u) | (c9<<18u)  | (c8<<16u)  |	\
+										(c7<<14u)  | (c6<<12u)  | (c5<<10u)  | (c4<<8u)   |	\
+										(c3<<6u)   | (c2<<4u)   | (c1<<2u)   | (c0<<0u); 	\
+				GPIO##port->ODR |=		(f15<<15u) | (f14<<14u) | (f13<<13u) | (f12<<12u) |	\
+										(f11<<11u) | (f10<<10u) | (f9<<9u)   | (f8<<8u)   |	\
+										(f7<<7u)   | (f6<<6u)   | (f5<<5u)   | (f4<<4u)   |	\
+										(f3<<3u)   | (f2<<2u)   | (f1<<1u)   | (f0<<0u);

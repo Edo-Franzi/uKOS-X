@@ -106,7 +106,6 @@ static	volatile	uint32_t	vTimeLastStart = 0u;									// Time-stamp: when the pr
 static	volatile	uint64_t	vTickCount	   = 0u;									// 64-bit timer (1-us)
 static	volatile	bool		vTickLess	   = false;									// Tickless mode
 static	volatile	bool		vTimeout	   = false;									// Timeout
-extern	volatile	bool		vPriv_insideSVC[KNB_CORES];								// Inside an SVC call
 
 // Prototypes
 
@@ -156,7 +155,7 @@ void	model_kernel_init(void) {
 
 	#if (KKERN_NB_PRECISE_SIGNALS > 0)
 	TIM4->PSC  = (uint32_t)KPSCT4;
-	TIM4->ARR  = (uint32_t)KARRT4;
+	TIM4->ARR  =		   KARRT4;
 	TIM4->EGR  = (uint32_t)TIM4_EGR_UG;
 	TIM4->CNT  = 0u;
 	TIM4->DIER = (uint32_t)TIM4_DIER_UIE;
@@ -167,7 +166,7 @@ void	model_kernel_init(void) {
 // Timer 7 (free running timer for statistics and for the tickcount)
 
 	TIM7->PSC  = (uint32_t)KPSCT7;
-	TIM7->ARR  = (uint32_t)KARRT7;
+	TIM7->ARR  =		   KARRT7;
 	TIM7->EGR  = (uint32_t)TIM7_EGR_UG;
 	TIM7->CNT  = 0u;
 	TIM7->DIER = (uint32_t)TIM7_DIER_UIE;
@@ -177,7 +176,7 @@ void	model_kernel_init(void) {
 // Timer 5 (1-ms or tickless)
 
 	TIM5->PSC  = (uint32_t)KPSCT5;
-	TIM5->ARR  = (uint32_t)KARRT5;
+	TIM5->ARR  = 		   KARRT5;
 	TIM5->EGR  = (uint32_t)TIM5_EGR_UG;
 	TIM5->CNT  = 0u;
 	TIM5->DIER = (uint32_t)TIM5_DIER_UIE;
@@ -187,7 +186,7 @@ void	model_kernel_init(void) {
 // Timer 3 (20-ms)
 
 	TIM3->PSC  = (uint32_t)KPSCT3;
-	TIM3->ARR  = (uint32_t)KARRT3;
+	TIM3->ARR  = 		   KARRT3;
 	TIM3->EGR  = (uint32_t)TIM3_EGR_UG;
 	TIM3->CNT  = 0u;
 	TIM3->DIER = (uint32_t)TIM3_DIER_UIE;

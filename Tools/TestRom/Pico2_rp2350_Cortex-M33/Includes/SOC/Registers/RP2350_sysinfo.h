@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -59,9 +59,10 @@ typedef struct {
 	volatile	uint32_t	GITREF_RP2350;
 } SYSINFO_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	SYSINFO_NS	reinterpret_cast<SYSINFO_TypeDef *>(0x40000000u)
 #define	SYSINFO_S	reinterpret_cast<SYSINFO_TypeDef *>(0x40000000u)
+
 #else
 #define	SYSINFO_NS	((SYSINFO_TypeDef *)0x40000000u)
 #define	SYSINFO_S	((SYSINFO_TypeDef *)0x40000000u)
@@ -69,27 +70,27 @@ typedef struct {
 
 // CHIP_ID Configuration
 
-#define	SYSINFO_CHIP_ID_STOP_BIT				(0x1u<<0)
-#define	SYSINFO_CHIP_ID_MANUFACTURER			(0x7FFu<<1)
-#define	SYSINFO_CHIP_ID_MANUFACTURER_0			(0x1u<<1)
-#define	SYSINFO_CHIP_ID_PART					(0xFFFFu<<12)
-#define	SYSINFO_CHIP_ID_PART_0					(0x1u<<12)
-#define	SYSINFO_CHIP_ID_REVISION				(0xFu<<28)
-#define	SYSINFO_CHIP_ID_REVISION_0				(0x1u<<28)
+#define	SYSINFO_CHIP_ID_STOP_BIT				(0x1u<<0u)
+#define	SYSINFO_CHIP_ID_MANUFACTURER			(0x7FFu<<1u)
+#define	SYSINFO_CHIP_ID_MANUFACTURER_0			(0x1u<<1u)
+#define	SYSINFO_CHIP_ID_PART					(0xFFFFu<<12u)
+#define	SYSINFO_CHIP_ID_PART_0					(0x1u<<12u)
+#define	SYSINFO_CHIP_ID_REVISION				(0xFu<<28u)
+#define	SYSINFO_CHIP_ID_REVISION_0				(0x1u<<28u)
 
 // PACKAGE_SEL Configuration
 
-#define	SYSINFO_PACKAGE_SEL_PACKAGE_SEL			(0x1u<<0)
+#define	SYSINFO_PACKAGE_SEL_PACKAGE_SEL			(0x1u<<0u)
 
 // PLATFORM Configuration
 
-#define	SYSINFO_PLATFORM_FPGA					(0x1u<<0)
-#define	SYSINFO_PLATFORM_ASIC					(0x1u<<1)
-#define	SYSINFO_PLATFORM_HDLSIM					(0x1u<<2)
-#define	SYSINFO_PLATFORM_BATCHSIM				(0x1u<<3)
-#define	SYSINFO_PLATFORM_GATESIM				(0x1u<<4)
+#define	SYSINFO_PLATFORM_FPGA					(0x1u<<0u)
+#define	SYSINFO_PLATFORM_ASIC					(0x1u<<1u)
+#define	SYSINFO_PLATFORM_HDLSIM					(0x1u<<2u)
+#define	SYSINFO_PLATFORM_BATCHSIM				(0x1u<<3u)
+#define	SYSINFO_PLATFORM_GATESIM				(0x1u<<4u)
 
 // GITREF_RP2350 Configuration
 
-#define	SYSINFO_GITREF_RP2350_GITREF_RP2350		(0xFFFFFFFFu<<0)
-#define	SYSINFO_GITREF_RP2350_GITREF_RP2350_0	(0x1u<<0)
+#define	SYSINFO_GITREF_RP2350_GITREF_RP2350		(0xFFFFFFFFu<<0u)
+#define	SYSINFO_GITREF_RP2350_GITREF_RP2350_0	(0x1u<<0u)

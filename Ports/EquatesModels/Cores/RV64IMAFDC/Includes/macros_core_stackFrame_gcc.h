@@ -97,19 +97,19 @@
 #define	KKERN_SZ_STACK_MM			500u
 #endif
 #if (!defined(KKERN_SZ_STACK_LL))
-#define	KKERN_SZ_STACK_LL			600u
+#define	KKERN_SZ_STACK_LL			900u
 #endif
 #if (!defined(KKERN_SZ_STACK_XL))
-#define	KKERN_SZ_STACK_XL			1000u
+#define	KKERN_SZ_STACK_XL			1400u
 #endif
 #if (!defined(KKERN_SZ_STACK_MIN))
 #define	KKERN_SZ_STACK_MIN			400u
 #endif
 #if (!defined(KKERN_SZ_STACK_XLIB))
-#define	KKERN_SZ_STACK_XLIB			(400u + 1000u)
+#define	KKERN_SZ_STACK_XLIB			(KKERN_SZ_STACK_XL + 400u)
 #endif
 #if (!defined(KKERN_SZ_STACK_MPY))
-#define	KKERN_SZ_STACK_MPY			(400u + 1000u)
+#define	KKERN_SZ_STACK_MPY			(KKERN_SZ_STACK_XL + 400u)
 #endif
 
 // Stack frame macros

@@ -214,7 +214,7 @@ int32_t	model_sdcard_initialise(sdcard_specification_t *specification) {
 
 	for (i = 0u; i < 1u; i++) {	   (void)cb_writeRead(0xFFu); }
 	for (i = 0u; i < 5u; i++) { ocr[i] = cb_writeRead(0xFFu); }
-	specification->oCapacityStatus	   = (ocr[0] & 0x40u) ? ((uint8_t)KSDCARD_CT_SD2 | (uint8_t)KSDCARD_CT_BLOCK) : ((uint8_t)KSDCARD_CT_SD2);
+	specification->oCapacityStatus	   = (ocr[0] & 0x40u) ? (KSDCARD_CT_SD2 | KSDCARD_CT_BLOCK) : (KSDCARD_CT_SD2);
 	specification->oVoltage			   = (uint16_t)(((uint32_t)ocr[1]<<8u | (ocr[2] & 0x80u))>>7u);
 
 // Read the CID (sdcard IDs)
@@ -229,8 +229,11 @@ int32_t	model_sdcard_initialise(sdcard_specification_t *specification) {
 	for (i = 0u; i <  5u; i++) { specification->oProductName[i] = cid[3u + i]; }
 	specification->oProductName[5] = 0u;
 	specification->oManufacturer   = cid[0];
-	specification->oSerialNumber   = (uint32_t)(cid[8]<<24u | cid[9]<<16u | cid[10]<<8u | cid[11]);
-
+	specification->oSerialNumber   = (((uint32_t)cid[8] <<24u)
+								   | ( (uint32_t)cid[9] <<16u)
+								   | ( (uint32_t)cid[10]<<8u)
+								   |   (uint32_t)cid[11]);
+									
 // Read the CSD (sdcard size)
 
 	if (local_writeCommand(KSEND_CSD, 0) != KR1_OK) {
@@ -360,7 +363,7 @@ int32_t	model_sdcard_read(const sdcard_specification_t *specification, uint8_t *
 	wkSector = sector;
 	for (i = 0u; i < nbSectors; i++) {
 
-		wkSector = ((specification->oCapacityStatus & (uint8_t)KSDCARD_CT_BLOCK) == 0u) ? (wkSector * KSDCARD_SZ_SECTOR) : (wkSector);
+		wkSector = ((specification->oCapacityStatus & KSDCARD_CT_BLOCK) == 0u) ? (wkSector * KSDCARD_SZ_SECTOR) : (wkSector);
 
 		if (local_writeCommand(KREAD_SINGLE_BLOCK, wkSector) == KR1_OK) {
 			if (local_readSector(wkBuffer, KSDCARD_SZ_SECTOR) == false) {
@@ -406,7 +409,7 @@ int32_t	model_sdcard_write(const sdcard_specification_t *specification, const ui
 // Write 1 sector
 
 	wkSector = sector;
-	wkSector = ((specification->oCapacityStatus & (uint8_t)KSDCARD_CT_BLOCK) == 0u) ? (wkSector * KSDCARD_SZ_SECTOR) : (wkSector);
+	wkSector = ((specification->oCapacityStatus & KSDCARD_CT_BLOCK) == 0u) ? (wkSector * KSDCARD_SZ_SECTOR) : (wkSector);
 
 	if (wkNbSectors == 1u) {
 		if (local_writeCommand(KWRITE_BLOCK, wkSector) == KR1_OK) {
@@ -429,7 +432,7 @@ int32_t	model_sdcard_write(const sdcard_specification_t *specification, const ui
 				wkBuffer = &wkBuffer[KSDCARD_SZ_SECTOR];
 			} while ((--wkNbSectors > 0u) && (error == false));
 
-			if (local_writeSector(0u, KDATA_TOKEN_FD) == false) {
+			if (local_writeSector(nullptr, KDATA_TOKEN_FD) == false) {
 				error = true;
 			}
 		}
@@ -497,6 +500,8 @@ int32_t	model_sdcard_ioctl(storageIoctl_t command, void *buffer) {
  *	 - R1.0	In idle State
  *
  */
+// Intentional bounded recursion to send CMD55 before an application command
+// NOLINTNEXTLINE(misc-no-recursion)
 static	uint8_t	local_writeCommand(uint8_t command, uint32_t argument) {
 	uint8_t		wkCommand = command, i, crc, R1;
 

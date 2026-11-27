@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -64,9 +64,10 @@ typedef struct {
 	volatile	uint32_t	COUNT;
 } ROSC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	ROSC_NS	reinterpret_cast<ROSC_TypeDef *>(0x400E8000u)
 #define	ROSC_S	reinterpret_cast<ROSC_TypeDef *>(0x400E8000u)
+
 #else
 #define	ROSC_NS	((ROSC_TypeDef *)0x400E8000u)
 #define	ROSC_S	((ROSC_TypeDef *)0x400E8000u)
@@ -74,86 +75,91 @@ typedef struct {
 
 // CTRL Configuration
 
-#define	ROSC_CTRL_FREQ_RANGE			(0xFFFu<<0)
-#define	ROSC_CTRL_FREQ_RANGE_0			(0x1u<<0)
-#define	ROSC_CTRL_ENABLE				(0xFFFu<<12)
-#define	ROSC_CTRL_ENABLE_0				(0x1u<<12)
-#define	ROSC_CTRL_FREQ_RANGE_LOW		(0xFA4u<<0)
-#define	ROSC_CTRL_FREQ_RANGE_MEDIUM		(0xFA5u<<0)
-#define	ROSC_CTRL_FREQ_RANGE_HIGH		(0xFA7u<<0)
-#define	ROSC_CTRL_FREQ_RANGE_TOOHIGH	(0xFA6u<<0)
-#define	ROSC_CTRL_ENABLE_DISABLE		(0xD1Eu<<12)
-#define	ROSC_CTRL_ENABLE_ENABLE			(0xFABu<<12)
+#define	ROSC_CTRL_FREQ_RANGE			(0xFFFu<<0u)
+#define	ROSC_CTRL_FREQ_RANGE_0			(0x1u<<0u)
+#define	ROSC_CTRL_ENABLE				(0xFFFu<<12u)
+#define	ROSC_CTRL_ENABLE_0				(0x1u<<12u)
+
+#define	ROSC_CTRL_FREQ_RANGE_LOW		(0xFA4u<<0u)
+#define	ROSC_CTRL_FREQ_RANGE_MEDIUM		(0xFA5u<<0u)
+#define	ROSC_CTRL_FREQ_RANGE_HIGH		(0xFA7u<<0u)
+#define	ROSC_CTRL_FREQ_RANGE_TOOHIGH	(0xFA6u<<0u)
+#define	ROSC_CTRL_ENABLE_DISABLE		(0xD1Eu<<12u)
+#define	ROSC_CTRL_ENABLE_ENABLE			(0xFABu<<12u)
 
 // FREQA Configuration
 
-#define	ROSC_FREQA_DS0					(0x7u<<0)
-#define	ROSC_FREQA_DS0_0				(0x1u<<0)
-#define	ROSC_FREQA_DS0_RANDOM			(0x1u<<3)
-#define	ROSC_FREQA_DS1					(0x7u<<4)
-#define	ROSC_FREQA_DS1_0				(0x1u<<4)
-#define	ROSC_FREQA_DS1_RANDOM			(0x1u<<7)
-#define	ROSC_FREQA_DS2					(0x7u<<8)
-#define	ROSC_FREQA_DS2_0				(0x1u<<8)
-#define	ROSC_FREQA_DS3					(0x7u<<12)
-#define	ROSC_FREQA_DS3_0				(0x1u<<12)
-#define	ROSC_FREQA_PASSWD				(0xFFFFu<<16)
-#define	ROSC_FREQA_PASSWD_0				(0x1u<<16)
-#define	ROSC_FREQA_PASSWD_PASS			(0x9696u<<16)
+#define	ROSC_FREQA_DS0					(0x7u<<0u)
+#define	ROSC_FREQA_DS0_0				(0x1u<<0u)
+#define	ROSC_FREQA_DS0_RANDOM			(0x1u<<3u)
+#define	ROSC_FREQA_DS1					(0x7u<<4u)
+#define	ROSC_FREQA_DS1_0				(0x1u<<4u)
+#define	ROSC_FREQA_DS1_RANDOM			(0x1u<<7u)
+#define	ROSC_FREQA_DS2					(0x7u<<8u)
+#define	ROSC_FREQA_DS2_0				(0x1u<<8u)
+#define	ROSC_FREQA_DS3					(0x7u<<12u)
+#define	ROSC_FREQA_DS3_0				(0x1u<<12u)
+#define	ROSC_FREQA_PASSWD				(0xFFFFu<<16u)
+#define	ROSC_FREQA_PASSWD_0				(0x1u<<16u)
+
+#define	ROSC_FREQA_PASSWD_PASS			(0x9696u<<16u)
 
 // FREQB Configuration
 
-#define	ROSC_FREQB_DS4					(0x7u<<0)
-#define	ROSC_FREQB_DS4_0				(0x1u<<0)
-#define	ROSC_FREQB_DS5					(0x7u<<4)
-#define	ROSC_FREQB_DS5_0				(0x1u<<4)
-#define	ROSC_FREQB_DS6					(0x7u<<8)
-#define	ROSC_FREQB_DS6_0				(0x1u<<8)
-#define	ROSC_FREQB_DS7					(0x7u<<12)
-#define	ROSC_FREQB_DS7_0				(0x1u<<12)
-#define	ROSC_FREQB_PASSWD				(0xFFFFu<<16)
-#define	ROSC_FREQB_PASSWD_0				(0x1u<<16)
-#define	ROSC_FREQB_PASSWD_PASS			(0x9696u<<16)
+#define	ROSC_FREQB_DS4					(0x7u<<0u)
+#define	ROSC_FREQB_DS4_0				(0x1u<<0u)
+#define	ROSC_FREQB_DS5					(0x7u<<4u)
+#define	ROSC_FREQB_DS5_0				(0x1u<<4u)
+#define	ROSC_FREQB_DS6					(0x7u<<8u)
+#define	ROSC_FREQB_DS6_0				(0x1u<<8u)
+#define	ROSC_FREQB_DS7					(0x7u<<12u)
+#define	ROSC_FREQB_DS7_0				(0x1u<<12u)
+#define	ROSC_FREQB_PASSWD				(0xFFFFu<<16u)
+#define	ROSC_FREQB_PASSWD_0				(0x1u<<16u)
+
+#define	ROSC_FREQB_PASSWD_PASS			(0x9696u<<16u)
 
 // RANDOM Configuration
 
-#define	ROSC_RANDOM_SEED				(0xFFFFFFFFu<<0)
-#define	ROSC_RANDOM_SEED_0				(0x1u<<0)
+#define	ROSC_RANDOM_SEED				(0xFFFFFFFFu<<0u)
+#define	ROSC_RANDOM_SEED_0				(0x1u<<0u)
 
 // DORMANT Configuration
 
-#define	ROSC_DORMANT_DORMANT			(0xFFFFFFFFu<<0)
-#define	ROSC_DORMANT_DORMANT_0			(0x1u<<0)
-#define	ROSC_DORMANT_DORMANT_DORMANT	(0x636F6D61u<<0)
-#define	ROSC_DORMANT_DORMANT_WAKE		(0x77616B65u<<0)
+#define	ROSC_DORMANT_DORMANT			(0xFFFFFFFFu<<0u)
+#define	ROSC_DORMANT_DORMANT_0			(0x1u<<0u)
+
+#define	ROSC_DORMANT_DORMANT_DORMANT	(0x636F6D61u<<0u)
+#define	ROSC_DORMANT_DORMANT_WAKE		(0x77616B65u<<0u)
 
 // DIV Configuration
 
-#define	ROSC_DIV_DIV					(0xFFFFu<<0)
-#define	ROSC_DIV_DIV_0					(0x1u<<0)
-#define	ROSC_DIV_DIV_PASS				(0xAA00u<<0)
+#define	ROSC_DIV_DIV					(0xFFFFu<<0u)
+#define	ROSC_DIV_DIV_0					(0x1u<<0u)
+
+#define	ROSC_DIV_DIV_PASS				(0xAA00u<<0u)
 
 // PHASE Configuration
 
-#define	ROSC_PHASE_SHIFT				(0x3u<<0)
-#define	ROSC_PHASE_SHIFT_0				(0x1u<<0)
-#define	ROSC_PHASE_FLIP					(0x1u<<2)
-#define	ROSC_PHASE_ENABLE				(0x1u<<3)
-#define	ROSC_PHASE_PASSWD				(0xFFu<<4)
-#define	ROSC_PHASE_PASSWD_0				(0x1u<<4)
+#define	ROSC_PHASE_SHIFT				(0x3u<<0u)
+#define	ROSC_PHASE_SHIFT_0				(0x1u<<0u)
+#define	ROSC_PHASE_FLIP					(0x1u<<2u)
+#define	ROSC_PHASE_ENABLE				(0x1u<<3u)
+#define	ROSC_PHASE_PASSWD				(0xFFu<<4u)
+#define	ROSC_PHASE_PASSWD_0				(0x1u<<4u)
 
 // STATUS Configuration
 
-#define	ROSC_STATUS_ENABLED				(0x1u<<12)
-#define	ROSC_STATUS_DIV_RUNNING			(0x1u<<16)
-#define	ROSC_STATUS_BADWRITE			(0x1u<<24)
-#define	ROSC_STATUS_STABLE				(0x1u<<31)
+#define	ROSC_STATUS_ENABLED				(0x1u<<12u)
+#define	ROSC_STATUS_DIV_RUNNING			(0x1u<<16u)
+#define	ROSC_STATUS_BADWRITE			(0x1u<<24u)
+#define	ROSC_STATUS_STABLE				(0x1u<<31u)
 
 // RANDOMBIT Configuration
 
-#define	ROSC_RANDOMBIT_RANDOMBIT		(0x1u<<0)
+#define	ROSC_RANDOMBIT_RANDOMBIT		(0x1u<<0u)
 
 // COUNT Configuration
 
-#define	ROSC_COUNT_COUNT				(0xFFFFu<<0)
-#define	ROSC_COUNT_COUNT_0				(0x1u<<0)
+#define	ROSC_COUNT_COUNT				(0xFFFFu<<0u)
+#define	ROSC_COUNT_COUNT_0				(0x1u<<0u)

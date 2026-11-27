@@ -52,49 +52,49 @@
 // UART FCR Register
 // -----------------
 
-#define	UART_FCR_SEND_FIFO_0		(0u<<4)			//
-#define	UART_FCR_SEND_FIFO_2		(1u<<4)			//
-#define	UART_FCR_SEND_FIFO_4		(2u<<4)			//
-#define	UART_FCR_SEND_FIFO_8		(3u<<4)			//
+#define	UART_FCR_SEND_FIFO_0		(0u<<4u)		//
+#define	UART_FCR_SEND_FIFO_2		(1u<<4u)		//
+#define	UART_FCR_SEND_FIFO_4		(2u<<4u)		//
+#define	UART_FCR_SEND_FIFO_8		(3u<<4u)		//
 
-#define	UART_FCR_RECEIVE_FIFO_1		(0u<<6)			//
-#define	UART_FCR_RECEIVE_FIFO_4		(1u<<6)			//
-#define	UART_FCR_RECEIVE_FIFO_8		(2u<<6)			//
-#define	UART_FCR_RECEIVE_FIFO_14	(3u<<6)			//
+#define	UART_FCR_RECEIVE_FIFO_1		(0u<<6u)		//
+#define	UART_FCR_RECEIVE_FIFO_4		(1u<<6u)		//
+#define	UART_FCR_RECEIVE_FIFO_8		(2u<<6u)		//
+#define	UART_FCR_RECEIVE_FIFO_14	(3u<<6u)		//
 
 // UART LCR Register
 // -----------------
 
-#define	UART_LCR_NBBITSMSK			(3u<<0)			//
-#define	UART_LCR_NBBIT8				(3u<<0)			//
-#define	UART_LCR_NBBIT7				(2u<<0)			//
+#define	UART_LCR_NBBITSMSK			(3u<<0u)		//
+#define	UART_LCR_NBBIT8				(3u<<0u)		//
+#define	UART_LCR_NBBIT7				(2u<<0u)		//
 
-#define	UART_LCR_STBITSMSK			(1u<<2)			//
-#define	UART_LCR_STBIT1				(0u<<2)			//
-#define	UART_LCR_STBIT15			(1u<<2)			//
+#define	UART_LCR_STBITSMSK			(1u<<2u)		//
+#define	UART_LCR_STBIT1				(0u<<2u)		//
+#define	UART_LCR_STBIT15			(1u<<2u)		//
 
-#define	UART_LCR_PARITYSMSK			(3u<<3)			//
-#define	UART_LCR_PARITYNONE			(0u<<3)			//
-#define	UART_LCR_PARITYODD			(1u<<3)			//
-#define	UART_LCR_PARITYEVEN			(3u<<3)			//
+#define	UART_LCR_PARITYSMSK			(3u<<3u)		//
+#define	UART_LCR_PARITYNONE			(0u<<3u)		//
+#define	UART_LCR_PARITYODD			(1u<<3u)		//
+#define	UART_LCR_PARITYEVEN			(3u<<3u)		//
 
 // UART LSR Register
 // -----------------
 
-#define	UART_LSR_DATAREADY			(1u<<0)			//
-#define	UART_LSR_TEMT				(1u<<5)			//
+#define	UART_LSR_DATAREADY			(1u<<0u)		//
+#define	UART_LSR_TEMT				(1u<<5u)		//
 
 // UART IER Register
 // -----------------
 
-#define	UART_IER_ERBFI				(1u<<0)			//
-#define	UART_IER_ETBEI				(1u<<1)			//
+#define	UART_IER_ERBFI				(1u<<0u)		//
+#define	UART_IER_ETBEI				(1u<<1u)		//
 
 // UART IIR Register
 // -----------------
 
-#define	UART_IIR_ERBFI				(1u<<2)			//
-#define	UART_IIR_ETBEI				(1u<<1)			//
+#define	UART_IIR_ERBFI				(1u<<2u)		//
+#define	UART_IIR_ETBEI				(1u<<1u)		//
 
 // The UART address map
 // --------------------

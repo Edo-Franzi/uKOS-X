@@ -97,7 +97,6 @@ static	volatile	uint32_t	vTimeLastStart = 0u;									// Time-stamp: when the pr
 static	volatile	uint64_t	vTickCount	   = 0u;									// 64-bit timer (1-us)
 static	volatile	bool		vTickLess	   = false;									// Tickless mode
 static	volatile	bool		vTimeout	   = false;									// Timeout
-extern	volatile	bool		vPriv_insideSVC[KNB_CORES];								// Inside an SVC call
 
 // Prototypes
 

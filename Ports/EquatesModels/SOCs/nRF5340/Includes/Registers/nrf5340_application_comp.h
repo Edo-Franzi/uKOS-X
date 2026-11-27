@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -89,7 +89,7 @@ typedef struct {
 	volatile	uint32_t	ISOURCE;
 } COMP_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	COMP_NS	reinterpret_cast<COMP_TypeDef *>(0x4001A000u)
 #define	COMP_S	reinterpret_cast<COMP_TypeDef *>(0x5001A000u)
 
@@ -100,248 +100,274 @@ typedef struct {
 
 // TASKS_START Configuration
 
-#define	COMP_TASKS_START_TASKS_START				(0x1u<<0)
-#define	COMP_TASKS_START_TASKS_START_TRIGGER		(0x1u<<0)
+#define	COMP_TASKS_START_TASKS_START				(0x1u<<0u)
+
+#define	COMP_TASKS_START_TASKS_START_TRIGGER		(0x1u<<0u)
 
 // TASKS_STOP Configuration
 
-#define	COMP_TASKS_STOP_TASKS_STOP					(0x1u<<0)
-#define	COMP_TASKS_STOP_TASKS_STOP_TRIGGER			(0x1u<<0)
+#define	COMP_TASKS_STOP_TASKS_STOP					(0x1u<<0u)
+
+#define	COMP_TASKS_STOP_TASKS_STOP_TRIGGER			(0x1u<<0u)
 
 // TASKS_SAMPLE Configuration
 
-#define	COMP_TASKS_SAMPLE_TASKS_SAMPLE				(0x1u<<0)
-#define	COMP_TASKS_SAMPLE_TASKS_SAMPLE_TRIGGER		(0x1u<<0)
+#define	COMP_TASKS_SAMPLE_TASKS_SAMPLE				(0x1u<<0u)
+
+#define	COMP_TASKS_SAMPLE_TASKS_SAMPLE_TRIGGER		(0x1u<<0u)
 
 // SUBSCRIBE_START Configuration
 
-#define	COMP_SUBSCRIBE_START_EN						(0x1u<<31)
-#define	COMP_SUBSCRIBE_START_CHIDX					(0xFFu<<0)
-#define	COMP_SUBSCRIBE_START_CHIDX_0				(0x1u<<0)
-#define	COMP_SUBSCRIBE_START_EN_DISABLED			(0x0u<<31)
-#define	COMP_SUBSCRIBE_START_EN_ENABLED				(0x1u<<31)
+#define	COMP_SUBSCRIBE_START_EN						(0x1u<<31u)
+#define	COMP_SUBSCRIBE_START_CHIDX					(0xFFu<<0u)
+#define	COMP_SUBSCRIBE_START_CHIDX_0				(0x1u<<0u)
+
+#define	COMP_SUBSCRIBE_START_EN_DISABLED			(0x0u<<31u)
+#define	COMP_SUBSCRIBE_START_EN_ENABLED				(0x1u<<31u)
 
 // SUBSCRIBE_STOP Configuration
 
-#define	COMP_SUBSCRIBE_STOP_EN						(0x1u<<31)
-#define	COMP_SUBSCRIBE_STOP_CHIDX					(0xFFu<<0)
-#define	COMP_SUBSCRIBE_STOP_CHIDX_0					(0x1u<<0)
-#define	COMP_SUBSCRIBE_STOP_EN_DISABLED				(0x0u<<31)
-#define	COMP_SUBSCRIBE_STOP_EN_ENABLED				(0x1u<<31)
+#define	COMP_SUBSCRIBE_STOP_EN						(0x1u<<31u)
+#define	COMP_SUBSCRIBE_STOP_CHIDX					(0xFFu<<0u)
+#define	COMP_SUBSCRIBE_STOP_CHIDX_0					(0x1u<<0u)
+
+#define	COMP_SUBSCRIBE_STOP_EN_DISABLED				(0x0u<<31u)
+#define	COMP_SUBSCRIBE_STOP_EN_ENABLED				(0x1u<<31u)
 
 // SUBSCRIBE_SAMPLE Configuration
 
-#define	COMP_SUBSCRIBE_SAMPLE_EN					(0x1u<<31)
-#define	COMP_SUBSCRIBE_SAMPLE_CHIDX					(0xFFu<<0)
-#define	COMP_SUBSCRIBE_SAMPLE_CHIDX_0				(0x1u<<0)
-#define	COMP_SUBSCRIBE_SAMPLE_EN_DISABLED			(0x0u<<31)
-#define	COMP_SUBSCRIBE_SAMPLE_EN_ENABLED			(0x1u<<31)
+#define	COMP_SUBSCRIBE_SAMPLE_EN					(0x1u<<31u)
+#define	COMP_SUBSCRIBE_SAMPLE_CHIDX					(0xFFu<<0u)
+#define	COMP_SUBSCRIBE_SAMPLE_CHIDX_0				(0x1u<<0u)
+
+#define	COMP_SUBSCRIBE_SAMPLE_EN_DISABLED			(0x0u<<31u)
+#define	COMP_SUBSCRIBE_SAMPLE_EN_ENABLED			(0x1u<<31u)
 
 // EVENTS_READY Configuration
 
-#define	COMP_EVENTS_READY_EVENTS_READY				(0x1u<<0)
-#define	COMP_EVENTS_READY_EVENTS_READY_NOTGENERATED	(0x0u<<0)
-#define	COMP_EVENTS_READY_EVENTS_READY_GENERATED	(0x1u<<0)
+#define	COMP_EVENTS_READY_EVENTS_READY				(0x1u<<0u)
+
+#define	COMP_EVENTS_READY_EVENTS_READY_NOTGENERATED	(0x0u<<0u)
+#define	COMP_EVENTS_READY_EVENTS_READY_GENERATED	(0x1u<<0u)
 
 // EVENTS_DOWN Configuration
 
-#define	COMP_EVENTS_DOWN_EVENTS_DOWN				(0x1u<<0)
-#define	COMP_EVENTS_DOWN_EVENTS_DOWN_NOTGENERATED	(0x0u<<0)
-#define	COMP_EVENTS_DOWN_EVENTS_DOWN_GENERATED		(0x1u<<0)
+#define	COMP_EVENTS_DOWN_EVENTS_DOWN				(0x1u<<0u)
+
+#define	COMP_EVENTS_DOWN_EVENTS_DOWN_NOTGENERATED	(0x0u<<0u)
+#define	COMP_EVENTS_DOWN_EVENTS_DOWN_GENERATED		(0x1u<<0u)
 
 // EVENTS_UP Configuration
 
-#define	COMP_EVENTS_UP_EVENTS_UP					(0x1u<<0)
-#define	COMP_EVENTS_UP_EVENTS_UP_NOTGENERATED		(0x0u<<0)
-#define	COMP_EVENTS_UP_EVENTS_UP_GENERATED			(0x1u<<0)
+#define	COMP_EVENTS_UP_EVENTS_UP					(0x1u<<0u)
+
+#define	COMP_EVENTS_UP_EVENTS_UP_NOTGENERATED		(0x0u<<0u)
+#define	COMP_EVENTS_UP_EVENTS_UP_GENERATED			(0x1u<<0u)
 
 // EVENTS_CROSS Configuration
 
-#define	COMP_EVENTS_CROSS_EVENTS_CROSS				(0x1u<<0)
-#define	COMP_EVENTS_CROSS_EVENTS_CROSS_NOTGENERATED	(0x0u<<0)
-#define	COMP_EVENTS_CROSS_EVENTS_CROSS_GENERATED	(0x1u<<0)
+#define	COMP_EVENTS_CROSS_EVENTS_CROSS				(0x1u<<0u)
+
+#define	COMP_EVENTS_CROSS_EVENTS_CROSS_NOTGENERATED	(0x0u<<0u)
+#define	COMP_EVENTS_CROSS_EVENTS_CROSS_GENERATED	(0x1u<<0u)
 
 // PUBLISH_READY Configuration
 
-#define	COMP_PUBLISH_READY_EN						(0x1u<<31)
-#define	COMP_PUBLISH_READY_CHIDX					(0xFFu<<0)
-#define	COMP_PUBLISH_READY_CHIDX_0					(0x1u<<0)
-#define	COMP_PUBLISH_READY_EN_DISABLED				(0x0u<<31)
-#define	COMP_PUBLISH_READY_EN_ENABLED				(0x1u<<31)
+#define	COMP_PUBLISH_READY_EN						(0x1u<<31u)
+#define	COMP_PUBLISH_READY_CHIDX					(0xFFu<<0u)
+#define	COMP_PUBLISH_READY_CHIDX_0					(0x1u<<0u)
+
+#define	COMP_PUBLISH_READY_EN_DISABLED				(0x0u<<31u)
+#define	COMP_PUBLISH_READY_EN_ENABLED				(0x1u<<31u)
 
 // PUBLISH_DOWN Configuration
 
-#define	COMP_PUBLISH_DOWN_EN						(0x1u<<31)
-#define	COMP_PUBLISH_DOWN_CHIDX						(0xFFu<<0)
-#define	COMP_PUBLISH_DOWN_CHIDX_0					(0x1u<<0)
-#define	COMP_PUBLISH_DOWN_EN_DISABLED				(0x0u<<31)
-#define	COMP_PUBLISH_DOWN_EN_ENABLED				(0x1u<<31)
+#define	COMP_PUBLISH_DOWN_EN						(0x1u<<31u)
+#define	COMP_PUBLISH_DOWN_CHIDX						(0xFFu<<0u)
+#define	COMP_PUBLISH_DOWN_CHIDX_0					(0x1u<<0u)
+
+#define	COMP_PUBLISH_DOWN_EN_DISABLED				(0x0u<<31u)
+#define	COMP_PUBLISH_DOWN_EN_ENABLED				(0x1u<<31u)
 
 // PUBLISH_UP Configuration
 
-#define	COMP_PUBLISH_UP_EN							(0x1u<<31)
-#define	COMP_PUBLISH_UP_CHIDX						(0xFFu<<0)
-#define	COMP_PUBLISH_UP_CHIDX_0						(0x1u<<0)
-#define	COMP_PUBLISH_UP_EN_DISABLED					(0x0u<<31)
-#define	COMP_PUBLISH_UP_EN_ENABLED					(0x1u<<31)
+#define	COMP_PUBLISH_UP_EN							(0x1u<<31u)
+#define	COMP_PUBLISH_UP_CHIDX						(0xFFu<<0u)
+#define	COMP_PUBLISH_UP_CHIDX_0						(0x1u<<0u)
+
+#define	COMP_PUBLISH_UP_EN_DISABLED					(0x0u<<31u)
+#define	COMP_PUBLISH_UP_EN_ENABLED					(0x1u<<31u)
 
 // PUBLISH_CROSS Configuration
 
-#define	COMP_PUBLISH_CROSS_EN						(0x1u<<31)
-#define	COMP_PUBLISH_CROSS_CHIDX					(0xFFu<<0)
-#define	COMP_PUBLISH_CROSS_CHIDX_0					(0x1u<<0)
-#define	COMP_PUBLISH_CROSS_EN_DISABLED				(0x0u<<31)
-#define	COMP_PUBLISH_CROSS_EN_ENABLED				(0x1u<<31)
+#define	COMP_PUBLISH_CROSS_EN						(0x1u<<31u)
+#define	COMP_PUBLISH_CROSS_CHIDX					(0xFFu<<0u)
+#define	COMP_PUBLISH_CROSS_CHIDX_0					(0x1u<<0u)
+
+#define	COMP_PUBLISH_CROSS_EN_DISABLED				(0x0u<<31u)
+#define	COMP_PUBLISH_CROSS_EN_ENABLED				(0x1u<<31u)
 
 // SHORTS Configuration
 
-#define	COMP_SHORTS_CROSS_STOP						(0x1u<<4)
-#define	COMP_SHORTS_UP_STOP							(0x1u<<3)
-#define	COMP_SHORTS_DOWN_STOP						(0x1u<<2)
-#define	COMP_SHORTS_READY_STOP						(0x1u<<1)
-#define	COMP_SHORTS_READY_SAMPLE					(0x1u<<0)
-#define	COMP_SHORTS_CROSS_STOP_DISABLED				(0x0u<<4)
-#define	COMP_SHORTS_CROSS_STOP_ENABLED				(0x1u<<4)
-#define	COMP_SHORTS_UP_STOP_DISABLED				(0x0u<<3)
-#define	COMP_SHORTS_UP_STOP_ENABLED					(0x1u<<3)
-#define	COMP_SHORTS_DOWN_STOP_DISABLED				(0x0u<<2)
-#define	COMP_SHORTS_DOWN_STOP_ENABLED				(0x1u<<2)
-#define	COMP_SHORTS_READY_STOP_DISABLED				(0x0u<<1)
-#define	COMP_SHORTS_READY_STOP_ENABLED				(0x1u<<1)
-#define	COMP_SHORTS_READY_SAMPLE_DISABLED			(0x0u<<0)
-#define	COMP_SHORTS_READY_SAMPLE_ENABLED			(0x1u<<0)
+#define	COMP_SHORTS_CROSS_STOP						(0x1u<<4u)
+#define	COMP_SHORTS_UP_STOP							(0x1u<<3u)
+#define	COMP_SHORTS_DOWN_STOP						(0x1u<<2u)
+#define	COMP_SHORTS_READY_STOP						(0x1u<<1u)
+#define	COMP_SHORTS_READY_SAMPLE					(0x1u<<0u)
+
+#define	COMP_SHORTS_CROSS_STOP_DISABLED				(0x0u<<4u)
+#define	COMP_SHORTS_CROSS_STOP_ENABLED				(0x1u<<4u)
+#define	COMP_SHORTS_UP_STOP_DISABLED				(0x0u<<3u)
+#define	COMP_SHORTS_UP_STOP_ENABLED					(0x1u<<3u)
+#define	COMP_SHORTS_DOWN_STOP_DISABLED				(0x0u<<2u)
+#define	COMP_SHORTS_DOWN_STOP_ENABLED				(0x1u<<2u)
+#define	COMP_SHORTS_READY_STOP_DISABLED				(0x0u<<1u)
+#define	COMP_SHORTS_READY_STOP_ENABLED				(0x1u<<1u)
+#define	COMP_SHORTS_READY_SAMPLE_DISABLED			(0x0u<<0u)
+#define	COMP_SHORTS_READY_SAMPLE_ENABLED			(0x1u<<0u)
 
 // INTEN Configuration
 
-#define	COMP_INTEN_CROSS							(0x1u<<3)
-#define	COMP_INTEN_UP								(0x1u<<2)
-#define	COMP_INTEN_DOWN								(0x1u<<1)
-#define	COMP_INTEN_READY							(0x1u<<0)
-#define	COMP_INTEN_CROSS_DISABLED					(0x0u<<3)
-#define	COMP_INTEN_CROSS_ENABLED					(0x1u<<3)
-#define	COMP_INTEN_UP_DISABLED						(0x0u<<2)
-#define	COMP_INTEN_UP_ENABLED						(0x1u<<2)
-#define	COMP_INTEN_DOWN_DISABLED					(0x0u<<1)
-#define	COMP_INTEN_DOWN_ENABLED						(0x1u<<1)
-#define	COMP_INTEN_READY_DISABLED					(0x0u<<0)
-#define	COMP_INTEN_READY_ENABLED					(0x1u<<0)
+#define	COMP_INTEN_CROSS							(0x1u<<3u)
+#define	COMP_INTEN_UP								(0x1u<<2u)
+#define	COMP_INTEN_DOWN								(0x1u<<1u)
+#define	COMP_INTEN_READY							(0x1u<<0u)
+
+#define	COMP_INTEN_CROSS_DISABLED					(0x0u<<3u)
+#define	COMP_INTEN_CROSS_ENABLED					(0x1u<<3u)
+#define	COMP_INTEN_UP_DISABLED						(0x0u<<2u)
+#define	COMP_INTEN_UP_ENABLED						(0x1u<<2u)
+#define	COMP_INTEN_DOWN_DISABLED					(0x0u<<1u)
+#define	COMP_INTEN_DOWN_ENABLED						(0x1u<<1u)
+#define	COMP_INTEN_READY_DISABLED					(0x0u<<0u)
+#define	COMP_INTEN_READY_ENABLED					(0x1u<<0u)
 
 // INTENSET Configuration
 
-#define	COMP_INTENSET_CROSS							(0x1u<<3)
-#define	COMP_INTENSET_UP							(0x1u<<2)
-#define	COMP_INTENSET_DOWN							(0x1u<<1)
-#define	COMP_INTENSET_READY							(0x1u<<0)
-#define	COMP_INTENSET_CROSS_DISABLED				(0x0u<<3)
-#define	COMP_INTENSET_CROSS_ENABLED					(0x1u<<3)
-#define	COMP_INTENSET_CROSS_SET						(0x1u<<3)
-#define	COMP_INTENSET_UP_DISABLED					(0x0u<<2)
-#define	COMP_INTENSET_UP_ENABLED					(0x1u<<2)
-#define	COMP_INTENSET_UP_SET						(0x1u<<2)
-#define	COMP_INTENSET_DOWN_DISABLED					(0x0u<<1)
-#define	COMP_INTENSET_DOWN_ENABLED					(0x1u<<1)
-#define	COMP_INTENSET_DOWN_SET						(0x1u<<1)
-#define	COMP_INTENSET_READY_DISABLED				(0x0u<<0)
-#define	COMP_INTENSET_READY_ENABLED					(0x1u<<0)
-#define	COMP_INTENSET_READY_SET						(0x1u<<0)
+#define	COMP_INTENSET_CROSS							(0x1u<<3u)
+#define	COMP_INTENSET_UP							(0x1u<<2u)
+#define	COMP_INTENSET_DOWN							(0x1u<<1u)
+#define	COMP_INTENSET_READY							(0x1u<<0u)
+
+#define	COMP_INTENSET_CROSS_DISABLED				(0x0u<<3u)
+#define	COMP_INTENSET_CROSS_ENABLED					(0x1u<<3u)
+#define	COMP_INTENSET_CROSS_SET						(0x1u<<3u)
+#define	COMP_INTENSET_UP_DISABLED					(0x0u<<2u)
+#define	COMP_INTENSET_UP_ENABLED					(0x1u<<2u)
+#define	COMP_INTENSET_UP_SET						(0x1u<<2u)
+#define	COMP_INTENSET_DOWN_DISABLED					(0x0u<<1u)
+#define	COMP_INTENSET_DOWN_ENABLED					(0x1u<<1u)
+#define	COMP_INTENSET_DOWN_SET						(0x1u<<1u)
+#define	COMP_INTENSET_READY_DISABLED				(0x0u<<0u)
+#define	COMP_INTENSET_READY_ENABLED					(0x1u<<0u)
+#define	COMP_INTENSET_READY_SET						(0x1u<<0u)
 
 // INTENCLR Configuration
 
-#define	COMP_INTENCLR_CROSS							(0x1u<<3)
-#define	COMP_INTENCLR_UP							(0x1u<<2)
-#define	COMP_INTENCLR_DOWN							(0x1u<<1)
-#define	COMP_INTENCLR_READY							(0x1u<<0)
-#define	COMP_INTENCLR_CROSS_DISABLED				(0x0u<<3)
-#define	COMP_INTENCLR_CROSS_ENABLED					(0x1u<<3)
-#define	COMP_INTENCLR_CROSS_CLEAR					(0x1u<<3)
-#define	COMP_INTENCLR_UP_DISABLED					(0x0u<<2)
-#define	COMP_INTENCLR_UP_ENABLED					(0x1u<<2)
-#define	COMP_INTENCLR_UP_CLEAR						(0x1u<<2)
-#define	COMP_INTENCLR_DOWN_DISABLED					(0x0u<<1)
-#define	COMP_INTENCLR_DOWN_ENABLED					(0x1u<<1)
-#define	COMP_INTENCLR_DOWN_CLEAR					(0x1u<<1)
-#define	COMP_INTENCLR_READY_DISABLED				(0x0u<<0)
-#define	COMP_INTENCLR_READY_ENABLED					(0x1u<<0)
-#define	COMP_INTENCLR_READY_CLEAR					(0x1u<<0)
+#define	COMP_INTENCLR_CROSS							(0x1u<<3u)
+#define	COMP_INTENCLR_UP							(0x1u<<2u)
+#define	COMP_INTENCLR_DOWN							(0x1u<<1u)
+#define	COMP_INTENCLR_READY							(0x1u<<0u)
+
+#define	COMP_INTENCLR_CROSS_DISABLED				(0x0u<<3u)
+#define	COMP_INTENCLR_CROSS_ENABLED					(0x1u<<3u)
+#define	COMP_INTENCLR_CROSS_CLEAR					(0x1u<<3u)
+#define	COMP_INTENCLR_UP_DISABLED					(0x0u<<2u)
+#define	COMP_INTENCLR_UP_ENABLED					(0x1u<<2u)
+#define	COMP_INTENCLR_UP_CLEAR						(0x1u<<2u)
+#define	COMP_INTENCLR_DOWN_DISABLED					(0x0u<<1u)
+#define	COMP_INTENCLR_DOWN_ENABLED					(0x1u<<1u)
+#define	COMP_INTENCLR_DOWN_CLEAR					(0x1u<<1u)
+#define	COMP_INTENCLR_READY_DISABLED				(0x0u<<0u)
+#define	COMP_INTENCLR_READY_ENABLED					(0x1u<<0u)
+#define	COMP_INTENCLR_READY_CLEAR					(0x1u<<0u)
 
 // RESULT Configuration
 
-#define	COMP_RESULT_RESULT							(0x1u<<0)
-#define	COMP_RESULT_RESULT_BELOW					(0x0u<<0)
-#define	COMP_RESULT_RESULT_ABOVE					(0x1u<<0)
+#define	COMP_RESULT_RESULT							(0x1u<<0u)
+
+#define	COMP_RESULT_RESULT_BELOW					(0x0u<<0u)
+#define	COMP_RESULT_RESULT_ABOVE					(0x1u<<0u)
 
 // ENABLE Configuration
 
-#define	COMP_ENABLE_ENABLE							(0x3u<<0)
-#define	COMP_ENABLE_ENABLE_0						(0x1u<<0)
-#define	COMP_ENABLE_ENABLE_DISABLED					(0x0u<<0)
-#define	COMP_ENABLE_ENABLE_ENABLED					(0x2u<<0)
+#define	COMP_ENABLE_ENABLE							(0x3u<<0u)
+#define	COMP_ENABLE_ENABLE_0						(0x1u<<0u)
+
+#define	COMP_ENABLE_ENABLE_DISABLED					(0x0u<<0u)
+#define	COMP_ENABLE_ENABLE_ENABLED					(0x2u<<0u)
 
 // PSEL Configuration
 
-#define	COMP_PSEL_PSEL								(0x7u<<0)
-#define	COMP_PSEL_PSEL_0							(0x1u<<0)
-#define	COMP_PSEL_PSEL_ANALOGINPUT0					(0x0u<<0)
-#define	COMP_PSEL_PSEL_ANALOGINPUT1					(0x1u<<0)
-#define	COMP_PSEL_PSEL_ANALOGINPUT2					(0x2u<<0)
-#define	COMP_PSEL_PSEL_ANALOGINPUT3					(0x3u<<0)
-#define	COMP_PSEL_PSEL_ANALOGINPUT4					(0x4u<<0)
-#define	COMP_PSEL_PSEL_ANALOGINPUT5					(0x5u<<0)
-#define	COMP_PSEL_PSEL_ANALOGINPUT6					(0x6u<<0)
-#define	COMP_PSEL_PSEL_ANALOGINPUT7					(0x7u<<0)
+#define	COMP_PSEL_PSEL								(0x7u<<0u)
+#define	COMP_PSEL_PSEL_0							(0x1u<<0u)
+
+#define	COMP_PSEL_PSEL_ANALOGINPUT0					(0x0u<<0u)
+#define	COMP_PSEL_PSEL_ANALOGINPUT1					(0x1u<<0u)
+#define	COMP_PSEL_PSEL_ANALOGINPUT2					(0x2u<<0u)
+#define	COMP_PSEL_PSEL_ANALOGINPUT3					(0x3u<<0u)
+#define	COMP_PSEL_PSEL_ANALOGINPUT4					(0x4u<<0u)
+#define	COMP_PSEL_PSEL_ANALOGINPUT5					(0x5u<<0u)
+#define	COMP_PSEL_PSEL_ANALOGINPUT6					(0x6u<<0u)
+#define	COMP_PSEL_PSEL_ANALOGINPUT7					(0x7u<<0u)
 
 // REFSEL Configuration
 
-#define	COMP_REFSEL_REFSEL							(0x7u<<0)
-#define	COMP_REFSEL_REFSEL_0						(0x1u<<0)
-#define	COMP_REFSEL_REFSEL_INT1V2					(0x0u<<0)
-#define	COMP_REFSEL_REFSEL_INT1V8					(0x1u<<0)
-#define	COMP_REFSEL_REFSEL_INT2V4					(0x2u<<0)
-#define	COMP_REFSEL_REFSEL_VDD						(0x4u<<0)
-#define	COMP_REFSEL_REFSEL_AREF						(0x5u<<0)
+#define	COMP_REFSEL_REFSEL							(0x7u<<0u)
+#define	COMP_REFSEL_REFSEL_0						(0x1u<<0u)
+
+#define	COMP_REFSEL_REFSEL_INT1V2					(0x0u<<0u)
+#define	COMP_REFSEL_REFSEL_INT1V8					(0x1u<<0u)
+#define	COMP_REFSEL_REFSEL_INT2V4					(0x2u<<0u)
+#define	COMP_REFSEL_REFSEL_VDD						(0x4u<<0u)
+#define	COMP_REFSEL_REFSEL_AREF						(0x5u<<0u)
 
 // EXTREFSEL Configuration
 
-#define	COMP_EXTREFSEL_EXTREFSEL					(0x7u<<0)
-#define	COMP_EXTREFSEL_EXTREFSEL_0					(0x1u<<0)
-#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE0	(0x0u<<0)
-#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE1	(0x1u<<0)
-#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE2	(0x2u<<0)
-#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE3	(0x3u<<0)
-#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE4	(0x4u<<0)
-#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE5	(0x5u<<0)
-#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE6	(0x6u<<0)
-#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE7	(0x7u<<0)
+#define	COMP_EXTREFSEL_EXTREFSEL					(0x7u<<0u)
+#define	COMP_EXTREFSEL_EXTREFSEL_0					(0x1u<<0u)
+
+#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE0	(0x0u<<0u)
+#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE1	(0x1u<<0u)
+#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE2	(0x2u<<0u)
+#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE3	(0x3u<<0u)
+#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE4	(0x4u<<0u)
+#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE5	(0x5u<<0u)
+#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE6	(0x6u<<0u)
+#define	COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE7	(0x7u<<0u)
 
 // TH Configuration
 
-#define	COMP_TH_THUP								(0x3Fu<<8)
-#define	COMP_TH_THUP_0								(0x1u<<8)
-#define	COMP_TH_THDOWN								(0x3Fu<<0)
-#define	COMP_TH_THDOWN_0							(0x1u<<0)
+#define	COMP_TH_THUP								(0x3Fu<<8u)
+#define	COMP_TH_THUP_0								(0x1u<<8u)
+#define	COMP_TH_THDOWN								(0x3Fu<<0u)
+#define	COMP_TH_THDOWN_0							(0x1u<<0u)
 
 // MODE Configuration
 
-#define	COMP_MODE_MAIN								(0x1u<<8)
-#define	COMP_MODE_SP								(0x3u<<0)
-#define	COMP_MODE_SP_0								(0x1u<<0)
-#define	COMP_MODE_MAIN_SE							(0x0u<<8)
-#define	COMP_MODE_MAIN_DIFF							(0x1u<<8)
-#define	COMP_MODE_SP_LOW							(0x0u<<0)
-#define	COMP_MODE_SP_NORMAL							(0x1u<<0)
-#define	COMP_MODE_SP_HIGH							(0x2u<<0)
+#define	COMP_MODE_MAIN								(0x1u<<8u)
+#define	COMP_MODE_SP								(0x3u<<0u)
+#define	COMP_MODE_SP_0								(0x1u<<0u)
+
+#define	COMP_MODE_MAIN_SE							(0x0u<<8u)
+#define	COMP_MODE_MAIN_DIFF							(0x1u<<8u)
+#define	COMP_MODE_SP_LOW							(0x0u<<0u)
+#define	COMP_MODE_SP_NORMAL							(0x1u<<0u)
+#define	COMP_MODE_SP_HIGH							(0x2u<<0u)
 
 // HYST Configuration
 
-#define	COMP_HYST_HYST								(0x1u<<0)
-#define	COMP_HYST_HYST_NOHYST						(0x0u<<0)
-#define	COMP_HYST_HYST_HYST50MV						(0x1u<<0)
+#define	COMP_HYST_HYST								(0x1u<<0u)
+
+#define	COMP_HYST_HYST_NOHYST						(0x0u<<0u)
+#define	COMP_HYST_HYST_HYST50MV						(0x1u<<0u)
 
 // ISOURCE Configuration
 
-#define	COMP_ISOURCE_ISOURCE						(0x3u<<0)
-#define	COMP_ISOURCE_ISOURCE_0						(0x1u<<0)
-#define	COMP_ISOURCE_ISOURCE_OFF					(0x0u<<0)
-#define	COMP_ISOURCE_ISOURCE_IEN2MA5				(0x1u<<0)
-#define	COMP_ISOURCE_ISOURCE_IEN5MA					(0x2u<<0)
-#define	COMP_ISOURCE_ISOURCE_IEN10MA				(0x3u<<0)
+#define	COMP_ISOURCE_ISOURCE						(0x3u<<0u)
+#define	COMP_ISOURCE_ISOURCE_0						(0x1u<<0u)
+
+#define	COMP_ISOURCE_ISOURCE_OFF					(0x0u<<0u)
+#define	COMP_ISOURCE_ISOURCE_IEN2MA5				(0x1u<<0u)
+#define	COMP_ISOURCE_ISOURCE_IEN5MA					(0x2u<<0u)
+#define	COMP_ISOURCE_ISOURCE_IEN10MA				(0x3u<<0u)

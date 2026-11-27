@@ -146,10 +146,10 @@ int32_t	oct0_configure(const cnfOctx_t *configure) {
 // The number of bits
 
 	switch (configure->oMode) {
-		case KDUAL:   { octoSpi0->ctrlr0 = ((uint32_t)((uint32_t)SPI_WORK_MODE_0<<6u) | ((configure->oNbBits - 1u)<<16) | ((uint32_t)SPI_FF_DUAL<<21u));  break; }
-		case KQUAD:   { octoSpi0->ctrlr0 = ((uint32_t)((uint32_t)SPI_WORK_MODE_0<<6u) | ((configure->oNbBits - 1u)<<16) | ((uint32_t)SPI_FF_QUAD<<21u));  break; }
+		case KDUAL:   { octoSpi0->ctrlr0 = (((uint32_t)SPI_WORK_MODE_0<<6u) | ((configure->oNbBits - 1u)<<16u) | ((uint32_t)SPI_FF_DUAL<<21u));  break; }
+		case KQUAD:   { octoSpi0->ctrlr0 = (((uint32_t)SPI_WORK_MODE_0<<6u) | ((configure->oNbBits - 1u)<<16u) | ((uint32_t)SPI_FF_QUAD<<21u));  break; }
 		case KOCTAL:
-		default:	  { octoSpi0->ctrlr0 = ((uint32_t)((uint32_t)SPI_WORK_MODE_0<<6u) | ((configure->oNbBits - 1u)<<16) | ((uint32_t)SPI_FF_OCTAL<<21u)); break; }
+		default:	  { octoSpi0->ctrlr0 = (((uint32_t)SPI_WORK_MODE_0<<6u) | ((configure->oNbBits - 1u)<<16u) | ((uint32_t)SPI_FF_OCTAL<<21u)); break; }
 	}
 
 // The divider factor

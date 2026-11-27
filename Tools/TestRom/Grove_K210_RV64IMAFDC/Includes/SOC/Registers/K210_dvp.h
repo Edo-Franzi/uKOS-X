@@ -64,8 +64,8 @@
 #define	DVP_CFG_Y_FORMAT						0x00000600u		//
 #define	DVP_CFG_HREF_BURST_NUM_MASK				0x000FF000u		//
 #define	DVP_CFG_LINE_NUM_MASK					0x3FF00000u		//
-#define	DVP_CFG_HREF_BURST_NUM(x)				((x)<<12)		//
-#define	DVP_CFG_LINE_NUM(x)						((x)<<20)		//
+#define	DVP_CFG_HREF_BURST_NUM(x)				((x)<<12u)		//
+#define	DVP_CFG_LINE_NUM(x)						((x)<<20u)		//
 
 // DVP CMOS Config register
 // ------------------------
@@ -74,7 +74,7 @@
 #define	DVP_CMOS_CLK_ENABLE						0x00000100u		//
 #define	DVP_CMOS_RESET							0x00010000u		//
 #define	DVP_CMOS_POWER_DOWN						0x01000000u		//
-#define	DVP_CMOS_CLK_DIV(x)						((x)<<0)		//
+#define	DVP_CMOS_CLK_DIV(x)						((x)<<0u)		//
 
 // DVP SCCB Config register
 // ------------------------
@@ -85,18 +85,18 @@
 #define	DVP_SCCB_BYTE_NUM_4						0x00000003u		//
 #define	DVP_SCCB_SCL_LCNT_MASK					0x0000FF00u		//
 #define	DVP_SCCB_SCL_HCNT_MASK					0x00FF0000u		//
-#define	DVP_SCCB_SCL_LCNT(x)					((x)<<8)		//
-#define	DVP_SCCB_SCL_HCNT(x)					((x)<<16)		//
-#define	DVP_SCCB_RDATA_BYTE(x)					((x)>>24)		//
+#define	DVP_SCCB_SCL_LCNT(x)					((x)<<8u)		//
+#define	DVP_SCCB_SCL_HCNT(x)					((x)<<16u)		//
+#define	DVP_SCCB_RDATA_BYTE(x)					((x)>>24u)		//
 
 // DVP SCCB Control register
 // -------------------------
 
 #define	DVP_SCCB_WRITE_DATA_ENABLE				0x00000001u		//
-#define	DVP_SCCB_DEVICE_ADDRESS(x)				((x)<<0)		//
-#define	DVP_SCCB_REG_ADDRESS(x)					((x)<<8)		//
-#define	DVP_SCCB_WDATA_BYTE0(x)					((x)<<16)		//
-#define	DVP_SCCB_WDATA_BYTE1(x)					((x)<<24)		//
+#define	DVP_SCCB_DEVICE_ADDRESS(x)				((x)<<0u)		//
+#define	DVP_SCCB_REG_ADDRESS(x)					((x)<<8u)		//
+#define	DVP_SCCB_WDATA_BYTE0(x)					((x)<<16u)		//
+#define	DVP_SCCB_WDATA_BYTE1(x)					((x)<<24u)		//
 
 // DVP AXI register
 // ----------------

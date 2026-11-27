@@ -50,12 +50,7 @@
 #include	"uKOS.h"
 #include	"linker.h"
 
-extern	bool		vExce_isException[KNB_CORES];
-
 // Prototypes
-
-extern	void		cmns_wait(uint32_t us);
-extern	void		crt0(void);
 
 static	void		local_interruptions(uint32_t core, uint64_t number);
 static	void		local_exception(uint32_t core, uint64_t number, uint64_t message);

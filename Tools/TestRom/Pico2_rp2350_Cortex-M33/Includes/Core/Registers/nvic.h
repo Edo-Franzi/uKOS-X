@@ -95,7 +95,7 @@ typedef struct {
 
 #define NVIC_VECTRESET				0u
 #define NVIC_SYSRESETREQ			2u
-#define NVIC_AIRCR_VECTKEY			(0x5FAu<<16)
+#define NVIC_AIRCR_VECTKEY			(0x5FAu<<16u)
 #define NVIC_AIRCR_ENDIANESS		15u
 
 // NVIC macros

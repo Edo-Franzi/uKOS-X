@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -65,7 +65,7 @@ typedef struct {
 	volatile	uint32_t	PID;
 } FMC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	FMC	reinterpret_cast<FMC_TypeDef *>(0x40022000u)
 
 #else
@@ -74,59 +74,59 @@ typedef struct {
 
 // WS Configuration
 
-#define	FMC_WS_WSCNT		(0x7u<<0)
-#define	FMC_WS_WSCNT_0		(0x1u<<0)
+#define	FMC_WS_WSCNT		(0x7u<<0u)
+#define	FMC_WS_WSCNT_0		(0x1u<<0u)
 
 // KEY0 Configuration
 
-#define	FMC_KEY0_KEY		(0xFFFFFFFFu<<0)
-#define	FMC_KEY0_KEY_0		(0x1u<<0)
+#define	FMC_KEY0_KEY		(0xFFFFFFFFu<<0u)
+#define	FMC_KEY0_KEY_0		(0x1u<<0u)
 
 // OBKEY Configuration
 
-#define	FMC_OBKEY_OBKEY		(0xFFFFFFFFu<<0)
-#define	FMC_OBKEY_OBKEY_0	(0x1u<<0)
+#define	FMC_OBKEY_OBKEY		(0xFFFFFFFFu<<0u)
+#define	FMC_OBKEY_OBKEY_0	(0x1u<<0u)
 
 // STAT0 Configuration
 
-#define	FMC_STAT0_BUSY		(0x1u<<0)
-#define	FMC_STAT0_PGERR		(0x1u<<2)
-#define	FMC_STAT0_WPERR		(0x1u<<4)
-#define	FMC_STAT0_ENDF		(0x1u<<5)
+#define	FMC_STAT0_BUSY		(0x1u<<0u)
+#define	FMC_STAT0_PGERR		(0x1u<<2u)
+#define	FMC_STAT0_WPERR		(0x1u<<4u)
+#define	FMC_STAT0_ENDF		(0x1u<<5u)
 
 // CTL0 Configuration
 
-#define	FMC_CTL0_PG			(0x1u<<0)
-#define	FMC_CTL0_PER		(0x1u<<1)
-#define	FMC_CTL0_MER		(0x1u<<2)
-#define	FMC_CTL0_OBPG		(0x1u<<4)
-#define	FMC_CTL0_OBER		(0x1u<<5)
-#define	FMC_CTL0_START		(0x1u<<6)
-#define	FMC_CTL0_LK			(0x1u<<7)
-#define	FMC_CTL0_OBWEN		(0x1u<<9)
-#define	FMC_CTL0_ERRIE		(0x1u<<10)
-#define	FMC_CTL0_ENDIE		(0x1u<<12)
+#define	FMC_CTL0_PG			(0x1u<<0u)
+#define	FMC_CTL0_PER		(0x1u<<1u)
+#define	FMC_CTL0_MER		(0x1u<<2u)
+#define	FMC_CTL0_OBPG		(0x1u<<4u)
+#define	FMC_CTL0_OBER		(0x1u<<5u)
+#define	FMC_CTL0_START		(0x1u<<6u)
+#define	FMC_CTL0_LK			(0x1u<<7u)
+#define	FMC_CTL0_OBWEN		(0x1u<<9u)
+#define	FMC_CTL0_ERRIE		(0x1u<<10u)
+#define	FMC_CTL0_ENDIE		(0x1u<<12u)
 
 // ADDR0 Configuration
 
-#define	FMC_ADDR0_ADDR		(0xFFFFFFFFu<<0)
-#define	FMC_ADDR0_ADDR_0	(0x1u<<0)
+#define	FMC_ADDR0_ADDR		(0xFFFFFFFFu<<0u)
+#define	FMC_ADDR0_ADDR_0	(0x1u<<0u)
 
 // OBSTAT Configuration
 
-#define	FMC_OBSTAT_DATA		(0xFFFFu<<10)
-#define	FMC_OBSTAT_DATA_0	(0x1u<<10)
-#define	FMC_OBSTAT_USER		(0xFFu<<2)
-#define	FMC_OBSTAT_USER_0	(0x1u<<2)
-#define	FMC_OBSTAT_SPC		(0x1u<<1)
-#define	FMC_OBSTAT_OBERR	(0x1u<<0)
+#define	FMC_OBSTAT_DATA		(0xFFFFu<<10u)
+#define	FMC_OBSTAT_DATA_0	(0x1u<<10u)
+#define	FMC_OBSTAT_USER		(0xFFu<<2u)
+#define	FMC_OBSTAT_USER_0	(0x1u<<2u)
+#define	FMC_OBSTAT_SPC		(0x1u<<1u)
+#define	FMC_OBSTAT_OBERR	(0x1u<<0u)
 
 // WP Configuration
 
-#define	FMC_WP_WP			(0xFFFFFFFFu<<0)
-#define	FMC_WP_WP_0			(0x1u<<0)
+#define	FMC_WP_WP			(0xFFFFFFFFu<<0u)
+#define	FMC_WP_WP_0			(0x1u<<0u)
 
 // PID Configuration
 
-#define	FMC_PID_PID			(0xFFFFFFFFu<<0)
-#define	FMC_PID_PID_0		(0x1u<<0)
+#define	FMC_PID_PID			(0xFFFFFFFFu<<0u)
+#define	FMC_PID_PID_0		(0x1u<<0u)

@@ -52,12 +52,12 @@
 // GPIO settings
 // -------------
 
-#define	LED_GREEN_ON		(REG(GPIOO)->ODR |=  		   (1<<BLED_1))		//
-#define	LED_GREEN_OFF		(REG(GPIOO)->ODR &= (uint32_t)~(1<<BLED_1))		//
-#define	LED_GREEN_TOGGLE	(REG(GPIOO)->ODR ^=			   (1<<BLED_1))		//
-#define	LED_RED_ON			(REG(GPIOG)->ODR &= (uint32_t)~(1<<BLED_2))		//
-#define	LED_RED_OFF			(REG(GPIOG)->ODR |=  		   (1<<BLED_2))		//
-#define	LED_RED_TOGGLE		(REG(GPIOG)->ODR ^=			   (1<<BLED_2))		//
+#define	LED_GREEN_ON		(REG(GPIOO)->ODR |=  		   (1u<<BLED_1))	//
+#define	LED_GREEN_OFF		(REG(GPIOO)->ODR &= (uint32_t)~(1u<<BLED_1))	//
+#define	LED_GREEN_TOGGLE	(REG(GPIOO)->ODR ^=			   (1u<<BLED_1))	//
+#define	LED_RED_ON			(REG(GPIOG)->ODR &= (uint32_t)~(1u<<BLED_2))	//
+#define	LED_RED_OFF			(REG(GPIOG)->ODR |=  		   (1u<<BLED_2))	//
+#define	LED_RED_TOGGLE		(REG(GPIOG)->ODR ^=			   (1u<<BLED_2))	//
 
 #define KNB_LED				3u												// Number of LEDs
 

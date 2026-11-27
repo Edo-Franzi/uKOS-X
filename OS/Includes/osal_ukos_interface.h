@@ -65,7 +65,7 @@
 // The comm
 // --------
 
-typedef	enum {
+typedef	enum : uint32_t {
 			KNOTR = (((uint32_t)'n'<<24u) | ((uint32_t)'o'<<16u) | ((uint32_t)'t'<<8u) | (uint32_t)'R'),	// notr manager
 			KSYST = (((uint32_t)'s'<<24u) | ((uint32_t)'y'<<16u) | ((uint32_t)'s'<<8u) | (uint32_t)'t'),	// syst manager
 			KDEF0 = (((uint32_t)'d'<<24u) | ((uint32_t)'e'<<16u) | ((uint32_t)'f'<<8u) | (uint32_t)'0'),	// def0 manager
@@ -386,7 +386,6 @@ extern	int32_t	kern_setMailbox(mbox_t *handle, const mcnf_t *configure);
 extern	int32_t	kern_killMailbox(mbox_t *handle);
 extern	int32_t	kern_readMailbox(mbox_t *handle, void **message, uint32_t *size, uint32_t timeout);
 extern	int32_t	kern_writeMailbox(mbox_t *handle, void *message, uint32_t size, uint32_t timeout);
-extern	int32_t	kern_killMailbox(mbox_t *handle);
 
 extern	void	memo_free(void *address);
 

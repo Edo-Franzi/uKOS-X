@@ -75,7 +75,7 @@ int32_t	model_lsM9ds1tmp_read(float64_t *temperature) {
 
 	cb_control(KTEMPERATURE_RESERVE);
 	cb_readTemp(LSM9DS1_OUT_TEMP_L, xsb, 2u);
-	value = (int16_t)(xsb[1]<<8u | xsb[0]);
+	value = (int16_t)(((uint32_t)xsb[1]<<8u) | (uint32_t)xsb[0]);
 	*temperature = (((float64_t)(value)) / 16.0) + 25.0 - KTEMPERATURE_ZERO_KELVIN;
 	cb_control(KTEMPERATURE_RELEASE);
 	return (KERR_TEMPERATURE_NOERR);

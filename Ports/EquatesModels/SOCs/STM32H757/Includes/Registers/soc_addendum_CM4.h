@@ -85,4 +85,4 @@
 
 // CR2 Configuration
 
-#define	I2C_CR2_SADD_0					(0x1u<<0)
+#define	I2C_CR2_SADD_0					(0x1u<<0u)

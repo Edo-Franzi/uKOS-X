@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -56,9 +56,10 @@ typedef struct {
 	volatile	uint32_t	FIFO;
 } HSTX_FIFO_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	HSTX_FIFO_NS	reinterpret_cast<HSTX_FIFO_TypeDef *>(0x50600000u)
 #define	HSTX_FIFO_S		reinterpret_cast<HSTX_FIFO_TypeDef *>(0x50600000u)
+
 #else
 #define	HSTX_FIFO_NS	((HSTX_FIFO_TypeDef *)0x50600000u)
 #define	HSTX_FIFO_S		((HSTX_FIFO_TypeDef *)0x50600000u)
@@ -66,13 +67,13 @@ typedef struct {
 
 // STAT Configuration
 
-#define	HSTX_FIFO_STAT_LEVEL	(0xFFu<<0)
-#define	HSTX_FIFO_STAT_LEVEL_0	(0x1u<<0)
-#define	HSTX_FIFO_STAT_FULL		(0x1u<<8)
-#define	HSTX_FIFO_STAT_EMPTY	(0x1u<<9)
-#define	HSTX_FIFO_STAT_WOF		(0x1u<<10)
+#define	HSTX_FIFO_STAT_LEVEL	(0xFFu<<0u)
+#define	HSTX_FIFO_STAT_LEVEL_0	(0x1u<<0u)
+#define	HSTX_FIFO_STAT_FULL		(0x1u<<8u)
+#define	HSTX_FIFO_STAT_EMPTY	(0x1u<<9u)
+#define	HSTX_FIFO_STAT_WOF		(0x1u<<10u)
 
 // FIFO Configuration
 
-#define	HSTX_FIFO_FIFO_FIFO		(0xFFFFFFFFu<<0)
-#define	HSTX_FIFO_FIFO_FIFO_0	(0x1u<<0)
+#define	HSTX_FIFO_FIFO_FIFO		(0xFFFFFFFFu<<0u)
+#define	HSTX_FIFO_FIFO_FIFO_0	(0x1u<<0u)

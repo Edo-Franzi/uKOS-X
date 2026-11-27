@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -57,7 +57,7 @@ typedef struct {
 	volatile	uint32_t	SNCTL1;
 } EXMC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	EXMC	reinterpret_cast<EXMC_TypeDef *>(0xA0000000u)
 
 #else
@@ -66,39 +66,39 @@ typedef struct {
 
 // SNCTL0 Configuration
 
-#define	EXMC_SNCTL0_NRBKEN		(0x1u<<0)
-#define	EXMC_SNCTL0_NRMUX		(0x1u<<1)
-#define	EXMC_SNCTL0_NRTP		(0x3u<<2)
-#define	EXMC_SNCTL0_NRTP_0		(0x1u<<2)
-#define	EXMC_SNCTL0_NRW			(0x3u<<4)
-#define	EXMC_SNCTL0_NRW_0		(0x1u<<4)
-#define	EXMC_SNCTL0_NREN		(0x1u<<6)
-#define	EXMC_SNCTL0_NRWTPOL		(0x1u<<9)
-#define	EXMC_SNCTL0_WREN		(0x1u<<12)
-#define	EXMC_SNCTL0_NRWTEN		(0x1u<<13)
-#define	EXMC_SNCTL0_ASYNCWAIT	(0x1u<<15)
+#define	EXMC_SNCTL0_NRBKEN		(0x1u<<0u)
+#define	EXMC_SNCTL0_NRMUX		(0x1u<<1u)
+#define	EXMC_SNCTL0_NRTP		(0x3u<<2u)
+#define	EXMC_SNCTL0_NRTP_0		(0x1u<<2u)
+#define	EXMC_SNCTL0_NRW			(0x3u<<4u)
+#define	EXMC_SNCTL0_NRW_0		(0x1u<<4u)
+#define	EXMC_SNCTL0_NREN		(0x1u<<6u)
+#define	EXMC_SNCTL0_NRWTPOL		(0x1u<<9u)
+#define	EXMC_SNCTL0_WREN		(0x1u<<12u)
+#define	EXMC_SNCTL0_NRWTEN		(0x1u<<13u)
+#define	EXMC_SNCTL0_ASYNCWAIT	(0x1u<<15u)
 
 // SNTCFG0 Configuration
 
-#define	EXMC_SNTCFG0_ASET		(0xFu<<0)
-#define	EXMC_SNTCFG0_ASET_0		(0x1u<<0)
-#define	EXMC_SNTCFG0_AHLD		(0xFu<<4)
-#define	EXMC_SNTCFG0_AHLD_0		(0x1u<<4)
-#define	EXMC_SNTCFG0_DSET		(0xFFu<<8)
-#define	EXMC_SNTCFG0_DSET_0		(0x1u<<8)
-#define	EXMC_SNTCFG0_BUSLAT		(0xFu<<16)
-#define	EXMC_SNTCFG0_BUSLAT_0	(0x1u<<16)
+#define	EXMC_SNTCFG0_ASET		(0xFu<<0u)
+#define	EXMC_SNTCFG0_ASET_0		(0x1u<<0u)
+#define	EXMC_SNTCFG0_AHLD		(0xFu<<4u)
+#define	EXMC_SNTCFG0_AHLD_0		(0x1u<<4u)
+#define	EXMC_SNTCFG0_DSET		(0xFFu<<8u)
+#define	EXMC_SNTCFG0_DSET_0		(0x1u<<8u)
+#define	EXMC_SNTCFG0_BUSLAT		(0xFu<<16u)
+#define	EXMC_SNTCFG0_BUSLAT_0	(0x1u<<16u)
 
 // SNCTL1 Configuration
 
-#define	EXMC_SNCTL1_NRBKEN		(0x1u<<0)
-#define	EXMC_SNCTL1_NRMUX		(0x1u<<1)
-#define	EXMC_SNCTL1_NRTP		(0x3u<<2)
-#define	EXMC_SNCTL1_NRTP_0		(0x1u<<2)
-#define	EXMC_SNCTL1_NRW			(0x3u<<4)
-#define	EXMC_SNCTL1_NRW_0		(0x1u<<4)
-#define	EXMC_SNCTL1_NREN		(0x1u<<6)
-#define	EXMC_SNCTL1_NRWTPOL		(0x1u<<9)
-#define	EXMC_SNCTL1_WREN		(0x1u<<12)
-#define	EXMC_SNCTL1_NRWTEN		(0x1u<<13)
-#define	EXMC_SNCTL1_ASYNCWAIT	(0x1u<<15)
+#define	EXMC_SNCTL1_NRBKEN		(0x1u<<0u)
+#define	EXMC_SNCTL1_NRMUX		(0x1u<<1u)
+#define	EXMC_SNCTL1_NRTP		(0x3u<<2u)
+#define	EXMC_SNCTL1_NRTP_0		(0x1u<<2u)
+#define	EXMC_SNCTL1_NRW			(0x3u<<4u)
+#define	EXMC_SNCTL1_NRW_0		(0x1u<<4u)
+#define	EXMC_SNCTL1_NREN		(0x1u<<6u)
+#define	EXMC_SNCTL1_NRWTPOL		(0x1u<<9u)
+#define	EXMC_SNCTL1_WREN		(0x1u<<12u)
+#define	EXMC_SNCTL1_NRWTEN		(0x1u<<13u)
+#define	EXMC_SNCTL1_ASYNCWAIT	(0x1u<<15u)

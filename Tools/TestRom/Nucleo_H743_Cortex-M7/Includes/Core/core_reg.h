@@ -51,7 +51,6 @@
 
 // IWYU pragma: begin_exports
 
-#include	<stdint.h>
 #include	"Registers/core_debug.h"
 #include	"Registers/scb.h"
 #include	"Registers/fpe.h"

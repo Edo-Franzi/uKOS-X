@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -57,7 +57,7 @@ typedef struct {
 	volatile	uint32_t	RDATA;
 } CORDIC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	CORDIC_NS	reinterpret_cast<CORDIC_TypeDef *>(0x40021000u)
 #define	CORDIC_S	reinterpret_cast<CORDIC_TypeDef *>(0x50021000u)
 
@@ -68,27 +68,27 @@ typedef struct {
 
 // CSR Configuration
 
-#define	CORDIC_CSR_RRDY			(0x1u<<31)
-#define	CORDIC_CSR_ARGSIZE		(0x1u<<22)
-#define	CORDIC_CSR_RESSIZE		(0x1u<<21)
-#define	CORDIC_CSR_NARGS		(0x1u<<20)
-#define	CORDIC_CSR_NRES			(0x1u<<19)
-#define	CORDIC_CSR_DMAWEN		(0x1u<<18)
-#define	CORDIC_CSR_DMAREN		(0x1u<<17)
-#define	CORDIC_CSR_IEN			(0x1u<<16)
-#define	CORDIC_CSR_SCALE		(0x7u<<8)
-#define	CORDIC_CSR_SCALE_0		(0x1u<<8)
-#define	CORDIC_CSR_PRECISION	(0xFu<<4)
-#define	CORDIC_CSR_PRECISION_0	(0x1u<<4)
-#define	CORDIC_CSR_FUNC			(0xFu<<0)
-#define	CORDIC_CSR_FUNC_0		(0x1u<<0)
+#define	CORDIC_CSR_RRDY			(0x1u<<31u)
+#define	CORDIC_CSR_ARGSIZE		(0x1u<<22u)
+#define	CORDIC_CSR_RESSIZE		(0x1u<<21u)
+#define	CORDIC_CSR_NARGS		(0x1u<<20u)
+#define	CORDIC_CSR_NRES			(0x1u<<19u)
+#define	CORDIC_CSR_DMAWEN		(0x1u<<18u)
+#define	CORDIC_CSR_DMAREN		(0x1u<<17u)
+#define	CORDIC_CSR_IEN			(0x1u<<16u)
+#define	CORDIC_CSR_SCALE		(0x7u<<8u)
+#define	CORDIC_CSR_SCALE_0		(0x1u<<8u)
+#define	CORDIC_CSR_PRECISION	(0xFu<<4u)
+#define	CORDIC_CSR_PRECISION_0	(0x1u<<4u)
+#define	CORDIC_CSR_FUNC			(0xFu<<0u)
+#define	CORDIC_CSR_FUNC_0		(0x1u<<0u)
 
 // WDATA Configuration
 
-#define	CORDIC_WDATA_ARG		(0xFFFFFFFFu<<0)
-#define	CORDIC_WDATA_ARG_0		(0x1u<<0)
+#define	CORDIC_WDATA_ARG		(0xFFFFFFFFu<<0u)
+#define	CORDIC_WDATA_ARG_0		(0x1u<<0u)
 
 // RDATA Configuration
 
-#define	CORDIC_RDATA_RES		(0xFFFFFFFFu<<0)
-#define	CORDIC_RDATA_RES_0		(0x1u<<0)
+#define	CORDIC_RDATA_RES		(0xFFFFFFFFu<<0u)
+#define	CORDIC_RDATA_RES_0		(0x1u<<0u)

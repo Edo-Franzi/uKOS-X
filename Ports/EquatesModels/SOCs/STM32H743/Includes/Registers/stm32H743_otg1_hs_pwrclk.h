@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -55,7 +55,7 @@ typedef struct {
 	volatile	uint32_t	OTG_HS_PCGCR;
 } OTG1_HS_PWRCLK_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	OTG1_HS_PWRCLK	reinterpret_cast<OTG1_HS_PWRCLK_TypeDef *>(0x40040E00u)
 
 #else
@@ -64,6 +64,6 @@ typedef struct {
 
 // OTG_HS_PCGCR Configuration
 
-#define	OTG1_HS_PWRCLK_OTG_HS_PCGCR_PHYSUSP		(0x1u<<4)
-#define	OTG1_HS_PWRCLK_OTG_HS_PCGCR_GATEHCLK	(0x1u<<1)
-#define	OTG1_HS_PWRCLK_OTG_HS_PCGCR_STPPCLK		(0x1u<<0)
+#define	OTG1_HS_PWRCLK_OTG_HS_PCGCR_PHYSUSP		(0x1u<<4u)
+#define	OTG1_HS_PWRCLK_OTG_HS_PCGCR_GATEHCLK	(0x1u<<1u)
+#define	OTG1_HS_PWRCLK_OTG_HS_PCGCR_STPPCLK		(0x1u<<0u)

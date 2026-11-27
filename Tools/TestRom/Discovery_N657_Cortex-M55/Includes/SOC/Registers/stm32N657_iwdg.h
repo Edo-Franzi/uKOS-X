@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -61,7 +61,7 @@ typedef struct {
 	volatile	uint32_t	ICR;
 } IWDG_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	IWDG_NS	reinterpret_cast<IWDG_TypeDef *>(0x46004800u)
 #define	IWDG_S	reinterpret_cast<IWDG_TypeDef *>(0x56004800u)
 
@@ -72,54 +72,54 @@ typedef struct {
 
 // KR Configuration
 
-#define	IWDG_KR_KEY				(0xFFFFu<<0)
-#define	IWDG_KR_KEY_0			(0x1u<<0)
+#define	IWDG_KR_KEY				(0xFFFFu<<0u)
+#define	IWDG_KR_KEY_0			(0x1u<<0u)
 
 // PR Configuration
 
-#define	IWDG_PR_PR				(0xFu<<0)
-#define	IWDG_PR_PR_0			(0x1u<<0)
+#define	IWDG_PR_PR				(0xFu<<0u)
+#define	IWDG_PR_PR_0			(0x1u<<0u)
 
-#define	IWDG_PR_PR_B_0X0		(0x0u<<0)
-#define	IWDG_PR_PR_B_0X1		(0x1u<<0)
-#define	IWDG_PR_PR_B_0X2		(0x2u<<0)
-#define	IWDG_PR_PR_B_0X3		(0x3u<<0)
-#define	IWDG_PR_PR_B_0X4		(0x4u<<0)
-#define	IWDG_PR_PR_B_0X5		(0x5u<<0)
-#define	IWDG_PR_PR_B_0X6		(0x6u<<0)
-#define	IWDG_PR_PR_B_0X7		(0x7u<<0)
+#define	IWDG_PR_PR_B_0X0		(0x0u<<0u)
+#define	IWDG_PR_PR_B_0X1		(0x1u<<0u)
+#define	IWDG_PR_PR_B_0X2		(0x2u<<0u)
+#define	IWDG_PR_PR_B_0X3		(0x3u<<0u)
+#define	IWDG_PR_PR_B_0X4		(0x4u<<0u)
+#define	IWDG_PR_PR_B_0X5		(0x5u<<0u)
+#define	IWDG_PR_PR_B_0X6		(0x6u<<0u)
+#define	IWDG_PR_PR_B_0X7		(0x7u<<0u)
 
 // RLR Configuration
 
-#define	IWDG_RLR_RL				(0xFFFu<<0)
-#define	IWDG_RLR_RL_0			(0x1u<<0)
+#define	IWDG_RLR_RL				(0xFFFu<<0u)
+#define	IWDG_RLR_RL_0			(0x1u<<0u)
 
 // SR Configuration
 
-#define	IWDG_SR_EWIF			(0x1u<<15)
-#define	IWDG_SR_ONF				(0x1u<<8)
-#define	IWDG_SR_EWU				(0x1u<<3)
-#define	IWDG_SR_WVU				(0x1u<<2)
-#define	IWDG_SR_RVU				(0x1u<<1)
-#define	IWDG_SR_PVU				(0x1u<<0)
+#define	IWDG_SR_EWIF			(0x1u<<15u)
+#define	IWDG_SR_ONF				(0x1u<<8u)
+#define	IWDG_SR_EWU				(0x1u<<3u)
+#define	IWDG_SR_WVU				(0x1u<<2u)
+#define	IWDG_SR_RVU				(0x1u<<1u)
+#define	IWDG_SR_PVU				(0x1u<<0u)
 
-#define	IWDG_SR_ONF_B_0X0		(0x0u<<8)
-#define	IWDG_SR_ONF_B_0X1		(0x1u<<8)
+#define	IWDG_SR_ONF_B_0X0		(0x0u<<8u)
+#define	IWDG_SR_ONF_B_0X1		(0x1u<<8u)
 
 // WINR Configuration
 
-#define	IWDG_WINR_WIN			(0xFFFu<<0)
-#define	IWDG_WINR_WIN_0			(0x1u<<0)
+#define	IWDG_WINR_WIN			(0xFFFu<<0u)
+#define	IWDG_WINR_WIN_0			(0x1u<<0u)
 
 // EWCR Configuration
 
-#define	IWDG_EWCR_EWIE			(0x1u<<15)
-#define	IWDG_EWCR_EWIT			(0xFFFu<<0)
-#define	IWDG_EWCR_EWIT_0		(0x1u<<0)
+#define	IWDG_EWCR_EWIE			(0x1u<<15u)
+#define	IWDG_EWCR_EWIT			(0xFFFu<<0u)
+#define	IWDG_EWCR_EWIT_0		(0x1u<<0u)
 
-#define	IWDG_EWCR_EWIE_B_0X0	(0x0u<<15)
-#define	IWDG_EWCR_EWIE_B_0X1	(0x1u<<15)
+#define	IWDG_EWCR_EWIE_B_0X0	(0x0u<<15u)
+#define	IWDG_EWCR_EWIE_B_0X1	(0x1u<<15u)
 
 // ICR Configuration
 
-#define	IWDG_ICR_EWIC			(0x1u<<15)
+#define	IWDG_ICR_EWIC			(0x1u<<15u)

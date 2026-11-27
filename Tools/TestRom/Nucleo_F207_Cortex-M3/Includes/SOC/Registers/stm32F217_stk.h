@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -58,7 +58,7 @@ typedef struct {
 	volatile	uint32_t	CALIB;
 } STK_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	STK	reinterpret_cast<STK_TypeDef *>(0xE000E010u)
 
 #else
@@ -67,22 +67,22 @@ typedef struct {
 
 // CTRL Configuration
 
-#define	STK_CTRL_COUNTFLAG	(0x1u<<16)
-#define	STK_CTRL_CLKSOURCE	(0x1u<<2)
-#define	STK_CTRL_TICKINT	(0x1u<<1)
-#define	STK_CTRL_ENABLE		(0x1u<<0)
+#define	STK_CTRL_COUNTFLAG	(0x1u<<16u)
+#define	STK_CTRL_CLKSOURCE	(0x1u<<2u)
+#define	STK_CTRL_TICKINT	(0x1u<<1u)
+#define	STK_CTRL_ENABLE		(0x1u<<0u)
 
 // LOAD_ Configuration
 
-#define	STK_LOAD__RELOAD	(0xFFFFFFu<<0)
-#define	STK_LOAD__RELOAD_0	(0x1u<<0)
+#define	STK_LOAD__RELOAD	(0xFFFFFFu<<0u)
+#define	STK_LOAD__RELOAD_0	(0x1u<<0u)
 
 // VAL Configuration
 
-#define	STK_VAL_CURRENT		(0xFFFFFFu<<0)
-#define	STK_VAL_CURRENT_0	(0x1u<<0)
+#define	STK_VAL_CURRENT		(0xFFFFFFu<<0u)
+#define	STK_VAL_CURRENT_0	(0x1u<<0u)
 
 // CALIB Configuration
 
-#define	STK_CALIB_TENMS		(0xFFFFFFu<<0)
-#define	STK_CALIB_TENMS_0	(0x1u<<0)
+#define	STK_CALIB_TENMS		(0xFFFFFFu<<0u)
+#define	STK_CALIB_TENMS_0	(0x1u<<0u)

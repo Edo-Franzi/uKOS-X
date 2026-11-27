@@ -238,8 +238,8 @@ int32_t	ble0_read(uint8_t *buffer, uint32_t *size) {
  * int32_t    status;
  * char_t     *identifier[2];
  *
- *    status = ble0_getIdSemaphore(BSERIAL_SEMAPHORE_RX, &identifier[0];
- *    status = ble0_getIdSemaphore(BSERIAL_SEMAPHORE_TX, &identifier[1];
+ *    status = ble0_getIdSemaphore(BSERIAL_SEMAPHORE_RX, &identifier[0]);
+ *    status = ble0_getIdSemaphore(BSERIAL_SEMAPHORE_TX, &identifier[1]);
  *
  *    (void)dprintf(KSYST, "Semaphore ids: %s, ...%s\n", identifier[0], identifier[1]);
  * \endcode

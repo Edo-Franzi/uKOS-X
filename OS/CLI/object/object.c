@@ -336,7 +336,7 @@ static	void	local_printProcess(uint32_t core, uint16_t number) {
 	#else
 	for (i = 0u; i < 4u; i++) {
 		serialManagerA[3u - i] = (char_t)(serialManager & 0xFFu);
-		serialManager = serialManager>>8;
+		serialManager = serialManager>>8u;
 	}
 	#endif
 
@@ -370,7 +370,7 @@ static	void	local_printProcess(uint32_t core, uint16_t number) {
 	(void)dprintf(KSYST, "   Stack mode:           0x%04"PRIX16", %s\n",	 process.oSpecification.oStackMode, mode);
 	(void)dprintf(KSYST, "   Stack start:          0x%016"PRIXPTR"\n",		 (uintptr_t)process.oSpecification.oStackStart);
 	(void)dprintf(KSYST, "   Stack:                0x%016"PRIXPTR"\n",		 (uintptr_t)process.oSpecification.oStack);
-	(void)dprintf(KSYST, "   Stack size:           %"PRIu32" [Bytes]\n",	 (process.oSpecification.oStackSize<<2));
+	(void)dprintf(KSYST, "   Stack size:           %"PRIu32" [Bytes]\n",	 (process.oSpecification.oStackSize<<2u));
 	(void)dprintf(KSYST, "   Code:                 0x%016"PRIXPTR"\n",		 (uintptr_t)process.oSpecification.oCode);
 	(void)dprintf(KSYST, "   Kind:                 0x%02"PRIX8", %s\n",		 process.oSpecification.oKind, kind);
 	(void)dprintf(KSYST, "   Process space:        0x%02"PRIX8", %s\n",		 process.oSpecification.oMode, space);

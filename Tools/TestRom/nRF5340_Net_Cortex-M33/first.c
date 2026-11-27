@@ -54,8 +54,7 @@
 // However rather than start at zero the vector table starts at address 0x00000004,
 // the first four bytes are used to store the starting address of the stack pointer.
 
-extern	void		Reset_C0_Handler(void);
-extern	void		crt0(void);
+void	Reset_C0_Handler(void);
 
 [[gnu::used, gnu::section(".isr_vector")]]
 const	uintptr_t	g_pfnVectors_C0[] = {
@@ -211,14 +210,14 @@ void	Reset_C0_Handler(void) {
 
 // The Application CPU turns-on all the memory (Network CPU included_C0)
 
-	REG(VMC)->RAM0_POWER = 0xFFFF;
-	REG(VMC)->RAM1_POWER = 0xFFFF;
-	REG(VMC)->RAM2_POWER = 0xFFFF;
-	REG(VMC)->RAM3_POWER = 0xFFFF;
-	REG(VMC)->RAM4_POWER = 0xFFFF;
-	REG(VMC)->RAM5_POWER = 0xFFFF;
-	REG(VMC)->RAM6_POWER = 0xFFFF;
-	REG(VMC)->RAM7_POWER = 0xFFFF;
+	REG(VMC)->RAM0_POWER = 0xFFFFu;
+	REG(VMC)->RAM1_POWER = 0xFFFFu;
+	REG(VMC)->RAM2_POWER = 0xFFFFu;
+	REG(VMC)->RAM3_POWER = 0xFFFFu;
+	REG(VMC)->RAM4_POWER = 0xFFFFu;
+	REG(VMC)->RAM5_POWER = 0xFFFFu;
+	REG(VMC)->RAM6_POWER = 0xFFFFu;
+	REG(VMC)->RAM7_POWER = 0xFFFFu;
 
 	SET_THREAD_STACK(linker_topStackFirst_C0);
 

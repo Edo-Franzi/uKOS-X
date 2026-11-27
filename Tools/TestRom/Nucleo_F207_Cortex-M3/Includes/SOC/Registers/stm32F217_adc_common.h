@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -57,7 +57,7 @@ typedef struct {
 	volatile	uint32_t	CDR;
 } ADC_COMMON_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	ADC_COMMON	reinterpret_cast<ADC_COMMON_TypeDef *>(0x40012300u)
 
 #else
@@ -66,42 +66,42 @@ typedef struct {
 
 // CSR Configuration
 
-#define	ADC_COMMON_CSR_AWD1		(0x1u<<0)
-#define	ADC_COMMON_CSR_EOC1		(0x1u<<1)
-#define	ADC_COMMON_CSR_JEOC1	(0x1u<<2)
-#define	ADC_COMMON_CSR_JSTRT1	(0x1u<<3)
-#define	ADC_COMMON_CSR_STRT1	(0x1u<<4)
-#define	ADC_COMMON_CSR_OVR1		(0x1u<<5)
-#define	ADC_COMMON_CSR_AWD2		(0x1u<<8)
-#define	ADC_COMMON_CSR_EOC2		(0x1u<<9)
-#define	ADC_COMMON_CSR_JEOC2	(0x1u<<10)
-#define	ADC_COMMON_CSR_JSTRT2	(0x1u<<11)
-#define	ADC_COMMON_CSR_STRT2	(0x1u<<12)
-#define	ADC_COMMON_CSR_OVR2		(0x1u<<13)
-#define	ADC_COMMON_CSR_AWD3		(0x1u<<16)
-#define	ADC_COMMON_CSR_EOC3		(0x1u<<17)
-#define	ADC_COMMON_CSR_JEOC3	(0x1u<<18)
-#define	ADC_COMMON_CSR_JSTRT3	(0x1u<<19)
-#define	ADC_COMMON_CSR_STRT3	(0x1u<<20)
-#define	ADC_COMMON_CSR_OVR3		(0x1u<<21)
+#define	ADC_COMMON_CSR_AWD1		(0x1u<<0u)
+#define	ADC_COMMON_CSR_EOC1		(0x1u<<1u)
+#define	ADC_COMMON_CSR_JEOC1	(0x1u<<2u)
+#define	ADC_COMMON_CSR_JSTRT1	(0x1u<<3u)
+#define	ADC_COMMON_CSR_STRT1	(0x1u<<4u)
+#define	ADC_COMMON_CSR_OVR1		(0x1u<<5u)
+#define	ADC_COMMON_CSR_AWD2		(0x1u<<8u)
+#define	ADC_COMMON_CSR_EOC2		(0x1u<<9u)
+#define	ADC_COMMON_CSR_JEOC2	(0x1u<<10u)
+#define	ADC_COMMON_CSR_JSTRT2	(0x1u<<11u)
+#define	ADC_COMMON_CSR_STRT2	(0x1u<<12u)
+#define	ADC_COMMON_CSR_OVR2		(0x1u<<13u)
+#define	ADC_COMMON_CSR_AWD3		(0x1u<<16u)
+#define	ADC_COMMON_CSR_EOC3		(0x1u<<17u)
+#define	ADC_COMMON_CSR_JEOC3	(0x1u<<18u)
+#define	ADC_COMMON_CSR_JSTRT3	(0x1u<<19u)
+#define	ADC_COMMON_CSR_STRT3	(0x1u<<20u)
+#define	ADC_COMMON_CSR_OVR3		(0x1u<<21u)
 
 // CCR Configuration
 
-#define	ADC_COMMON_CCR_MULT		(0x1Fu<<0)
-#define	ADC_COMMON_CCR_MULT_0	(0x1u<<0)
-#define	ADC_COMMON_CCR_DELAY	(0xFu<<8)
-#define	ADC_COMMON_CCR_DELAY_0	(0x1u<<8)
-#define	ADC_COMMON_CCR_DDS		(0x1u<<13)
-#define	ADC_COMMON_CCR_DMA		(0x3u<<14)
-#define	ADC_COMMON_CCR_DMA_0	(0x1u<<14)
-#define	ADC_COMMON_CCR_ADCPRE	(0x3u<<16)
-#define	ADC_COMMON_CCR_ADCPRE_0	(0x1u<<16)
-#define	ADC_COMMON_CCR_VBATE	(0x1u<<22)
-#define	ADC_COMMON_CCR_TSVREFE	(0x1u<<23)
+#define	ADC_COMMON_CCR_MULT		(0x1Fu<<0u)
+#define	ADC_COMMON_CCR_MULT_0	(0x1u<<0u)
+#define	ADC_COMMON_CCR_DELAY	(0xFu<<8u)
+#define	ADC_COMMON_CCR_DELAY_0	(0x1u<<8u)
+#define	ADC_COMMON_CCR_DDS		(0x1u<<13u)
+#define	ADC_COMMON_CCR_DMA		(0x3u<<14u)
+#define	ADC_COMMON_CCR_DMA_0	(0x1u<<14u)
+#define	ADC_COMMON_CCR_ADCPRE	(0x3u<<16u)
+#define	ADC_COMMON_CCR_ADCPRE_0	(0x1u<<16u)
+#define	ADC_COMMON_CCR_VBATE	(0x1u<<22u)
+#define	ADC_COMMON_CCR_TSVREFE	(0x1u<<23u)
 
 // CDR Configuration
 
-#define	ADC_COMMON_CDR_DATA1	(0xFFFFu<<0)
-#define	ADC_COMMON_CDR_DATA1_0	(0x1u<<0)
-#define	ADC_COMMON_CDR_DATA2	(0xFFFFu<<16)
-#define	ADC_COMMON_CDR_DATA2_0	(0x1u<<16)
+#define	ADC_COMMON_CDR_DATA1	(0xFFFFu<<0u)
+#define	ADC_COMMON_CDR_DATA1_0	(0x1u<<0u)
+#define	ADC_COMMON_CDR_DATA2	(0xFFFFu<<16u)
+#define	ADC_COMMON_CDR_DATA2_0	(0x1u<<16u)

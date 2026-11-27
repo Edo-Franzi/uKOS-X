@@ -218,12 +218,12 @@ void	model_rtc_readUnixTime(uint64_t *unixTime) {
 // Minutes:	0..59				0..59
 // Seconds:	0..59				0..59
 
-	localTime.tm_mday  = (int)((((date>>4)  & 0x3u) * 10u) + ((date>>0u)  & 0xFu));
-	localTime.tm_mon   = (int)((((date>>12) & 0x1u) * 10u) + ((date>>8u)  & 0xFu) - 1u);
-	localTime.tm_year  = (int)((((date>>20) & 0xFu) * 10u) + ((date>>16u) & 0xFu) + 100u);
-	localTime.tm_hour  = (int)((((time>>20) & 0x3u) * 10u) + ((time>>16u) & 0xFu));
-	localTime.tm_min   = (int)((((time>>12) & 0x7u) * 10u) + ((time>>8u)  & 0xFu));
-	localTime.tm_sec   = (int)((((time>>4)  & 0x7u) * 10u) + ((time>>0u)  & 0xFu));
+	localTime.tm_mday  = (int)((((date>>4u)  & 0x3u) * 10u) + ((date>>0u)  & 0xFu));
+	localTime.tm_mon   = (int)((((date>>12u) & 0x1u) * 10u) + ((date>>8u)  & 0xFu) - 1u);
+	localTime.tm_year  = (int)((((date>>20u) & 0xFu) * 10u) + ((date>>16u) & 0xFu) + 100u);
+	localTime.tm_hour  = (int)((((time>>20u) & 0x3u) * 10u) + ((time>>16u) & 0xFu));
+	localTime.tm_min   = (int)((((time>>12u) & 0x7u) * 10u) + ((time>>8u)  & 0xFu));
+	localTime.tm_sec   = (int)((((time>>4u)  & 0x7u) * 10u) + ((time>>0u)  & 0xFu));
 	localTime.tm_isdst = -1;
 
 	now = mktime(&localTime);

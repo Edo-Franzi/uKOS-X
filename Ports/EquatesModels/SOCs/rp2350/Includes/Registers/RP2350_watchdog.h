@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -65,9 +65,10 @@ typedef struct {
 	volatile	uint32_t	SCRATCH7;
 } WATCHDOG_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	WATCHDOG_NS	reinterpret_cast<WATCHDOG_TypeDef *>(0x400D8000u)
 #define	WATCHDOG_S	reinterpret_cast<WATCHDOG_TypeDef *>(0x400D8000u)
+
 #else
 #define	WATCHDOG_NS	((WATCHDOG_TypeDef *)0x400D8000u)
 #define	WATCHDOG_S	((WATCHDOG_TypeDef *)0x400D8000u)
@@ -75,60 +76,60 @@ typedef struct {
 
 // CTRL Configuration
 
-#define	WATCHDOG_CTRL_TIME				(0xFFFFFFu<<0)
-#define	WATCHDOG_CTRL_TIME_0			(0x1u<<0)
-#define	WATCHDOG_CTRL_PAUSE_JTAG		(0x1u<<24)
-#define	WATCHDOG_CTRL_PAUSE_DBG0		(0x1u<<25)
-#define	WATCHDOG_CTRL_PAUSE_DBG1		(0x1u<<26)
-#define	WATCHDOG_CTRL_ENABLE			(0x1u<<30)
-#define	WATCHDOG_CTRL_TRIGGER			(0x1u<<31)
+#define	WATCHDOG_CTRL_TIME				(0xFFFFFFu<<0u)
+#define	WATCHDOG_CTRL_TIME_0			(0x1u<<0u)
+#define	WATCHDOG_CTRL_PAUSE_JTAG		(0x1u<<24u)
+#define	WATCHDOG_CTRL_PAUSE_DBG0		(0x1u<<25u)
+#define	WATCHDOG_CTRL_PAUSE_DBG1		(0x1u<<26u)
+#define	WATCHDOG_CTRL_ENABLE			(0x1u<<30u)
+#define	WATCHDOG_CTRL_TRIGGER			(0x1u<<31u)
 
 // LOAD Configuration
 
-#define	WATCHDOG_LOAD_LOAD				(0xFFFFFFu<<0)
-#define	WATCHDOG_LOAD_LOAD_0			(0x1u<<0)
+#define	WATCHDOG_LOAD_LOAD				(0xFFFFFFu<<0u)
+#define	WATCHDOG_LOAD_LOAD_0			(0x1u<<0u)
 
 // REASON Configuration
 
-#define	WATCHDOG_REASON_TIMER			(0x1u<<0)
-#define	WATCHDOG_REASON_FORCE			(0x1u<<1)
+#define	WATCHDOG_REASON_TIMER			(0x1u<<0u)
+#define	WATCHDOG_REASON_FORCE			(0x1u<<1u)
 
 // SCRATCH0 Configuration
 
-#define	WATCHDOG_SCRATCH0_SCRATCH0		(0xFFFFFFFFu<<0)
-#define	WATCHDOG_SCRATCH0_SCRATCH0_0	(0x1u<<0)
+#define	WATCHDOG_SCRATCH0_SCRATCH0		(0xFFFFFFFFu<<0u)
+#define	WATCHDOG_SCRATCH0_SCRATCH0_0	(0x1u<<0u)
 
 // SCRATCH1 Configuration
 
-#define	WATCHDOG_SCRATCH1_SCRATCH1		(0xFFFFFFFFu<<0)
-#define	WATCHDOG_SCRATCH1_SCRATCH1_0	(0x1u<<0)
+#define	WATCHDOG_SCRATCH1_SCRATCH1		(0xFFFFFFFFu<<0u)
+#define	WATCHDOG_SCRATCH1_SCRATCH1_0	(0x1u<<0u)
 
 // SCRATCH2 Configuration
 
-#define	WATCHDOG_SCRATCH2_SCRATCH2		(0xFFFFFFFFu<<0)
-#define	WATCHDOG_SCRATCH2_SCRATCH2_0	(0x1u<<0)
+#define	WATCHDOG_SCRATCH2_SCRATCH2		(0xFFFFFFFFu<<0u)
+#define	WATCHDOG_SCRATCH2_SCRATCH2_0	(0x1u<<0u)
 
 // SCRATCH3 Configuration
 
-#define	WATCHDOG_SCRATCH3_SCRATCH3		(0xFFFFFFFFu<<0)
-#define	WATCHDOG_SCRATCH3_SCRATCH3_0	(0x1u<<0)
+#define	WATCHDOG_SCRATCH3_SCRATCH3		(0xFFFFFFFFu<<0u)
+#define	WATCHDOG_SCRATCH3_SCRATCH3_0	(0x1u<<0u)
 
 // SCRATCH4 Configuration
 
-#define	WATCHDOG_SCRATCH4_SCRATCH4		(0xFFFFFFFFu<<0)
-#define	WATCHDOG_SCRATCH4_SCRATCH4_0	(0x1u<<0)
+#define	WATCHDOG_SCRATCH4_SCRATCH4		(0xFFFFFFFFu<<0u)
+#define	WATCHDOG_SCRATCH4_SCRATCH4_0	(0x1u<<0u)
 
 // SCRATCH5 Configuration
 
-#define	WATCHDOG_SCRATCH5_SCRATCH5		(0xFFFFFFFFu<<0)
-#define	WATCHDOG_SCRATCH5_SCRATCH5_0	(0x1u<<0)
+#define	WATCHDOG_SCRATCH5_SCRATCH5		(0xFFFFFFFFu<<0u)
+#define	WATCHDOG_SCRATCH5_SCRATCH5_0	(0x1u<<0u)
 
 // SCRATCH6 Configuration
 
-#define	WATCHDOG_SCRATCH6_SCRATCH6		(0xFFFFFFFFu<<0)
-#define	WATCHDOG_SCRATCH6_SCRATCH6_0	(0x1u<<0)
+#define	WATCHDOG_SCRATCH6_SCRATCH6		(0xFFFFFFFFu<<0u)
+#define	WATCHDOG_SCRATCH6_SCRATCH6_0	(0x1u<<0u)
 
 // SCRATCH7 Configuration
 
-#define	WATCHDOG_SCRATCH7_SCRATCH7		(0xFFFFFFFFu<<0)
-#define	WATCHDOG_SCRATCH7_SCRATCH7_0	(0x1u<<0)
+#define	WATCHDOG_SCRATCH7_SCRATCH7		(0xFFFFFFFFu<<0u)
+#define	WATCHDOG_SCRATCH7_SCRATCH7_0	(0x1u<<0u)

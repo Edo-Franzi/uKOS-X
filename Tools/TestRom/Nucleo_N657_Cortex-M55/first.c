@@ -54,8 +54,7 @@
 // However rather than start at zero the vector table starts at address 0x00000004,
 // the first four bytes are used to store the starting address of the stack pointer.
 
-extern	void		Reset_C0_Handler(void);
-extern	void		crt0(void);
+void	Reset_C0_Handler(void);
 
 [[gnu::used, gnu::section(".isr_vector")]]
 const	uintptr_t	g_pfnVectors_C0[] = {
@@ -135,7 +134,7 @@ const	uintptr_t	g_pfnVectors_C0[] = {
 	(uintptr_t)0,												// Address: 0x0000_0108
 	(uintptr_t)0,												// Address: 0x0000_010C
 	(uintptr_t)PAHB_ERR_C0_IRQHandler,							// Address: 0x0000_0110
-	(uintptr_t)NPU_END_OF_EPOCH_C0_IRQHandler,					// Address: 0x0000_0114
+	(uintptr_t)NPU0_C0_IRQHandler,								// Address: 0x0000_0114
 	(uintptr_t)NPU1_C0_IRQHandler,								// Address: 0x0000_0118
 	(uintptr_t)NPU2_C0_IRQHandler,								// Address: 0x0000_011C
 	(uintptr_t)NPU3_C0_IRQHandler,								// Address: 0x0000_0120
@@ -337,7 +336,7 @@ INTERRUPT_SPECIFIC_HANDLER(ADC12_C0)
 INTERRUPT_SPECIFIC_HANDLER(CSI_DBG_C0)
 INTERRUPT_SPECIFIC_HANDLER(DCMIPP_C0)
 INTERRUPT_SPECIFIC_HANDLER(PAHB_ERR_C0)
-INTERRUPT_SPECIFIC_HANDLER(NPU_END_OF_EPOCH_C0)
+INTERRUPT_SPECIFIC_HANDLER(NPU0_C0)
 INTERRUPT_SPECIFIC_HANDLER(NPU1_C0)
 INTERRUPT_SPECIFIC_HANDLER(NPU2_C0)
 INTERRUPT_SPECIFIC_HANDLER(NPU3_C0)
@@ -492,21 +491,31 @@ INTERRUPT_SPECIFIC_HANDLER(LTDC_UP_ERR_C0)
 void	Reset_C0_Handler(void) {
 
 	#if defined(OZONE_S)
-	static	volatile	uint32_t	wait = 1u;
+	register	volatile	uint32_t	wait = 1u;
 	while (wait) { NOP; }
 	#endif
 
 	INST_SYNC_BARRIER;
 
 // Activate all the SRAM
+// Activation of LP RAM is important for correctly handle
+// RAM DMA accesses during WFI
 
-	REG(RCC)->MEMENR |= (RCC_MEMENR_FLEXRAMEN  | RCC_MEMENR_BKPSRAMEN  | \
-						 RCC_MEMENR_AHBSRAM1EN | RCC_MEMENR_AHBSRAM2EN | \
-						 RCC_MEMENR_AXISRAM1EN | RCC_MEMENR_AXISRAM2EN | \
-						 RCC_MEMENR_AXISRAM3EN | RCC_MEMENR_AXISRAM4EN | \
-						 RCC_MEMENR_AXISRAM5EN | RCC_MEMENR_AXISRAM6EN);
+	REG(RCC)->MEMENR   |= (RCC_MEMENR_FLEXRAMEN		 | RCC_MEMENR_BKPSRAMEN		  | \
+						   RCC_MEMENR_AHBSRAM1EN	 | RCC_MEMENR_AHBSRAM2EN	  | \
+						   RCC_MEMENR_AXISRAM1EN	 | RCC_MEMENR_AXISRAM2EN	  | \
+						   RCC_MEMENR_AXISRAM3EN	 | RCC_MEMENR_AXISRAM4EN	  | \
+						   RCC_MEMENR_AXISRAM5EN	 | RCC_MEMENR_AXISRAM6EN	  | \
+						   RCC_MEMENR_NPUCACHERAMEN);
 
-	REG(RCC)->AHB2ENR |= RCC_AHB2ENR_RAMCFGEN;
+	REG(RCC)->MEMLPENR |= (RCC_MEMLPENR_FLEXRAMLPEN  | RCC_MEMLPENR_BKPSRAMLPEN   | \
+						   RCC_MEMLPENR_AHBSRAM1LPEN | RCC_MEMLPENR_AHBSRAM2LPEN  | \
+						   RCC_MEMLPENR_AXISRAM1LPEN | RCC_MEMLPENR_AXISRAM2LPEN  | \
+						   RCC_MEMLPENR_AXISRAM3LPEN | RCC_MEMLPENR_AXISRAM4LPEN  | \
+						   RCC_MEMLPENR_AXISRAM5LPEN | RCC_MEMLPENR_AXISRAM6LPEN) | \
+						   RCC_MEMLPENR_NPUCACHERAMLPEN;
+
+	REG(RCC)->AHB2ENR  |=  RCC_AHB2ENR_RAMCFGEN;
 
 	REG(RAMCFG)->AXISRAM1CR = 0u;
 	REG(RAMCFG)->AXISRAM2CR = 0u;
@@ -514,6 +523,11 @@ void	Reset_C0_Handler(void) {
 	REG(RAMCFG)->AXISRAM4CR = 0u;
 	REG(RAMCFG)->AXISRAM5CR = 0u;
 	REG(RAMCFG)->AXISRAM6CR = 0u;
+
+// Permit instruction and data cache activation
+
+	REG(MEMSYSCTL)->MSCR |= (MEMSYSCTL_MSCR_ICACTIVE | MEMSYSCTL_MSCR_DCACTIVE);
+    (void)REG(MEMSYSCTL)->MSCR;
 
 // Disable the stack limits (xyzLIM)
 // The FSBL boot set these registers

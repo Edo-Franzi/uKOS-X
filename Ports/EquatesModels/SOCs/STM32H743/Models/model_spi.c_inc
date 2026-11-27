@@ -124,15 +124,14 @@ int32_t	model_spi_configure(const spiCnf_t *configure) {
 
 	ratio = SPI_FREQUENCY / configure->oSpeed;
 
-	mbr = 0u * SPI_CFG1_MBR_0;
-	mbr = ((ratio <= 2u))					   ? (0u * SPI_CFG1_MBR_0) : (mbr);
-	mbr = ((ratio >  2u)   && (ratio <= 4u))   ? (1u * SPI_CFG1_MBR_0) : (mbr);
-	mbr = ((ratio >  4u)   && (ratio <= 8u))   ? (2u * SPI_CFG1_MBR_0) : (mbr);
-	mbr = ((ratio >  8u)   && (ratio <= 16u))  ? (3u * SPI_CFG1_MBR_0) : (mbr);
-	mbr = ((ratio > 16u)   && (ratio <= 32u))  ? (4u * SPI_CFG1_MBR_0) : (mbr);
-	mbr = ((ratio > 32u)   && (ratio <= 64u))  ? (5u * SPI_CFG1_MBR_0) : (mbr);
-	mbr = ((ratio > 64u)   && (ratio <= 128u)) ? (6u * SPI_CFG1_MBR_0) : (mbr);
-	mbr = ((ratio > 128u))					   ? (7u * SPI_CFG1_MBR_0) : (mbr);
+	if		(ratio <= 2u)	{ mbr = 0u * SPI_CFG1_MBR_0; }
+	else if (ratio <= 4u)	{ mbr = 1u * SPI_CFG1_MBR_0; }
+	else if (ratio <= 8u)	{ mbr = 2u * SPI_CFG1_MBR_0; }
+	else if (ratio <= 16u)	{ mbr = 3u * SPI_CFG1_MBR_0; }
+	else if (ratio <= 32u)	{ mbr = 4u * SPI_CFG1_MBR_0; }
+	else if (ratio <= 64u)	{ mbr = 5u * SPI_CFG1_MBR_0; }
+	else if (ratio <= 128u)	{ mbr = 6u * SPI_CFG1_MBR_0; }
+	else					{ mbr = 7u * SPI_CFG1_MBR_0; }
 
 	SPI->CFG1 |= mbr;
 
@@ -255,7 +254,7 @@ static	void	local_SPI_IRQHandler(void) {
 
 // Skip the first read due to the NVIC_SetPendingIRQ
 
-			if (vFirst == true) { vFirst = false;				  }
+			if (vFirst == true) { vFirst = false;				   }
 			else                { vRkBuffer[vNbBytes - 1u] = data; }
 
 			if (vNbBytes < vRSize) {

@@ -266,7 +266,7 @@ static	int32_t	prgm(uint32_t argc, const char_t *argv[]) {
  */
 static	kError	local_mkfs(const char_t *device) {
 			FRESULT		res;
-			MKFS_PARM	*opt;
+	const	MKFS_PARM	*opt;
 	static	BYTE		vWork[FF_MAX_SS];
 
 // Get the format options for a device
@@ -374,59 +374,68 @@ static	kError	local_mkdir(const char_t *device, const char_t *folder) {
 /*
  * \brief local_readFile
  *
- * - Read a file
+ * - Read a file (skip the header)
  *
  * Ex. fs /flash -read /set_up.x
  *
  */
 static	kError	local_readFile(const char_t *device, const char_t *file) {
-					uKOS_header_t	header;
-					uint8_t			i;
-					FRESULT			res;
-					kError			status = KNO_ERR;
-					char_t			path[80];
-					char_t			line[80 + 1];
-					UINT			br;
-	static			FIL				vFil;
+			uKOS_header_t	header;
+			FRESULT			res;
+			kError			status = KNO_ERR;
+			char_t			path[80];
+			char_t			line[80 + 1];
+			UINT			i, br;
+	static	FIL				vFil;
 
-// Verify if something of coherent is in the memory
-
-	memcpy(&header, (const void *)linker_stUMemo, sizeof(header));
-
-	if ((header.oMemLocation != KMEMU) || (header.oLnApplication == 0u) || (header.oLnApplication > (uintptr_t)linker_lnUMemo)) {
-		FS_ERROR("header", "", 0);
-		return (KERR_PROTOCOLE);
-	}
+// Open the file
 
 	FS_PATH(path, device, file);
+
 	res = f_open(&vFil, path, FA_READ);
 	if (res != FR_OK) {
 		FS_ERROR("f_open", path, res);
 		return (KERR_PAR_FS);
 	}
 
-// Skip the uKOS-X header
-// ... and display all the file
+// Read and verify the uKOS-X header
 
-	f_read(&vFil, line,  (sizeof(uKOS_header_t)), &br);
+	res = f_read(&vFil, &header, sizeof(header), &br);
+	if (res != FR_OK) {
+		FS_ERROR("f_read header", path, res);
+		FS_CLOSE_FILE(vFil, status);
+		return (KERR_PAR_FS);
+	}
+
+	if ((br != sizeof(header)) || (header.oMemLocation != KMEMU) || (header.oLnApplication == 0u) || (header.oLnApplication > (uintptr_t)linker_lnUMemo)) {
+		FS_ERROR("header", path, 0);
+		FS_CLOSE_FILE(vFil, status);
+		return (KERR_PROTOCOLE);
+	}
+
+// Display the file
+
 	(void)dprintf(KSYST, "\n");
 
 	while (true) {
 		res = f_read(&vFil, line, sizeof(line) - 1u, &br);
-		if ((res != FR_OK) || (br == 0u)) {
-			if (res != FR_OK) status = KERR_PAR_FS;
+
+		if (res != FR_OK) {
+			FS_ERROR("f_read data", path, res);
+			status = KERR_PAR_FS;
 			break;
 		}
 
-// Filter out the \0 of the text alignement
-// Filter out the non ascii characters
+		if (br == 0u) { break; }
+
+// Filter out the \0 of the text alignment
+// Filter out the non ASCII characters
 
 		for (i = 0u; i < br; i++) {
-			if (line[i] == '\0') {
-				break;
-			}
+			if (line[i] == '\0') { break; }
 
-			if ( ((line[i] < ' ') && (line[i] != '\n')) || (line[i] >= 0x7Fu)) {
+			if (((line[i] < ' ') && (line[i] != '\n')) ||
+				((uint8_t)line[i] >= 0x7Fu)) {
 				line[i] = '.';
 			}
 		}
@@ -435,10 +444,14 @@ static	kError	local_readFile(const char_t *device, const char_t *file) {
 		(void)dprintf(KSYST, "%s", line);
 	}
 
-	if (f_error(&vFil) != 0u) {
+// Close the file
+
+	res = f_close(&vFil);
+	if (res != FR_OK) {
+		FS_ERROR("f_close", path, res);
 		status = KERR_PAR_FS;
 	}
-	FS_CLOSE_FILE(vFil, status);
+
 	return (status);
 }
 
@@ -469,7 +482,7 @@ static	kError	local_writeFile(const char_t *device, const char_t *file) {
 	}
 
 	FS_PATH(path, device, file);
-	res = f_open(&vFil, path, (FA_WRITE | FA_CREATE_ALWAYS));
+	res = f_open(&vFil, path, (BYTE)((DWORD)FA_WRITE | (DWORD)FA_CREATE_ALWAYS));
 	if (res != FR_OK) {
 		FS_ERROR("f_open", path, res);
 		return (KERR_PAR_FS);
@@ -502,6 +515,7 @@ static	kError	local_writeFile(const char_t *device, const char_t *file) {
  *
  */
 static	kError	local_directory(const char_t *device) {
+	FATFS		*fs;
 	FRESULT		res;
 	DIR			dir;
 	FILINFO		fno;
@@ -509,6 +523,15 @@ static	kError	local_directory(const char_t *device) {
 	int			nbFile = 0;
 	int			nbDir = 0;
 	char_t		path[80];
+	uint64_t	totalBytes;
+	uint64_t	freeBytes;
+	uint64_t	usedBytes;
+	DWORD		freeClusters;
+
+	fs = local_getFs(device);
+	if (fs == nullptr) {
+		return (KERR_NO_DEVICE);
+	}
 
 // Complete the path
 // Mount and open the directory
@@ -536,7 +559,7 @@ static	kError	local_directory(const char_t *device) {
 			break;
 		}
 
-		if (fno.fattrib & AM_DIR) {
+		if ((DWORD)fno.fattrib & (DWORD)AM_DIR) {
 			(void)dprintf(KSYST, "   <DIR>   %s\n", fno.fname);
 			nbDir++;
 		}
@@ -545,9 +568,28 @@ static	kError	local_directory(const char_t *device) {
 			nbFile++;
 		}
 	}
+
+// Display the total size, the used size and the free size of a device
+
+	res = f_getfree(device, &freeClusters, &fs);
+	if (res != FR_OK) {
+		FS_ERROR("f_getfree", path, res);
+		return (KERR_PAR_FS);
+	}
+
+	const	uint32_t	clusterSize = (uint32_t)fs->csize * fs->ssize;
+
+	totalBytes = (uint64_t)(fs->n_fatent - 2u) * clusterSize;
+    freeBytes  = (uint64_t)freeClusters		   * clusterSize;
+    usedBytes = totalBytes - freeBytes;
+
 	FS_CLOSE_DIR(dir, status);
 	if (status == KNO_ERR) {
-		(void)dprintf(KSYST, "%d dirs, %d files.\n", nbDir, nbFile);
+		(void)dprintf(KSYST, "%d dirs, %d files.\n\n", nbDir, nbFile);
+		(void)dprintf(KSYST, "Device: %10" PRIu64 " [Bytes] \n"
+							 "Used:   %10" PRIu64 " [Bytes] \n"
+							 "Free:   %10" PRIu64 " [Bytes] \n",
+							 totalBytes, usedBytes, freeBytes);
 	}
 	return (status);
 }
@@ -572,15 +614,17 @@ static	void	print_date(uint16_t date, uint16_t time) {
 	uint16_t	years, months, days, hours, minutes, seconds;
 
 	years	= ((date>>9u) + 1980u);
-	months	= (date>>5u) & 0xFu;
+	months	= ((uint32_t)date>>5u) & 0xFu;
 	days	= date & 0x1Fu;
 	hours	= time>>11u;
-	minutes = (time>>5) & 0x3Fu;
+	minutes = ((uint32_t)time>>5u) & 0x3Fu;
 	seconds	= (time & 0x1Fu) * 2u;
 
 	(void)dprintf(KSYST, "%02d-%02d-%04d   %02d:%02d:%02d", days, months, years, hours, minutes, seconds);
 }
 
+// Recursive directory tree traversal
+// NOLINTNEXTLINE(misc-no-recursion)
 static	void	listDirectoryTree(const char *path, uint8_t depth) {
 	int32_t		n;
 	DIR			dir;
@@ -602,10 +646,10 @@ static	void	listDirectoryTree(const char *path, uint8_t depth) {
 
 // Directory or file
 
-		if ((file.fattrib & AM_DIR) != 0) { (void)dprintf(KSYST, "  %s/\n",   name); }
-		else {								(void)dprintf(KSYST, "     %s\n", name); }
+		if (((DWORD)file.fattrib & (DWORD)AM_DIR) != 0) { (void)dprintf(KSYST, "  %s/\n",   name); }
+		else {											  (void)dprintf(KSYST, "     %s\n", name); }
 
-		if ((file.fattrib & AM_DIR) != 0u) {
+		if (((DWORD)file.fattrib & (DWORD)AM_DIR) != 0u) {
 			n = snprintf(next, sizeof(next), "%s%s/", path, name);
 
 			if ((n < 0) || ((size_t)n >= sizeof(next))) {

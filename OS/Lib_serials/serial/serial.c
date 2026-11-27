@@ -453,8 +453,8 @@ int32_t	serial_read(serialManager_t serialManager, uint8_t *buffer, uint32_t *si
  * int32_t    status;
  * char_t     *identifier[2];
  *
- *    status = serial_getIdSemaphore(KURT0, BSERIAL_SEMAPHORE_RX, &identifier[0];
- *    status = serial_getIdSemaphore(KURT0, BSERIAL_SEMAPHORE_TX, &identifier[1];
+ *    status = serial_getIdSemaphore(KURT0, BSERIAL_SEMAPHORE_RX, &identifier[0]);
+ *    status = serial_getIdSemaphore(KURT0, BSERIAL_SEMAPHORE_TX, &identifier[1]);
  *
  *    (void)dprintf(KSYST, "Semaphore ids: %s, ...%s\n", identifier[0], identifier[1]);
  * \endcode

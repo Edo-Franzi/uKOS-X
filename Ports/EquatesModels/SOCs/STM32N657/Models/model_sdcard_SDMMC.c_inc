@@ -178,7 +178,7 @@ int32_t	model_sdcard_initialise(sdcard_specification_t *specification) {
 	}
 	if ((ocr & 0x80000000u) == 0u)																   { return (KERR_STORAGE_CANRE); }
 
-	specification->oCapacityStatus = ((ocr & 0x40000000u) != 0u) ? ((uint8_t)KSDCARD_CT_SD2 | (uint8_t)KSDCARD_CT_BLOCK) : ((uint8_t)KSDCARD_CT_SD2);
+	specification->oCapacityStatus = ((ocr & 0x40000000u) != 0u) ? (KSDCARD_CT_SD2 | KSDCARD_CT_BLOCK) : (KSDCARD_CT_SD2);
 
 // CMD2:  Read CID register
 // CMD3:  Get Relative Card Address (RCA)
@@ -216,7 +216,7 @@ int32_t	model_sdcard_initialise(sdcard_specification_t *specification) {
 // Extract "Device size"
 // Extract "Speed"
 
-	specification->oVoltage = (uint16_t)((ocr>>15) & 0x1FFu);
+	specification->oVoltage = (uint16_t)((ocr>>15u) & 0x1FFu);
 	if ((csd[0] & 0xC0u) == 0x40u) {
 
 // CSD v2 : SDHC / SDXC

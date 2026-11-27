@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -64,7 +64,7 @@ typedef struct {
 	volatile	uint32_t	OR;
 } SWPMI_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	SWPMI	reinterpret_cast<SWPMI_TypeDef *>(0x40008800u)
 
 #else
@@ -73,75 +73,75 @@ typedef struct {
 
 // CR Configuration
 
-#define	SWPMI_CR_SWPTEN		(0x1u<<11)
-#define	SWPMI_CR_DEACT		(0x1u<<10)
-#define	SWPMI_CR_SWPACT		(0x1u<<5)
-#define	SWPMI_CR_LPBK		(0x1u<<4)
-#define	SWPMI_CR_TXMODE		(0x1u<<3)
-#define	SWPMI_CR_RXMODE		(0x1u<<2)
-#define	SWPMI_CR_TXDMA		(0x1u<<1)
-#define	SWPMI_CR_RXDMA		(0x1u<<0)
+#define	SWPMI_CR_SWPTEN		(0x1u<<11u)
+#define	SWPMI_CR_DEACT		(0x1u<<10u)
+#define	SWPMI_CR_SWPACT		(0x1u<<5u)
+#define	SWPMI_CR_LPBK		(0x1u<<4u)
+#define	SWPMI_CR_TXMODE		(0x1u<<3u)
+#define	SWPMI_CR_RXMODE		(0x1u<<2u)
+#define	SWPMI_CR_TXDMA		(0x1u<<1u)
+#define	SWPMI_CR_RXDMA		(0x1u<<0u)
 
 // BRR Configuration
 
-#define	SWPMI_BRR_BR		(0xFFu<<0)
-#define	SWPMI_BRR_BR_0		(0x1u<<0)
+#define	SWPMI_BRR_BR		(0xFFu<<0u)
+#define	SWPMI_BRR_BR_0		(0x1u<<0u)
 
 // ISR Configuration
 
-#define	SWPMI_ISR_RDYF		(0x1u<<11)
-#define	SWPMI_ISR_DEACTF	(0x1u<<10)
-#define	SWPMI_ISR_SUSP		(0x1u<<9)
-#define	SWPMI_ISR_SRF		(0x1u<<8)
-#define	SWPMI_ISR_TCF		(0x1u<<7)
-#define	SWPMI_ISR_TXE		(0x1u<<6)
-#define	SWPMI_ISR_RXNE		(0x1u<<5)
-#define	SWPMI_ISR_TXUNRF	(0x1u<<4)
-#define	SWPMI_ISR_RXOVRF	(0x1u<<3)
-#define	SWPMI_ISR_RXBERF	(0x1u<<2)
-#define	SWPMI_ISR_TXBEF		(0x1u<<1)
-#define	SWPMI_ISR_RXBFF		(0x1u<<0)
+#define	SWPMI_ISR_RDYF		(0x1u<<11u)
+#define	SWPMI_ISR_DEACTF	(0x1u<<10u)
+#define	SWPMI_ISR_SUSP		(0x1u<<9u)
+#define	SWPMI_ISR_SRF		(0x1u<<8u)
+#define	SWPMI_ISR_TCF		(0x1u<<7u)
+#define	SWPMI_ISR_TXE		(0x1u<<6u)
+#define	SWPMI_ISR_RXNE		(0x1u<<5u)
+#define	SWPMI_ISR_TXUNRF	(0x1u<<4u)
+#define	SWPMI_ISR_RXOVRF	(0x1u<<3u)
+#define	SWPMI_ISR_RXBERF	(0x1u<<2u)
+#define	SWPMI_ISR_TXBEF		(0x1u<<1u)
+#define	SWPMI_ISR_RXBFF		(0x1u<<0u)
 
 // ICR Configuration
 
-#define	SWPMI_ICR_CRDYF		(0x1u<<11)
-#define	SWPMI_ICR_CSRF		(0x1u<<8)
-#define	SWPMI_ICR_CTCF		(0x1u<<7)
-#define	SWPMI_ICR_CTXUNRF	(0x1u<<4)
-#define	SWPMI_ICR_CRXOVRF	(0x1u<<3)
-#define	SWPMI_ICR_CRXBERF	(0x1u<<2)
-#define	SWPMI_ICR_CTXBEF	(0x1u<<1)
-#define	SWPMI_ICR_CRXBFF	(0x1u<<0)
+#define	SWPMI_ICR_CRDYF		(0x1u<<11u)
+#define	SWPMI_ICR_CSRF		(0x1u<<8u)
+#define	SWPMI_ICR_CTCF		(0x1u<<7u)
+#define	SWPMI_ICR_CTXUNRF	(0x1u<<4u)
+#define	SWPMI_ICR_CRXOVRF	(0x1u<<3u)
+#define	SWPMI_ICR_CRXBERF	(0x1u<<2u)
+#define	SWPMI_ICR_CTXBEF	(0x1u<<1u)
+#define	SWPMI_ICR_CRXBFF	(0x1u<<0u)
 
 // IER Configuration
 
-#define	SWPMI_IER_RDYIE		(0x1u<<11)
-#define	SWPMI_IER_SRIE		(0x1u<<8)
-#define	SWPMI_IER_TCIE		(0x1u<<7)
-#define	SWPMI_IER_TIE		(0x1u<<6)
-#define	SWPMI_IER_RIE		(0x1u<<5)
-#define	SWPMI_IER_TXUNRIE	(0x1u<<4)
-#define	SWPMI_IER_RXOVRIE	(0x1u<<3)
-#define	SWPMI_IER_RXBERIE	(0x1u<<2)
-#define	SWPMI_IER_TXBEIE	(0x1u<<1)
-#define	SWPMI_IER_RXBFIE	(0x1u<<0)
+#define	SWPMI_IER_RDYIE		(0x1u<<11u)
+#define	SWPMI_IER_SRIE		(0x1u<<8u)
+#define	SWPMI_IER_TCIE		(0x1u<<7u)
+#define	SWPMI_IER_TIE		(0x1u<<6u)
+#define	SWPMI_IER_RIE		(0x1u<<5u)
+#define	SWPMI_IER_TXUNRIE	(0x1u<<4u)
+#define	SWPMI_IER_RXOVRIE	(0x1u<<3u)
+#define	SWPMI_IER_RXBERIE	(0x1u<<2u)
+#define	SWPMI_IER_TXBEIE	(0x1u<<1u)
+#define	SWPMI_IER_RXBFIE	(0x1u<<0u)
 
 // RFL Configuration
 
-#define	SWPMI_RFL_RFL		(0x1Fu<<0)
-#define	SWPMI_RFL_RFL_0		(0x1u<<0)
+#define	SWPMI_RFL_RFL		(0x1Fu<<0u)
+#define	SWPMI_RFL_RFL_0		(0x1u<<0u)
 
 // TDR Configuration
 
-#define	SWPMI_TDR_TD		(0xFFFFFFFFu<<0)
-#define	SWPMI_TDR_TD_0		(0x1u<<0)
+#define	SWPMI_TDR_TD		(0xFFFFFFFFu<<0u)
+#define	SWPMI_TDR_TD_0		(0x1u<<0u)
 
 // RDR Configuration
 
-#define	SWPMI_RDR_RD		(0xFFFFFFFFu<<0)
-#define	SWPMI_RDR_RD_0		(0x1u<<0)
+#define	SWPMI_RDR_RD		(0xFFFFFFFFu<<0u)
+#define	SWPMI_RDR_RD_0		(0x1u<<0u)
 
 // OR Configuration
 
-#define	SWPMI_OR_SWP_CLASS	(0x1u<<1)
-#define	SWPMI_OR_SWP_TBYP	(0x1u<<0)
+#define	SWPMI_OR_SWP_CLASS	(0x1u<<1u)
+#define	SWPMI_OR_SWP_TBYP	(0x1u<<0u)

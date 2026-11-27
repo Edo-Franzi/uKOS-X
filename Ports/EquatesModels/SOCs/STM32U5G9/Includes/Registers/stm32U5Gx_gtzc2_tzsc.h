@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -59,7 +59,7 @@ typedef struct {
 	volatile	uint32_t	PRIVCFGR1;
 } GTZC2_TZSC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	GTZC2_TZSC_NS	reinterpret_cast<GTZC2_TZSC_TypeDef *>(0x46023000u)
 #define	GTZC2_TZSC_S	reinterpret_cast<GTZC2_TZSC_TypeDef *>(0x56023000u)
 
@@ -70,34 +70,34 @@ typedef struct {
 
 // CR Configuration
 
-#define	GTZC2_TZSC_CR_LCK					(0x1u<<0)
+#define	GTZC2_TZSC_CR_LCK					(0x1u<<0u)
 
 // SECCFGR1 Configuration
 
-#define	GTZC2_TZSC_SECCFGR1_ADF1SEC			(0x1u<<12)
-#define	GTZC2_TZSC_SECCFGR1_DAC1SEC			(0x1u<<11)
-#define	GTZC2_TZSC_SECCFGR1_VREFBUFSEC		(0x1u<<9)
-#define	GTZC2_TZSC_SECCFGR1_ADC2SEC			(0x1u<<8)
-#define	GTZC2_TZSC_SECCFGR1_COMPSEC			(0x1u<<7)
-#define	GTZC2_TZSC_SECCFGR1_OPAMPSEC		(0x1u<<6)
-#define	GTZC2_TZSC_SECCFGR1_LPTIM4SEC		(0x1u<<5)
-#define	GTZC2_TZSC_SECCFGR1_LPTIM3SEC		(0x1u<<4)
-#define	GTZC2_TZSC_SECCFGR1_LPTIM1SEC		(0x1u<<3)
-#define	GTZC2_TZSC_SECCFGR1_I2C3SEC			(0x1u<<2)
-#define	GTZC2_TZSC_SECCFGR1_LPUART1SEC		(0x1u<<1)
-#define	GTZC2_TZSC_SECCFGR1_SPI3SEC			(0x1u<<0)
+#define	GTZC2_TZSC_SECCFGR1_ADF1SEC			(0x1u<<12u)
+#define	GTZC2_TZSC_SECCFGR1_DAC1SEC			(0x1u<<11u)
+#define	GTZC2_TZSC_SECCFGR1_VREFBUFSEC		(0x1u<<9u)
+#define	GTZC2_TZSC_SECCFGR1_ADC2SEC			(0x1u<<8u)
+#define	GTZC2_TZSC_SECCFGR1_COMPSEC			(0x1u<<7u)
+#define	GTZC2_TZSC_SECCFGR1_OPAMPSEC		(0x1u<<6u)
+#define	GTZC2_TZSC_SECCFGR1_LPTIM4SEC		(0x1u<<5u)
+#define	GTZC2_TZSC_SECCFGR1_LPTIM3SEC		(0x1u<<4u)
+#define	GTZC2_TZSC_SECCFGR1_LPTIM1SEC		(0x1u<<3u)
+#define	GTZC2_TZSC_SECCFGR1_I2C3SEC			(0x1u<<2u)
+#define	GTZC2_TZSC_SECCFGR1_LPUART1SEC		(0x1u<<1u)
+#define	GTZC2_TZSC_SECCFGR1_SPI3SEC			(0x1u<<0u)
 
 // PRIVCFGR1 Configuration
 
-#define	GTZC2_TZSC_PRIVCFGR1_ADF1PRIV		(0x1u<<12)
-#define	GTZC2_TZSC_PRIVCFGR1_DAC1PRIV		(0x1u<<11)
-#define	GTZC2_TZSC_PRIVCFGR1_VREFBUFPRIV	(0x1u<<9)
-#define	GTZC2_TZSC_PRIVCFGR1_ADC2PRIV		(0x1u<<8)
-#define	GTZC2_TZSC_PRIVCFGR1_COMPPRIV		(0x1u<<7)
-#define	GTZC2_TZSC_PRIVCFGR1_OPAMPPRIV		(0x1u<<6)
-#define	GTZC2_TZSC_PRIVCFGR1_LPTIM4PRIV		(0x1u<<5)
-#define	GTZC2_TZSC_PRIVCFGR1_LPTIM3PRIV		(0x1u<<4)
-#define	GTZC2_TZSC_PRIVCFGR1_LPTIM1PRIV		(0x1u<<3)
-#define	GTZC2_TZSC_PRIVCFGR1_I2C3PRIV		(0x1u<<2)
-#define	GTZC2_TZSC_PRIVCFGR1_LPUART1PRIV	(0x1u<<1)
-#define	GTZC2_TZSC_PRIVCFGR1_SPI3PRIV		(0x1u<<0)
+#define	GTZC2_TZSC_PRIVCFGR1_ADF1PRIV		(0x1u<<12u)
+#define	GTZC2_TZSC_PRIVCFGR1_DAC1PRIV		(0x1u<<11u)
+#define	GTZC2_TZSC_PRIVCFGR1_VREFBUFPRIV	(0x1u<<9u)
+#define	GTZC2_TZSC_PRIVCFGR1_ADC2PRIV		(0x1u<<8u)
+#define	GTZC2_TZSC_PRIVCFGR1_COMPPRIV		(0x1u<<7u)
+#define	GTZC2_TZSC_PRIVCFGR1_OPAMPPRIV		(0x1u<<6u)
+#define	GTZC2_TZSC_PRIVCFGR1_LPTIM4PRIV		(0x1u<<5u)
+#define	GTZC2_TZSC_PRIVCFGR1_LPTIM3PRIV		(0x1u<<4u)
+#define	GTZC2_TZSC_PRIVCFGR1_LPTIM1PRIV		(0x1u<<3u)
+#define	GTZC2_TZSC_PRIVCFGR1_I2C3PRIV		(0x1u<<2u)
+#define	GTZC2_TZSC_PRIVCFGR1_LPUART1PRIV	(0x1u<<1u)
+#define	GTZC2_TZSC_PRIVCFGR1_SPI3PRIV		(0x1u<<0u)

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -56,9 +56,10 @@ typedef struct {
 	volatile	uint32_t	CAPTURE_FIFO;
 } CORESIGHT_TRACE_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	CORESIGHT_TRACE_NS	reinterpret_cast<CORESIGHT_TRACE_TypeDef *>(0x50700000u)
 #define	CORESIGHT_TRACE_S	reinterpret_cast<CORESIGHT_TRACE_TypeDef *>(0x50700000u)
+
 #else
 #define	CORESIGHT_TRACE_NS	((CORESIGHT_TRACE_TypeDef *)0x50700000u)
 #define	CORESIGHT_TRACE_S	((CORESIGHT_TRACE_TypeDef *)0x50700000u)
@@ -66,10 +67,10 @@ typedef struct {
 
 // CTRL_STATUS Configuration
 
-#define	CORESIGHT_TRACE_CTRL_STATUS_TRACE_CAPTURE_FIFO_FLUSH	(0x1u<<0)
-#define	CORESIGHT_TRACE_CTRL_STATUS_TRACE_CAPTURE_FIFO_OVERFLOW	(0x1u<<1)
+#define	CORESIGHT_TRACE_CTRL_STATUS_TRACE_CAPTURE_FIFO_FLUSH	(0x1u<<0u)
+#define	CORESIGHT_TRACE_CTRL_STATUS_TRACE_CAPTURE_FIFO_OVERFLOW	(0x1u<<1u)
 
 // CAPTURE_FIFO Configuration
 
-#define	CORESIGHT_TRACE_CAPTURE_FIFO_RDATA						(0xFFFFFFFFu<<0)
-#define	CORESIGHT_TRACE_CAPTURE_FIFO_RDATA_0					(0x1u<<0)
+#define	CORESIGHT_TRACE_CAPTURE_FIFO_RDATA						(0xFFFFFFFFu<<0u)
+#define	CORESIGHT_TRACE_CAPTURE_FIFO_RDATA_0					(0x1u<<0u)

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -56,7 +56,7 @@ typedef struct {
 	volatile	uint32_t	MUTEX[16];
 } MUTEX_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	APPMUTEX_NS	reinterpret_cast<MUTEX_TypeDef *>(0x40030000u)
 #define	APPMUTEX_S	reinterpret_cast<MUTEX_TypeDef *>(0x50030000u)
 
@@ -67,6 +67,7 @@ typedef struct {
 
 // MUTEX Configuration
 
-#define	MUTEX_MUTEX_MUTEX			(0x1u<<0)
-#define	MUTEX_MUTEX_MUTEX_UNLOCKED	(0x0u<<0)
-#define	MUTEX_MUTEX_MUTEX_LOCKED	(0x1u<<0)
+#define	MUTEX_MUTEX_MUTEX			(0x1u<<0u)
+
+#define	MUTEX_MUTEX_MUTEX_UNLOCKED	(0x0u<<0u)
+#define	MUTEX_MUTEX_MUTEX_LOCKED	(0x1u<<0u)

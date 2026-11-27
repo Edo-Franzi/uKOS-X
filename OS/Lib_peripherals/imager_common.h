@@ -101,7 +101,7 @@ enum {
 
 // Kernel synchro semaphores
 
-enum {
+enum : uint8_t {
 			BIMAGER_SEMAPHORE_IM = 0u,							// IM semaphore
 			BIMAGER_SEMAPHORE_VS								// Vertical synchro semaphore
 };

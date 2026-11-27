@@ -159,6 +159,7 @@ The following is a list of supported CLI modules (non-exhaustive), as µKOS-X is
 | echo        | Echo from communication manager X to communication manager Y |
 | esp32       | Management of the esp32                                      |
 | fill        | Fill a memory region with a pattern                          |
+| fs          | Management os a small file system (FatFs based)              |
 | gdb         | Interact with GDB                                            |
 | hexloader   | Intel hex format loader                                      |
 | kill        | Force-stop (or kill) a module                                |

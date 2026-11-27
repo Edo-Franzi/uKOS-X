@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -135,7 +135,7 @@ typedef struct {
 	volatile	uint32_t	TRIMCNF31_DATA;
 } FICR_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	FICR_NS	reinterpret_cast<FICR_TypeDef *>(0x01FF0000u)
 
 #else
@@ -144,106 +144,115 @@ typedef struct {
 
 // CONFIGID Configuration
 
-#define	FICR_INFO_CONFIGID_HWID							(0xFFFFu<<0)
-#define	FICR_INFO_CONFIGID_HWID_0						(0x1u<<0)
+#define	FICR_INFO_CONFIGID_HWID							(0xFFFFu<<0u)
+#define	FICR_INFO_CONFIGID_HWID_0						(0x1u<<0u)
 
 // DEVICEID Configuration
 
-#define	FICR_INFO_DEVICEID_DEVICEID						(0xFFFFFFFFu<<0)
-#define	FICR_INFO_DEVICEID_DEVICEID_0					(0x1u<<0)
+#define	FICR_INFO_DEVICEID_DEVICEID						(0xFFFFFFFFu<<0u)
+#define	FICR_INFO_DEVICEID_DEVICEID_0					(0x1u<<0u)
 
 // PART Configuration
 
-#define	FICR_INFO_PART_PART								(0xFFFFFFFFu<<0)
-#define	FICR_INFO_PART_PART_0							(0x1u<<0)
-#define	FICR_INFO_PART_PART_N5340						(0x5340u<<0)
-#define	FICR_INFO_PART_PART_UNSPECIFIED					(0xFFFFFFFFu<<0)
+#define	FICR_INFO_PART_PART								(0xFFFFFFFFu<<0u)
+#define	FICR_INFO_PART_PART_0							(0x1u<<0u)
+
+#define	FICR_INFO_PART_PART_N5340						(0x5340u<<0u)
+#define	FICR_INFO_PART_PART_UNSPECIFIED					(0xFFFFFFFFu<<0u)
 
 // VARIANT Configuration
 
-#define	FICR_INFO_VARIANT_VARIANT						(0xFFFFFFFFu<<0)
-#define	FICR_INFO_VARIANT_VARIANT_0						(0x1u<<0)
-#define	FICR_INFO_VARIANT_VARIANT_QKAA					(0x514B4141u<<0)
-#define	FICR_INFO_VARIANT_VARIANT_CLAA					(0x434C4141u<<0)
-#define	FICR_INFO_VARIANT_VARIANT_UNSPECIFIED			(0xFFFFFFFFu<<0)
+#define	FICR_INFO_VARIANT_VARIANT						(0xFFFFFFFFu<<0u)
+#define	FICR_INFO_VARIANT_VARIANT_0						(0x1u<<0u)
+
+#define	FICR_INFO_VARIANT_VARIANT_QKAA					(0x514B4141u<<0u)
+#define	FICR_INFO_VARIANT_VARIANT_CLAA					(0x434C4141u<<0u)
+#define	FICR_INFO_VARIANT_VARIANT_UNSPECIFIED			(0xFFFFFFFFu<<0u)
 
 // PACKAGE Configuration
 
-#define	FICR_INFO_PACKAGE_PACKAGE						(0xFFFFFFFFu<<0)
-#define	FICR_INFO_PACKAGE_PACKAGE_0						(0x1u<<0)
-#define	FICR_INFO_PACKAGE_PACKAGE_QK					(0x2000u<<0)
-#define	FICR_INFO_PACKAGE_PACKAGE_CL					(0x2005u<<0)
-#define	FICR_INFO_PACKAGE_PACKAGE_UNSPECIFIED			(0xFFFFFFFFu<<0)
+#define	FICR_INFO_PACKAGE_PACKAGE						(0xFFFFFFFFu<<0u)
+#define	FICR_INFO_PACKAGE_PACKAGE_0						(0x1u<<0u)
+
+#define	FICR_INFO_PACKAGE_PACKAGE_QK					(0x2000u<<0u)
+#define	FICR_INFO_PACKAGE_PACKAGE_CL					(0x2005u<<0u)
+#define	FICR_INFO_PACKAGE_PACKAGE_UNSPECIFIED			(0xFFFFFFFFu<<0u)
 
 // RAM Configuration
 
-#define	FICR_INFO_RAM_RAM								(0xFFFFFFFFu<<0)
-#define	FICR_INFO_RAM_RAM_0								(0x1u<<0)
-#define	FICR_INFO_RAM_RAM_K16							(0x10u<<0)
-#define	FICR_INFO_RAM_RAM_K32							(0x20u<<0)
-#define	FICR_INFO_RAM_RAM_K64							(0x40u<<0)
-#define	FICR_INFO_RAM_RAM_K128							(0x80u<<0)
-#define	FICR_INFO_RAM_RAM_K256							(0x100u<<0)
-#define	FICR_INFO_RAM_RAM_K512							(0x200u<<0)
-#define	FICR_INFO_RAM_RAM_UNSPECIFIED					(0xFFFFFFFFu<<0)
+#define	FICR_INFO_RAM_RAM								(0xFFFFFFFFu<<0u)
+#define	FICR_INFO_RAM_RAM_0								(0x1u<<0u)
+
+#define	FICR_INFO_RAM_RAM_K16							(0x10u<<0u)
+#define	FICR_INFO_RAM_RAM_K32							(0x20u<<0u)
+#define	FICR_INFO_RAM_RAM_K64							(0x40u<<0u)
+#define	FICR_INFO_RAM_RAM_K128							(0x80u<<0u)
+#define	FICR_INFO_RAM_RAM_K256							(0x100u<<0u)
+#define	FICR_INFO_RAM_RAM_K512							(0x200u<<0u)
+#define	FICR_INFO_RAM_RAM_UNSPECIFIED					(0xFFFFFFFFu<<0u)
 
 // FLASH Configuration
 
-#define	FICR_INFO_FLASH_FLASH							(0xFFFFFFFFu<<0)
-#define	FICR_INFO_FLASH_FLASH_0							(0x1u<<0)
-#define	FICR_INFO_FLASH_FLASH_K128						(0x80u<<0)
-#define	FICR_INFO_FLASH_FLASH_K256						(0x100u<<0)
-#define	FICR_INFO_FLASH_FLASH_K512						(0x200u<<0)
-#define	FICR_INFO_FLASH_FLASH_K1024						(0x400u<<0)
-#define	FICR_INFO_FLASH_FLASH_K2048						(0x800u<<0)
-#define	FICR_INFO_FLASH_FLASH_UNSPECIFIED				(0xFFFFFFFFu<<0)
+#define	FICR_INFO_FLASH_FLASH							(0xFFFFFFFFu<<0u)
+#define	FICR_INFO_FLASH_FLASH_0							(0x1u<<0u)
+
+#define	FICR_INFO_FLASH_FLASH_K128						(0x80u<<0u)
+#define	FICR_INFO_FLASH_FLASH_K256						(0x100u<<0u)
+#define	FICR_INFO_FLASH_FLASH_K512						(0x200u<<0u)
+#define	FICR_INFO_FLASH_FLASH_K1024						(0x400u<<0u)
+#define	FICR_INFO_FLASH_FLASH_K2048						(0x800u<<0u)
+#define	FICR_INFO_FLASH_FLASH_UNSPECIFIED				(0xFFFFFFFFu<<0u)
 
 // CODEPAGESIZE Configuration
 
-#define	FICR_INFO_CODEPAGESIZE_CODEPAGESIZE				(0xFFFFFFFFu<<0)
-#define	FICR_INFO_CODEPAGESIZE_CODEPAGESIZE_0			(0x1u<<0)
-#define	FICR_INFO_CODEPAGESIZE_CODEPAGESIZE_K2048		(0x800u<<0)
+#define	FICR_INFO_CODEPAGESIZE_CODEPAGESIZE				(0xFFFFFFFFu<<0u)
+#define	FICR_INFO_CODEPAGESIZE_CODEPAGESIZE_0			(0x1u<<0u)
+
+#define	FICR_INFO_CODEPAGESIZE_CODEPAGESIZE_K2048		(0x800u<<0u)
 
 // CODESIZE Configuration
 
-#define	FICR_INFO_CODESIZE_CODESIZE						(0xFFFFFFFFu<<0)
-#define	FICR_INFO_CODESIZE_CODESIZE_0					(0x1u<<0)
-#define	FICR_INFO_CODESIZE_CODESIZE_P128				(0x80u<<0)
+#define	FICR_INFO_CODESIZE_CODESIZE						(0xFFFFFFFFu<<0u)
+#define	FICR_INFO_CODESIZE_CODESIZE_0					(0x1u<<0u)
+
+#define	FICR_INFO_CODESIZE_CODESIZE_P128				(0x80u<<0u)
 
 // DEVICETYPE Configuration
 
-#define	FICR_INFO_DEVICETYPE_DEVICETYPE					(0xFFFFFFFFu<<0)
-#define	FICR_INFO_DEVICETYPE_DEVICETYPE_0				(0x1u<<0)
-#define	FICR_INFO_DEVICETYPE_DEVICETYPE_DIE				(0x0u<<0)
-#define	FICR_INFO_DEVICETYPE_DEVICETYPE_FPGA			(0xFFFFFFFFu<<0)
+#define	FICR_INFO_DEVICETYPE_DEVICETYPE					(0xFFFFFFFFu<<0u)
+#define	FICR_INFO_DEVICETYPE_DEVICETYPE_0				(0x1u<<0u)
+
+#define	FICR_INFO_DEVICETYPE_DEVICETYPE_DIE				(0x0u<<0u)
+#define	FICR_INFO_DEVICETYPE_DEVICETYPE_FPGA			(0xFFFFFFFFu<<0u)
 
 // ER Configuration
 
-#define	FICR_ER_ER										(0xFFFFFFFFu<<0)
-#define	FICR_ER_ER_0									(0x1u<<0)
+#define	FICR_ER_ER										(0xFFFFFFFFu<<0u)
+#define	FICR_ER_ER_0									(0x1u<<0u)
 
 // IR Configuration
 
-#define	FICR_IR_IR										(0xFFFFFFFFu<<0)
-#define	FICR_IR_IR_0									(0x1u<<0)
+#define	FICR_IR_IR										(0xFFFFFFFFu<<0u)
+#define	FICR_IR_IR_0									(0x1u<<0u)
 
 // DEVICEADDRTYPE Configuration
 
-#define	FICR_DEVICEADDRTYPE_DEVICEADDRTYPE				(0x1u<<0)
-#define	FICR_DEVICEADDRTYPE_DEVICEADDRTYPE_PUBLIC		(0x0u<<0)
-#define	FICR_DEVICEADDRTYPE_DEVICEADDRTYPE_RANDOM		(0x1u<<0)
+#define	FICR_DEVICEADDRTYPE_DEVICEADDRTYPE				(0x1u<<0u)
+
+#define	FICR_DEVICEADDRTYPE_DEVICEADDRTYPE_PUBLIC		(0x0u<<0u)
+#define	FICR_DEVICEADDRTYPE_DEVICEADDRTYPE_RANDOM		(0x1u<<0u)
 
 // DEVICEADDR Configuration
 
-#define	FICR_DEVICEADDR_DEVICEADDR						(0xFFFFFFFFu<<0)
-#define	FICR_DEVICEADDR_DEVICEADDR_0					(0x1u<<0)
+#define	FICR_DEVICEADDR_DEVICEADDR						(0xFFFFFFFFu<<0u)
+#define	FICR_DEVICEADDR_DEVICEADDR_0					(0x1u<<0u)
 
 // ADDR Configuration
 
-#define	FICR_TRIMCNF_ADDR_ADDRESS						(0xFFFFFFFFu<<0)
-#define	FICR_TRIMCNF_ADDR_ADDRESS_0						(0x1u<<0)
+#define	FICR_TRIMCNF_ADDR_ADDRESS						(0xFFFFFFFFu<<0u)
+#define	FICR_TRIMCNF_ADDR_ADDRESS_0						(0x1u<<0u)
 
 // DATA Configuration
 
-#define	FICR_TRIMCNF_DATA_DATA							(0xFFFFFFFFu<<0)
-#define	FICR_TRIMCNF_DATA_DATA_0						(0x1u<<0)
+#define	FICR_TRIMCNF_DATA_DATA							(0xFFFFFFFFu<<0u)
+#define	FICR_TRIMCNF_DATA_DATA_0						(0x1u<<0u)

@@ -470,7 +470,6 @@ enum {
 								push		{r1}																			 \n \
 								mrs			r2,basepri																		 \n \
 								stmdb 		r1!,{r2,r4-r11}																	 \n \
-								vstmdb		r1!,{s16-s31}																	 \n \
 								stmdb 		r1!,{lr}																		 \n \
 								mrs			r2,msp																			 \n \
 								stmdb 		r1!,{r2}																		 \n \

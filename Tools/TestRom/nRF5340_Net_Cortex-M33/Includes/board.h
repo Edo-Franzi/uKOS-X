@@ -67,8 +67,8 @@
 // The LEDs 2 & 3 and the Switches 2 & 3 are attributed to
 // the Net cpu
 
-#define	BLED_0				30u									// P0.30, LED
-#define	BLED_1				31u									// P0.31, LED
+#define	BLED_0				28u									// P0.28, LED
+#define	BLED_1				29u									// P0.29, LED
 
-#define	BSW_0				8u									// P0.8,  SW2
-#define	BSW_1				9u									// P0.9,  SW3
+#define	BSW_0				23u									// P0.23, SW0
+#define	BSW_1				24u									// P0.24, SW1

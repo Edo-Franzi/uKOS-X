@@ -139,7 +139,7 @@ static	void	local_printException(const char_t **vectorName) {
 
 // Vérify if an hardware stack overflow is the faul cause
 
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(4u + 16u))) != 0u) {
+	if (((uint32_t)cfsr & (1u<<(4u + 16u))) != 0u) {
 		cmns_send(KDEF0, "Stack overflow, the following registers are not available! r0..r3, r12, lr, pc, xPSR, s0..s15, FPSCR\n\n");
 		vStackCoreDump[core][SPP] = (uintptr_t)vStackAfter[core];
 		for (i = r00; i < ENDREG; i++) {
@@ -207,25 +207,25 @@ static	void	local_printCore(void) {
 	cmns_send(KDEF0, "\nCFSR     = 0x"); debug_cnvtValInt32ToHexAscii(string, (int32_t *)&cfsr);
 	cmns_send(KDEF0, string);
 
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(0u +  8u))) != 0u) { cmns_send(KDEF0, " IBUSERR");     }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(1u +  8u))) != 0u) { cmns_send(KDEF0, " PRECISERR");   }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(2u +  8u))) != 0u) { cmns_send(KDEF0, " IMPRECISERR"); }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(3u +  8u))) != 0u) { cmns_send(KDEF0, " UNSTKERR");    }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(4u +  8u))) != 0u) { cmns_send(KDEF0, " STKERR");      }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(5u +  8u))) != 0u) { cmns_send(KDEF0, " LSPERR");      }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(7u +  8u))) != 0u) { cmns_send(KDEF0, " BFARVALID");   }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(0u + 16u))) != 0u) { cmns_send(KDEF0, " UNDEFINSTR");  }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(1u + 16u))) != 0u) { cmns_send(KDEF0, " INVSTATE");    }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(2u + 16u))) != 0u) { cmns_send(KDEF0, " INVPC");       }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(3u + 16u))) != 0u) { cmns_send(KDEF0, " NOCP");        }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(4u + 16u))) != 0u) { cmns_send(KDEF0, " STKOF");       }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(8u + 16u))) != 0u) { cmns_send(KDEF0, " UNALIGNED");   }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(9u + 16u))) != 0u) { cmns_send(KDEF0, " DIVBYZERO");   }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(0u +  0u))) != 0u) { cmns_send(KDEF0, " IACCVIOL");    }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(1u +  0u))) != 0u) { cmns_send(KDEF0, " DACCVIOL");    }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(3u +  0u))) != 0u) { cmns_send(KDEF0, " MUNSTKERR");   }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(4u +  0u))) != 0u) { cmns_send(KDEF0, " MSTKERR");     }
-	if (((uint32_t)cfsr & (uint32_t)(1u<<(7u +  0u))) != 0u) { cmns_send(KDEF0, " MMARVALID");   }
+	if (((uint32_t)cfsr & (1u<<(0u +  8u))) != 0u) { cmns_send(KDEF0, " IBUSERR");     }
+	if (((uint32_t)cfsr & (1u<<(1u +  8u))) != 0u) { cmns_send(KDEF0, " PRECISERR");   }
+	if (((uint32_t)cfsr & (1u<<(2u +  8u))) != 0u) { cmns_send(KDEF0, " IMPRECISERR"); }
+	if (((uint32_t)cfsr & (1u<<(3u +  8u))) != 0u) { cmns_send(KDEF0, " UNSTKERR");    }
+	if (((uint32_t)cfsr & (1u<<(4u +  8u))) != 0u) { cmns_send(KDEF0, " STKERR");      }
+	if (((uint32_t)cfsr & (1u<<(5u +  8u))) != 0u) { cmns_send(KDEF0, " LSPERR");      }
+	if (((uint32_t)cfsr & (1u<<(7u +  8u))) != 0u) { cmns_send(KDEF0, " BFARVALID");   }
+	if (((uint32_t)cfsr & (1u<<(0u + 16u))) != 0u) { cmns_send(KDEF0, " UNDEFINSTR");  }
+	if (((uint32_t)cfsr & (1u<<(1u + 16u))) != 0u) { cmns_send(KDEF0, " INVSTATE");    }
+	if (((uint32_t)cfsr & (1u<<(2u + 16u))) != 0u) { cmns_send(KDEF0, " INVPC");       }
+	if (((uint32_t)cfsr & (1u<<(3u + 16u))) != 0u) { cmns_send(KDEF0, " NOCP");        }
+	if (((uint32_t)cfsr & (1u<<(4u + 16u))) != 0u) { cmns_send(KDEF0, " STKOF");       }
+	if (((uint32_t)cfsr & (1u<<(8u + 16u))) != 0u) { cmns_send(KDEF0, " UNALIGNED");   }
+	if (((uint32_t)cfsr & (1u<<(9u + 16u))) != 0u) { cmns_send(KDEF0, " DIVBYZERO");   }
+	if (((uint32_t)cfsr & (1u<<(0u +  0u))) != 0u) { cmns_send(KDEF0, " IACCVIOL");    }
+	if (((uint32_t)cfsr & (1u<<(1u +  0u))) != 0u) { cmns_send(KDEF0, " DACCVIOL");    }
+	if (((uint32_t)cfsr & (1u<<(3u +  0u))) != 0u) { cmns_send(KDEF0, " MUNSTKERR");   }
+	if (((uint32_t)cfsr & (1u<<(4u +  0u))) != 0u) { cmns_send(KDEF0, " MSTKERR");     }
+	if (((uint32_t)cfsr & (1u<<(7u +  0u))) != 0u) { cmns_send(KDEF0, " MMARVALID");   }
 
 	cmns_send(KDEF0, "\nHFSR     = 0x"); debug_cnvtValInt32ToHexAscii(string, (int32_t *)&hfsr);
 	cmns_send(KDEF0, string); cmns_send(KURT0, "\n");

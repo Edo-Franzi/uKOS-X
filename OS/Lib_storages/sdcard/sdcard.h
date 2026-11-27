@@ -122,7 +122,7 @@ enum {
 
 // Card versions
 
-enum {
+enum : uint8_t {
 			KSDCARD_CT_MMC		= 0x01u,						// MMC sdcard Ver 3 (not supported)
 			KSDCARD_CT_SD1		= 0x02u,						// SDC sdcard Ver 1 (not supported)
 			KSDCARD_CT_SD2		= 0x04u,						// SDC sdcard Ver 2

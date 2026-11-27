@@ -93,6 +93,7 @@ extern	uint32_t	vKern_nbIntImbrications;
 
 // For the stack guard, only 32 and 64-bit machines are considered
 
+// NOLINTNEXTLINE(bugprone-reserved-identifier)
 extern	uintptr_t	__stack_chk_guard;
 
 #if (UINTPTR_MAX == 0xFFFFFFFFu)
@@ -196,7 +197,9 @@ int32_t		aStart(uint32_t argc, const char_t *argv[]) {
  *
  */
 #if (!defined(__clang__))
+// Linker wrapper for the compiler stack protector ABI symbol
 [[noreturn]]
+// NOLINTNEXTLINE(bugprone-reserved-identifier)
 void	__wrap___stack_chk_fail(void) {
 
 	PRIVILEGE_ELEVATE;

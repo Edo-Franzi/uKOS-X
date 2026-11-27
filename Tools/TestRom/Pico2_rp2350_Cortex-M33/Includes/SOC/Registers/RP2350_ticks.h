@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -72,9 +72,10 @@ typedef struct {
 	volatile	uint32_t	RISCV_COUNT;
 } TICKS_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	TICKS_NS	reinterpret_cast<TICKS_TypeDef *>(0x40108000u)
 #define	TICKS_S		reinterpret_cast<TICKS_TypeDef *>(0x40108000u)
+
 #else
 #define	TICKS_NS	((TICKS_TypeDef *)0x40108000u)
 #define	TICKS_S		((TICKS_TypeDef *)0x40108000u)
@@ -82,90 +83,90 @@ typedef struct {
 
 // PROC0_CTRL Configuration
 
-#define	TICKS_PROC0_CTRL_ENABLE					(0x1u<<0)
-#define	TICKS_PROC0_CTRL_RUNNING				(0x1u<<1)
+#define	TICKS_PROC0_CTRL_ENABLE					(0x1u<<0u)
+#define	TICKS_PROC0_CTRL_RUNNING				(0x1u<<1u)
 
 // PROC0_CYCLES Configuration
 
-#define	TICKS_PROC0_CYCLES_PROC0_CYCLES			(0x1FFu<<0)
-#define	TICKS_PROC0_CYCLES_PROC0_CYCLES_0		(0x1u<<0)
+#define	TICKS_PROC0_CYCLES_PROC0_CYCLES			(0x1FFu<<0u)
+#define	TICKS_PROC0_CYCLES_PROC0_CYCLES_0		(0x1u<<0u)
 
 // PROC0_COUNT Configuration
 
-#define	TICKS_PROC0_COUNT_PROC0_COUNT			(0x1FFu<<0)
-#define	TICKS_PROC0_COUNT_PROC0_COUNT_0			(0x1u<<0)
+#define	TICKS_PROC0_COUNT_PROC0_COUNT			(0x1FFu<<0u)
+#define	TICKS_PROC0_COUNT_PROC0_COUNT_0			(0x1u<<0u)
 
 // PROC1_CTRL Configuration
 
-#define	TICKS_PROC1_CTRL_ENABLE					(0x1u<<0)
-#define	TICKS_PROC1_CTRL_RUNNING				(0x1u<<1)
+#define	TICKS_PROC1_CTRL_ENABLE					(0x1u<<0u)
+#define	TICKS_PROC1_CTRL_RUNNING				(0x1u<<1u)
 
 // PROC1_CYCLES Configuration
 
-#define	TICKS_PROC1_CYCLES_PROC1_CYCLES			(0x1FFu<<0)
-#define	TICKS_PROC1_CYCLES_PROC1_CYCLES_0		(0x1u<<0)
+#define	TICKS_PROC1_CYCLES_PROC1_CYCLES			(0x1FFu<<0u)
+#define	TICKS_PROC1_CYCLES_PROC1_CYCLES_0		(0x1u<<0u)
 
 // PROC1_COUNT Configuration
 
-#define	TICKS_PROC1_COUNT_PROC1_COUNT			(0x1FFu<<0)
-#define	TICKS_PROC1_COUNT_PROC1_COUNT_0			(0x1u<<0)
+#define	TICKS_PROC1_COUNT_PROC1_COUNT			(0x1FFu<<0u)
+#define	TICKS_PROC1_COUNT_PROC1_COUNT_0			(0x1u<<0u)
 
 // TIMER0_CTRL Configuration
 
-#define	TICKS_TIMER0_CTRL_ENABLE				(0x1u<<0)
-#define	TICKS_TIMER0_CTRL_RUNNING				(0x1u<<1)
+#define	TICKS_TIMER0_CTRL_ENABLE				(0x1u<<0u)
+#define	TICKS_TIMER0_CTRL_RUNNING				(0x1u<<1u)
 
 // TIMER0_CYCLES Configuration
 
-#define	TICKS_TIMER0_CYCLES_TIMER0_CYCLES		(0x1FFu<<0)
-#define	TICKS_TIMER0_CYCLES_TIMER0_CYCLES_0		(0x1u<<0)
+#define	TICKS_TIMER0_CYCLES_TIMER0_CYCLES		(0x1FFu<<0u)
+#define	TICKS_TIMER0_CYCLES_TIMER0_CYCLES_0		(0x1u<<0u)
 
 // TIMER0_COUNT Configuration
 
-#define	TICKS_TIMER0_COUNT_TIMER0_COUNT			(0x1FFu<<0)
-#define	TICKS_TIMER0_COUNT_TIMER0_COUNT_0		(0x1u<<0)
+#define	TICKS_TIMER0_COUNT_TIMER0_COUNT			(0x1FFu<<0u)
+#define	TICKS_TIMER0_COUNT_TIMER0_COUNT_0		(0x1u<<0u)
 
 // TIMER1_CTRL Configuration
 
-#define	TICKS_TIMER1_CTRL_ENABLE				(0x1u<<0)
-#define	TICKS_TIMER1_CTRL_RUNNING				(0x1u<<1)
+#define	TICKS_TIMER1_CTRL_ENABLE				(0x1u<<0u)
+#define	TICKS_TIMER1_CTRL_RUNNING				(0x1u<<1u)
 
 // TIMER1_CYCLES Configuration
 
-#define	TICKS_TIMER1_CYCLES_TIMER1_CYCLES		(0x1FFu<<0)
-#define	TICKS_TIMER1_CYCLES_TIMER1_CYCLES_0		(0x1u<<0)
+#define	TICKS_TIMER1_CYCLES_TIMER1_CYCLES		(0x1FFu<<0u)
+#define	TICKS_TIMER1_CYCLES_TIMER1_CYCLES_0		(0x1u<<0u)
 
 // TIMER1_COUNT Configuration
 
-#define	TICKS_TIMER1_COUNT_TIMER1_COUNT			(0x1FFu<<0)
-#define	TICKS_TIMER1_COUNT_TIMER1_COUNT_0		(0x1u<<0)
+#define	TICKS_TIMER1_COUNT_TIMER1_COUNT			(0x1FFu<<0u)
+#define	TICKS_TIMER1_COUNT_TIMER1_COUNT_0		(0x1u<<0u)
 
 // WATCHDOG_CTRL Configuration
 
-#define	TICKS_WATCHDOG_CTRL_ENABLE				(0x1u<<0)
-#define	TICKS_WATCHDOG_CTRL_RUNNING				(0x1u<<1)
+#define	TICKS_WATCHDOG_CTRL_ENABLE				(0x1u<<0u)
+#define	TICKS_WATCHDOG_CTRL_RUNNING				(0x1u<<1u)
 
 // WATCHDOG_CYCLES Configuration
 
-#define	TICKS_WATCHDOG_CYCLES_WATCHDOG_CYCLES	(0x1FFu<<0)
-#define	TICKS_WATCHDOG_CYCLES_WATCHDOG_CYCLES_0	(0x1u<<0)
+#define	TICKS_WATCHDOG_CYCLES_WATCHDOG_CYCLES	(0x1FFu<<0u)
+#define	TICKS_WATCHDOG_CYCLES_WATCHDOG_CYCLES_0	(0x1u<<0u)
 
 // WATCHDOG_COUNT Configuration
 
-#define	TICKS_WATCHDOG_COUNT_WATCHDOG_COUNT		(0x1FFu<<0)
-#define	TICKS_WATCHDOG_COUNT_WATCHDOG_COUNT_0	(0x1u<<0)
+#define	TICKS_WATCHDOG_COUNT_WATCHDOG_COUNT		(0x1FFu<<0u)
+#define	TICKS_WATCHDOG_COUNT_WATCHDOG_COUNT_0	(0x1u<<0u)
 
 // RISCV_CTRL Configuration
 
-#define	TICKS_RISCV_CTRL_ENABLE					(0x1u<<0)
-#define	TICKS_RISCV_CTRL_RUNNING				(0x1u<<1)
+#define	TICKS_RISCV_CTRL_ENABLE					(0x1u<<0u)
+#define	TICKS_RISCV_CTRL_RUNNING				(0x1u<<1u)
 
 // RISCV_CYCLES Configuration
 
-#define	TICKS_RISCV_CYCLES_RISCV_CYCLES			(0x1FFu<<0)
-#define	TICKS_RISCV_CYCLES_RISCV_CYCLES_0		(0x1u<<0)
+#define	TICKS_RISCV_CYCLES_RISCV_CYCLES			(0x1FFu<<0u)
+#define	TICKS_RISCV_CYCLES_RISCV_CYCLES_0		(0x1u<<0u)
 
 // RISCV_COUNT Configuration
 
-#define	TICKS_RISCV_COUNT_RISCV_COUNT			(0x1FFu<<0)
-#define	TICKS_RISCV_COUNT_RISCV_COUNT_0			(0x1u<<0)
+#define	TICKS_RISCV_COUNT_RISCV_COUNT			(0x1FFu<<0u)
+#define	TICKS_RISCV_COUNT_RISCV_COUNT_0			(0x1u<<0u)

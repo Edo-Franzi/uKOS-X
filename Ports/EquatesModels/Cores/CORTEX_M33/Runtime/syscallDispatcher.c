@@ -52,7 +52,6 @@
 #include	"uKOS.h"
 
 extern	void	kernel_message_C0(void);
-extern	void	kern_privilegeElevate(void);
 
 /*
  * \brief SVCall_Cx_IRQHandler

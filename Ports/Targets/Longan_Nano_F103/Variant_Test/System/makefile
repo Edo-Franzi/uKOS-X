@@ -215,7 +215,6 @@ CLI_U			=
 CLI_U			+= $(PATH_OSYS)/CLI/console/console.c
 CLI_U			+= $(PATH_OSYS)/CLI/date/date.c
 CLI_U			+= $(PATH_OSYS)/CLI/list/list.c
-CLI_U			+= $(PATH_OSYS)/CLI/memory/memory.c
 CLI_U			+= $(PATH_OSYS)/CLI/process/process.c
 
 # All the uKOS-X library components

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -65,7 +65,7 @@ typedef struct {
 	volatile	uint32_t	TRACEPORTSPEED;
 } TAD_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	TAD_S	reinterpret_cast<TAD_TypeDef *>(0xE0080000u)
 
 #else
@@ -74,70 +74,79 @@ typedef struct {
 
 // CLOCKSTART Configuration
 
-#define	TAD_CLOCKSTART_START							(0x1u<<0)
-#define	TAD_CLOCKSTART_START_START						(0x1u<<0)
+#define	TAD_CLOCKSTART_START							(0x1u<<0u)
+
+#define	TAD_CLOCKSTART_START_START						(0x1u<<0u)
 
 // CLOCKSTOP Configuration
 
-#define	TAD_CLOCKSTOP_STOP								(0x1u<<0)
-#define	TAD_CLOCKSTOP_STOP_STOP							(0x1u<<0)
+#define	TAD_CLOCKSTOP_STOP								(0x1u<<0u)
+
+#define	TAD_CLOCKSTOP_STOP_STOP							(0x1u<<0u)
 
 // ENABLE Configuration
 
-#define	TAD_ENABLE_ENABLE								(0x1u<<0)
-#define	TAD_ENABLE_ENABLE_DISABLED						(0x0u<<0)
-#define	TAD_ENABLE_ENABLE_ENABLED						(0x1u<<0)
+#define	TAD_ENABLE_ENABLE								(0x1u<<0u)
+
+#define	TAD_ENABLE_ENABLE_DISABLED						(0x0u<<0u)
+#define	TAD_ENABLE_ENABLE_ENABLED						(0x1u<<0u)
 
 // TRACECLK Configuration
 
-#define	TAD_PSEL_TRACECLK_CONNECT						(0x1u<<31)
-#define	TAD_PSEL_TRACECLK_PIN							(0x1Fu<<0)
-#define	TAD_PSEL_TRACECLK_PIN_0							(0x1u<<0)
-#define	TAD_PSEL_TRACECLK_CONNECT_DISCONNECTED			(0x1u<<31)
-#define	TAD_PSEL_TRACECLK_CONNECT_CONNECTED				(0x0u<<31)
-#define	TAD_PSEL_TRACECLK_PIN_TRACECLK					(0xCu<<0)
+#define	TAD_PSEL_TRACECLK_CONNECT						(0x1u<<31u)
+#define	TAD_PSEL_TRACECLK_PIN							(0x1Fu<<0u)
+#define	TAD_PSEL_TRACECLK_PIN_0							(0x1u<<0u)
+
+#define	TAD_PSEL_TRACECLK_CONNECT_DISCONNECTED			(0x1u<<31u)
+#define	TAD_PSEL_TRACECLK_CONNECT_CONNECTED				(0x0u<<31u)
+#define	TAD_PSEL_TRACECLK_PIN_TRACECLK					(0xCu<<0u)
 
 // TRACEDATA0 Configuration
 
-#define	TAD_PSEL_TRACEDATA0_CONNECT						(0x1u<<31)
-#define	TAD_PSEL_TRACEDATA0_PIN							(0x1Fu<<0)
-#define	TAD_PSEL_TRACEDATA0_PIN_0						(0x1u<<0)
-#define	TAD_PSEL_TRACEDATA0_CONNECT_DISCONNECTED		(0x1u<<31)
-#define	TAD_PSEL_TRACEDATA0_CONNECT_CONNECTED			(0x0u<<31)
-#define	TAD_PSEL_TRACEDATA0_PIN_TRACEDATA0				(0xBu<<0)
+#define	TAD_PSEL_TRACEDATA0_CONNECT						(0x1u<<31u)
+#define	TAD_PSEL_TRACEDATA0_PIN							(0x1Fu<<0u)
+#define	TAD_PSEL_TRACEDATA0_PIN_0						(0x1u<<0u)
+
+#define	TAD_PSEL_TRACEDATA0_CONNECT_DISCONNECTED		(0x1u<<31u)
+#define	TAD_PSEL_TRACEDATA0_CONNECT_CONNECTED			(0x0u<<31u)
+#define	TAD_PSEL_TRACEDATA0_PIN_TRACEDATA0				(0xBu<<0u)
 
 // TRACEDATA1 Configuration
 
-#define	TAD_PSEL_TRACEDATA1_CONNECT						(0x1u<<31)
-#define	TAD_PSEL_TRACEDATA1_PIN							(0x1Fu<<0)
-#define	TAD_PSEL_TRACEDATA1_PIN_0						(0x1u<<0)
-#define	TAD_PSEL_TRACEDATA1_CONNECT_DISCONNECTED		(0x1u<<31)
-#define	TAD_PSEL_TRACEDATA1_CONNECT_CONNECTED			(0x0u<<31)
-#define	TAD_PSEL_TRACEDATA1_PIN_TRACEDATA1				(0xAu<<0)
+#define	TAD_PSEL_TRACEDATA1_CONNECT						(0x1u<<31u)
+#define	TAD_PSEL_TRACEDATA1_PIN							(0x1Fu<<0u)
+#define	TAD_PSEL_TRACEDATA1_PIN_0						(0x1u<<0u)
+
+#define	TAD_PSEL_TRACEDATA1_CONNECT_DISCONNECTED		(0x1u<<31u)
+#define	TAD_PSEL_TRACEDATA1_CONNECT_CONNECTED			(0x0u<<31u)
+#define	TAD_PSEL_TRACEDATA1_PIN_TRACEDATA1				(0xAu<<0u)
 
 // TRACEDATA2 Configuration
 
-#define	TAD_PSEL_TRACEDATA2_CONNECT						(0x1u<<31)
-#define	TAD_PSEL_TRACEDATA2_PIN							(0x1Fu<<0)
-#define	TAD_PSEL_TRACEDATA2_PIN_0						(0x1u<<0)
-#define	TAD_PSEL_TRACEDATA2_CONNECT_DISCONNECTED		(0x1u<<31)
-#define	TAD_PSEL_TRACEDATA2_CONNECT_CONNECTED			(0x0u<<31)
-#define	TAD_PSEL_TRACEDATA2_PIN_TRACEDATA2				(0x9u<<0)
+#define	TAD_PSEL_TRACEDATA2_CONNECT						(0x1u<<31u)
+#define	TAD_PSEL_TRACEDATA2_PIN							(0x1Fu<<0u)
+#define	TAD_PSEL_TRACEDATA2_PIN_0						(0x1u<<0u)
+
+#define	TAD_PSEL_TRACEDATA2_CONNECT_DISCONNECTED		(0x1u<<31u)
+#define	TAD_PSEL_TRACEDATA2_CONNECT_CONNECTED			(0x0u<<31u)
+#define	TAD_PSEL_TRACEDATA2_PIN_TRACEDATA2				(0x9u<<0u)
 
 // TRACEDATA3 Configuration
 
-#define	TAD_PSEL_TRACEDATA3_CONNECT						(0x1u<<31)
-#define	TAD_PSEL_TRACEDATA3_PIN							(0x1Fu<<0)
-#define	TAD_PSEL_TRACEDATA3_PIN_0						(0x1u<<0)
-#define	TAD_PSEL_TRACEDATA3_CONNECT_DISCONNECTED		(0x1u<<31)
-#define	TAD_PSEL_TRACEDATA3_CONNECT_CONNECTED			(0x0u<<31)
-#define	TAD_PSEL_TRACEDATA3_PIN_TRACEDATA3				(0x8u<<0)
+#define	TAD_PSEL_TRACEDATA3_CONNECT						(0x1u<<31u)
+#define	TAD_PSEL_TRACEDATA3_PIN							(0x1Fu<<0u)
+#define	TAD_PSEL_TRACEDATA3_PIN_0						(0x1u<<0u)
+
+#define	TAD_PSEL_TRACEDATA3_CONNECT_DISCONNECTED		(0x1u<<31u)
+#define	TAD_PSEL_TRACEDATA3_CONNECT_CONNECTED			(0x0u<<31u)
+#define	TAD_PSEL_TRACEDATA3_PIN_TRACEDATA3				(0x8u<<0u)
 
 // TRACEPORTSPEED Configuration
 
-#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED				(0x3u<<0)
-#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED_0				(0x1u<<0)
-#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED_64MHZ			(0x0u<<0)
-#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED_32MHZ			(0x1u<<0)
-#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED_16MHZ			(0x2u<<0)
-#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED_8MHZ			(0x3u<<0)
+#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED				(0x3u<<0u)
+#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED_0				(0x1u<<0u)
+
+#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED_64MHZ			(0x0u<<0u)
+#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED_32MHZ			(0x1u<<0u)
+#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED_16MHZ			(0x2u<<0u)
+#define	TAD_TRACEPORTSPEED_TRACEPORTSPEED_8MHZ			(0x3u<<0u)

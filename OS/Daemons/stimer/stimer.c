@@ -157,7 +157,7 @@ static	void	local_execute(uint16_t i) {
 	vKern_runProc[core]->oInternal.oState &= (uint16_t)~(1u<<BPROC_LIKE_ISR);
 	vKern_curStim[core] = (uint16_t)-1;
 
-	(vKern_stim[core][i].oTimerSpec.oMode == KSTIM_SINGLE_SHOT) ? (vKern_stim[core][i].oState &= (uint16_t)~((1u<<BSTIM_RUNNING) | (1u<<BSTIM_CONFIGURED))) : (vKern_stim[core][i].oState &= (uint16_t)~(0x00));
+	(vKern_stim[core][i].oTimerSpec.oMode == KSTIM_SINGLE_SHOT) ? (vKern_stim[core][i].oState &= (uint16_t)~((1u<<BSTIM_RUNNING) | (1u<<BSTIM_CONFIGURED))) : (vKern_stim[core][i].oState &= (uint16_t)~(0x00u));
 	vKern_stim[core][i].oState |= (1u<<BSTIM_EXECUTED);
 }
 
@@ -193,7 +193,7 @@ static	void	local_process([[maybe_unused]] const void *argument) {
 	if (kern_getMailboxById(KMBOX_SOFTWARE_TIMER, &mailBox) == KERR_KERN_NOERR) {
 		while (kern_readQueue(mailBox, &data, 0) == KERR_KERN_NOERR) {
 			newSTimer		  = (stim_t *)data;
-			newSTimer->oState = (newSTimer->oTimerSpec.oMode == KSTIM_STOP)	? (0)                       : ((1u<<BSTIM_CONFIGURED) | (1u<<BSTIM_RUNNING));
+			newSTimer->oState = (newSTimer->oTimerSpec.oMode == KSTIM_STOP)	? (0u)                      : ((1u<<BSTIM_CONFIGURED) | (1u<<BSTIM_RUNNING));
 			nextTimeout		  = (newSTimer->oInitCounter < nextTimeout)		? (newSTimer->oInitCounter) : (nextTimeout);
 		}
 	}

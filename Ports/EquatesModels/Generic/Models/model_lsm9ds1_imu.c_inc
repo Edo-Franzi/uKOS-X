@@ -121,11 +121,11 @@ int32_t	model_lsM9ds1imu_configure(const imuCnf_t *configure) {
 //    0 0 0 0 10 0 0  = 0x08 - High performance
 
 	switch (configure->oAcceMode) {
-		case KIMU_MAX_2G: 		{ vSensAcce = KACCSEN2G;      reg6 = 0x63u; break; }
-		case KIMU_MAX_4G: 		{ vSensAcce = KACCSEN4G;      reg6 = 0x73u; break; }
-		case KIMU_MAX_8G: 		{ vSensAcce = KACCSEN8G;      reg6 = 0x7Bu; break; }
-		case KIMU_MAX_16G:		{ vSensAcce = KACCSEN16G;     reg6 = 0x6Bu; break; }
-		default:				{ vSensAcce = KACCSEN4G;      reg6 = 0x73u; break; }
+		case KIMU_MAX_2G: 	   { vSensAcce = KACCSEN2G;      reg6 = 0x63u; break; }
+		case KIMU_MAX_4G: 	   { vSensAcce = KACCSEN4G;      reg6 = 0x73u; break; }
+		case KIMU_MAX_8G: 	   { vSensAcce = KACCSEN8G;      reg6 = 0x7Bu; break; }
+		case KIMU_MAX_16G:	   { vSensAcce = KACCSEN16G;     reg6 = 0x6Bu; break; }
+		default:			   { vSensAcce = KACCSEN4G;      reg6 = 0x73u; break; }
 	}
 
 	switch (configure->oGyroMode) {
@@ -165,17 +165,17 @@ int32_t	model_lsM9ds1imu_read(imuAccePack_t *accelerometer, imuGyroPack_t *gyros
 	uint8_t		xsb[2];
 
 	cb_control(KIMU_RESERVE);
-	cb_readAcceGyro(LSM9DS1_OUT_X_L_XL, xsb, 2u); accelerometer->oAcce_X_f = (float64_t)((int16_t)(xsb[1]<<8u | xsb[0]) - vBiasAcce[0]) * vSensAcce;
-	cb_readAcceGyro(LSM9DS1_OUT_Y_L_XL, xsb, 2u); accelerometer->oAcce_Y_f = (float64_t)((int16_t)(xsb[1]<<8u | xsb[0]) - vBiasAcce[1]) * vSensAcce;
-	cb_readAcceGyro(LSM9DS1_OUT_Z_L_XL, xsb, 2u); accelerometer->oAcce_Z_f = (float64_t)((int16_t)(xsb[1]<<8u | xsb[0]) - vBiasAcce[2]) * vSensAcce;
+	cb_readAcceGyro(LSM9DS1_OUT_X_L_XL, xsb, 2u); accelerometer->oAcce_X_f = (float64_t)((int16_t)(((uint32_t)xsb[1]<<8u) | (uint32_t)xsb[0]) - vBiasAcce[0]) * vSensAcce;
+	cb_readAcceGyro(LSM9DS1_OUT_Y_L_XL, xsb, 2u); accelerometer->oAcce_Y_f = (float64_t)((int16_t)(((uint32_t)xsb[1]<<8u) | (uint32_t)xsb[0]) - vBiasAcce[1]) * vSensAcce;
+	cb_readAcceGyro(LSM9DS1_OUT_Z_L_XL, xsb, 2u); accelerometer->oAcce_Z_f = (float64_t)((int16_t)(((uint32_t)xsb[1]<<8u) | (uint32_t)xsb[0]) - vBiasAcce[2]) * vSensAcce;
 
-	cb_readAcceGyro(LSM9DS1_OUT_X_L_G, xsb, 2u);  gyroscope->oGyro_X_f =     (float64_t)((int16_t)(xsb[1]<<8u | xsb[0]) - vBiasGyro[0]) * vSensGyro;
-	cb_readAcceGyro(LSM9DS1_OUT_Y_L_G, xsb, 2u);  gyroscope->oGyro_Y_f =     (float64_t)((int16_t)(xsb[1]<<8u | xsb[0]) - vBiasGyro[1]) * vSensGyro;
-	cb_readAcceGyro(LSM9DS1_OUT_Z_L_G, xsb, 2u);  gyroscope->oGyro_Z_f =     (float64_t)((int16_t)(xsb[1]<<8u | xsb[0]) - vBiasGyro[2]) * vSensGyro;
+	cb_readAcceGyro(LSM9DS1_OUT_X_L_G, xsb, 2u);  gyroscope->oGyro_X_f =     (float64_t)((int16_t)(((uint32_t)xsb[1]<<8u) | (uint32_t)xsb[0]) - vBiasGyro[0]) * vSensGyro;
+	cb_readAcceGyro(LSM9DS1_OUT_Y_L_G, xsb, 2u);  gyroscope->oGyro_Y_f =     (float64_t)((int16_t)(((uint32_t)xsb[1]<<8u) | (uint32_t)xsb[0]) - vBiasGyro[1]) * vSensGyro;
+	cb_readAcceGyro(LSM9DS1_OUT_Z_L_G, xsb, 2u);  gyroscope->oGyro_Z_f =     (float64_t)((int16_t)(((uint32_t)xsb[1]<<8u) | (uint32_t)xsb[0]) - vBiasGyro[2]) * vSensGyro;
 
-	cb_readMagn(LSM9DS1_OUT_X_L_M, xsb, 2u);      magnetometer->oMagn_X_f =  (float64_t)((int16_t)(xsb[1]<<8u | xsb[0]) - vBiasMagn[0]) * vSensMagn;
-	cb_readMagn(LSM9DS1_OUT_Y_L_M, xsb, 2u);      magnetometer->oMagn_Y_f =  (float64_t)((int16_t)(xsb[1]<<8u | xsb[0]) - vBiasMagn[1]) * vSensMagn;
-	cb_readMagn(LSM9DS1_OUT_Z_L_M, xsb, 2u);      magnetometer->oMagn_Z_f =  (float64_t)((int16_t)(xsb[1]<<8u | xsb[0]) - vBiasMagn[2]) * vSensMagn;
+	cb_readMagn(LSM9DS1_OUT_X_L_M, xsb, 2u);      magnetometer->oMagn_X_f =  (float64_t)((int16_t)(((uint32_t)xsb[1]<<8u) | (uint32_t)xsb[0]) - vBiasMagn[0]) * vSensMagn;
+	cb_readMagn(LSM9DS1_OUT_Y_L_M, xsb, 2u);      magnetometer->oMagn_Y_f =  (float64_t)((int16_t)(((uint32_t)xsb[1]<<8u) | (uint32_t)xsb[0]) - vBiasMagn[1]) * vSensMagn;
+	cb_readMagn(LSM9DS1_OUT_Z_L_M, xsb, 2u);      magnetometer->oMagn_Z_f =  (float64_t)((int16_t)(((uint32_t)xsb[1]<<8u) | (uint32_t)xsb[0]) - vBiasMagn[2]) * vSensMagn;
 	cb_control(KIMU_RELEASE);
 	return (KERR_IMU_NOERR);
 }
@@ -218,16 +218,16 @@ static	void	local_caliImu(void) {
 	for (i = 0u; i < 32u; i++) {
 
 // Read the values
-//      The accelerometer													// The gyroscope									// The magnetometer
+//      The accelerometer																			// The gyroscope															// The magnetometer
 
-		cb_readAcceGyro(LSM9DS1_OUT_X_L_XL, xsbAcce, 2u);					cb_readAcceGyro(LSM9DS1_OUT_X_L_G, xsbGyro, 2u);	cb_readMagn(LSM9DS1_OUT_X_L_M, xsbMagn, 2u);
-		acce[0] = (int16_t)(xsbAcce[1]<<8u | xsbAcce[0]);					gyro[0] = (int16_t)(xsbGyro[1]<<8u | xsbGyro[0]);	magn[0] = (int16_t)(xsbMagn[1]<<8u | xsbMagn[0]);
+		cb_readAcceGyro(LSM9DS1_OUT_X_L_XL, xsbAcce, 2u);											cb_readAcceGyro(LSM9DS1_OUT_X_L_G, xsbGyro, 2u);							cb_readMagn(LSM9DS1_OUT_X_L_M, xsbMagn, 2u);
+		acce[0] = (int16_t)(((uint32_t)xsbAcce[1]<<8u) | (uint32_t)xsbAcce[0]);						gyro[0] = (int16_t)(((uint32_t)xsbGyro[1]<<8u) | (uint32_t)xsbGyro[0]);		magn[0] = (int16_t)(((uint32_t)xsbMagn[1]<<8u) | (uint32_t)xsbMagn[0]);
 
-		cb_readAcceGyro(LSM9DS1_OUT_Y_L_XL, xsbAcce, 2u);					cb_readAcceGyro(LSM9DS1_OUT_Y_L_G, xsbGyro, 2u);	cb_readMagn(LSM9DS1_OUT_Y_L_M, xsbMagn, 2u);
-		acce[1] = (int16_t)(xsbAcce[1]<<8u | xsbAcce[0]);					gyro[1] = (int16_t)(xsbGyro[1]<<8u | xsbGyro[0]);	magn[1] = (int16_t)(xsbMagn[1]<<8u | xsbMagn[0]);
+		cb_readAcceGyro(LSM9DS1_OUT_Y_L_XL, xsbAcce, 2u);											cb_readAcceGyro(LSM9DS1_OUT_Y_L_G, xsbGyro, 2u);							cb_readMagn(LSM9DS1_OUT_Y_L_M, xsbMagn, 2u);
+		acce[1] = (int16_t)(((uint32_t)xsbAcce[1]<<8u) | (uint32_t)xsbAcce[0]);						gyro[1] = (int16_t)(((uint32_t)xsbGyro[1]<<8u) | (uint32_t)xsbGyro[0]);		magn[1] = (int16_t)(((uint32_t)xsbMagn[1]<<8u) | (uint32_t)xsbMagn[0]);
 
-		cb_readAcceGyro(LSM9DS1_OUT_Z_L_XL, xsbAcce, 2u);					cb_readAcceGyro(LSM9DS1_OUT_Z_L_G, xsbGyro, 2u);	cb_readMagn(LSM9DS1_OUT_Z_L_M, xsbMagn, 2u);
-		acce[2] = (int16_t)((int16_t)(xsbAcce[1]<<8u | xsbAcce[0]) + v1G);	gyro[2] = (int16_t)(xsbGyro[1]<<8u | xsbGyro[0]);	magn[2] = (int16_t)(xsbMagn[1]<<8u | xsbMagn[0]);
+		cb_readAcceGyro(LSM9DS1_OUT_Z_L_XL, xsbAcce, 2u);											cb_readAcceGyro(LSM9DS1_OUT_Z_L_G, xsbGyro, 2u);							cb_readMagn(LSM9DS1_OUT_Z_L_M, xsbMagn, 2u);
+		acce[2] = (int16_t)((int16_t)(((uint32_t)xsbAcce[1]<<8u) | (uint32_t)xsbAcce[0]) + v1G);	gyro[2] = (int16_t)(((uint32_t)xsbGyro[1]<<8u) | (uint32_t)xsbGyro[0]);		magn[2] = (int16_t)(((uint32_t)xsbMagn[1]<<8u) | (uint32_t)xsbMagn[0]);
 
 // Cumulate for the mean
 

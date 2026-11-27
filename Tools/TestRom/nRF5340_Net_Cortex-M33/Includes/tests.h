@@ -68,8 +68,8 @@
 #undef	TEST_01_S			// Test of the TIM0 interruption
 #undef	TEST_02_S			// Test send data via the cnms manager
 #undef	TEST_03_S			// Test read & send data via the cnms manager
-#undef	TEST_04_S			// Test of the UARTE_0 Tx interruption
-#undef	TEST_05_S			// Test of the UARTE_0 Rx interruption
+#undef	TEST_04_S			// Test of the UARTE_1 Tx interruption
+#undef	TEST_05_S			// Test of the UARTE_1 Rx interruption
 #undef	TEST_06_S			// Test of a SVC call
 #define	TEST_07_S			// Test of a preliminary pico kernel (with messages swi)
 #undef	TEST_08_S			// Test of the math library

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -62,11 +62,12 @@ typedef struct {
 	volatile	uint32_t	INTS;
 } PLL_SYS_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	PLL_SYS_NS	reinterpret_cast<PLL_SYS_TypeDef *>(0x40050000u)
 #define	PLL_SYS_S	reinterpret_cast<PLL_SYS_TypeDef *>(0x40050000u)
 #define	PLL_USB_NS	reinterpret_cast<PLL_SYS_TypeDef *>(0x40058000u)
 #define	PLL_USB_S	reinterpret_cast<PLL_SYS_TypeDef *>(0x40058000u)
+
 #else
 #define	PLL_SYS_NS	((PLL_SYS_TypeDef *)0x40050000u)
 #define	PLL_SYS_S	((PLL_SYS_TypeDef *)0x40050000u)
@@ -76,43 +77,43 @@ typedef struct {
 
 // CS Configuration
 
-#define	PLL_SYS_CS_REFDIV				(0x3Fu<<0)
-#define	PLL_SYS_CS_REFDIV_0				(0x1u<<0)
-#define	PLL_SYS_CS_BYPASS				(0x1u<<8)
-#define	PLL_SYS_CS_LOCK_N				(0x1u<<30)
-#define	PLL_SYS_CS_LOCK					(0x1u<<31)
+#define	PLL_SYS_CS_REFDIV				(0x3Fu<<0u)
+#define	PLL_SYS_CS_REFDIV_0				(0x1u<<0u)
+#define	PLL_SYS_CS_BYPASS				(0x1u<<8u)
+#define	PLL_SYS_CS_LOCK_N				(0x1u<<30u)
+#define	PLL_SYS_CS_LOCK					(0x1u<<31u)
 
 // PWR Configuration
 
-#define	PLL_SYS_PWR_PD					(0x1u<<0)
-#define	PLL_SYS_PWR_DSMPD				(0x1u<<2)
-#define	PLL_SYS_PWR_POSTDIVPD			(0x1u<<3)
-#define	PLL_SYS_PWR_VCOPD				(0x1u<<5)
+#define	PLL_SYS_PWR_PD					(0x1u<<0u)
+#define	PLL_SYS_PWR_DSMPD				(0x1u<<2u)
+#define	PLL_SYS_PWR_POSTDIVPD			(0x1u<<3u)
+#define	PLL_SYS_PWR_VCOPD				(0x1u<<5u)
 
 // FBDIV_INT Configuration
 
-#define	PLL_SYS_FBDIV_INT_FBDIV_INT		(0xFFFu<<0)
-#define	PLL_SYS_FBDIV_INT_FBDIV_INT_0	(0x1u<<0)
+#define	PLL_SYS_FBDIV_INT_FBDIV_INT		(0xFFFu<<0u)
+#define	PLL_SYS_FBDIV_INT_FBDIV_INT_0	(0x1u<<0u)
 
 // PRIM Configuration
 
-#define	PLL_SYS_PRIM_POSTDIV2			(0x7u<<12)
-#define	PLL_SYS_PRIM_POSTDIV2_0			(0x1u<<12)
-#define	PLL_SYS_PRIM_POSTDIV1			(0x7u<<16)
-#define	PLL_SYS_PRIM_POSTDIV1_0			(0x1u<<16)
+#define	PLL_SYS_PRIM_POSTDIV2			(0x7u<<12u)
+#define	PLL_SYS_PRIM_POSTDIV2_0			(0x1u<<12u)
+#define	PLL_SYS_PRIM_POSTDIV1			(0x7u<<16u)
+#define	PLL_SYS_PRIM_POSTDIV1_0			(0x1u<<16u)
 
 // INTR Configuration
 
-#define	PLL_SYS_INTR_LOCK_N_STICKY		(0x1u<<0)
+#define	PLL_SYS_INTR_LOCK_N_STICKY		(0x1u<<0u)
 
 // INTE Configuration
 
-#define	PLL_SYS_INTE_LOCK_N_STICKY		(0x1u<<0)
+#define	PLL_SYS_INTE_LOCK_N_STICKY		(0x1u<<0u)
 
 // INTF Configuration
 
-#define	PLL_SYS_INTF_LOCK_N_STICKY		(0x1u<<0)
+#define	PLL_SYS_INTF_LOCK_N_STICKY		(0x1u<<0u)
 
 // INTS Configuration
 
-#define	PLL_SYS_INTS_LOCK_N_STICKY		(0x1u<<0)
+#define	PLL_SYS_INTS_LOCK_N_STICKY		(0x1u<<0u)

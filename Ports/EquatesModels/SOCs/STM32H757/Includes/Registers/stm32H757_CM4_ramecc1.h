@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -93,7 +93,7 @@ typedef struct {
 	volatile	uint32_t	M5FECR;
 } RAMECC1_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	RAMECC1	reinterpret_cast<RAMECC1_TypeDef *>(0x52009000u)
 
 #else
@@ -102,172 +102,172 @@ typedef struct {
 
 // IER Configuration
 
-#define	RAMECC1_IER_GECCDEBWIE		(0x1u<<3)
-#define	RAMECC1_IER_GECCDEIE		(0x1u<<2)
-#define	RAMECC1_IER_GECCSEIE_		(0x1u<<1)
-#define	RAMECC1_IER_GIE				(0x1u<<0)
+#define	RAMECC1_IER_GECCDEBWIE	(0x1u<<3u)
+#define	RAMECC1_IER_GECCDEIE	(0x1u<<2u)
+#define	RAMECC1_IER_GECCSEIE_	(0x1u<<1u)
+#define	RAMECC1_IER_GIE			(0x1u<<0u)
 
 // M1CR Configuration
 
-#define	RAMECC1_M1CR_ECCELEN		(0x1u<<5)
-#define	RAMECC1_M1CR_ECCDEBWIE		(0x1u<<4)
-#define	RAMECC1_M1CR_ECCDEIE		(0x1u<<3)
-#define	RAMECC1_M1CR_ECCSEIE		(0x1u<<2)
+#define	RAMECC1_M1CR_ECCELEN	(0x1u<<5u)
+#define	RAMECC1_M1CR_ECCDEBWIE	(0x1u<<4u)
+#define	RAMECC1_M1CR_ECCDEIE	(0x1u<<3u)
+#define	RAMECC1_M1CR_ECCSEIE	(0x1u<<2u)
 
 // M1SR Configuration
 
-#define	RAMECC1_M1SR_DEBWDF			(0x1u<<2)
-#define	RAMECC1_M1SR_DEDF			(0x1u<<1)
-#define	RAMECC1_M1SR_SEDCF			(0x1u<<0)
+#define	RAMECC1_M1SR_DEBWDF		(0x1u<<2u)
+#define	RAMECC1_M1SR_DEDF		(0x1u<<1u)
+#define	RAMECC1_M1SR_SEDCF		(0x1u<<0u)
 
 // M1FAR Configuration
 
-#define	RAMECC1_M1FAR_FADD			(0xFFFFFFFFu<<0)
-#define	RAMECC1_M1FAR_FADD_0		(0x1u<<0)
+#define	RAMECC1_M1FAR_FADD		(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M1FAR_FADD_0	(0x1u<<0u)
 
 // M1FDRL Configuration
 
-#define	RAMECC1_M1FDRL_FDATAL		(0xFFFFFFFFu<<0)
-#define	RAMECC1_M1FDRL_FDATAL_0		(0x1u<<0)
+#define	RAMECC1_M1FDRL_FDATAL	(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M1FDRL_FDATAL_0	(0x1u<<0u)
 
 // M1FDRH Configuration
 
-#define	RAMECC1_M1FDRH_FDATAH		(0xFFFFFFFFu<<0)
-#define	RAMECC1_M1FDRH_FDATAH_0		(0x1u<<0)
+#define	RAMECC1_M1FDRH_FDATAH	(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M1FDRH_FDATAH_0	(0x1u<<0u)
 
 // M1FECR Configuration
 
-#define	RAMECC1_M1FECR_FEC			(0xFFFFFFFFu<<0)
-#define	RAMECC1_M1FECR_FEC_0		(0x1u<<0)
+#define	RAMECC1_M1FECR_FEC		(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M1FECR_FEC_0	(0x1u<<0u)
 
 // M2CR Configuration
 
-#define	RAMECC1_M2CR_ECCELEN		(0x1u<<5)
-#define	RAMECC1_M2CR_ECCDEBWIE		(0x1u<<4)
-#define	RAMECC1_M2CR_ECCDEIE		(0x1u<<3)
-#define	RAMECC1_M2CR_ECCSEIE		(0x1u<<2)
+#define	RAMECC1_M2CR_ECCELEN	(0x1u<<5u)
+#define	RAMECC1_M2CR_ECCDEBWIE	(0x1u<<4u)
+#define	RAMECC1_M2CR_ECCDEIE	(0x1u<<3u)
+#define	RAMECC1_M2CR_ECCSEIE	(0x1u<<2u)
 
 // M2SR Configuration
 
-#define	RAMECC1_M2SR_DEBWDF			(0x1u<<2)
-#define	RAMECC1_M2SR_DEDF			(0x1u<<1)
-#define	RAMECC1_M2SR_SEDCF			(0x1u<<0)
+#define	RAMECC1_M2SR_DEBWDF		(0x1u<<2u)
+#define	RAMECC1_M2SR_DEDF		(0x1u<<1u)
+#define	RAMECC1_M2SR_SEDCF		(0x1u<<0u)
 
 // M2FAR Configuration
 
-#define	RAMECC1_M2FAR_FADD			(0xFFFFFFFFu<<0)
-#define	RAMECC1_M2FAR_FADD_0		(0x1u<<0)
+#define	RAMECC1_M2FAR_FADD		(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M2FAR_FADD_0	(0x1u<<0u)
 
 // M2FDRL Configuration
 
-#define	RAMECC1_M2FDRL_FDATAL		(0xFFFFFFFFu<<0)
-#define	RAMECC1_M2FDRL_FDATAL_0		(0x1u<<0)
+#define	RAMECC1_M2FDRL_FDATAL	(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M2FDRL_FDATAL_0	(0x1u<<0u)
 
 // M2FDRH Configuration
 
-#define	RAMECC1_M2FDRH_FDATAH		(0xFFFFFFFFu<<0)
-#define	RAMECC1_M2FDRH_FDATAH_0		(0x1u<<0)
+#define	RAMECC1_M2FDRH_FDATAH	(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M2FDRH_FDATAH_0	(0x1u<<0u)
 
 // M2FECR Configuration
 
-#define	RAMECC1_M2FECR_FEC			(0xFFFFFFFFu<<0)
-#define	RAMECC1_M2FECR_FEC_0		(0x1u<<0)
+#define	RAMECC1_M2FECR_FEC		(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M2FECR_FEC_0	(0x1u<<0u)
 
 // M3CR Configuration
 
-#define	RAMECC1_M3CR_ECCELEN		(0x1u<<5)
-#define	RAMECC1_M3CR_ECCDEBWIE		(0x1u<<4)
-#define	RAMECC1_M3CR_ECCDEIE		(0x1u<<3)
-#define	RAMECC1_M3CR_ECCSEIE		(0x1u<<2)
+#define	RAMECC1_M3CR_ECCELEN	(0x1u<<5u)
+#define	RAMECC1_M3CR_ECCDEBWIE	(0x1u<<4u)
+#define	RAMECC1_M3CR_ECCDEIE	(0x1u<<3u)
+#define	RAMECC1_M3CR_ECCSEIE	(0x1u<<2u)
 
 // M3SR Configuration
 
-#define	RAMECC1_M3SR_DEBWDF			(0x1u<<2)
-#define	RAMECC1_M3SR_DEDF			(0x1u<<1)
-#define	RAMECC1_M3SR_SEDCF			(0x1u<<0)
+#define	RAMECC1_M3SR_DEBWDF		(0x1u<<2u)
+#define	RAMECC1_M3SR_DEDF		(0x1u<<1u)
+#define	RAMECC1_M3SR_SEDCF		(0x1u<<0u)
 
 // M3FAR Configuration
 
-#define	RAMECC1_M3FAR_FADD			(0xFFFFFFFFu<<0)
-#define	RAMECC1_M3FAR_FADD_0		(0x1u<<0)
+#define	RAMECC1_M3FAR_FADD		(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M3FAR_FADD_0	(0x1u<<0u)
 
 // M3FDRL Configuration
 
-#define	RAMECC1_M3FDRL_FDATAL		(0xFFFFFFFFu<<0)
-#define	RAMECC1_M3FDRL_FDATAL_0		(0x1u<<0)
+#define	RAMECC1_M3FDRL_FDATAL	(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M3FDRL_FDATAL_0	(0x1u<<0u)
 
 // M3FDRH Configuration
 
-#define	RAMECC1_M3FDRH_FDATAH		(0xFFFFFFFFu<<0)
-#define	RAMECC1_M3FDRH_FDATAH_0		(0x1u<<0)
+#define	RAMECC1_M3FDRH_FDATAH	(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M3FDRH_FDATAH_0	(0x1u<<0u)
 
 // M3FECR Configuration
 
-#define	RAMECC1_M3FECR_FEC			(0xFFFFFFFFu<<0)
-#define	RAMECC1_M3FECR_FEC_0		(0x1u<<0)
+#define	RAMECC1_M3FECR_FEC		(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M3FECR_FEC_0	(0x1u<<0u)
 
 // M4CR Configuration
 
-#define	RAMECC1_M4CR_ECCELEN		(0x1u<<5)
-#define	RAMECC1_M4CR_ECCDEBWIE		(0x1u<<4)
-#define	RAMECC1_M4CR_ECCDEIE		(0x1u<<3)
-#define	RAMECC1_M4CR_ECCSEIE		(0x1u<<2)
+#define	RAMECC1_M4CR_ECCELEN	(0x1u<<5u)
+#define	RAMECC1_M4CR_ECCDEBWIE	(0x1u<<4u)
+#define	RAMECC1_M4CR_ECCDEIE	(0x1u<<3u)
+#define	RAMECC1_M4CR_ECCSEIE	(0x1u<<2u)
 
 // M4SR Configuration
 
-#define	RAMECC1_M4SR_DEBWDF			(0x1u<<2)
-#define	RAMECC1_M4SR_DEDF			(0x1u<<1)
-#define	RAMECC1_M4SR_SEDCF			(0x1u<<0)
+#define	RAMECC1_M4SR_DEBWDF		(0x1u<<2u)
+#define	RAMECC1_M4SR_DEDF		(0x1u<<1u)
+#define	RAMECC1_M4SR_SEDCF		(0x1u<<0u)
 
 // M4FAR Configuration
 
-#define	RAMECC1_M4FAR_FADD			(0xFFFFFFFFu<<0)
-#define	RAMECC1_M4FAR_FADD_0		(0x1u<<0)
+#define	RAMECC1_M4FAR_FADD		(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M4FAR_FADD_0	(0x1u<<0u)
 
 // M4FDRL Configuration
 
-#define	RAMECC1_M4FDRL_FDATAL		(0xFFFFFFFFu<<0)
-#define	RAMECC1_M4FDRL_FDATAL_0		(0x1u<<0)
+#define	RAMECC1_M4FDRL_FDATAL	(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M4FDRL_FDATAL_0	(0x1u<<0u)
 
 // M4FDRH Configuration
 
-#define	RAMECC1_M4FDRH_FDATAH		(0xFFFFFFFFu<<0)
-#define	RAMECC1_M4FDRH_FDATAH_0		(0x1u<<0)
+#define	RAMECC1_M4FDRH_FDATAH	(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M4FDRH_FDATAH_0	(0x1u<<0u)
 
 // M4FECR Configuration
 
-#define	RAMECC1_M4FECR_FEC			(0xFFFFFFFFu<<0)
-#define	RAMECC1_M4FECR_FEC_0		(0x1u<<0)
+#define	RAMECC1_M4FECR_FEC		(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M4FECR_FEC_0	(0x1u<<0u)
 
 // M5CR Configuration
 
-#define	RAMECC1_M5CR_ECCELEN		(0x1u<<5)
-#define	RAMECC1_M5CR_ECCDEBWIE		(0x1u<<4)
-#define	RAMECC1_M5CR_ECCDEIE		(0x1u<<3)
-#define	RAMECC1_M5CR_ECCSEIE		(0x1u<<2)
+#define	RAMECC1_M5CR_ECCELEN	(0x1u<<5u)
+#define	RAMECC1_M5CR_ECCDEBWIE	(0x1u<<4u)
+#define	RAMECC1_M5CR_ECCDEIE	(0x1u<<3u)
+#define	RAMECC1_M5CR_ECCSEIE	(0x1u<<2u)
 
 // M5SR Configuration
 
-#define	RAMECC1_M5SR_DEBWDF			(0x1u<<2)
-#define	RAMECC1_M5SR_DEDF			(0x1u<<1)
-#define	RAMECC1_M5SR_SEDCF			(0x1u<<0)
+#define	RAMECC1_M5SR_DEBWDF		(0x1u<<2u)
+#define	RAMECC1_M5SR_DEDF		(0x1u<<1u)
+#define	RAMECC1_M5SR_SEDCF		(0x1u<<0u)
 
 // M5FAR Configuration
 
-#define	RAMECC1_M5FAR_FADD			(0xFFFFFFFFu<<0)
-#define	RAMECC1_M5FAR_FADD_0		(0x1u<<0)
+#define	RAMECC1_M5FAR_FADD		(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M5FAR_FADD_0	(0x1u<<0u)
 
 // M5FDRL Configuration
 
-#define	RAMECC1_M5FDRL_FDATAL		(0xFFFFFFFFu<<0)
-#define	RAMECC1_M5FDRL_FDATAL_0		(0x1u<<0)
+#define	RAMECC1_M5FDRL_FDATAL	(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M5FDRL_FDATAL_0	(0x1u<<0u)
 
 // M5FDRH Configuration
 
-#define	RAMECC1_M5FDRH_FDATAH		(0xFFFFFFFFu<<0)
-#define	RAMECC1_M5FDRH_FDATAH_0		(0x1u<<0)
+#define	RAMECC1_M5FDRH_FDATAH	(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M5FDRH_FDATAH_0	(0x1u<<0u)
 
 // M5FECR Configuration
 
-#define	RAMECC1_M5FECR_FEC			(0xFFFFFFFFu<<0)
-#define	RAMECC1_M5FECR_FEC_0		(0x1u<<0)
+#define	RAMECC1_M5FECR_FEC		(0xFFFFFFFFu<<0u)
+#define	RAMECC1_M5FECR_FEC_0	(0x1u<<0u)

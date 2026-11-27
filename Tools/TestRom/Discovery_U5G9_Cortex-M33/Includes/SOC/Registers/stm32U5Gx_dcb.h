@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -55,7 +55,7 @@ typedef struct {
 	volatile	uint32_t	DSCSR;
 } DCB_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	DCB_NS	reinterpret_cast<DCB_TypeDef *>(0xE000EE08u)
 
 #else
@@ -64,4 +64,4 @@ typedef struct {
 
 // DSCSR Configuration
 
-#define	DCB_DSCSR_CDS	(0x1u<<16)
+#define	DCB_DSCSR_CDS	(0x1u<<16u)

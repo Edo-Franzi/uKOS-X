@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -57,7 +57,7 @@ typedef struct {
 	volatile	uint32_t	CR;
 } CRC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	CRC	reinterpret_cast<CRC_TypeDef *>(0x40023000u)
 
 #else
@@ -66,14 +66,14 @@ typedef struct {
 
 // DR Configuration
 
-#define	CRC_DR_DR		(0xFFFFFFFFu<<0)
-#define	CRC_DR_DR_0		(0x1u<<0)
+#define	CRC_DR_DR		(0xFFFFFFFFu<<0u)
+#define	CRC_DR_DR_0		(0x1u<<0u)
 
 // IDR Configuration
 
-#define	CRC_IDR_IDR		(0xFFu<<0)
-#define	CRC_IDR_IDR_0	(0x1u<<0)
+#define	CRC_IDR_IDR		(0xFFu<<0u)
+#define	CRC_IDR_IDR_0	(0x1u<<0u)
 
 // CR Configuration
 
-#define	CRC_CR_RESET	(0x1u<<0)
+#define	CRC_CR_RESET	(0x1u<<0u)

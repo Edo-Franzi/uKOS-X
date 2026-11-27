@@ -83,7 +83,6 @@ static	void		local_PMP_Configuration(void);
 
 extern	void		first_handle_trap(void);
 extern	void		Reset_C1_Handler(void);
-extern	void		cmns_wait(uint32_t us);
 extern	uint8_t		linker_topStackFirst_C1[];
 
 /*
@@ -539,7 +538,6 @@ static	inline	void		wfe(void) { __asm volatile ("wfe"); }
 // Prototypes
 
 extern			void		Reset_C1_Handler(void);
-extern			void		cmns_wait(uint32_t us);
 static			void		local_StackLimit_Configuration(void);
 static			void		local_GPIO_Configuration(void);
 static			void		local_PLL_Configuration(void);

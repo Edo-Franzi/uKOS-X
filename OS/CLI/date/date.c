@@ -310,9 +310,9 @@ static	bool	local_checkLocation(const char_t *location) {
  *
  */
 static	bool	local_showTime(const char_t *origin, uint64_t unixTime) {
-			time_t	seconds;
-			tm_t	utcTime, localTime;
-	const	char_t	*ascii;
+	time_t	seconds;
+	tm_t	utcTime, localTime;
+	char_t	ascii[32];
 
 	seconds = (time_t)(unixTime / (uint64_t)CLOCKS_PER_SEC);
 
@@ -320,11 +320,7 @@ static	bool	local_showTime(const char_t *origin, uint64_t unixTime) {
 		return (false);
 	}
 
-	ascii = asctime(&utcTime);
-	if (ascii == nullptr) {
-		return (false);
-	}
-
+	(void)strftime(ascii, sizeof(ascii), "%a %b %e %H:%M:%S %Y\n", &utcTime);
 	(void)dprintf(KSYST, "%s Epoch = %"PRIu64", UTC time:    %s", origin, unixTime, ascii);
 
 // asctime() hands back a pointer to its own static buffer, so the second
@@ -334,11 +330,7 @@ static	bool	local_showTime(const char_t *origin, uint64_t unixTime) {
 		return (false);
 	}
 
-	ascii = asctime(&localTime);
-	if (ascii == nullptr) {
-		return (false);
-	}
-
+	(void)strftime(ascii, sizeof(ascii), "%a %b %e %H:%M:%S %Y\n", &localTime);
 	(void)dprintf(KSYST, "%s Epoch = %"PRIu64", Local time:  %s", origin, unixTime, ascii);
 	return (true);
 }

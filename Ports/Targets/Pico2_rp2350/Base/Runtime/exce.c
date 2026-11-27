@@ -81,10 +81,6 @@ MODULE(
 void	(*vExce_indExcVectors[KNB_CORES][KNB_EXCEPTIONS])(void);
 void	(*vExce_indIntVectors[KNB_CORES][KNB_INTERRUPTIONS])(void);
 
-// Prototypes
-
-extern	void	cmns_wait(uint32_t us);
-
 // Model callbacks
 // ---------------
 

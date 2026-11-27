@@ -74,6 +74,7 @@
 */
 
 ENTRY(aStart)
+EXTERN(aStart)
 
 MEMORY {
 	prgm_code (rx)	: ORIGIN = 0xD0800000, LENGTH = 6144K

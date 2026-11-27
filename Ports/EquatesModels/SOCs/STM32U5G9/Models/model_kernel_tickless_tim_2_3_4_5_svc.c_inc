@@ -106,7 +106,6 @@ static	volatile	uint32_t	vTimeLastStart = 0u;									// Time-stamp: when the pr
 static	volatile	uint64_t	vTickCount	   = 0u;									// 64-bit timer (1-us)
 static	volatile	bool		vTickLess	   = false;									// Tickless mode
 static	volatile	bool		vTimeout	   = false;									// Timeout
-extern	volatile	bool		vPriv_insideSVC[KNB_CORES];								// Inside an SVC call
 
 // Prototypes
 
@@ -156,7 +155,7 @@ void	model_kernel_init(void) {
 
 	#if (KKERN_NB_PRECISE_SIGNALS > 0)
 	REG(TIM4)->PSC  = (uint32_t)KPSCT4;
-	REG(TIM4)->ARR  = (uint32_t)KARRT4;
+	REG(TIM4)->ARR  =			KARRT4;
 	REG(TIM4)->EGR  = (uint32_t)TIM4_EGR_UG;
 	REG(TIM4)->CNT  = 0u;
 	REG(TIM4)->DIER = (uint32_t)TIM4_DIER_UIE;
@@ -167,7 +166,7 @@ void	model_kernel_init(void) {
 // Timer 2 (free running timer for statistics and for the tickcount)
 
 	REG(TIM2)->PSC  = (uint32_t)KPSCT2;
-	REG(TIM2)->ARR  = (uint32_t)KARRT2;
+	REG(TIM2)->ARR  =			KARRT2;
 	REG(TIM2)->EGR  = (uint32_t)TIM2_EGR_UG;
 	REG(TIM2)->CNT  = 0u;
 	REG(TIM2)->DIER = (uint32_t)TIM2_DIER_UIE;
@@ -177,7 +176,7 @@ void	model_kernel_init(void) {
 // Timer 5 (1-ms or tickless)
 
 	REG(TIM5)->PSC  = (uint32_t)KPSCT5;
-	REG(TIM5)->ARR  = (uint32_t)KARRT5;
+	REG(TIM5)->ARR  =			KARRT5;
 	REG(TIM5)->EGR  = (uint32_t)TIM5_EGR_UG;
 	REG(TIM5)->CNT  = 0u;
 	REG(TIM5)->DIER = (uint32_t)TIM5_DIER_UIE;
@@ -187,7 +186,7 @@ void	model_kernel_init(void) {
 // Timer 3 (20-ms)
 
 	REG(TIM3)->PSC  = (uint32_t)KPSCT3;
-	REG(TIM3)->ARR  = (uint32_t)KARRT3;
+	REG(TIM3)->ARR  =			KARRT3;
 	REG(TIM3)->EGR  = (uint32_t)TIM3_EGR_UG;
 	REG(TIM3)->CNT  = 0u;
 	REG(TIM3)->DIER = (uint32_t)TIM3_DIER_UIE;
@@ -451,7 +450,7 @@ static	void	local_nextTime(uint64_t absTime) {
 		minNextTime = (minNextTime < absTime) ? (2u) : (minNextTime - absTime);
 		minNextTime = (minNextTime < 2u)      ? (2u) : (minNextTime);
 		if (minNextTime < 0x100000000u) {
-			REG(TIM4)->CCR1  = (uint32_t)(REG(TIM4)->CNT + (uint32_t)minNextTime);
+			REG(TIM4)->CCR1  = REG(TIM4)->CNT + (uint32_t)minNextTime;
 			REG(TIM4)->SR   &= (uint32_t)~TIM4_SR_CC1IF;
 			REG(TIM4)->DIER |= TIM4_DIER_CC1IE;
 		}

@@ -52,7 +52,7 @@ setopt ERR_EXIT NO_UNSET PIPE_FAIL EXTENDED_GLOB
 
 # Determine script directory (works if executed via ./script.sh or zsh script.sh)
 
-readonly PATH_PRG=${0:a:h}
+readonly PATH_CPPCHECK="${PATH_UKOS_X_PACKAGE}/Third_Parties/Cppcheck"
 
 # Colours for messages
 
@@ -99,6 +99,11 @@ done
 if ! ( command -v cppcheck &> /dev/null || command -v cppcheck-htmlreport &> /dev/null )
 then
 	printf '%bCppcheck is not in your path%b\n' "${RED}" "${NC}"
+	exit 1
+fi
+if [[ ! -d "${PATH_CPPCHECK}/Construction/Pyenv/Cppcheck_Pyenv" ]]
+then
+	print "No Python environment"
 	exit 1
 fi
 
@@ -150,12 +155,12 @@ cppcheck \
 	--xml \
 	--output-file=ukos-analysis.xml
 
-if [[ -d "${PATH_PRG}/Construction/Pyenv/Cppcheck_Pyenv" ]]
+if [[ -d "${PATH_CPPCHECK}/Construction/Pyenv/Cppcheck_Pyenv" ]]
 then
-	source "${PATH_PRG}/Construction/Pyenv/Cppcheck_Pyenv/bin/activate"
+	source "${PATH_CPPCHECK}/Construction/Pyenv/Cppcheck_Pyenv/bin/activate"
 fi
 cppcheck-htmlreport --file=ukos-analysis.xml --report-dir=html &> /dev/null
-if [[ -d "${PATH_PRG}/Construction/Pyenv/Cppcheck_Pyenv" ]]
+if [[ -d "${PATH_CPPCHECK}/Construction/Pyenv/Cppcheck_Pyenv" ]]
 then
 	deactivate
 fi

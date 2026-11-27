@@ -187,7 +187,7 @@ static	int32_t	cb_getRegister(uint8_t registerNb, uint16_t *value) {
 	status = (status == KERR_I2C_NOERR) ? (KERR_IMAGER_NOERR) : (KERR_IMAGER_TIMEO);
 	RELEASE(I2C1, KMODE_READ_WRITE);
 
-	*value = (uint16_t)((buffer[0]<<8u) | buffer[1]);
+	*value = (uint16_t)(((uint32_t)buffer[0]<<8u) | (uint32_t)buffer[1]);
 	return (status);
 }
 

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -55,7 +55,7 @@ typedef struct {
 	volatile	uint32_t	CTR;
 } ART_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	ART	reinterpret_cast<ART_TypeDef *>(0x40024400u)
 
 #else
@@ -64,6 +64,6 @@ typedef struct {
 
 // CTR Configuration
 
-#define	ART_CTR_PCACHEADDR		(0xFFFu<<8)
-#define	ART_CTR_PCACHEADDR_0	(0x1u<<8)
-#define	ART_CTR_EN				(0x1u<<0)
+#define	ART_CTR_PCACHEADDR		(0xFFFu<<8u)
+#define	ART_CTR_PCACHEADDR_0	(0x1u<<8u)
+#define	ART_CTR_EN				(0x1u<<0u)

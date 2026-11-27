@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -55,7 +55,7 @@ typedef struct {
 	volatile	uint32_t	STIR;
 } NVIC_STIR_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	NVIC_STIR	reinterpret_cast<NVIC_STIR_TypeDef *>(0xE000EF00u)
 
 #else
@@ -64,5 +64,5 @@ typedef struct {
 
 // STIR Configuration
 
-#define	NVIC_STIR_STIR_INTID	(0x1FFu<<0)
-#define	NVIC_STIR_STIR_INTID_0	(0x1u<<0)
+#define	NVIC_STIR_STIR_INTID	(0x1FFu<<0u)
+#define	NVIC_STIR_STIR_INTID_0	(0x1u<<0u)

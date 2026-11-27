@@ -52,20 +52,20 @@
 // GPIO settings
 // -------------
 
-#define	LED_BLUE_ON			(REG(GPIOG)->ODR &= (uint32_t)~(1<<BLED_1))		//
-#define	LED_BLUE_OFF		(REG(GPIOG)->ODR |=  		   (1<<BLED_1))		//
-#define	LED_BLUE_TOGGLE		(REG(GPIOG)->ODR ^=			   (1<<BLED_1))		//
-#define	LED_RED_ON			(REG(GPIOG)->ODR &= (uint32_t)~(1<<BLED_2))		//
-#define	LED_RED_OFF			(REG(GPIOG)->ODR |=  		   (1<<BLED_2))		//
-#define	LED_RED_TOGGLE		(REG(GPIOG)->ODR ^=			   (1<<BLED_2))		//
-#define	LED_GREEN_ON		(REG(GPIOG)->ODR &= (uint32_t)~(1<<BLED_3))		//
-#define	LED_GREEN_OFF		(REG(GPIOG)->ODR |=			   (1<<BLED_3))		//
-#define	LED_GREEN_TOGGLE	(REG(GPIOG)->ODR ^=			   (1<<BLED_3))		// Led macros
+#define	LED_BLUE_ON			(REG(GPIOG)->ODR &= (uint32_t)~(1u<<BLED_1))	//
+#define	LED_BLUE_OFF		(REG(GPIOG)->ODR |=  		   (1u<<BLED_1))	//
+#define	LED_BLUE_TOGGLE		(REG(GPIOG)->ODR ^=			   (1u<<BLED_1))	//
+#define	LED_RED_ON			(REG(GPIOG)->ODR &= (uint32_t)~(1u<<BLED_2))	//
+#define	LED_RED_OFF			(REG(GPIOG)->ODR |=  		   (1u<<BLED_2))	//
+#define	LED_RED_TOGGLE		(REG(GPIOG)->ODR ^=			   (1u<<BLED_2))	//
+#define	LED_GREEN_ON		(REG(GPIOG)->ODR &= (uint32_t)~(1u<<BLED_3))	//
+#define	LED_GREEN_OFF		(REG(GPIOG)->ODR |=			   (1u<<BLED_3))	//
+#define	LED_GREEN_TOGGLE	(REG(GPIOG)->ODR ^=			   (1u<<BLED_3))	// Led macros
 
 #define	ANALYSER_ON			(REG(GPIOG)->ODR &= (uint32_t)~(1<<BANALYSER))	//
 #define	ANALYSER_OFF		(REG(GPIOG)->ODR |=  		   (1<<BANALYSER))	//
 #define	ANALYSER_TOGGLE		do { \
-								REG(GPIOG)->ODR ^= (1<<BANALYSER);	\
+								REG(GPIOG)->ODR ^= (1u<<BANALYSER);	\
 							 	(void)(REG(GPIOG)->ODR);			\
 							} while (0)										// Analyser macros
 

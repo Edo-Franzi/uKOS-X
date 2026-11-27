@@ -194,7 +194,7 @@ typedef	enum	_sysctl_clock_t {
 	SYSCTL_CLOCK_SHA,								//
 	SYSCTL_CLOCK_OTP,								//
 	SYSCTL_CLOCK_RTC,								//
-	SYSCTL_CLOCK_ACLK = 40u,							//
+	SYSCTL_CLOCK_ACLK = 40u,						//
 	SYSCTL_CLOCK_HCLK,								//
 	SYSCTL_CLOCK_IN0,								//
 	SYSCTL_CLOCK_MAX								//

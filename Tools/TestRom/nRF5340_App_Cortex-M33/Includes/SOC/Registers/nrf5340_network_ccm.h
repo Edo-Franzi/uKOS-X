@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -88,7 +88,7 @@ typedef struct {
 	volatile	uint32_t	HEADERMASK;
 } CCM_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	CCM_NS	reinterpret_cast<CCM_TypeDef *>(0x4100E000u)
 
 #else
@@ -97,197 +97,218 @@ typedef struct {
 
 // TASKS_KSGEN Configuration
 
-#define	CCM_TASKS_KSGEN_TASKS_KSGEN							(0x1u<<0)
-#define	CCM_TASKS_KSGEN_TASKS_KSGEN_TRIGGER					(0x1u<<0)
+#define	CCM_TASKS_KSGEN_TASKS_KSGEN							(0x1u<<0u)
+
+#define	CCM_TASKS_KSGEN_TASKS_KSGEN_TRIGGER					(0x1u<<0u)
 
 // TASKS_CRYPT Configuration
 
-#define	CCM_TASKS_CRYPT_TASKS_CRYPT							(0x1u<<0)
-#define	CCM_TASKS_CRYPT_TASKS_CRYPT_TRIGGER					(0x1u<<0)
+#define	CCM_TASKS_CRYPT_TASKS_CRYPT							(0x1u<<0u)
+
+#define	CCM_TASKS_CRYPT_TASKS_CRYPT_TRIGGER					(0x1u<<0u)
 
 // TASKS_STOP Configuration
 
-#define	CCM_TASKS_STOP_TASKS_STOP							(0x1u<<0)
-#define	CCM_TASKS_STOP_TASKS_STOP_TRIGGER					(0x1u<<0)
+#define	CCM_TASKS_STOP_TASKS_STOP							(0x1u<<0u)
+
+#define	CCM_TASKS_STOP_TASKS_STOP_TRIGGER					(0x1u<<0u)
 
 // TASKS_RATEOVERRIDE Configuration
 
-#define	CCM_TASKS_RATEOVERRIDE_TASKS_RATEOVERRIDE			(0x1u<<0)
-#define	CCM_TASKS_RATEOVERRIDE_TASKS_RATEOVERRIDE_TRIGGER	(0x1u<<0)
+#define	CCM_TASKS_RATEOVERRIDE_TASKS_RATEOVERRIDE			(0x1u<<0u)
+
+#define	CCM_TASKS_RATEOVERRIDE_TASKS_RATEOVERRIDE_TRIGGER	(0x1u<<0u)
 
 // SUBSCRIBE_KSGEN Configuration
 
-#define	CCM_SUBSCRIBE_KSGEN_EN								(0x1u<<31)
-#define	CCM_SUBSCRIBE_KSGEN_CHIDX							(0xFFu<<0)
-#define	CCM_SUBSCRIBE_KSGEN_CHIDX_0							(0x1u<<0)
-#define	CCM_SUBSCRIBE_KSGEN_EN_DISABLED						(0x0u<<31)
-#define	CCM_SUBSCRIBE_KSGEN_EN_ENABLED						(0x1u<<31)
+#define	CCM_SUBSCRIBE_KSGEN_EN								(0x1u<<31u)
+#define	CCM_SUBSCRIBE_KSGEN_CHIDX							(0xFFu<<0u)
+#define	CCM_SUBSCRIBE_KSGEN_CHIDX_0							(0x1u<<0u)
+
+#define	CCM_SUBSCRIBE_KSGEN_EN_DISABLED						(0x0u<<31u)
+#define	CCM_SUBSCRIBE_KSGEN_EN_ENABLED						(0x1u<<31u)
 
 // SUBSCRIBE_CRYPT Configuration
 
-#define	CCM_SUBSCRIBE_CRYPT_EN								(0x1u<<31)
-#define	CCM_SUBSCRIBE_CRYPT_CHIDX							(0xFFu<<0)
-#define	CCM_SUBSCRIBE_CRYPT_CHIDX_0							(0x1u<<0)
-#define	CCM_SUBSCRIBE_CRYPT_EN_DISABLED						(0x0u<<31)
-#define	CCM_SUBSCRIBE_CRYPT_EN_ENABLED						(0x1u<<31)
+#define	CCM_SUBSCRIBE_CRYPT_EN								(0x1u<<31u)
+#define	CCM_SUBSCRIBE_CRYPT_CHIDX							(0xFFu<<0u)
+#define	CCM_SUBSCRIBE_CRYPT_CHIDX_0							(0x1u<<0u)
+
+#define	CCM_SUBSCRIBE_CRYPT_EN_DISABLED						(0x0u<<31u)
+#define	CCM_SUBSCRIBE_CRYPT_EN_ENABLED						(0x1u<<31u)
 
 // SUBSCRIBE_STOP Configuration
 
-#define	CCM_SUBSCRIBE_STOP_EN								(0x1u<<31)
-#define	CCM_SUBSCRIBE_STOP_CHIDX							(0xFFu<<0)
-#define	CCM_SUBSCRIBE_STOP_CHIDX_0							(0x1u<<0)
-#define	CCM_SUBSCRIBE_STOP_EN_DISABLED						(0x0u<<31)
-#define	CCM_SUBSCRIBE_STOP_EN_ENABLED						(0x1u<<31)
+#define	CCM_SUBSCRIBE_STOP_EN								(0x1u<<31u)
+#define	CCM_SUBSCRIBE_STOP_CHIDX							(0xFFu<<0u)
+#define	CCM_SUBSCRIBE_STOP_CHIDX_0							(0x1u<<0u)
+
+#define	CCM_SUBSCRIBE_STOP_EN_DISABLED						(0x0u<<31u)
+#define	CCM_SUBSCRIBE_STOP_EN_ENABLED						(0x1u<<31u)
 
 // SUBSCRIBE_RATEOVERRIDE Configuration
 
-#define	CCM_SUBSCRIBE_RATEOVERRIDE_EN						(0x1u<<31)
-#define	CCM_SUBSCRIBE_RATEOVERRIDE_CHIDX					(0xFFu<<0)
-#define	CCM_SUBSCRIBE_RATEOVERRIDE_CHIDX_0					(0x1u<<0)
-#define	CCM_SUBSCRIBE_RATEOVERRIDE_EN_DISABLED				(0x0u<<31)
-#define	CCM_SUBSCRIBE_RATEOVERRIDE_EN_ENABLED				(0x1u<<31)
+#define	CCM_SUBSCRIBE_RATEOVERRIDE_EN						(0x1u<<31u)
+#define	CCM_SUBSCRIBE_RATEOVERRIDE_CHIDX					(0xFFu<<0u)
+#define	CCM_SUBSCRIBE_RATEOVERRIDE_CHIDX_0					(0x1u<<0u)
+
+#define	CCM_SUBSCRIBE_RATEOVERRIDE_EN_DISABLED				(0x0u<<31u)
+#define	CCM_SUBSCRIBE_RATEOVERRIDE_EN_ENABLED				(0x1u<<31u)
 
 // EVENTS_ENDKSGEN Configuration
 
-#define	CCM_EVENTS_ENDKSGEN_EVENTS_ENDKSGEN					(0x1u<<0)
-#define	CCM_EVENTS_ENDKSGEN_EVENTS_ENDKSGEN_NOTGENERATED	(0x0u<<0)
-#define	CCM_EVENTS_ENDKSGEN_EVENTS_ENDKSGEN_GENERATED		(0x1u<<0)
+#define	CCM_EVENTS_ENDKSGEN_EVENTS_ENDKSGEN					(0x1u<<0u)
+
+#define	CCM_EVENTS_ENDKSGEN_EVENTS_ENDKSGEN_NOTGENERATED	(0x0u<<0u)
+#define	CCM_EVENTS_ENDKSGEN_EVENTS_ENDKSGEN_GENERATED		(0x1u<<0u)
 
 // EVENTS_ENDCRYPT Configuration
 
-#define	CCM_EVENTS_ENDCRYPT_EVENTS_ENDCRYPT					(0x1u<<0)
-#define	CCM_EVENTS_ENDCRYPT_EVENTS_ENDCRYPT_NOTGENERATED	(0x0u<<0)
-#define	CCM_EVENTS_ENDCRYPT_EVENTS_ENDCRYPT_GENERATED		(0x1u<<0)
+#define	CCM_EVENTS_ENDCRYPT_EVENTS_ENDCRYPT					(0x1u<<0u)
+
+#define	CCM_EVENTS_ENDCRYPT_EVENTS_ENDCRYPT_NOTGENERATED	(0x0u<<0u)
+#define	CCM_EVENTS_ENDCRYPT_EVENTS_ENDCRYPT_GENERATED		(0x1u<<0u)
 
 // EVENTS_ERROR Configuration
 
-#define	CCM_EVENTS_ERROR_EVENTS_ERROR						(0x1u<<0)
-#define	CCM_EVENTS_ERROR_EVENTS_ERROR_NOTGENERATED			(0x0u<<0)
-#define	CCM_EVENTS_ERROR_EVENTS_ERROR_GENERATED				(0x1u<<0)
+#define	CCM_EVENTS_ERROR_EVENTS_ERROR						(0x1u<<0u)
+
+#define	CCM_EVENTS_ERROR_EVENTS_ERROR_NOTGENERATED			(0x0u<<0u)
+#define	CCM_EVENTS_ERROR_EVENTS_ERROR_GENERATED				(0x1u<<0u)
 
 // PUBLISH_ENDKSGEN Configuration
 
-#define	CCM_PUBLISH_ENDKSGEN_EN								(0x1u<<31)
-#define	CCM_PUBLISH_ENDKSGEN_CHIDX							(0xFFu<<0)
-#define	CCM_PUBLISH_ENDKSGEN_CHIDX_0						(0x1u<<0)
-#define	CCM_PUBLISH_ENDKSGEN_EN_DISABLED					(0x0u<<31)
-#define	CCM_PUBLISH_ENDKSGEN_EN_ENABLED						(0x1u<<31)
+#define	CCM_PUBLISH_ENDKSGEN_EN								(0x1u<<31u)
+#define	CCM_PUBLISH_ENDKSGEN_CHIDX							(0xFFu<<0u)
+#define	CCM_PUBLISH_ENDKSGEN_CHIDX_0						(0x1u<<0u)
+
+#define	CCM_PUBLISH_ENDKSGEN_EN_DISABLED					(0x0u<<31u)
+#define	CCM_PUBLISH_ENDKSGEN_EN_ENABLED						(0x1u<<31u)
 
 // PUBLISH_ENDCRYPT Configuration
 
-#define	CCM_PUBLISH_ENDCRYPT_EN								(0x1u<<31)
-#define	CCM_PUBLISH_ENDCRYPT_CHIDX							(0xFFu<<0)
-#define	CCM_PUBLISH_ENDCRYPT_CHIDX_0						(0x1u<<0)
-#define	CCM_PUBLISH_ENDCRYPT_EN_DISABLED					(0x0u<<31)
-#define	CCM_PUBLISH_ENDCRYPT_EN_ENABLED						(0x1u<<31)
+#define	CCM_PUBLISH_ENDCRYPT_EN								(0x1u<<31u)
+#define	CCM_PUBLISH_ENDCRYPT_CHIDX							(0xFFu<<0u)
+#define	CCM_PUBLISH_ENDCRYPT_CHIDX_0						(0x1u<<0u)
+
+#define	CCM_PUBLISH_ENDCRYPT_EN_DISABLED					(0x0u<<31u)
+#define	CCM_PUBLISH_ENDCRYPT_EN_ENABLED						(0x1u<<31u)
 
 // PUBLISH_ERROR Configuration
 
-#define	CCM_PUBLISH_ERROR_EN								(0x1u<<31)
-#define	CCM_PUBLISH_ERROR_CHIDX								(0xFFu<<0)
-#define	CCM_PUBLISH_ERROR_CHIDX_0							(0x1u<<0)
-#define	CCM_PUBLISH_ERROR_EN_DISABLED						(0x0u<<31)
-#define	CCM_PUBLISH_ERROR_EN_ENABLED						(0x1u<<31)
+#define	CCM_PUBLISH_ERROR_EN								(0x1u<<31u)
+#define	CCM_PUBLISH_ERROR_CHIDX								(0xFFu<<0u)
+#define	CCM_PUBLISH_ERROR_CHIDX_0							(0x1u<<0u)
+
+#define	CCM_PUBLISH_ERROR_EN_DISABLED						(0x0u<<31u)
+#define	CCM_PUBLISH_ERROR_EN_ENABLED						(0x1u<<31u)
 
 // SHORTS Configuration
 
-#define	CCM_SHORTS_ENDKSGEN_CRYPT							(0x1u<<0)
-#define	CCM_SHORTS_ENDKSGEN_CRYPT_DISABLED					(0x0u<<0)
-#define	CCM_SHORTS_ENDKSGEN_CRYPT_ENABLED					(0x1u<<0)
+#define	CCM_SHORTS_ENDKSGEN_CRYPT							(0x1u<<0u)
+
+#define	CCM_SHORTS_ENDKSGEN_CRYPT_DISABLED					(0x0u<<0u)
+#define	CCM_SHORTS_ENDKSGEN_CRYPT_ENABLED					(0x1u<<0u)
 
 // INTENSET Configuration
 
-#define	CCM_INTENSET_ERROR									(0x1u<<2)
-#define	CCM_INTENSET_ENDCRYPT								(0x1u<<1)
-#define	CCM_INTENSET_ENDKSGEN								(0x1u<<0)
-#define	CCM_INTENSET_ERROR_DISABLED							(0x0u<<2)
-#define	CCM_INTENSET_ERROR_ENABLED							(0x1u<<2)
-#define	CCM_INTENSET_ERROR_SET								(0x1u<<2)
-#define	CCM_INTENSET_ENDCRYPT_DISABLED						(0x0u<<1)
-#define	CCM_INTENSET_ENDCRYPT_ENABLED						(0x1u<<1)
-#define	CCM_INTENSET_ENDCRYPT_SET							(0x1u<<1)
-#define	CCM_INTENSET_ENDKSGEN_DISABLED						(0x0u<<0)
-#define	CCM_INTENSET_ENDKSGEN_ENABLED						(0x1u<<0)
-#define	CCM_INTENSET_ENDKSGEN_SET							(0x1u<<0)
+#define	CCM_INTENSET_ERROR									(0x1u<<2u)
+#define	CCM_INTENSET_ENDCRYPT								(0x1u<<1u)
+#define	CCM_INTENSET_ENDKSGEN								(0x1u<<0u)
+
+#define	CCM_INTENSET_ERROR_DISABLED							(0x0u<<2u)
+#define	CCM_INTENSET_ERROR_ENABLED							(0x1u<<2u)
+#define	CCM_INTENSET_ERROR_SET								(0x1u<<2u)
+#define	CCM_INTENSET_ENDCRYPT_DISABLED						(0x0u<<1u)
+#define	CCM_INTENSET_ENDCRYPT_ENABLED						(0x1u<<1u)
+#define	CCM_INTENSET_ENDCRYPT_SET							(0x1u<<1u)
+#define	CCM_INTENSET_ENDKSGEN_DISABLED						(0x0u<<0u)
+#define	CCM_INTENSET_ENDKSGEN_ENABLED						(0x1u<<0u)
+#define	CCM_INTENSET_ENDKSGEN_SET							(0x1u<<0u)
 
 // INTENCLR Configuration
 
-#define	CCM_INTENCLR_ERROR									(0x1u<<2)
-#define	CCM_INTENCLR_ENDCRYPT								(0x1u<<1)
-#define	CCM_INTENCLR_ENDKSGEN								(0x1u<<0)
-#define	CCM_INTENCLR_ERROR_DISABLED							(0x0u<<2)
-#define	CCM_INTENCLR_ERROR_ENABLED							(0x1u<<2)
-#define	CCM_INTENCLR_ERROR_CLEAR							(0x1u<<2)
-#define	CCM_INTENCLR_ENDCRYPT_DISABLED						(0x0u<<1)
-#define	CCM_INTENCLR_ENDCRYPT_ENABLED						(0x1u<<1)
-#define	CCM_INTENCLR_ENDCRYPT_CLEAR							(0x1u<<1)
-#define	CCM_INTENCLR_ENDKSGEN_DISABLED						(0x0u<<0)
-#define	CCM_INTENCLR_ENDKSGEN_ENABLED						(0x1u<<0)
-#define	CCM_INTENCLR_ENDKSGEN_CLEAR							(0x1u<<0)
+#define	CCM_INTENCLR_ERROR									(0x1u<<2u)
+#define	CCM_INTENCLR_ENDCRYPT								(0x1u<<1u)
+#define	CCM_INTENCLR_ENDKSGEN								(0x1u<<0u)
+
+#define	CCM_INTENCLR_ERROR_DISABLED							(0x0u<<2u)
+#define	CCM_INTENCLR_ERROR_ENABLED							(0x1u<<2u)
+#define	CCM_INTENCLR_ERROR_CLEAR							(0x1u<<2u)
+#define	CCM_INTENCLR_ENDCRYPT_DISABLED						(0x0u<<1u)
+#define	CCM_INTENCLR_ENDCRYPT_ENABLED						(0x1u<<1u)
+#define	CCM_INTENCLR_ENDCRYPT_CLEAR							(0x1u<<1u)
+#define	CCM_INTENCLR_ENDKSGEN_DISABLED						(0x0u<<0u)
+#define	CCM_INTENCLR_ENDKSGEN_ENABLED						(0x1u<<0u)
+#define	CCM_INTENCLR_ENDKSGEN_CLEAR							(0x1u<<0u)
 
 // MICSTATUS Configuration
 
-#define	CCM_MICSTATUS_MICSTATUS								(0x1u<<0)
-#define	CCM_MICSTATUS_MICSTATUS_CHECKFAILED					(0x0u<<0)
-#define	CCM_MICSTATUS_MICSTATUS_CHECKPASSED					(0x1u<<0)
+#define	CCM_MICSTATUS_MICSTATUS								(0x1u<<0u)
+
+#define	CCM_MICSTATUS_MICSTATUS_CHECKFAILED					(0x0u<<0u)
+#define	CCM_MICSTATUS_MICSTATUS_CHECKPASSED					(0x1u<<0u)
 
 // ENABLE Configuration
 
-#define	CCM_ENABLE_ENABLE									(0x3u<<0)
-#define	CCM_ENABLE_ENABLE_0									(0x1u<<0)
-#define	CCM_ENABLE_ENABLE_DISABLED							(0x0u<<0)
-#define	CCM_ENABLE_ENABLE_ENABLED							(0x2u<<0)
+#define	CCM_ENABLE_ENABLE									(0x3u<<0u)
+#define	CCM_ENABLE_ENABLE_0									(0x1u<<0u)
+
+#define	CCM_ENABLE_ENABLE_DISABLED							(0x0u<<0u)
+#define	CCM_ENABLE_ENABLE_ENABLED							(0x2u<<0u)
 
 // MODE Configuration
 
-#define	CCM_MODE_LENGTH										(0x1u<<24)
-#define	CCM_MODE_DATARATE									(0x3u<<16)
-#define	CCM_MODE_DATARATE_0									(0x1u<<16)
-#define	CCM_MODE_MODE										(0x1u<<0)
-#define	CCM_MODE_LENGTH_DEFAULT								(0x0u<<24)
-#define	CCM_MODE_LENGTH_EXTENDED							(0x1u<<24)
-#define	CCM_MODE_DATARATE_1MBIT								(0x0u<<16)
-#define	CCM_MODE_DATARATE_2MBIT								(0x1u<<16)
-#define	CCM_MODE_DATARATE_125KBPS							(0x2u<<16)
-#define	CCM_MODE_DATARATE_500KBPS							(0x3u<<16)
-#define	CCM_MODE_MODE_ENCRYPTION							(0x0u<<0)
-#define	CCM_MODE_MODE_DECRYPTION							(0x1u<<0)
+#define	CCM_MODE_LENGTH										(0x1u<<24u)
+#define	CCM_MODE_DATARATE									(0x3u<<16u)
+#define	CCM_MODE_DATARATE_0									(0x1u<<16u)
+#define	CCM_MODE_MODE										(0x1u<<0u)
+
+#define	CCM_MODE_LENGTH_DEFAULT								(0x0u<<24u)
+#define	CCM_MODE_LENGTH_EXTENDED							(0x1u<<24u)
+#define	CCM_MODE_DATARATE_1MBIT								(0x0u<<16u)
+#define	CCM_MODE_DATARATE_2MBIT								(0x1u<<16u)
+#define	CCM_MODE_DATARATE_125KBPS							(0x2u<<16u)
+#define	CCM_MODE_DATARATE_500KBPS							(0x3u<<16u)
+#define	CCM_MODE_MODE_ENCRYPTION							(0x0u<<0u)
+#define	CCM_MODE_MODE_DECRYPTION							(0x1u<<0u)
 
 // CNFPTR Configuration
 
-#define	CCM_CNFPTR_CNFPTR									(0xFFFFFFFFu<<0)
-#define	CCM_CNFPTR_CNFPTR_0									(0x1u<<0)
+#define	CCM_CNFPTR_CNFPTR									(0xFFFFFFFFu<<0u)
+#define	CCM_CNFPTR_CNFPTR_0									(0x1u<<0u)
 
 // INPTR Configuration
 
-#define	CCM_INPTR_INPTR										(0xFFFFFFFFu<<0)
-#define	CCM_INPTR_INPTR_0									(0x1u<<0)
+#define	CCM_INPTR_INPTR										(0xFFFFFFFFu<<0u)
+#define	CCM_INPTR_INPTR_0									(0x1u<<0u)
 
 // OUTPTR Configuration
 
-#define	CCM_OUTPTR_OUTPTR									(0xFFFFFFFFu<<0)
-#define	CCM_OUTPTR_OUTPTR_0									(0x1u<<0)
+#define	CCM_OUTPTR_OUTPTR									(0xFFFFFFFFu<<0u)
+#define	CCM_OUTPTR_OUTPTR_0									(0x1u<<0u)
 
 // SCRATCHPTR Configuration
 
-#define	CCM_SCRATCHPTR_SCRATCHPTR							(0xFFFFFFFFu<<0)
-#define	CCM_SCRATCHPTR_SCRATCHPTR_0							(0x1u<<0)
+#define	CCM_SCRATCHPTR_SCRATCHPTR							(0xFFFFFFFFu<<0u)
+#define	CCM_SCRATCHPTR_SCRATCHPTR_0							(0x1u<<0u)
 
 // MAXPACKETSIZE Configuration
 
-#define	CCM_MAXPACKETSIZE_MAXPACKETSIZE						(0xFFu<<0)
-#define	CCM_MAXPACKETSIZE_MAXPACKETSIZE_0					(0x1u<<0)
+#define	CCM_MAXPACKETSIZE_MAXPACKETSIZE						(0xFFu<<0u)
+#define	CCM_MAXPACKETSIZE_MAXPACKETSIZE_0					(0x1u<<0u)
 
 // RATEOVERRIDE Configuration
 
-#define	CCM_RATEOVERRIDE_RATEOVERRIDE						(0x3u<<0)
-#define	CCM_RATEOVERRIDE_RATEOVERRIDE_0						(0x1u<<0)
-#define	CCM_RATEOVERRIDE_RATEOVERRIDE_1MBIT					(0x0u<<0)
-#define	CCM_RATEOVERRIDE_RATEOVERRIDE_2MBIT					(0x1u<<0)
-#define	CCM_RATEOVERRIDE_RATEOVERRIDE_125KBPS				(0x2u<<0)
-#define	CCM_RATEOVERRIDE_RATEOVERRIDE_500KBPS				(0x3u<<0)
+#define	CCM_RATEOVERRIDE_RATEOVERRIDE						(0x3u<<0u)
+#define	CCM_RATEOVERRIDE_RATEOVERRIDE_0						(0x1u<<0u)
+
+#define	CCM_RATEOVERRIDE_RATEOVERRIDE_1MBIT					(0x0u<<0u)
+#define	CCM_RATEOVERRIDE_RATEOVERRIDE_2MBIT					(0x1u<<0u)
+#define	CCM_RATEOVERRIDE_RATEOVERRIDE_125KBPS				(0x2u<<0u)
+#define	CCM_RATEOVERRIDE_RATEOVERRIDE_500KBPS				(0x3u<<0u)
 
 // HEADERMASK Configuration
 
-#define	CCM_HEADERMASK_HEADERMASK							(0xFFu<<0)
-#define	CCM_HEADERMASK_HEADERMASK_0							(0x1u<<0)
+#define	CCM_HEADERMASK_HEADERMASK							(0xFFu<<0u)
+#define	CCM_HEADERMASK_HEADERMASK_0							(0x1u<<0u)

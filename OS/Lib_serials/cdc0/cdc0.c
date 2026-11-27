@@ -376,8 +376,8 @@ int32_t	cdc0_read(uint8_t *buffer, uint32_t *size) {
  * int32_t    status;
  * char_t     *identifier[2];
  *
- *    status = cdc0_getIdSemaphore(BSERIAL_SEMAPHORE_RX, &identifier[0];
- *    status = cdc0_getIdSemaphore(BSERIAL_SEMAPHORE_TX, &identifier[1];
+ *    status = cdc0_getIdSemaphore(BSERIAL_SEMAPHORE_RX, &identifier[0]);
+ *    status = cdc0_getIdSemaphore(BSERIAL_SEMAPHORE_TX, &identifier[1]);
  *
  *    (void)dprintf(KSYST, "Semaphore ids: %s, ...%s\n", identifier[0], identifier[1]);
  * \endcode
@@ -500,8 +500,8 @@ static	int32_t	local_configure(const cdcxCnf_t *configure) {
 	core = GET_RUNNING_CORE;
 
 	INTERRUPTION_OFF;
-	vWithSemaphore_RX[core] = ((configure->oKernSync & (uint8_t)(1u<<BSERIAL_SEMAPHORE_RX)) != 0u) ? (true) : (false);
-	vWithSemaphore_TX[core] = ((configure->oKernSync & (uint8_t)(1u<<BSERIAL_SEMAPHORE_TX)) != 0u) ? (true) : (false);
+	vWithSemaphore_RX[core] = ((configure->oKernSync & (1u<<BSERIAL_SEMAPHORE_RX)) != 0u) ? (true) : (false);
+	vWithSemaphore_TX[core] = ((configure->oKernSync & (1u<<BSERIAL_SEMAPHORE_TX)) != 0u) ? (true) : (false);
 	RETURN_INT_RESTORE(KERR_SERIAL_NOERR);
 }
 

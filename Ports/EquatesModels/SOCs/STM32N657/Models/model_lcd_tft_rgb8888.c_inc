@@ -65,7 +65,7 @@ void	model_lcd_tft_rgb8888_init(uint32_t rgb8888) {
 
 // Set the lcd_tft and the backgroud
 
-	local_setBackGroundColor(rgb8888 & 0x00FFFFFF);
+	local_setBackGroundColor(rgb8888 & 0x00FFFFFFu);
 	local_setLayer();
 }
 
@@ -157,7 +157,7 @@ static	void	local_setLayer(void) {
 // Frame buffer
 // Color Framebuffer lenght
 
-	LCD_TFT->L1CFBAR  = (uint32_t)FB_ADDR;
+	LCD_TFT->L1CFBAR  = (uint32_t)(uintptr_t)FB_ADDR;
 	LCD_TFT->L1CFBLR  = (( L1_W * L1_NB_BYTES_LINE)		  * LTDC_L1CFBLR_CFBP_0)
 					  | (((L1_W * L1_NB_BYTES_LINE) + 7u) * LTDC_L1CFBLR_CFBLL_0);
 	LCD_TFT->L1CFBLNR = L1_H;

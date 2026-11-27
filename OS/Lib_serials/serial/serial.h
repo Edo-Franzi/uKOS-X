@@ -74,7 +74,7 @@
 
 // Supported managers
 
-typedef	enum {
+typedef	enum : uint32_t {
 			KNOTR = (((uint32_t)'n'<<24u) | ((uint32_t)'o'<<16u) | ((uint32_t)'t'<<8u) | (uint32_t)'R'),	// notr manager
 			KSYST = (((uint32_t)'s'<<24u) | ((uint32_t)'y'<<16u) | ((uint32_t)'s'<<8u) | (uint32_t)'t'),	// syst manager
 			KDEF0 = (((uint32_t)'d'<<24u) | ((uint32_t)'e'<<16u) | ((uint32_t)'f'<<8u) | (uint32_t)'0'),	// def0 manager
@@ -241,8 +241,8 @@ extern	int32_t	serial_read(serialManager_t serialManager, uint8_t *buffer, uint3
  * int32_t    status;
  * char_t     *identifier[2];
  *
- *    status = serial_getIdSemaphore(KURT0, BSERIAL_SEMAPHORE_RX, &identifier[0];
- *    status = serial_getIdSemaphore(KURT0, BURTX_SEMAPHORE_TX, &identifier[1];
+ *    status = serial_getIdSemaphore(KURT0, BSERIAL_SEMAPHORE_RX, &identifier[0]);
+ *    status = serial_getIdSemaphore(KURT0, BURTX_SEMAPHORE_TX, &identifier[1]);
  *
  *    (void)dprintf(KSYST, "Semaphore ids: %s, ...%s\n", identifier[0], identifier[1]);
  * \endcode

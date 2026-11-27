@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -56,7 +56,7 @@ typedef struct {
 	volatile	uint32_t	CS;
 } PMU_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	PMU	reinterpret_cast<PMU_TypeDef *>(0x40007000u)
 
 #else
@@ -65,18 +65,18 @@ typedef struct {
 
 // CTL Configuration
 
-#define	PMU_CTL_LDOLP	(0x1u<<0)
-#define	PMU_CTL_STBMOD	(0x1u<<1)
-#define	PMU_CTL_WURST	(0x1u<<2)
-#define	PMU_CTL_STBRST	(0x1u<<3)
-#define	PMU_CTL_LVDEN	(0x1u<<4)
-#define	PMU_CTL_LVDT	(0x7u<<5)
-#define	PMU_CTL_LVDT_0	(0x1u<<5)
-#define	PMU_CTL_BKPWEN	(0x1u<<8)
+#define	PMU_CTL_LDOLP	(0x1u<<0u)
+#define	PMU_CTL_STBMOD	(0x1u<<1u)
+#define	PMU_CTL_WURST	(0x1u<<2u)
+#define	PMU_CTL_STBRST	(0x1u<<3u)
+#define	PMU_CTL_LVDEN	(0x1u<<4u)
+#define	PMU_CTL_LVDT	(0x7u<<5u)
+#define	PMU_CTL_LVDT_0	(0x1u<<5u)
+#define	PMU_CTL_BKPWEN	(0x1u<<8u)
 
 // CS Configuration
 
-#define	PMU_CS_WUF		(0x1u<<0)
-#define	PMU_CS_STBF		(0x1u<<1)
-#define	PMU_CS_LVDF		(0x1u<<2)
-#define	PMU_CS_WUPEN	(0x1u<<8)
+#define	PMU_CS_WUF		(0x1u<<0u)
+#define	PMU_CS_STBF		(0x1u<<1u)
+#define	PMU_CS_LVDF		(0x1u<<2u)
+#define	PMU_CS_WUPEN	(0x1u<<8u)

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -57,9 +57,10 @@ typedef struct {
 	volatile	uint32_t	QMI_DIRECT_RX;
 } XIP_AUX_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	XIP_AUX_NS	reinterpret_cast<XIP_AUX_TypeDef *>(0x50500000u)
 #define	XIP_AUX_S	reinterpret_cast<XIP_AUX_TypeDef *>(0x50500000u)
+
 #else
 #define	XIP_AUX_NS	((XIP_AUX_TypeDef *)0x50500000u)
 #define	XIP_AUX_S	((XIP_AUX_TypeDef *)0x50500000u)
@@ -67,23 +68,24 @@ typedef struct {
 
 // STREAM Configuration
 
-#define	XIP_AUX_STREAM_STREAM					(0xFFFFFFFFu<<0)
-#define	XIP_AUX_STREAM_STREAM_0					(0x1u<<0)
+#define	XIP_AUX_STREAM_STREAM					(0xFFFFFFFFu<<0u)
+#define	XIP_AUX_STREAM_STREAM_0					(0x1u<<0u)
 
 // QMI_DIRECT_TX Configuration
 
-#define	XIP_AUX_QMI_DIRECT_TX_DATA				(0xFFFFu<<0)
-#define	XIP_AUX_QMI_DIRECT_TX_DATA_0			(0x1u<<0)
-#define	XIP_AUX_QMI_DIRECT_TX_IWIDTH			(0x3u<<16)
-#define	XIP_AUX_QMI_DIRECT_TX_IWIDTH_0			(0x1u<<16)
-#define	XIP_AUX_QMI_DIRECT_TX_DWIDTH			(0x1u<<18)
-#define	XIP_AUX_QMI_DIRECT_TX_OE				(0x1u<<19)
-#define	XIP_AUX_QMI_DIRECT_TX_NOPUSH			(0x1u<<20)
-#define	XIP_AUX_QMI_DIRECT_TX_IWIDTH_S			(0x0u<<16)
-#define	XIP_AUX_QMI_DIRECT_TX_IWIDTH_D			(0x1u<<16)
-#define	XIP_AUX_QMI_DIRECT_TX_IWIDTH_Q			(0x2u<<16)
+#define	XIP_AUX_QMI_DIRECT_TX_DATA				(0xFFFFu<<0u)
+#define	XIP_AUX_QMI_DIRECT_TX_DATA_0			(0x1u<<0u)
+#define	XIP_AUX_QMI_DIRECT_TX_IWIDTH			(0x3u<<16u)
+#define	XIP_AUX_QMI_DIRECT_TX_IWIDTH_0			(0x1u<<16u)
+#define	XIP_AUX_QMI_DIRECT_TX_DWIDTH			(0x1u<<18u)
+#define	XIP_AUX_QMI_DIRECT_TX_OE				(0x1u<<19u)
+#define	XIP_AUX_QMI_DIRECT_TX_NOPUSH			(0x1u<<20u)
+
+#define	XIP_AUX_QMI_DIRECT_TX_IWIDTH_S			(0x0u<<16u)
+#define	XIP_AUX_QMI_DIRECT_TX_IWIDTH_D			(0x1u<<16u)
+#define	XIP_AUX_QMI_DIRECT_TX_IWIDTH_Q			(0x2u<<16u)
 
 // QMI_DIRECT_RX Configuration
 
-#define	XIP_AUX_QMI_DIRECT_RX_QMI_DIRECT_RX		(0xFFFFu<<0)
-#define	XIP_AUX_QMI_DIRECT_RX_QMI_DIRECT_RX_0	(0x1u<<0)
+#define	XIP_AUX_QMI_DIRECT_RX_QMI_DIRECT_RX		(0xFFFFu<<0u)
+#define	XIP_AUX_QMI_DIRECT_RX_QMI_DIRECT_RX_0	(0x1u<<0u)

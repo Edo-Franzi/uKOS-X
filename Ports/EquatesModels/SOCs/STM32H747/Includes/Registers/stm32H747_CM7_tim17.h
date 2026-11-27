@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -76,7 +76,7 @@ typedef struct {
 	volatile	uint32_t	TISEL;
 } TIM17_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	TIM17	reinterpret_cast<TIM17_TypeDef *>(0x40014800u)
 
 #else
@@ -85,129 +85,129 @@ typedef struct {
 
 // CR1 Configuration
 
-#define	TIM17_CR1_UIFREMAP		(0x1u<<11)
-#define	TIM17_CR1_CKD			(0x3u<<8)
-#define	TIM17_CR1_CKD_0			(0x1u<<8)
-#define	TIM17_CR1_ARPE			(0x1u<<7)
-#define	TIM17_CR1_OPM			(0x1u<<3)
-#define	TIM17_CR1_URS			(0x1u<<2)
-#define	TIM17_CR1_UDIS			(0x1u<<1)
-#define	TIM17_CR1_CEN			(0x1u<<0)
+#define	TIM17_CR1_UIFREMAP		(0x1u<<11u)
+#define	TIM17_CR1_CKD			(0x3u<<8u)
+#define	TIM17_CR1_CKD_0			(0x1u<<8u)
+#define	TIM17_CR1_ARPE			(0x1u<<7u)
+#define	TIM17_CR1_OPM			(0x1u<<3u)
+#define	TIM17_CR1_URS			(0x1u<<2u)
+#define	TIM17_CR1_UDIS			(0x1u<<1u)
+#define	TIM17_CR1_CEN			(0x1u<<0u)
 
 // CR2 Configuration
 
-#define	TIM17_CR2_CCPC			(0x1u<<0)
-#define	TIM17_CR2_CCUS			(0x1u<<2)
-#define	TIM17_CR2_CCDS			(0x1u<<3)
-#define	TIM17_CR2_OIS1			(0x1u<<8)
-#define	TIM17_CR2_OIS1N			(0x1u<<9)
+#define	TIM17_CR2_CCPC			(0x1u<<0u)
+#define	TIM17_CR2_CCUS			(0x1u<<2u)
+#define	TIM17_CR2_CCDS			(0x1u<<3u)
+#define	TIM17_CR2_OIS1			(0x1u<<8u)
+#define	TIM17_CR2_OIS1N			(0x1u<<9u)
 
 // DIER Configuration
 
-#define	TIM17_DIER_COMDE		(0x1u<<13)
-#define	TIM17_DIER_CC1DE		(0x1u<<9)
-#define	TIM17_DIER_UDE			(0x1u<<8)
-#define	TIM17_DIER_BIE			(0x1u<<7)
-#define	TIM17_DIER_COMIE		(0x1u<<5)
-#define	TIM17_DIER_CC1IE		(0x1u<<1)
-#define	TIM17_DIER_UIE			(0x1u<<0)
+#define	TIM17_DIER_COMDE		(0x1u<<13u)
+#define	TIM17_DIER_CC1DE		(0x1u<<9u)
+#define	TIM17_DIER_UDE			(0x1u<<8u)
+#define	TIM17_DIER_BIE			(0x1u<<7u)
+#define	TIM17_DIER_COMIE		(0x1u<<5u)
+#define	TIM17_DIER_CC1IE		(0x1u<<1u)
+#define	TIM17_DIER_UIE			(0x1u<<0u)
 
 // SR Configuration
 
-#define	TIM17_SR_UIF			(0x1u<<0)
-#define	TIM17_SR_CC1IF			(0x1u<<1)
-#define	TIM17_SR_COMIF			(0x1u<<5)
-#define	TIM17_SR_BIF			(0x1u<<7)
-#define	TIM17_SR_CC1OF			(0x1u<<9)
+#define	TIM17_SR_UIF			(0x1u<<0u)
+#define	TIM17_SR_CC1IF			(0x1u<<1u)
+#define	TIM17_SR_COMIF			(0x1u<<5u)
+#define	TIM17_SR_BIF			(0x1u<<7u)
+#define	TIM17_SR_CC1OF			(0x1u<<9u)
 
 // EGR Configuration
 
-#define	TIM17_EGR_UG			(0x1u<<0)
-#define	TIM17_EGR_CC1G			(0x1u<<1)
-#define	TIM17_EGR_COMG			(0x1u<<5)
-#define	TIM17_EGR_BG			(0x1u<<7)
+#define	TIM17_EGR_UG			(0x1u<<0u)
+#define	TIM17_EGR_CC1G			(0x1u<<1u)
+#define	TIM17_EGR_COMG			(0x1u<<5u)
+#define	TIM17_EGR_BG			(0x1u<<7u)
 
 // CCMR1 Configuration
 
-#define	TIM17_CCMR1_OC1M_3		(0x1u<<16)
-#define	TIM17_CCMR1_OC1M		(0x7u<<4)
-#define	TIM17_CCMR1_OC1M_0		(0x1u<<4)
-#define	TIM17_CCMR1_OC1PE		(0x1u<<3)
-#define	TIM17_CCMR1_OC1FE		(0x1u<<2)
-#define	TIM17_CCMR1_CC1S		(0x3u<<0)
-#define	TIM17_CCMR1_CC1S_0		(0x1u<<0)
+#define	TIM17_CCMR1_OC1M_3		(0x1u<<16u)
+#define	TIM17_CCMR1_OC1M		(0x7u<<4u)
+#define	TIM17_CCMR1_OC1M_0		(0x1u<<4u)
+#define	TIM17_CCMR1_OC1PE		(0x1u<<3u)
+#define	TIM17_CCMR1_OC1FE		(0x1u<<2u)
+#define	TIM17_CCMR1_CC1S		(0x3u<<0u)
+#define	TIM17_CCMR1_CC1S_0		(0x1u<<0u)
 
 // CCER Configuration
 
-#define	TIM17_CCER_CC1E			(0x1u<<0)
-#define	TIM17_CCER_CC1P			(0x1u<<1)
-#define	TIM17_CCER_CC1NE		(0x1u<<2)
-#define	TIM17_CCER_CC1NP		(0x1u<<3)
+#define	TIM17_CCER_CC1E			(0x1u<<0u)
+#define	TIM17_CCER_CC1P			(0x1u<<1u)
+#define	TIM17_CCER_CC1NE		(0x1u<<2u)
+#define	TIM17_CCER_CC1NP		(0x1u<<3u)
 
 // CNT Configuration
 
-#define	TIM17_CNT_UIFCPY		(0x1u<<31)
-#define	TIM17_CNT_CNT			(0xFFFFu<<0)
-#define	TIM17_CNT_CNT_0			(0x1u<<0)
+#define	TIM17_CNT_UIFCPY		(0x1u<<31u)
+#define	TIM17_CNT_CNT			(0xFFFFu<<0u)
+#define	TIM17_CNT_CNT_0			(0x1u<<0u)
 
 // PSC Configuration
 
-#define	TIM17_PSC_PSC			(0xFFFFu<<0)
-#define	TIM17_PSC_PSC_0			(0x1u<<0)
+#define	TIM17_PSC_PSC			(0xFFFFu<<0u)
+#define	TIM17_PSC_PSC_0			(0x1u<<0u)
 
 // ARR Configuration
 
-#define	TIM17_ARR_ARR			(0xFFFFu<<0)
-#define	TIM17_ARR_ARR_0			(0x1u<<0)
+#define	TIM17_ARR_ARR			(0xFFFFu<<0u)
+#define	TIM17_ARR_ARR_0			(0x1u<<0u)
 
 // RCR Configuration
 
-#define	TIM17_RCR_REP			(0xFFu<<0)
-#define	TIM17_RCR_REP_0			(0x1u<<0)
+#define	TIM17_RCR_REP			(0xFFu<<0u)
+#define	TIM17_RCR_REP_0			(0x1u<<0u)
 
 // CCR1 Configuration
 
-#define	TIM17_CCR1_CCR1			(0xFFFFu<<0)
-#define	TIM17_CCR1_CCR1_0		(0x1u<<0)
+#define	TIM17_CCR1_CCR1			(0xFFFFu<<0u)
+#define	TIM17_CCR1_CCR1_0		(0x1u<<0u)
 
 // BDTR Configuration
 
-#define	TIM17_BDTR_BKF			(0xFu<<16)
-#define	TIM17_BDTR_BKF_0		(0x1u<<16)
-#define	TIM17_BDTR_MOE			(0x1u<<15)
-#define	TIM17_BDTR_AOE			(0x1u<<14)
-#define	TIM17_BDTR_BKP			(0x1u<<13)
-#define	TIM17_BDTR_BKE			(0x1u<<12)
-#define	TIM17_BDTR_OSSR			(0x1u<<11)
-#define	TIM17_BDTR_OSSI			(0x1u<<10)
-#define	TIM17_BDTR_LOCK			(0x3u<<8)
-#define	TIM17_BDTR_LOCK_0		(0x1u<<8)
-#define	TIM17_BDTR_DTG			(0xFFu<<0)
-#define	TIM17_BDTR_DTG_0		(0x1u<<0)
+#define	TIM17_BDTR_BKF			(0xFu<<16u)
+#define	TIM17_BDTR_BKF_0		(0x1u<<16u)
+#define	TIM17_BDTR_MOE			(0x1u<<15u)
+#define	TIM17_BDTR_AOE			(0x1u<<14u)
+#define	TIM17_BDTR_BKP			(0x1u<<13u)
+#define	TIM17_BDTR_BKE			(0x1u<<12u)
+#define	TIM17_BDTR_OSSR			(0x1u<<11u)
+#define	TIM17_BDTR_OSSI			(0x1u<<10u)
+#define	TIM17_BDTR_LOCK			(0x3u<<8u)
+#define	TIM17_BDTR_LOCK_0		(0x1u<<8u)
+#define	TIM17_BDTR_DTG			(0xFFu<<0u)
+#define	TIM17_BDTR_DTG_0		(0x1u<<0u)
 
 // DCR Configuration
 
-#define	TIM17_DCR_DBA			(0x1Fu<<0)
-#define	TIM17_DCR_DBA_0			(0x1u<<0)
-#define	TIM17_DCR_DBL			(0x1Fu<<8)
-#define	TIM17_DCR_DBL_0			(0x1u<<8)
+#define	TIM17_DCR_DBA			(0x1Fu<<0u)
+#define	TIM17_DCR_DBA_0			(0x1u<<0u)
+#define	TIM17_DCR_DBL			(0x1Fu<<8u)
+#define	TIM17_DCR_DBL_0			(0x1u<<8u)
 
 // DMAR Configuration
 
-#define	TIM17_DMAR_DMAB			(0xFFFFu<<0)
-#define	TIM17_DMAR_DMAB_0		(0x1u<<0)
+#define	TIM17_DMAR_DMAB			(0xFFFFu<<0u)
+#define	TIM17_DMAR_DMAB_0		(0x1u<<0u)
 
 // AF1 Configuration
 
-#define	TIM17_AF1_BKCMP2P		(0x1u<<11)
-#define	TIM17_AF1_BKCMP1P		(0x1u<<10)
-#define	TIM17_AF1_BKINP			(0x1u<<9)
-#define	TIM17_AF1_BKDFBK1E		(0x1u<<8)
-#define	TIM17_AF1_BKCMP2E		(0x1u<<2)
-#define	TIM17_AF1_BKCMP1E		(0x1u<<1)
-#define	TIM17_AF1_BKINE			(0x1u<<0)
+#define	TIM17_AF1_BKCMP2P		(0x1u<<11u)
+#define	TIM17_AF1_BKCMP1P		(0x1u<<10u)
+#define	TIM17_AF1_BKINP			(0x1u<<9u)
+#define	TIM17_AF1_BKDFBK1E		(0x1u<<8u)
+#define	TIM17_AF1_BKCMP2E		(0x1u<<2u)
+#define	TIM17_AF1_BKCMP1E		(0x1u<<1u)
+#define	TIM17_AF1_BKINE			(0x1u<<0u)
 
 // TISEL Configuration
 
-#define	TIM17_TISEL_TI1SEL		(0xFu<<0)
-#define	TIM17_TISEL_TI1SEL_0	(0x1u<<0)
+#define	TIM17_TISEL_TI1SEL		(0xFu<<0u)
+#define	TIM17_TISEL_TI1SEL_0	(0x1u<<0u)

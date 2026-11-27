@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -101,7 +101,7 @@ typedef struct {
 	volatile	uint32_t	IER;
 } OTFDEC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	OTFDEC1_NS	reinterpret_cast<OTFDEC_TypeDef *>(0x420C5000u)
 #define	OTFDEC1_S	reinterpret_cast<OTFDEC_TypeDef *>(0x520C5000u)
 #define	OTFDEC2_NS	reinterpret_cast<OTFDEC_TypeDef *>(0x420C5400u)
@@ -116,234 +116,234 @@ typedef struct {
 
 // CR Configuration
 
-#define	OTFDEC_CR_ENC							(0x1u<<0)
+#define	OTFDEC_CR_ENC							(0x1u<<0u)
 
 // PRIVCFGR Configuration
 
-#define	OTFDEC_PRIVCFGR_PRIV					(0x1u<<0)
+#define	OTFDEC_PRIVCFGR_PRIV					(0x1u<<0u)
 
 // R1CFGR Configuration
 
-#define	OTFDEC_R1CFGR_REG1_VERSION				(0xFFFFu<<16)
-#define	OTFDEC_R1CFGR_REG1_VERSION_0			(0x1u<<16)
-#define	OTFDEC_R1CFGR_KEYCRC					(0xFFu<<8)
-#define	OTFDEC_R1CFGR_KEYCRC_0					(0x1u<<8)
-#define	OTFDEC_R1CFGR_MODE						(0x3u<<4)
-#define	OTFDEC_R1CFGR_MODE_0					(0x1u<<4)
-#define	OTFDEC_R1CFGR_KEYLOCK					(0x1u<<2)
-#define	OTFDEC_R1CFGR_CONFIGLOCK				(0x1u<<1)
-#define	OTFDEC_R1CFGR_REG_EN					(0x1u<<0)
+#define	OTFDEC_R1CFGR_REG1_VERSION				(0xFFFFu<<16u)
+#define	OTFDEC_R1CFGR_REG1_VERSION_0			(0x1u<<16u)
+#define	OTFDEC_R1CFGR_KEYCRC					(0xFFu<<8u)
+#define	OTFDEC_R1CFGR_KEYCRC_0					(0x1u<<8u)
+#define	OTFDEC_R1CFGR_MODE						(0x3u<<4u)
+#define	OTFDEC_R1CFGR_MODE_0					(0x1u<<4u)
+#define	OTFDEC_R1CFGR_KEYLOCK					(0x1u<<2u)
+#define	OTFDEC_R1CFGR_CONFIGLOCK				(0x1u<<1u)
+#define	OTFDEC_R1CFGR_REG_EN					(0x1u<<0u)
 
 // R1STARTADDR Configuration
 
-#define	OTFDEC_R1STARTADDR_REG1_START_ADDR		(0xFFFFFFFFu<<0)
-#define	OTFDEC_R1STARTADDR_REG1_START_ADDR_0	(0x1u<<0)
+#define	OTFDEC_R1STARTADDR_REG1_START_ADDR		(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R1STARTADDR_REG1_START_ADDR_0	(0x1u<<0u)
 
 // R1ENDADDR Configuration
 
-#define	OTFDEC_R1ENDADDR_REG1_END_ADDR			(0xFFFFFFFFu<<0)
-#define	OTFDEC_R1ENDADDR_REG1_END_ADDR_0		(0x1u<<0)
+#define	OTFDEC_R1ENDADDR_REG1_END_ADDR			(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R1ENDADDR_REG1_END_ADDR_0		(0x1u<<0u)
 
 // R1NONCER0 Configuration
 
-#define	OTFDEC_R1NONCER0_REG1_NONCE				(0xFFFFFFFFu<<0)
-#define	OTFDEC_R1NONCER0_REG1_NONCE_0			(0x1u<<0)
+#define	OTFDEC_R1NONCER0_REG1_NONCE				(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R1NONCER0_REG1_NONCE_0			(0x1u<<0u)
 
 // R1NONCER1 Configuration
 
-#define	OTFDEC_R1NONCER1_REG1_NONCE				(0xFFFFFFFFu<<0)
-#define	OTFDEC_R1NONCER1_REG1_NONCE_0			(0x1u<<0)
+#define	OTFDEC_R1NONCER1_REG1_NONCE				(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R1NONCER1_REG1_NONCE_0			(0x1u<<0u)
 
 // R1KEYR0 Configuration
 
-#define	OTFDEC_R1KEYR0_REG1_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R1KEYR0_REG1_KEY_0				(0x1u<<0)
+#define	OTFDEC_R1KEYR0_REG1_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R1KEYR0_REG1_KEY_0				(0x1u<<0u)
 
 // R1KEYR1 Configuration
 
-#define	OTFDEC_R1KEYR1_REG1_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R1KEYR1_REG1_KEY_0				(0x1u<<0)
+#define	OTFDEC_R1KEYR1_REG1_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R1KEYR1_REG1_KEY_0				(0x1u<<0u)
 
 // R1KEYR2 Configuration
 
-#define	OTFDEC_R1KEYR2_REG1_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R1KEYR2_REG1_KEY_0				(0x1u<<0)
+#define	OTFDEC_R1KEYR2_REG1_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R1KEYR2_REG1_KEY_0				(0x1u<<0u)
 
 // R1KEYR3 Configuration
 
-#define	OTFDEC_R1KEYR3_REG1_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R1KEYR3_REG1_KEY_0				(0x1u<<0)
+#define	OTFDEC_R1KEYR3_REG1_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R1KEYR3_REG1_KEY_0				(0x1u<<0u)
 
 // R2CFGR Configuration
 
-#define	OTFDEC_R2CFGR_REG2_VERSION				(0xFFFFu<<16)
-#define	OTFDEC_R2CFGR_REG2_VERSION_0			(0x1u<<16)
-#define	OTFDEC_R2CFGR_KEYCRC					(0xFFu<<8)
-#define	OTFDEC_R2CFGR_KEYCRC_0					(0x1u<<8)
-#define	OTFDEC_R2CFGR_MODE						(0x3u<<4)
-#define	OTFDEC_R2CFGR_MODE_0					(0x1u<<4)
-#define	OTFDEC_R2CFGR_KEYLOCK					(0x1u<<2)
-#define	OTFDEC_R2CFGR_CONFIGLOCK				(0x1u<<1)
-#define	OTFDEC_R2CFGR_REG_EN					(0x1u<<0)
+#define	OTFDEC_R2CFGR_REG2_VERSION				(0xFFFFu<<16u)
+#define	OTFDEC_R2CFGR_REG2_VERSION_0			(0x1u<<16u)
+#define	OTFDEC_R2CFGR_KEYCRC					(0xFFu<<8u)
+#define	OTFDEC_R2CFGR_KEYCRC_0					(0x1u<<8u)
+#define	OTFDEC_R2CFGR_MODE						(0x3u<<4u)
+#define	OTFDEC_R2CFGR_MODE_0					(0x1u<<4u)
+#define	OTFDEC_R2CFGR_KEYLOCK					(0x1u<<2u)
+#define	OTFDEC_R2CFGR_CONFIGLOCK				(0x1u<<1u)
+#define	OTFDEC_R2CFGR_REG_EN					(0x1u<<0u)
 
 // R2STARTADDR Configuration
 
-#define	OTFDEC_R2STARTADDR_REG2_START_ADDR		(0xFFFFFFFFu<<0)
-#define	OTFDEC_R2STARTADDR_REG2_START_ADDR_0	(0x1u<<0)
+#define	OTFDEC_R2STARTADDR_REG2_START_ADDR		(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R2STARTADDR_REG2_START_ADDR_0	(0x1u<<0u)
 
 // R2ENDADDR Configuration
 
-#define	OTFDEC_R2ENDADDR_REG2_END_ADDR			(0xFFFFFFFFu<<0)
-#define	OTFDEC_R2ENDADDR_REG2_END_ADDR_0		(0x1u<<0)
+#define	OTFDEC_R2ENDADDR_REG2_END_ADDR			(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R2ENDADDR_REG2_END_ADDR_0		(0x1u<<0u)
 
 // R2NONCER0 Configuration
 
-#define	OTFDEC_R2NONCER0_REG2_NONCE				(0xFFFFFFFFu<<0)
-#define	OTFDEC_R2NONCER0_REG2_NONCE_0			(0x1u<<0)
+#define	OTFDEC_R2NONCER0_REG2_NONCE				(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R2NONCER0_REG2_NONCE_0			(0x1u<<0u)
 
 // R2NONCER1 Configuration
 
-#define	OTFDEC_R2NONCER1_REG2_NONCE				(0xFFFFFFFFu<<0)
-#define	OTFDEC_R2NONCER1_REG2_NONCE_0			(0x1u<<0)
+#define	OTFDEC_R2NONCER1_REG2_NONCE				(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R2NONCER1_REG2_NONCE_0			(0x1u<<0u)
 
 // R2KEYR0 Configuration
 
-#define	OTFDEC_R2KEYR0_REG2_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R2KEYR0_REG2_KEY_0				(0x1u<<0)
+#define	OTFDEC_R2KEYR0_REG2_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R2KEYR0_REG2_KEY_0				(0x1u<<0u)
 
 // R2KEYR1 Configuration
 
-#define	OTFDEC_R2KEYR1_REG2_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R2KEYR1_REG2_KEY_0				(0x1u<<0)
+#define	OTFDEC_R2KEYR1_REG2_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R2KEYR1_REG2_KEY_0				(0x1u<<0u)
 
 // R2KEYR2 Configuration
 
-#define	OTFDEC_R2KEYR2_REG2_KEY_				(0xFFFFFFFFu<<0)
-#define	OTFDEC_R2KEYR2_REG2_KEY__0				(0x1u<<0)
+#define	OTFDEC_R2KEYR2_REG2_KEY_				(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R2KEYR2_REG2_KEY__0				(0x1u<<0u)
 
 // R2KEYR3 Configuration
 
-#define	OTFDEC_R2KEYR3_REG2_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R2KEYR3_REG2_KEY_0				(0x1u<<0)
+#define	OTFDEC_R2KEYR3_REG2_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R2KEYR3_REG2_KEY_0				(0x1u<<0u)
 
 // R3CFGR Configuration
 
-#define	OTFDEC_R3CFGR_REG3_VERSION				(0xFFFFu<<16)
-#define	OTFDEC_R3CFGR_REG3_VERSION_0			(0x1u<<16)
-#define	OTFDEC_R3CFGR_KEYCRC					(0xFFu<<8)
-#define	OTFDEC_R3CFGR_KEYCRC_0					(0x1u<<8)
-#define	OTFDEC_R3CFGR_MODE						(0x3u<<4)
-#define	OTFDEC_R3CFGR_MODE_0					(0x1u<<4)
-#define	OTFDEC_R3CFGR_KEYLOCK					(0x1u<<2)
-#define	OTFDEC_R3CFGR_CONFIGLOCK				(0x1u<<1)
-#define	OTFDEC_R3CFGR_REG_EN					(0x1u<<0)
+#define	OTFDEC_R3CFGR_REG3_VERSION				(0xFFFFu<<16u)
+#define	OTFDEC_R3CFGR_REG3_VERSION_0			(0x1u<<16u)
+#define	OTFDEC_R3CFGR_KEYCRC					(0xFFu<<8u)
+#define	OTFDEC_R3CFGR_KEYCRC_0					(0x1u<<8u)
+#define	OTFDEC_R3CFGR_MODE						(0x3u<<4u)
+#define	OTFDEC_R3CFGR_MODE_0					(0x1u<<4u)
+#define	OTFDEC_R3CFGR_KEYLOCK					(0x1u<<2u)
+#define	OTFDEC_R3CFGR_CONFIGLOCK				(0x1u<<1u)
+#define	OTFDEC_R3CFGR_REG_EN					(0x1u<<0u)
 
 // R3STARTADDR Configuration
 
-#define	OTFDEC_R3STARTADDR_REG3_START_ADDR		(0xFFFFFFFFu<<0)
-#define	OTFDEC_R3STARTADDR_REG3_START_ADDR_0	(0x1u<<0)
+#define	OTFDEC_R3STARTADDR_REG3_START_ADDR		(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R3STARTADDR_REG3_START_ADDR_0	(0x1u<<0u)
 
 // R3ENDADDR Configuration
 
-#define	OTFDEC_R3ENDADDR_REG3_END_ADDR			(0xFFFFFFFFu<<0)
-#define	OTFDEC_R3ENDADDR_REG3_END_ADDR_0		(0x1u<<0)
+#define	OTFDEC_R3ENDADDR_REG3_END_ADDR			(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R3ENDADDR_REG3_END_ADDR_0		(0x1u<<0u)
 
 // R3NONCER0 Configuration
 
-#define	OTFDEC_R3NONCER0_REG3_NONCE				(0xFFFFFFFFu<<0)
-#define	OTFDEC_R3NONCER0_REG3_NONCE_0			(0x1u<<0)
+#define	OTFDEC_R3NONCER0_REG3_NONCE				(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R3NONCER0_REG3_NONCE_0			(0x1u<<0u)
 
 // R3NONCER1 Configuration
 
-#define	OTFDEC_R3NONCER1_REG3_NONCE				(0xFFFFFFFFu<<0)
-#define	OTFDEC_R3NONCER1_REG3_NONCE_0			(0x1u<<0)
+#define	OTFDEC_R3NONCER1_REG3_NONCE				(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R3NONCER1_REG3_NONCE_0			(0x1u<<0u)
 
 // R3KEYR0 Configuration
 
-#define	OTFDEC_R3KEYR0_REG3_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R3KEYR0_REG3_KEY_0				(0x1u<<0)
+#define	OTFDEC_R3KEYR0_REG3_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R3KEYR0_REG3_KEY_0				(0x1u<<0u)
 
 // R3KEYR1 Configuration
 
-#define	OTFDEC_R3KEYR1_REG3_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R3KEYR1_REG3_KEY_0				(0x1u<<0)
+#define	OTFDEC_R3KEYR1_REG3_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R3KEYR1_REG3_KEY_0				(0x1u<<0u)
 
 // R3KEYR2 Configuration
 
-#define	OTFDEC_R3KEYR2_REG3_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R3KEYR2_REG3_KEY_0				(0x1u<<0)
+#define	OTFDEC_R3KEYR2_REG3_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R3KEYR2_REG3_KEY_0				(0x1u<<0u)
 
 // R3KEYR3 Configuration
 
-#define	OTFDEC_R3KEYR3_REG3_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R3KEYR3_REG3_KEY_0				(0x1u<<0)
+#define	OTFDEC_R3KEYR3_REG3_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R3KEYR3_REG3_KEY_0				(0x1u<<0u)
 
 // R4CFGR Configuration
 
-#define	OTFDEC_R4CFGR_REG4_VERSION				(0xFFFFu<<16)
-#define	OTFDEC_R4CFGR_REG4_VERSION_0			(0x1u<<16)
-#define	OTFDEC_R4CFGR_KEYCRC					(0xFFu<<8)
-#define	OTFDEC_R4CFGR_KEYCRC_0					(0x1u<<8)
-#define	OTFDEC_R4CFGR_MODE						(0x3u<<4)
-#define	OTFDEC_R4CFGR_MODE_0					(0x1u<<4)
-#define	OTFDEC_R4CFGR_KEYLOCK					(0x1u<<2)
-#define	OTFDEC_R4CFGR_CONFIGLOCK				(0x1u<<1)
-#define	OTFDEC_R4CFGR_REG_EN					(0x1u<<0)
+#define	OTFDEC_R4CFGR_REG4_VERSION				(0xFFFFu<<16u)
+#define	OTFDEC_R4CFGR_REG4_VERSION_0			(0x1u<<16u)
+#define	OTFDEC_R4CFGR_KEYCRC					(0xFFu<<8u)
+#define	OTFDEC_R4CFGR_KEYCRC_0					(0x1u<<8u)
+#define	OTFDEC_R4CFGR_MODE						(0x3u<<4u)
+#define	OTFDEC_R4CFGR_MODE_0					(0x1u<<4u)
+#define	OTFDEC_R4CFGR_KEYLOCK					(0x1u<<2u)
+#define	OTFDEC_R4CFGR_CONFIGLOCK				(0x1u<<1u)
+#define	OTFDEC_R4CFGR_REG_EN					(0x1u<<0u)
 
 // R4STARTADDR Configuration
 
-#define	OTFDEC_R4STARTADDR_REG4_START_ADDR		(0xFFFFFFFFu<<0)
-#define	OTFDEC_R4STARTADDR_REG4_START_ADDR_0	(0x1u<<0)
+#define	OTFDEC_R4STARTADDR_REG4_START_ADDR		(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R4STARTADDR_REG4_START_ADDR_0	(0x1u<<0u)
 
 // R4ENDADDR Configuration
 
-#define	OTFDEC_R4ENDADDR_REG4_END_ADDR			(0xFFFFFFFFu<<0)
-#define	OTFDEC_R4ENDADDR_REG4_END_ADDR_0		(0x1u<<0)
+#define	OTFDEC_R4ENDADDR_REG4_END_ADDR			(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R4ENDADDR_REG4_END_ADDR_0		(0x1u<<0u)
 
 // R4NONCER0 Configuration
 
-#define	OTFDEC_R4NONCER0_REG4_NONCE				(0xFFFFFFFFu<<0)
-#define	OTFDEC_R4NONCER0_REG4_NONCE_0			(0x1u<<0)
+#define	OTFDEC_R4NONCER0_REG4_NONCE				(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R4NONCER0_REG4_NONCE_0			(0x1u<<0u)
 
 // R4NONCER1 Configuration
 
-#define	OTFDEC_R4NONCER1_REG4_NONCE				(0xFFFFFFFFu<<0)
-#define	OTFDEC_R4NONCER1_REG4_NONCE_0			(0x1u<<0)
+#define	OTFDEC_R4NONCER1_REG4_NONCE				(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R4NONCER1_REG4_NONCE_0			(0x1u<<0u)
 
 // R4KEYR0 Configuration
 
-#define	OTFDEC_R4KEYR0_REG4_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R4KEYR0_REG4_KEY_0				(0x1u<<0)
+#define	OTFDEC_R4KEYR0_REG4_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R4KEYR0_REG4_KEY_0				(0x1u<<0u)
 
 // R4KEYR1 Configuration
 
-#define	OTFDEC_R4KEYR1_REG4_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R4KEYR1_REG4_KEY_0				(0x1u<<0)
+#define	OTFDEC_R4KEYR1_REG4_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R4KEYR1_REG4_KEY_0				(0x1u<<0u)
 
 // R4KEYR2 Configuration
 
-#define	OTFDEC_R4KEYR2_REG4_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R4KEYR2_REG4_KEY_0				(0x1u<<0)
+#define	OTFDEC_R4KEYR2_REG4_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R4KEYR2_REG4_KEY_0				(0x1u<<0u)
 
 // R4KEYR3 Configuration
 
-#define	OTFDEC_R4KEYR3_REG4_KEY					(0xFFFFFFFFu<<0)
-#define	OTFDEC_R4KEYR3_REG4_KEY_0				(0x1u<<0)
+#define	OTFDEC_R4KEYR3_REG4_KEY					(0xFFFFFFFFu<<0u)
+#define	OTFDEC_R4KEYR3_REG4_KEY_0				(0x1u<<0u)
 
 // ISR Configuration
 
-#define	OTFDEC_ISR_KEIF							(0x1u<<2)
-#define	OTFDEC_ISR_XONEIF						(0x1u<<1)
-#define	OTFDEC_ISR_SEIF							(0x1u<<0)
+#define	OTFDEC_ISR_KEIF							(0x1u<<2u)
+#define	OTFDEC_ISR_XONEIF						(0x1u<<1u)
+#define	OTFDEC_ISR_SEIF							(0x1u<<0u)
 
 // ICR Configuration
 
-#define	OTFDEC_ICR_KEIF							(0x1u<<2)
-#define	OTFDEC_ICR_XONEIF						(0x1u<<1)
-#define	OTFDEC_ICR_SEIF							(0x1u<<0)
+#define	OTFDEC_ICR_KEIF							(0x1u<<2u)
+#define	OTFDEC_ICR_XONEIF						(0x1u<<1u)
+#define	OTFDEC_ICR_SEIF							(0x1u<<0u)
 
 // IER Configuration
 
-#define	OTFDEC_IER_KEIE							(0x1u<<2)
-#define	OTFDEC_IER_XONEIE						(0x1u<<1)
-#define	OTFDEC_IER_SEIE							(0x1u<<0)
+#define	OTFDEC_IER_KEIE							(0x1u<<2u)
+#define	OTFDEC_IER_XONEIE						(0x1u<<1u)
+#define	OTFDEC_IER_SEIE							(0x1u<<0u)

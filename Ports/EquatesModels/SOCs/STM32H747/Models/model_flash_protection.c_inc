@@ -82,7 +82,7 @@ void	model_flash_protect(uint8_t level) {
 			case 0x02u: { optprg |= (0xCCu<<8u); break; }
 			#endif
 
-			default:   { optprg |= (0xAAu<<8u); break; }
+			default:	{ optprg |= (0xAAu<<8u); break; }
 		}
 
 		FLASH->OPTSR_PRG = optprg;

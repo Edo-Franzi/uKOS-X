@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -62,7 +62,7 @@ typedef struct {
 	volatile	uint32_t	DR;
 } PSSI_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	PSSI_NS	reinterpret_cast<PSSI_TypeDef *>(0x48026400u)
 #define	PSSI_S	reinterpret_cast<PSSI_TypeDef *>(0x58026400u)
 
@@ -73,85 +73,85 @@ typedef struct {
 
 // CR Configuration
 
-#define	PSSI_CR_OUTEN				(0x1u<<31)
-#define	PSSI_CR_DMAEN				(0x1u<<30)
-#define	PSSI_CR_CKSRC				(0x1u<<29)
-#define	PSSI_CR_DERDYCFG			(0x7u<<18)
-#define	PSSI_CR_DERDYCFG_0			(0x1u<<18)
-#define	PSSI_CR_ENABLE				(0x1u<<14)
-#define	PSSI_CR_EDM					(0x3u<<10)
-#define	PSSI_CR_EDM_0				(0x1u<<10)
-#define	PSSI_CR_RDYPOL				(0x1u<<8)
-#define	PSSI_CR_DEPOL				(0x1u<<6)
-#define	PSSI_CR_CKPOL				(0x1u<<5)
+#define	PSSI_CR_OUTEN				(0x1u<<31u)
+#define	PSSI_CR_DMAEN				(0x1u<<30u)
+#define	PSSI_CR_CKSRC				(0x1u<<29u)
+#define	PSSI_CR_DERDYCFG			(0x7u<<18u)
+#define	PSSI_CR_DERDYCFG_0			(0x1u<<18u)
+#define	PSSI_CR_ENABLE				(0x1u<<14u)
+#define	PSSI_CR_EDM					(0x3u<<10u)
+#define	PSSI_CR_EDM_0				(0x1u<<10u)
+#define	PSSI_CR_RDYPOL				(0x1u<<8u)
+#define	PSSI_CR_DEPOL				(0x1u<<6u)
+#define	PSSI_CR_CKPOL				(0x1u<<5u)
 
-#define	PSSI_CR_OUTEN_B_0X0			(0x0u<<31)
-#define	PSSI_CR_OUTEN_B_0X1			(0x1u<<31)
-#define	PSSI_CR_DMAEN_B_0X0			(0x0u<<30)
-#define	PSSI_CR_DMAEN_B_0X1			(0x1u<<30)
-#define	PSSI_CR_CKSRC_B_0X0			(0x0u<<29)
-#define	PSSI_CR_CKSRC_B_0X1			(0x1u<<29)
-#define	PSSI_CR_DERDYCFG_B_0X0		(0x0u<<18)
-#define	PSSI_CR_DERDYCFG_B_0X1		(0x1u<<18)
-#define	PSSI_CR_DERDYCFG_B_0X2		(0x2u<<18)
-#define	PSSI_CR_DERDYCFG_B_0X3		(0x3u<<18)
-#define	PSSI_CR_DERDYCFG_B_0X4		(0x4u<<18)
-#define	PSSI_CR_DERDYCFG_B_0X5		(0x5u<<18)
-#define	PSSI_CR_DERDYCFG_B_0X6		(0x6u<<18)
-#define	PSSI_CR_DERDYCFG_B_0X7		(0x7u<<18)
-#define	PSSI_CR_ENABLE_B_0X0		(0x0u<<14)
-#define	PSSI_CR_ENABLE_B_0X1		(0x1u<<14)
-#define	PSSI_CR_EDM_B_0X0			(0x0u<<10)
-#define	PSSI_CR_EDM_B_0X3			(0x3u<<10)
-#define	PSSI_CR_RDYPOL_B_0X0		(0x0u<<8)
-#define	PSSI_CR_RDYPOL_B_0X1		(0x1u<<8)
-#define	PSSI_CR_DEPOL_B_0X0			(0x0u<<6)
-#define	PSSI_CR_DEPOL_B_0X1			(0x1u<<6)
-#define	PSSI_CR_CKPOL_B_0X0			(0x0u<<5)
-#define	PSSI_CR_CKPOL_B_0X1			(0x1u<<5)
+#define	PSSI_CR_OUTEN_B_0X0			(0x0u<<31u)
+#define	PSSI_CR_OUTEN_B_0X1			(0x1u<<31u)
+#define	PSSI_CR_DMAEN_B_0X0			(0x0u<<30u)
+#define	PSSI_CR_DMAEN_B_0X1			(0x1u<<30u)
+#define	PSSI_CR_CKSRC_B_0X0			(0x0u<<29u)
+#define	PSSI_CR_CKSRC_B_0X1			(0x1u<<29u)
+#define	PSSI_CR_DERDYCFG_B_0X0		(0x0u<<18u)
+#define	PSSI_CR_DERDYCFG_B_0X1		(0x1u<<18u)
+#define	PSSI_CR_DERDYCFG_B_0X2		(0x2u<<18u)
+#define	PSSI_CR_DERDYCFG_B_0X3		(0x3u<<18u)
+#define	PSSI_CR_DERDYCFG_B_0X4		(0x4u<<18u)
+#define	PSSI_CR_DERDYCFG_B_0X5		(0x5u<<18u)
+#define	PSSI_CR_DERDYCFG_B_0X6		(0x6u<<18u)
+#define	PSSI_CR_DERDYCFG_B_0X7		(0x7u<<18u)
+#define	PSSI_CR_ENABLE_B_0X0		(0x0u<<14u)
+#define	PSSI_CR_ENABLE_B_0X1		(0x1u<<14u)
+#define	PSSI_CR_EDM_B_0X0			(0x0u<<10u)
+#define	PSSI_CR_EDM_B_0X3			(0x3u<<10u)
+#define	PSSI_CR_RDYPOL_B_0X0		(0x0u<<8u)
+#define	PSSI_CR_RDYPOL_B_0X1		(0x1u<<8u)
+#define	PSSI_CR_DEPOL_B_0X0			(0x0u<<6u)
+#define	PSSI_CR_DEPOL_B_0X1			(0x1u<<6u)
+#define	PSSI_CR_CKPOL_B_0X0			(0x0u<<5u)
+#define	PSSI_CR_CKPOL_B_0X1			(0x1u<<5u)
 
 // SR Configuration
 
-#define	PSSI_SR_RTT1B				(0x1u<<3)
-#define	PSSI_SR_RTT4B				(0x1u<<2)
+#define	PSSI_SR_RTT1B				(0x1u<<3u)
+#define	PSSI_SR_RTT4B				(0x1u<<2u)
 
-#define	PSSI_SR_RTT1B_B_0X1			(0x1u<<3)
-#define	PSSI_SR_RTT1B_B_0X0			(0x0u<<3)
-#define	PSSI_SR_RTT4B_B_0X1			(0x1u<<2)
-#define	PSSI_SR_RTT4B_B_0X0			(0x0u<<2)
+#define	PSSI_SR_RTT1B_B_0X1			(0x1u<<3u)
+#define	PSSI_SR_RTT1B_B_0X0			(0x0u<<3u)
+#define	PSSI_SR_RTT4B_B_0X1			(0x1u<<2u)
+#define	PSSI_SR_RTT4B_B_0X0			(0x0u<<2u)
 
 // RIS Configuration
 
-#define	PSSI_RIS_OVR_RIS			(0x1u<<1)
+#define	PSSI_RIS_OVR_RIS			(0x1u<<1u)
 
-#define	PSSI_RIS_OVR_RIS_B_0X0		(0x0u<<1)
-#define	PSSI_RIS_OVR_RIS_B_0X1		(0x1u<<1)
+#define	PSSI_RIS_OVR_RIS_B_0X0		(0x0u<<1u)
+#define	PSSI_RIS_OVR_RIS_B_0X1		(0x1u<<1u)
 
 // IER Configuration
 
-#define	PSSI_IER_OVR_IE				(0x1u<<1)
+#define	PSSI_IER_OVR_IE				(0x1u<<1u)
 
-#define	PSSI_IER_OVR_IE_B_0X0		(0x0u<<1)
-#define	PSSI_IER_OVR_IE_B_0X1		(0x1u<<1)
+#define	PSSI_IER_OVR_IE_B_0X0		(0x0u<<1u)
+#define	PSSI_IER_OVR_IE_B_0X1		(0x1u<<1u)
 
 // MIS Configuration
 
-#define	PSSI_MIS_OVR_MIS			(0x1u<<1)
+#define	PSSI_MIS_OVR_MIS			(0x1u<<1u)
 
-#define	PSSI_MIS_OVR_MIS_B_0X0		(0x0u<<1)
-#define	PSSI_MIS_OVR_MIS_B_0X1		(0x1u<<1)
+#define	PSSI_MIS_OVR_MIS_B_0X0		(0x0u<<1u)
+#define	PSSI_MIS_OVR_MIS_B_0X1		(0x1u<<1u)
 
 // ICR Configuration
 
-#define	PSSI_ICR_OVR_ISC			(0x1u<<1)
+#define	PSSI_ICR_OVR_ISC			(0x1u<<1u)
 
 // DR Configuration
 
-#define	PSSI_DR_BYTE3				(0xFFu<<24)
-#define	PSSI_DR_BYTE3_0				(0x1u<<24)
-#define	PSSI_DR_BYTE2				(0xFFu<<16)
-#define	PSSI_DR_BYTE2_0				(0x1u<<16)
-#define	PSSI_DR_BYTE1				(0xFFu<<8)
-#define	PSSI_DR_BYTE1_0				(0x1u<<8)
-#define	PSSI_DR_BYTE0				(0xFFu<<0)
-#define	PSSI_DR_BYTE0_0				(0x1u<<0)
+#define	PSSI_DR_BYTE3				(0xFFu<<24u)
+#define	PSSI_DR_BYTE3_0				(0x1u<<24u)
+#define	PSSI_DR_BYTE2				(0xFFu<<16u)
+#define	PSSI_DR_BYTE2_0				(0x1u<<16u)
+#define	PSSI_DR_BYTE1				(0xFFu<<8u)
+#define	PSSI_DR_BYTE1_0				(0x1u<<8u)
+#define	PSSI_DR_BYTE0				(0xFFu<<0u)
+#define	PSSI_DR_BYTE0_0				(0x1u<<0u)

@@ -130,7 +130,7 @@ enum {
 
 // Kernel synchro semaphores (oKernSync)
 
-enum {
+enum : uint8_t {
 			BSERIAL_SEMAPHORE_RX = 0u,							// RX semaphore
 			BSERIAL_SEMAPHORE_TX								// TX semaphore
 };

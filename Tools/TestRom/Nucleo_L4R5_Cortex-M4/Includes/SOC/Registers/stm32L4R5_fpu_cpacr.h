@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -55,7 +55,7 @@ typedef struct {
 	volatile	uint32_t	CPACR;
 } FPU_CPACR_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	FPU_CPACR	reinterpret_cast<FPU_CPACR_TypeDef *>(0xE000ED88u)
 
 #else
@@ -64,5 +64,5 @@ typedef struct {
 
 // CPACR Configuration
 
-#define	FPU_CPACR_CPACR_CP		(0xFu<<20)
-#define	FPU_CPACR_CPACR_CP_0	(0x1u<<20)
+#define	FPU_CPACR_CPACR_CP		(0xFu<<20u)
+#define	FPU_CPACR_CPACR_CP_0	(0x1u<<20u)

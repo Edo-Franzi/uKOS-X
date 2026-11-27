@@ -266,7 +266,7 @@ int32_t	kern_setMailbox(mbox_t *handle, const mcnf_t *configure) {
 	handle->oRead			= fifoArray;
 
 	for (i = 0u; i < configure->oNbMaxPacks; i++) {
-		handle->oFIFO[i].oBuff = 0u;
+		handle->oFIFO[i].oBuff = nullptr;
 		handle->oFIFO[i].oSize = 0u;
 
 		#if (KKERN_WITH_STATISTICS_S == true)

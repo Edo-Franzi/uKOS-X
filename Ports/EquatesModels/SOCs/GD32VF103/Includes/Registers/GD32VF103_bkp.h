@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -144,7 +144,7 @@ typedef struct {
 	volatile	uint16_t	DATA41;
 } BKP_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	BKP	reinterpret_cast<BKP_TypeDef *>(0x40006C00u)
 
 #else
@@ -153,231 +153,231 @@ typedef struct {
 
 // DATA0 Configuration
 
-#define	BKP_DATA0_DATA		(0xFFFFu<<0)
-#define	BKP_DATA0_DATA_0	(0x1u<<0)
+#define	BKP_DATA0_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA0_DATA_0	(0x1u<<0u)
 
 // DATA1 Configuration
 
-#define	BKP_DATA1_DATA		(0xFFFFu<<0)
-#define	BKP_DATA1_DATA_0	(0x1u<<0)
+#define	BKP_DATA1_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA1_DATA_0	(0x1u<<0u)
 
 // DATA2 Configuration
 
-#define	BKP_DATA2_DATA		(0xFFFFu<<0)
-#define	BKP_DATA2_DATA_0	(0x1u<<0)
+#define	BKP_DATA2_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA2_DATA_0	(0x1u<<0u)
 
 // DATA3 Configuration
 
-#define	BKP_DATA3_DATA		(0xFFFFu<<0)
-#define	BKP_DATA3_DATA_0	(0x1u<<0)
+#define	BKP_DATA3_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA3_DATA_0	(0x1u<<0u)
 
 // DATA4 Configuration
 
-#define	BKP_DATA4_DATA		(0xFFFFu<<0)
-#define	BKP_DATA4_DATA_0	(0x1u<<0)
+#define	BKP_DATA4_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA4_DATA_0	(0x1u<<0u)
 
 // DATA5 Configuration
 
-#define	BKP_DATA5_DATA		(0xFFFFu<<0)
-#define	BKP_DATA5_DATA_0	(0x1u<<0)
+#define	BKP_DATA5_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA5_DATA_0	(0x1u<<0u)
 
 // DATA6 Configuration
 
-#define	BKP_DATA6_DATA		(0xFFFFu<<0)
-#define	BKP_DATA6_DATA_0	(0x1u<<0)
+#define	BKP_DATA6_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA6_DATA_0	(0x1u<<0u)
 
 // DATA7 Configuration
 
-#define	BKP_DATA7_DATA		(0xFFFFu<<0)
-#define	BKP_DATA7_DATA_0	(0x1u<<0)
+#define	BKP_DATA7_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA7_DATA_0	(0x1u<<0u)
 
 // DATA8 Configuration
 
-#define	BKP_DATA8_DATA		(0xFFFFu<<0)
-#define	BKP_DATA8_DATA_0	(0x1u<<0)
+#define	BKP_DATA8_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA8_DATA_0	(0x1u<<0u)
 
 // DATA9 Configuration
 
-#define	BKP_DATA9_DATA		(0xFFFFu<<0)
-#define	BKP_DATA9_DATA_0	(0x1u<<0)
+#define	BKP_DATA9_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA9_DATA_0	(0x1u<<0u)
 
 // OCTL Configuration
 
-#define	BKP_OCTL_RCCV		(0x7Fu<<0)
-#define	BKP_OCTL_RCCV_0		(0x1u<<0)
-#define	BKP_OCTL_COEN		(0x1u<<7)
-#define	BKP_OCTL_ASOEN		(0x1u<<8)
-#define	BKP_OCTL_ROSEL		(0x1u<<9)
+#define	BKP_OCTL_RCCV		(0x7Fu<<0u)
+#define	BKP_OCTL_RCCV_0		(0x1u<<0u)
+#define	BKP_OCTL_COEN		(0x1u<<7u)
+#define	BKP_OCTL_ASOEN		(0x1u<<8u)
+#define	BKP_OCTL_ROSEL		(0x1u<<9u)
 
 // TPCTL Configuration
 
-#define	BKP_TPCTL_TPEN		(0x1u<<0)
-#define	BKP_TPCTL_TPAL		(0x1u<<1)
+#define	BKP_TPCTL_TPEN		(0x1u<<0u)
+#define	BKP_TPCTL_TPAL		(0x1u<<1u)
 
 // TPCS Configuration
 
-#define	BKP_TPCS_TER		(0x1u<<0)
-#define	BKP_TPCS_TIR		(0x1u<<1)
-#define	BKP_TPCS_TPIE		(0x1u<<2)
-#define	BKP_TPCS_TEF		(0x1u<<8)
-#define	BKP_TPCS_TIF		(0x1u<<9)
+#define	BKP_TPCS_TER		(0x1u<<0u)
+#define	BKP_TPCS_TIR		(0x1u<<1u)
+#define	BKP_TPCS_TPIE		(0x1u<<2u)
+#define	BKP_TPCS_TEF		(0x1u<<8u)
+#define	BKP_TPCS_TIF		(0x1u<<9u)
 
 // DATA10 Configuration
 
-#define	BKP_DATA10_DATA		(0xFFFFu<<0)
-#define	BKP_DATA10_DATA_0	(0x1u<<0)
+#define	BKP_DATA10_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA10_DATA_0	(0x1u<<0u)
 
 // DATA11 Configuration
 
-#define	BKP_DATA11_DATA		(0xFFFFu<<0)
-#define	BKP_DATA11_DATA_0	(0x1u<<0)
+#define	BKP_DATA11_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA11_DATA_0	(0x1u<<0u)
 
 // DATA12 Configuration
 
-#define	BKP_DATA12_DATA		(0xFFFFu<<0)
-#define	BKP_DATA12_DATA_0	(0x1u<<0)
+#define	BKP_DATA12_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA12_DATA_0	(0x1u<<0u)
 
 // DATA13 Configuration
 
-#define	BKP_DATA13_DATA		(0xFFFFu<<0)
-#define	BKP_DATA13_DATA_0	(0x1u<<0)
+#define	BKP_DATA13_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA13_DATA_0	(0x1u<<0u)
 
 // DATA14 Configuration
 
-#define	BKP_DATA14_DATA		(0xFFFFu<<0)
-#define	BKP_DATA14_DATA_0	(0x1u<<0)
+#define	BKP_DATA14_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA14_DATA_0	(0x1u<<0u)
 
 // DATA15 Configuration
 
-#define	BKP_DATA15_DATA		(0xFFFFu<<0)
-#define	BKP_DATA15_DATA_0	(0x1u<<0)
+#define	BKP_DATA15_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA15_DATA_0	(0x1u<<0u)
 
 // DATA16 Configuration
 
-#define	BKP_DATA16_DATA		(0xFFFFu<<0)
-#define	BKP_DATA16_DATA_0	(0x1u<<0)
+#define	BKP_DATA16_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA16_DATA_0	(0x1u<<0u)
 
 // DATA17 Configuration
 
-#define	BKP_DATA17_DATA		(0xFFFFu<<0)
-#define	BKP_DATA17_DATA_0	(0x1u<<0)
+#define	BKP_DATA17_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA17_DATA_0	(0x1u<<0u)
 
 // DATA18 Configuration
 
-#define	BKP_DATA18_DATA		(0xFFFFu<<0)
-#define	BKP_DATA18_DATA_0	(0x1u<<0)
+#define	BKP_DATA18_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA18_DATA_0	(0x1u<<0u)
 
 // DATA19 Configuration
 
-#define	BKP_DATA19_DATA		(0xFFFFu<<0)
-#define	BKP_DATA19_DATA_0	(0x1u<<0)
+#define	BKP_DATA19_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA19_DATA_0	(0x1u<<0u)
 
 // DATA20 Configuration
 
-#define	BKP_DATA20_DATA		(0xFFFFu<<0)
-#define	BKP_DATA20_DATA_0	(0x1u<<0)
+#define	BKP_DATA20_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA20_DATA_0	(0x1u<<0u)
 
 // DATA21 Configuration
 
-#define	BKP_DATA21_DATA		(0xFFFFu<<0)
-#define	BKP_DATA21_DATA_0	(0x1u<<0)
+#define	BKP_DATA21_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA21_DATA_0	(0x1u<<0u)
 
 // DATA22 Configuration
 
-#define	BKP_DATA22_DATA		(0xFFFFu<<0)
-#define	BKP_DATA22_DATA_0	(0x1u<<0)
+#define	BKP_DATA22_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA22_DATA_0	(0x1u<<0u)
 
 // DATA23 Configuration
 
-#define	BKP_DATA23_DATA		(0xFFFFu<<0)
-#define	BKP_DATA23_DATA_0	(0x1u<<0)
+#define	BKP_DATA23_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA23_DATA_0	(0x1u<<0u)
 
 // DATA24 Configuration
 
-#define	BKP_DATA24_DATA		(0xFFFFu<<0)
-#define	BKP_DATA24_DATA_0	(0x1u<<0)
+#define	BKP_DATA24_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA24_DATA_0	(0x1u<<0u)
 
 // DATA25 Configuration
 
-#define	BKP_DATA25_DATA		(0xFFFFu<<0)
-#define	BKP_DATA25_DATA_0	(0x1u<<0)
+#define	BKP_DATA25_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA25_DATA_0	(0x1u<<0u)
 
 // DATA26 Configuration
 
-#define	BKP_DATA26_DATA		(0xFFFFu<<0)
-#define	BKP_DATA26_DATA_0	(0x1u<<0)
+#define	BKP_DATA26_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA26_DATA_0	(0x1u<<0u)
 
 // DATA27 Configuration
 
-#define	BKP_DATA27_DATA		(0xFFFFu<<0)
-#define	BKP_DATA27_DATA_0	(0x1u<<0)
+#define	BKP_DATA27_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA27_DATA_0	(0x1u<<0u)
 
 // DATA28 Configuration
 
-#define	BKP_DATA28_DATA		(0xFFFFu<<0)
-#define	BKP_DATA28_DATA_0	(0x1u<<0)
+#define	BKP_DATA28_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA28_DATA_0	(0x1u<<0u)
 
 // DATA29 Configuration
 
-#define	BKP_DATA29_DATA		(0xFFFFu<<0)
-#define	BKP_DATA29_DATA_0	(0x1u<<0)
+#define	BKP_DATA29_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA29_DATA_0	(0x1u<<0u)
 
 // DATA30 Configuration
 
-#define	BKP_DATA30_DATA		(0xFFFFu<<0)
-#define	BKP_DATA30_DATA_0	(0x1u<<0)
+#define	BKP_DATA30_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA30_DATA_0	(0x1u<<0u)
 
 // DATA31 Configuration
 
-#define	BKP_DATA31_DATA		(0xFFFFu<<0)
-#define	BKP_DATA31_DATA_0	(0x1u<<0)
+#define	BKP_DATA31_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA31_DATA_0	(0x1u<<0u)
 
 // DATA32 Configuration
 
-#define	BKP_DATA32_DATA		(0xFFFFu<<0)
-#define	BKP_DATA32_DATA_0	(0x1u<<0)
+#define	BKP_DATA32_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA32_DATA_0	(0x1u<<0u)
 
 // DATA33 Configuration
 
-#define	BKP_DATA33_DATA		(0xFFFFu<<0)
-#define	BKP_DATA33_DATA_0	(0x1u<<0)
+#define	BKP_DATA33_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA33_DATA_0	(0x1u<<0u)
 
 // DATA34 Configuration
 
-#define	BKP_DATA34_DATA		(0xFFFFu<<0)
-#define	BKP_DATA34_DATA_0	(0x1u<<0)
+#define	BKP_DATA34_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA34_DATA_0	(0x1u<<0u)
 
 // DATA35 Configuration
 
-#define	BKP_DATA35_DATA		(0xFFFFu<<0)
-#define	BKP_DATA35_DATA_0	(0x1u<<0)
+#define	BKP_DATA35_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA35_DATA_0	(0x1u<<0u)
 
 // DATA36 Configuration
 
-#define	BKP_DATA36_DATA		(0xFFFFu<<0)
-#define	BKP_DATA36_DATA_0	(0x1u<<0)
+#define	BKP_DATA36_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA36_DATA_0	(0x1u<<0u)
 
 // DATA37 Configuration
 
-#define	BKP_DATA37_DATA		(0xFFFFu<<0)
-#define	BKP_DATA37_DATA_0	(0x1u<<0)
+#define	BKP_DATA37_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA37_DATA_0	(0x1u<<0u)
 
 // DATA38 Configuration
 
-#define	BKP_DATA38_DATA		(0xFFFFu<<0)
-#define	BKP_DATA38_DATA_0	(0x1u<<0)
+#define	BKP_DATA38_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA38_DATA_0	(0x1u<<0u)
 
 // DATA39 Configuration
 
-#define	BKP_DATA39_DATA		(0xFFFFu<<0)
-#define	BKP_DATA39_DATA_0	(0x1u<<0)
+#define	BKP_DATA39_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA39_DATA_0	(0x1u<<0u)
 
 // DATA40 Configuration
 
-#define	BKP_DATA40_DATA		(0xFFFFu<<0)
-#define	BKP_DATA40_DATA_0	(0x1u<<0)
+#define	BKP_DATA40_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA40_DATA_0	(0x1u<<0u)
 
 // DATA41 Configuration
 
-#define	BKP_DATA41_DATA		(0xFFFFu<<0)
-#define	BKP_DATA41_DATA_0	(0x1u<<0)
+#define	BKP_DATA41_DATA		(0xFFFFu<<0u)
+#define	BKP_DATA41_DATA_0	(0x1u<<0u)

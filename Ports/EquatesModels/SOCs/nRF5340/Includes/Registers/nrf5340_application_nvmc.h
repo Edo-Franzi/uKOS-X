@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -67,7 +67,7 @@ typedef struct {
 	volatile	uint32_t	WRITEUICRNS;
 } NVMC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	NVMC_NS	reinterpret_cast<NVMC_TypeDef *>(0x40039000u)
 #define	NVMC_S	reinterpret_cast<NVMC_TypeDef *>(0x50039000u)
 
@@ -78,48 +78,54 @@ typedef struct {
 
 // READY Configuration
 
-#define	NVMC_READY_READY					(0x1u<<0)
-#define	NVMC_READY_READY_BUSY				(0x0u<<0)
-#define	NVMC_READY_READY_READY				(0x1u<<0)
+#define	NVMC_READY_READY					(0x1u<<0u)
+
+#define	NVMC_READY_READY_BUSY				(0x0u<<0u)
+#define	NVMC_READY_READY_READY				(0x1u<<0u)
 
 // READYNEXT Configuration
 
-#define	NVMC_READYNEXT_READYNEXT			(0x1u<<0)
-#define	NVMC_READYNEXT_READYNEXT_BUSY		(0x0u<<0)
-#define	NVMC_READYNEXT_READYNEXT_READY		(0x1u<<0)
+#define	NVMC_READYNEXT_READYNEXT			(0x1u<<0u)
+
+#define	NVMC_READYNEXT_READYNEXT_BUSY		(0x0u<<0u)
+#define	NVMC_READYNEXT_READYNEXT_READY		(0x1u<<0u)
 
 // CONFIG Configuration
 
-#define	NVMC_CONFIG_WEN						(0x7u<<0)
-#define	NVMC_CONFIG_WEN_0					(0x1u<<0)
-#define	NVMC_CONFIG_WEN_REN					(0x0u<<0)
-#define	NVMC_CONFIG_WEN_WEN					(0x1u<<0)
-#define	NVMC_CONFIG_WEN_EEN					(0x2u<<0)
-#define	NVMC_CONFIG_WEN_PEEN				(0x4u<<0)
+#define	NVMC_CONFIG_WEN						(0x7u<<0u)
+#define	NVMC_CONFIG_WEN_0					(0x1u<<0u)
+
+#define	NVMC_CONFIG_WEN_REN					(0x0u<<0u)
+#define	NVMC_CONFIG_WEN_WEN					(0x1u<<0u)
+#define	NVMC_CONFIG_WEN_EEN					(0x2u<<0u)
+#define	NVMC_CONFIG_WEN_PEEN				(0x4u<<0u)
 
 // ERASEALL Configuration
 
-#define	NVMC_ERASEALL_ERASEALL				(0x1u<<0)
-#define	NVMC_ERASEALL_ERASEALL_NOOPERATION	(0x0u<<0)
-#define	NVMC_ERASEALL_ERASEALL_ERASE		(0x1u<<0)
+#define	NVMC_ERASEALL_ERASEALL				(0x1u<<0u)
+
+#define	NVMC_ERASEALL_ERASEALL_NOOPERATION	(0x0u<<0u)
+#define	NVMC_ERASEALL_ERASEALL_ERASE		(0x1u<<0u)
 
 // ERASEPAGEPARTIALCFG Configuration
 
-#define	NVMC_ERASEPAGEPARTIALCFG_DURATION	(0x7Fu<<0)
-#define	NVMC_ERASEPAGEPARTIALCFG_DURATION_0	(0x1u<<0)
+#define	NVMC_ERASEPAGEPARTIALCFG_DURATION	(0x7Fu<<0u)
+#define	NVMC_ERASEPAGEPARTIALCFG_DURATION_0	(0x1u<<0u)
 
 // CONFIGNS Configuration
 
-#define	NVMC_CONFIGNS_WEN					(0x3u<<0)
-#define	NVMC_CONFIGNS_WEN_0					(0x1u<<0)
-#define	NVMC_CONFIGNS_WEN_REN				(0x0u<<0)
-#define	NVMC_CONFIGNS_WEN_WEN				(0x1u<<0)
-#define	NVMC_CONFIGNS_WEN_EEN				(0x2u<<0)
+#define	NVMC_CONFIGNS_WEN					(0x3u<<0u)
+#define	NVMC_CONFIGNS_WEN_0					(0x1u<<0u)
+
+#define	NVMC_CONFIGNS_WEN_REN				(0x0u<<0u)
+#define	NVMC_CONFIGNS_WEN_WEN				(0x1u<<0u)
+#define	NVMC_CONFIGNS_WEN_EEN				(0x2u<<0u)
 
 // WRITEUICRNS Configuration
 
-#define	NVMC_WRITEUICRNS_KEY				(0xFFFFFFFu<<4)
-#define	NVMC_WRITEUICRNS_KEY_0				(0x1u<<4)
-#define	NVMC_WRITEUICRNS_SET				(0x1u<<0)
-#define	NVMC_WRITEUICRNS_KEY_KEYVALID		(0xAFBE5A7u<<4)
-#define	NVMC_WRITEUICRNS_SET_SET			(0x1u<<0)
+#define	NVMC_WRITEUICRNS_KEY				(0xFFFFFFFu<<4u)
+#define	NVMC_WRITEUICRNS_KEY_0				(0x1u<<4u)
+#define	NVMC_WRITEUICRNS_SET				(0x1u<<0u)
+
+#define	NVMC_WRITEUICRNS_KEY_KEYVALID		(0xAFBE5A7u<<4u)
+#define	NVMC_WRITEUICRNS_SET_SET			(0x1u<<0u)

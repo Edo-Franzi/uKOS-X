@@ -579,7 +579,10 @@
 								ldr			r1,[r0,#24]																		 \n \
 								ldrb.w		r1,[r1,#-2]																		 \n \
 								cmp			r1,#0																			 \n \
-								beq.w		kernel_message_C1																 \n \
+								bne.w		1f																				 \n \
+								ldr.w		r2,=kernel_message_C1															 \n \
+								bx			r2																				 \n \
+								1:																							 \n \
 								push		{lr}																			 \n \
 								bl			syscall																			 \n \
 								pop			{lr}																			 \n \

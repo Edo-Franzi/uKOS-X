@@ -52,7 +52,6 @@
 #include	"../imgk/OV2640.h"
 #include	<math.h>
 
-extern				void		(*vExce_extIntVectors[KNB_CORES][KNB_EXT_INTERRUPTIONS])(uint32_t core, uint64_t parameter);
 static				uint16_t	*vImageE0 = nullptr;
 static				uint16_t	*vImageE1 = nullptr;
 static				sema_t		*vSemaphore_AQ;

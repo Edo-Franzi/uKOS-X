@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -60,7 +60,7 @@ typedef struct {
 	volatile	uint32_t	EWCR;
 } IWDG_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	IWDG_NS	reinterpret_cast<IWDG_TypeDef *>(0x40003000u)
 #define	IWDG_S	reinterpret_cast<IWDG_TypeDef *>(0x50003000u)
 
@@ -71,35 +71,35 @@ typedef struct {
 
 // KR Configuration
 
-#define	IWDG_KR_KEY			(0xFFFFu<<0)
-#define	IWDG_KR_KEY_0		(0x1u<<0)
+#define	IWDG_KR_KEY			(0xFFFFu<<0u)
+#define	IWDG_KR_KEY_0		(0x1u<<0u)
 
 // PR Configuration
 
-#define	IWDG_PR_PR			(0xFu<<0)
-#define	IWDG_PR_PR_0		(0x1u<<0)
+#define	IWDG_PR_PR			(0xFu<<0u)
+#define	IWDG_PR_PR_0		(0x1u<<0u)
 
 // RLR Configuration
 
-#define	IWDG_RLR_RL			(0xFFFu<<0)
-#define	IWDG_RLR_RL_0		(0x1u<<0)
+#define	IWDG_RLR_RL			(0xFFFu<<0u)
+#define	IWDG_RLR_RL_0		(0x1u<<0u)
 
 // SR Configuration
 
-#define	IWDG_SR_PVU			(0x1u<<0)
-#define	IWDG_SR_RVU			(0x1u<<1)
-#define	IWDG_SR_WVU			(0x1u<<2)
-#define	IWDG_SR_EWU			(0x1u<<3)
-#define	IWDG_SR_EWIF		(0x1u<<14)
+#define	IWDG_SR_PVU			(0x1u<<0u)
+#define	IWDG_SR_RVU			(0x1u<<1u)
+#define	IWDG_SR_WVU			(0x1u<<2u)
+#define	IWDG_SR_EWU			(0x1u<<3u)
+#define	IWDG_SR_EWIF		(0x1u<<14u)
 
 // WINR Configuration
 
-#define	IWDG_WINR_WIN		(0xFFFu<<0)
-#define	IWDG_WINR_WIN_0		(0x1u<<0)
+#define	IWDG_WINR_WIN		(0xFFFu<<0u)
+#define	IWDG_WINR_WIN_0		(0x1u<<0u)
 
 // EWCR Configuration
 
-#define	IWDG_EWCR_EWIE		(0x1u<<15)
-#define	IWDG_EWCR_EWIC		(0x1u<<14)
-#define	IWDG_EWCR_EWIT		(0xFFFu<<0)
-#define	IWDG_EWCR_EWIT_0	(0x1u<<0)
+#define	IWDG_EWCR_EWIE		(0x1u<<15u)
+#define	IWDG_EWCR_EWIC		(0x1u<<14u)
+#define	IWDG_EWCR_EWIT		(0xFFFu<<0u)
+#define	IWDG_EWCR_EWIT_0	(0x1u<<0u)

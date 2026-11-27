@@ -54,7 +54,6 @@
 #define	KPORT1			1
 
 static	bool	vConnected[CFG_TUD_CDC] = MCSET(KDISCONNECTED);
-extern	mutx_t	*vTinyUSB_API[KNB_CORES];
 
 /*
  * \brief TinyUSB_cdc_init

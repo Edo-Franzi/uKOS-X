@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -60,9 +60,10 @@ typedef struct {
 	volatile	uint32_t	AUXCTRL;
 } SYSCFG_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	SYSCFG_NS	reinterpret_cast<SYSCFG_TypeDef *>(0x40008000u)
 #define	SYSCFG_S	reinterpret_cast<SYSCFG_TypeDef *>(0x40008000u)
+
 #else
 #define	SYSCFG_NS	((SYSCFG_TypeDef *)0x40008000u)
 #define	SYSCFG_S	((SYSCFG_TypeDef *)0x40008000u)
@@ -70,49 +71,49 @@ typedef struct {
 
 // PROC_CONFIG Configuration
 
-#define	SYSCFG_PROC_CONFIG_PROC0_HALTED			(0x1u<<0)
-#define	SYSCFG_PROC_CONFIG_PROC1_HALTED			(0x1u<<1)
+#define	SYSCFG_PROC_CONFIG_PROC0_HALTED			(0x1u<<0u)
+#define	SYSCFG_PROC_CONFIG_PROC1_HALTED			(0x1u<<1u)
 
 // PROC_IN_SYNC_BYPASS Configuration
 
-#define	SYSCFG_PROC_IN_SYNC_BYPASS_GPIO			(0xFFFFFFFFu<<0)
-#define	SYSCFG_PROC_IN_SYNC_BYPASS_GPIO_0		(0x1u<<0)
+#define	SYSCFG_PROC_IN_SYNC_BYPASS_GPIO			(0xFFFFFFFFu<<0u)
+#define	SYSCFG_PROC_IN_SYNC_BYPASS_GPIO_0		(0x1u<<0u)
 
 // PROC_IN_SYNC_BYPASS_HI Configuration
 
-#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_GPIO		(0xFFFFu<<0)
-#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_GPIO_0	(0x1u<<0)
-#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_USB_DP	(0x1u<<24)
-#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_USB_DM	(0x1u<<25)
-#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_QSPI_SCK	(0x1u<<26)
-#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_QSPI_CSN	(0x1u<<27)
-#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_QSPI_SD	(0xFu<<28)
-#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_QSPI_SD_0	(0x1u<<28)
+#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_GPIO		(0xFFFFu<<0u)
+#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_GPIO_0	(0x1u<<0u)
+#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_USB_DP	(0x1u<<24u)
+#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_USB_DM	(0x1u<<25u)
+#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_QSPI_SCK	(0x1u<<26u)
+#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_QSPI_CSN	(0x1u<<27u)
+#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_QSPI_SD	(0xFu<<28u)
+#define	SYSCFG_PROC_IN_SYNC_BYPASS_HI_QSPI_SD_0	(0x1u<<28u)
 
 // DBGFORCE Configuration
 
-#define	SYSCFG_DBGFORCE_SWDO					(0x1u<<0)
-#define	SYSCFG_DBGFORCE_SWDI					(0x1u<<1)
-#define	SYSCFG_DBGFORCE_SWCLK					(0x1u<<2)
-#define	SYSCFG_DBGFORCE_ATTACH					(0x1u<<3)
+#define	SYSCFG_DBGFORCE_SWDO					(0x1u<<0u)
+#define	SYSCFG_DBGFORCE_SWDI					(0x1u<<1u)
+#define	SYSCFG_DBGFORCE_SWCLK					(0x1u<<2u)
+#define	SYSCFG_DBGFORCE_ATTACH					(0x1u<<3u)
 
 // MEMPOWERDOWN Configuration
 
-#define	SYSCFG_MEMPOWERDOWN_SRAM0				(0x1u<<0)
-#define	SYSCFG_MEMPOWERDOWN_SRAM1				(0x1u<<1)
-#define	SYSCFG_MEMPOWERDOWN_SRAM2				(0x1u<<2)
-#define	SYSCFG_MEMPOWERDOWN_SRAM3				(0x1u<<3)
-#define	SYSCFG_MEMPOWERDOWN_SRAM4				(0x1u<<4)
-#define	SYSCFG_MEMPOWERDOWN_SRAM5				(0x1u<<5)
-#define	SYSCFG_MEMPOWERDOWN_SRAM6				(0x1u<<6)
-#define	SYSCFG_MEMPOWERDOWN_SRAM7				(0x1u<<7)
-#define	SYSCFG_MEMPOWERDOWN_SRAM8				(0x1u<<8)
-#define	SYSCFG_MEMPOWERDOWN_SRAM9				(0x1u<<9)
-#define	SYSCFG_MEMPOWERDOWN_USB					(0x1u<<10)
-#define	SYSCFG_MEMPOWERDOWN_ROM					(0x1u<<11)
-#define	SYSCFG_MEMPOWERDOWN_BOOTRAM				(0x1u<<12)
+#define	SYSCFG_MEMPOWERDOWN_SRAM0				(0x1u<<0u)
+#define	SYSCFG_MEMPOWERDOWN_SRAM1				(0x1u<<1u)
+#define	SYSCFG_MEMPOWERDOWN_SRAM2				(0x1u<<2u)
+#define	SYSCFG_MEMPOWERDOWN_SRAM3				(0x1u<<3u)
+#define	SYSCFG_MEMPOWERDOWN_SRAM4				(0x1u<<4u)
+#define	SYSCFG_MEMPOWERDOWN_SRAM5				(0x1u<<5u)
+#define	SYSCFG_MEMPOWERDOWN_SRAM6				(0x1u<<6u)
+#define	SYSCFG_MEMPOWERDOWN_SRAM7				(0x1u<<7u)
+#define	SYSCFG_MEMPOWERDOWN_SRAM8				(0x1u<<8u)
+#define	SYSCFG_MEMPOWERDOWN_SRAM9				(0x1u<<9u)
+#define	SYSCFG_MEMPOWERDOWN_USB					(0x1u<<10u)
+#define	SYSCFG_MEMPOWERDOWN_ROM					(0x1u<<11u)
+#define	SYSCFG_MEMPOWERDOWN_BOOTRAM				(0x1u<<12u)
 
 // AUXCTRL Configuration
 
-#define	SYSCFG_AUXCTRL_AUXCTRL					(0xFFu<<0)
-#define	SYSCFG_AUXCTRL_AUXCTRL_0				(0x1u<<0)
+#define	SYSCFG_AUXCTRL_AUXCTRL					(0xFFu<<0u)
+#define	SYSCFG_AUXCTRL_AUXCTRL_0				(0x1u<<0u)

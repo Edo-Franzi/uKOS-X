@@ -487,7 +487,8 @@ int		_kill_r([[maybe_unused]] reent_t *reent, int pid, [[maybe_unused]] int sig)
  *
  */
 [[noreturn]]
-void	_exit(int number) {
+// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)
+void _exit(int number) {
 
 	crt0_exit(number);
 	while (true) { ; }

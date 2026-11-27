@@ -56,8 +56,6 @@
 
 // Prototypes
 
-extern	void		crt0(void);
-
 static	void		local_interruptions(uint32_t core, uint64_t number);
 static	void		local_exception(uint32_t core, uint64_t number, uint64_t message);
 
@@ -68,7 +66,7 @@ void	Reset_Handler([[maybe_unused]] uint32_t core) {
 }
 void	local_reset(uint32_t core) {
 
-	if (core == 0) {
+	if (core == KCORE_0) {
 
 		__asm volatile ("la	sp,linker_topStackFirst_C0");
 
@@ -168,7 +166,7 @@ void	first_handle_trap(void) {
 static	void	local_interruptions(uint32_t core, uint64_t number) {
 	void	(*go)(uint32_t core, uint64_t number);
 
-	go = (void (*)(uint32_t core, uint64_t number))vExce_intIntVectors[core][number];
+	go = vExce_intIntVectors[core][number];
 	(*go)(core, number);
 }
 
@@ -190,7 +188,7 @@ static	void	local_exception(uint32_t core, uint64_t number, uint64_t message) {
 
 	parameter = (number == IEXC_ENVIRONMENTAL_CALL_M_MODE) ? (message) : (number);
 
-	go = (void (*)(uint32_t core, uint64_t parameter))vExce_intExcVectors[core][number];
+	go = vExce_intExcVectors[core][number];
 	(*go)(core, parameter);
 }
 
@@ -209,7 +207,7 @@ void	first_handle_MachineExternal(uint32_t core, [[maybe_unused]] uint64_t param
 
 	number = (uint64_t)plic->targets.target[core].claim_complete;
 
-	go = (void (*)(uint32_t core, uint64_t number))vExce_extIntVectors[core][number];
+	go = vExce_extIntVectors[core][number];
 	(*go)(core, number);
 }
 
@@ -225,6 +223,6 @@ void	first_handle_MachineExternal(uint32_t core, [[maybe_unused]] uint64_t param
 void	first_handle_EnvironmentalCallM(uint32_t core, uint64_t message) {
 	void	(*go)(uint32_t core, uint64_t message);
 
-	go = (void (*)(uint32_t core, uint64_t message))vMsgs_process[core];
+	go = vMsgs_process[core];
 	(*go)(core, message);
 }

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -57,7 +57,7 @@ typedef struct {
 	volatile	uint32_t	FPSCR;
 } FPU_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	FPU	reinterpret_cast<FPU_TypeDef *>(0xE000EF34u)
 
 #else
@@ -66,35 +66,35 @@ typedef struct {
 
 // FPCCR Configuration
 
-#define	FPU_FPCCR_ASPEN		(0x1u<<31)
-#define	FPU_FPCCR_LSPEN		(0x1u<<30)
-#define	FPU_FPCCR_MONRDY	(0x1u<<8)
-#define	FPU_FPCCR_BFRDY		(0x1u<<6)
-#define	FPU_FPCCR_MMRDY		(0x1u<<5)
-#define	FPU_FPCCR_HFRDY		(0x1u<<4)
-#define	FPU_FPCCR_THREAD	(0x1u<<3)
-#define	FPU_FPCCR_USER		(0x1u<<1)
-#define	FPU_FPCCR_LSPACT	(0x1u<<0)
+#define	FPU_FPCCR_ASPEN		(0x1u<<31u)
+#define	FPU_FPCCR_LSPEN		(0x1u<<30u)
+#define	FPU_FPCCR_MONRDY	(0x1u<<8u)
+#define	FPU_FPCCR_BFRDY		(0x1u<<6u)
+#define	FPU_FPCCR_MMRDY		(0x1u<<5u)
+#define	FPU_FPCCR_HFRDY		(0x1u<<4u)
+#define	FPU_FPCCR_THREAD	(0x1u<<3u)
+#define	FPU_FPCCR_USER		(0x1u<<1u)
+#define	FPU_FPCCR_LSPACT	(0x1u<<0u)
 
 // FPCAR Configuration
 
-#define	FPU_FPCAR_ADDRESS	(0x1FFFFFFFu<<3)
-#define	FPU_FPCAR_ADDRESS_0	(0x1u<<3)
+#define	FPU_FPCAR_ADDRESS	(0x1FFFFFFFu<<3u)
+#define	FPU_FPCAR_ADDRESS_0	(0x1u<<3u)
 
 // FPSCR Configuration
 
-#define	FPU_FPSCR_N			(0x1u<<31)
-#define	FPU_FPSCR_Z			(0x1u<<30)
-#define	FPU_FPSCR_C			(0x1u<<29)
-#define	FPU_FPSCR_V			(0x1u<<28)
-#define	FPU_FPSCR_AHP		(0x1u<<26)
-#define	FPU_FPSCR_DN		(0x1u<<25)
-#define	FPU_FPSCR_FZ		(0x1u<<24)
-#define	FPU_FPSCR_RMODE		(0x3u<<22)
-#define	FPU_FPSCR_RMODE_0	(0x1u<<22)
-#define	FPU_FPSCR_IDC		(0x1u<<7)
-#define	FPU_FPSCR_IXC		(0x1u<<4)
-#define	FPU_FPSCR_UFC		(0x1u<<3)
-#define	FPU_FPSCR_OFC		(0x1u<<2)
-#define	FPU_FPSCR_DZC		(0x1u<<1)
-#define	FPU_FPSCR_IOC		(0x1u<<0)
+#define	FPU_FPSCR_N			(0x1u<<31u)
+#define	FPU_FPSCR_Z			(0x1u<<30u)
+#define	FPU_FPSCR_C			(0x1u<<29u)
+#define	FPU_FPSCR_V			(0x1u<<28u)
+#define	FPU_FPSCR_AHP		(0x1u<<26u)
+#define	FPU_FPSCR_DN		(0x1u<<25u)
+#define	FPU_FPSCR_FZ		(0x1u<<24u)
+#define	FPU_FPSCR_RMODE		(0x3u<<22u)
+#define	FPU_FPSCR_RMODE_0	(0x1u<<22u)
+#define	FPU_FPSCR_IDC		(0x1u<<7u)
+#define	FPU_FPSCR_IXC		(0x1u<<4u)
+#define	FPU_FPSCR_UFC		(0x1u<<3u)
+#define	FPU_FPSCR_OFC		(0x1u<<2u)
+#define	FPU_FPSCR_DZC		(0x1u<<1u)
+#define	FPU_FPSCR_IOC		(0x1u<<0u)

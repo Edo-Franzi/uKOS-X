@@ -85,8 +85,6 @@ extern	void		(* const g_pfnVectors_C0[])(void);
 
 // Prototypes
 
-extern	void	cmns_send(serialManager_t serialManager, const char_t *ascii);
-extern	void	cmns_wait(uint32_t us);
 static	void	local_setLEDs(uint8_t ledNb);
 static	void	local_clrLEDs(uint8_t ledNb);
 static	void	local_cpyLEDs(uint8_t value);

@@ -115,13 +115,14 @@ static	int32_t	prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_
 	kern_getPriority(process, &priority);
 	kern_setPriority(process, KKERN_PRIORITY_HIGH_01);
 
-	if		(bench_00() == false) { status = EXIT_OS_FAILURE; }
-	else if (bench_01() == false) { status = EXIT_OS_FAILURE; }
-	else if (bench_02() == false) { status = EXIT_OS_FAILURE; }
-	else if (bench_03() == false) { status = EXIT_OS_FAILURE; }
-	else if (bench_04() == false) { status = EXIT_OS_FAILURE; }
-	else if (bench_05() == false) { status = EXIT_OS_FAILURE; }
-	else						  {							  }
+	if ((bench_00() == false) ||
+		(bench_01() == false) ||
+		(bench_02() == false) ||
+		(bench_03() == false) ||
+		(bench_04() == false) ||
+		(bench_05() == false)) {
+		status = EXIT_OS_FAILURE;
+	}
 
 	if (status != EXIT_OS_SUCCESS_CLI) { (void)dprintf(KSYST, "Not enough memory.\n"); }
 

@@ -64,7 +64,7 @@
  * @{
  */
 
-#define	KOCT0_NUM	(((uint32_t)'_'<<8) + (uint32_t)'0')
+#define	KOCT0_NUM	(((uint32_t)'_'<<8u) + (uint32_t)'0')
 #define	KOCT0MAN	(KOCT0_NUM<<8u)
 
 #define	KFILL		0u													// Fill without auto-incrementation

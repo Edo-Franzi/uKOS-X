@@ -118,7 +118,7 @@ MODULE(
 #define	SEMAPHORE	KCDC0_SEMAPHORE_RX
 #define	FLUSH		cdc0_flush
 #define	CONFIG		static	const	cdcxCnf_t	configureCDCx = {							\
-										.oKernSync = (uint8_t)(1u<<BSERIAL_SEMAPHORE_RX)	\
+										.oKernSync = (1u<<BSERIAL_SEMAPHORE_RX)				\
 									};														\
 																							\
 					serial_configure(KCDC0, &configureCDCx);								\
@@ -132,7 +132,7 @@ MODULE(
 										.oStopBits = KSERIAL_STOPBITS_1,					\
 										.oParity   = KSERIAL_PARITY_NONE,					\
 										.oBaudRate = KSERIAL_BAUDRATE_DEFAULT,				\
-										.oKernSync = (uint8_t)(1u<<BSERIAL_SEMAPHORE_RX)	\
+										.oKernSync = (1u<<BSERIAL_SEMAPHORE_RX)				\
 									};														\
 																							\
 					serial_configure(KURT0, &configureURTx);								\

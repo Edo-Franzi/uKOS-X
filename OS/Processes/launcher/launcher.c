@@ -166,12 +166,11 @@ static	void	local_process([[maybe_unused]] const void *argument) {
 
 	index = 0u;
 	while (system_getModuleFamily((uint8_t)KID_FAM_PROCESSES, &idModule, &index, &module) == KERR_SYSTEM_NOERR) {
-		if ((idModule != (uint32_t)KID_ALIVE) && (idModule != (uint32_t)KID_LAUNCHER) && (((1u << core) & module->oExecutionCore) != 0u)) {
-			module->oExecution(0u, nullptr);
+		if ((idModule != KID_ALIVE) && (idModule != KID_LAUNCHER) && (((1u << core) & module->oExecutionCore) != 0u)) {			module->oExecution(0u, nullptr);
 		}
 		index++;
 	}
-	if ((system_getModuleId((uint32_t)KID_ALIVE, &index, &module) == KERR_SYSTEM_NOERR) && (((1u<<core) & module->oExecutionCore) != 0u)) {
+	if ((system_getModuleId(KID_ALIVE, &index, &module) == KERR_SYSTEM_NOERR) && (((1u<<core) & module->oExecutionCore) != 0u)) {
 		module->oExecution(argc, &vArgv_alive[core][0]);
 	}
 	LOG(KINFO_SYSTEM, "launcher: all process launched");
@@ -181,7 +180,7 @@ static	void	local_process([[maybe_unused]] const void *argument) {
 
 	index = 0u;
 	while (system_getModuleFamily((uint8_t)KID_FAM_DAEMONS, &idModule, &index, &module) == KERR_SYSTEM_NOERR) {
-		if (((idModule != (uint32_t)KID_IDLE)) && (((1u<<core) & module->oExecutionCore) != 0u)) {
+		if (((idModule != KID_IDLE)) && (((1u<<core) & module->oExecutionCore) != 0u)) {
 			module->oExecution(0u, nullptr);
 		}
 		index++;

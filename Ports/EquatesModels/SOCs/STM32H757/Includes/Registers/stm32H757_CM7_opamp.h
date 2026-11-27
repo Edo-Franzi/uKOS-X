@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -61,7 +61,7 @@ typedef struct {
 	volatile	uint32_t	OPAMP2_HSOTR;
 } OPAMP_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	OPAMP	reinterpret_cast<OPAMP_TypeDef *>(0x40009000u)
 
 #else
@@ -70,62 +70,62 @@ typedef struct {
 
 // OPAMP1_CSR Configuration
 
-#define	OPAMP_OPAMP1_CSR_CALOUT				(0x1u<<30)
-#define	OPAMP_OPAMP1_CSR_TSTREF				(0x1u<<29)
-#define	OPAMP_OPAMP1_CSR_USERTRIM			(0x1u<<18)
-#define	OPAMP_OPAMP1_CSR_PGA_GAIN			(0xFu<<14)
-#define	OPAMP_OPAMP1_CSR_PGA_GAIN_0			(0x1u<<14)
-#define	OPAMP_OPAMP1_CSR_CALSEL				(0x3u<<12)
-#define	OPAMP_OPAMP1_CSR_CALSEL_0			(0x1u<<12)
-#define	OPAMP_OPAMP1_CSR_CALON				(0x1u<<11)
-#define	OPAMP_OPAMP1_CSR_OPAHSM				(0x1u<<8)
-#define	OPAMP_OPAMP1_CSR_VM_SEL				(0x3u<<5)
-#define	OPAMP_OPAMP1_CSR_VM_SEL_0			(0x1u<<5)
-#define	OPAMP_OPAMP1_CSR_VP_SEL				(0x3u<<2)
-#define	OPAMP_OPAMP1_CSR_VP_SEL_0			(0x1u<<2)
-#define	OPAMP_OPAMP1_CSR_FORCE_VP			(0x1u<<1)
-#define	OPAMP_OPAMP1_CSR_OPAEN				(0x1u<<0)
+#define	OPAMP_OPAMP1_CSR_CALOUT				(0x1u<<30u)
+#define	OPAMP_OPAMP1_CSR_TSTREF				(0x1u<<29u)
+#define	OPAMP_OPAMP1_CSR_USERTRIM			(0x1u<<18u)
+#define	OPAMP_OPAMP1_CSR_PGA_GAIN			(0xFu<<14u)
+#define	OPAMP_OPAMP1_CSR_PGA_GAIN_0			(0x1u<<14u)
+#define	OPAMP_OPAMP1_CSR_CALSEL				(0x3u<<12u)
+#define	OPAMP_OPAMP1_CSR_CALSEL_0			(0x1u<<12u)
+#define	OPAMP_OPAMP1_CSR_CALON				(0x1u<<11u)
+#define	OPAMP_OPAMP1_CSR_OPAHSM				(0x1u<<8u)
+#define	OPAMP_OPAMP1_CSR_VM_SEL				(0x3u<<5u)
+#define	OPAMP_OPAMP1_CSR_VM_SEL_0			(0x1u<<5u)
+#define	OPAMP_OPAMP1_CSR_VP_SEL				(0x3u<<2u)
+#define	OPAMP_OPAMP1_CSR_VP_SEL_0			(0x1u<<2u)
+#define	OPAMP_OPAMP1_CSR_FORCE_VP			(0x1u<<1u)
+#define	OPAMP_OPAMP1_CSR_OPAEN				(0x1u<<0u)
 
 // OPAMP1_OTR Configuration
 
-#define	OPAMP_OPAMP1_OTR_TRIMOFFSETP		(0x1Fu<<8)
-#define	OPAMP_OPAMP1_OTR_TRIMOFFSETP_0		(0x1u<<8)
-#define	OPAMP_OPAMP1_OTR_TRIMOFFSETN		(0x1Fu<<0)
-#define	OPAMP_OPAMP1_OTR_TRIMOFFSETN_0		(0x1u<<0)
+#define	OPAMP_OPAMP1_OTR_TRIMOFFSETP		(0x1Fu<<8u)
+#define	OPAMP_OPAMP1_OTR_TRIMOFFSETP_0		(0x1u<<8u)
+#define	OPAMP_OPAMP1_OTR_TRIMOFFSETN		(0x1Fu<<0u)
+#define	OPAMP_OPAMP1_OTR_TRIMOFFSETN_0		(0x1u<<0u)
 
 // OPAMP1_HSOTR Configuration
 
-#define	OPAMP_OPAMP1_HSOTR_TRIMLPOFFSETP	(0x1Fu<<8)
-#define	OPAMP_OPAMP1_HSOTR_TRIMLPOFFSETP_0	(0x1u<<8)
-#define	OPAMP_OPAMP1_HSOTR_TRIMLPOFFSETN	(0x1Fu<<0)
-#define	OPAMP_OPAMP1_HSOTR_TRIMLPOFFSETN_0	(0x1u<<0)
+#define	OPAMP_OPAMP1_HSOTR_TRIMLPOFFSETP	(0x1Fu<<8u)
+#define	OPAMP_OPAMP1_HSOTR_TRIMLPOFFSETP_0	(0x1u<<8u)
+#define	OPAMP_OPAMP1_HSOTR_TRIMLPOFFSETN	(0x1Fu<<0u)
+#define	OPAMP_OPAMP1_HSOTR_TRIMLPOFFSETN_0	(0x1u<<0u)
 
 // OPAMP2_CSR Configuration
 
-#define	OPAMP_OPAMP2_CSR_CALOUT				(0x1u<<30)
-#define	OPAMP_OPAMP2_CSR_TSTREF				(0x1u<<29)
-#define	OPAMP_OPAMP2_CSR_USERTRIM			(0x1u<<18)
-#define	OPAMP_OPAMP2_CSR_PGA_GAIN			(0xFu<<14)
-#define	OPAMP_OPAMP2_CSR_PGA_GAIN_0			(0x1u<<14)
-#define	OPAMP_OPAMP2_CSR_CALSEL				(0x3u<<12)
-#define	OPAMP_OPAMP2_CSR_CALSEL_0			(0x1u<<12)
-#define	OPAMP_OPAMP2_CSR_CALON				(0x1u<<11)
-#define	OPAMP_OPAMP2_CSR_OPAHSM				(0x1u<<8)
-#define	OPAMP_OPAMP2_CSR_VM_SEL				(0x3u<<5)
-#define	OPAMP_OPAMP2_CSR_VM_SEL_0			(0x1u<<5)
-#define	OPAMP_OPAMP2_CSR_FORCE_VP			(0x1u<<1)
-#define	OPAMP_OPAMP2_CSR_OPAEN				(0x1u<<0)
+#define	OPAMP_OPAMP2_CSR_CALOUT				(0x1u<<30u)
+#define	OPAMP_OPAMP2_CSR_TSTREF				(0x1u<<29u)
+#define	OPAMP_OPAMP2_CSR_USERTRIM			(0x1u<<18u)
+#define	OPAMP_OPAMP2_CSR_PGA_GAIN			(0xFu<<14u)
+#define	OPAMP_OPAMP2_CSR_PGA_GAIN_0			(0x1u<<14u)
+#define	OPAMP_OPAMP2_CSR_CALSEL				(0x3u<<12u)
+#define	OPAMP_OPAMP2_CSR_CALSEL_0			(0x1u<<12u)
+#define	OPAMP_OPAMP2_CSR_CALON				(0x1u<<11u)
+#define	OPAMP_OPAMP2_CSR_OPAHSM				(0x1u<<8u)
+#define	OPAMP_OPAMP2_CSR_VM_SEL				(0x3u<<5u)
+#define	OPAMP_OPAMP2_CSR_VM_SEL_0			(0x1u<<5u)
+#define	OPAMP_OPAMP2_CSR_FORCE_VP			(0x1u<<1u)
+#define	OPAMP_OPAMP2_CSR_OPAEN				(0x1u<<0u)
 
 // OPAMP2_OTR Configuration
 
-#define	OPAMP_OPAMP2_OTR_TRIMOFFSETP		(0x1Fu<<8)
-#define	OPAMP_OPAMP2_OTR_TRIMOFFSETP_0		(0x1u<<8)
-#define	OPAMP_OPAMP2_OTR_TRIMOFFSETN		(0x1Fu<<0)
-#define	OPAMP_OPAMP2_OTR_TRIMOFFSETN_0		(0x1u<<0)
+#define	OPAMP_OPAMP2_OTR_TRIMOFFSETP		(0x1Fu<<8u)
+#define	OPAMP_OPAMP2_OTR_TRIMOFFSETP_0		(0x1u<<8u)
+#define	OPAMP_OPAMP2_OTR_TRIMOFFSETN		(0x1Fu<<0u)
+#define	OPAMP_OPAMP2_OTR_TRIMOFFSETN_0		(0x1u<<0u)
 
 // OPAMP2_HSOTR Configuration
 
-#define	OPAMP_OPAMP2_HSOTR_TRIMLPOFFSETP	(0x1Fu<<8)
-#define	OPAMP_OPAMP2_HSOTR_TRIMLPOFFSETP_0	(0x1u<<8)
-#define	OPAMP_OPAMP2_HSOTR_TRIMLPOFFSETN	(0x1Fu<<0)
-#define	OPAMP_OPAMP2_HSOTR_TRIMLPOFFSETN_0	(0x1u<<0)
+#define	OPAMP_OPAMP2_HSOTR_TRIMLPOFFSETP	(0x1Fu<<8u)
+#define	OPAMP_OPAMP2_HSOTR_TRIMLPOFFSETP_0	(0x1u<<8u)
+#define	OPAMP_OPAMP2_HSOTR_TRIMLPOFFSETN	(0x1Fu<<0u)
+#define	OPAMP_OPAMP2_HSOTR_TRIMLPOFFSETN_0	(0x1u<<0u)

@@ -216,8 +216,8 @@ extern	int32_t	urt1_read(uint8_t *buffer, uint32_t *size);
  * int32_t    status;
  * char_t     *identifier[2];
  *
- *    status = urt1_getIdSemaphore(BSERIAL_SEMAPHORE_RX, &identifier[0];
- *    status = urt1_getIdSemaphore(BSERIAL_SEMAPHORE_TX, &identifier[1];
+ *    status = urt1_getIdSemaphore(BSERIAL_SEMAPHORE_RX, &identifier[0]);
+ *    status = urt1_getIdSemaphore(BSERIAL_SEMAPHORE_TX, &identifier[1]);
  *
  *    (void)dprintf(KSYST, "Semaphore ids: %s, ...%s\n", identifier[0], identifier[1]);
  * \endcode

@@ -132,7 +132,7 @@ struct uKOS_module {
 
 // Families
 
-enum {
+enum : uint32_t {
 			KID_FAM_ALL_FAMILIES   = (uint32_t)'A',															// "A x x _" ---> All families
 			KID_FAM_APPLICATIONS   = (uint32_t)'U',															// "U x x _" ---> Stand-alone applications
 			KID_FAM_CLI			   = (uint32_t)'X',															// "X x x _" ---> CLI
@@ -153,198 +153,198 @@ enum {
 
 // Lib_kernels
 
-enum {
-			KNUM_KERN			   = (((uint32_t)'0'<<8) + (uint32_t)'0')									// kern manager
+enum : uint32_t {
+			KNUM_KERN			   = (((uint32_t)'0'<<8u) + (uint32_t)'0')									// kern manager
 };
 
 // Lib_generics
 
-enum {
-			KNUM_ASMP			   = (((uint32_t)'0'<<8) + (uint32_t)'0'),									// asmp manager
-			KNUM_CALENDAR		   = (((uint32_t)'0'<<8) + (uint32_t)'1'),									// calendar manager
-			KNUM_MACHINE		   = (((uint32_t)'0'<<8) + (uint32_t)'2'),									// machine manager
-			KNUM_MEMO			   = (((uint32_t)'0'<<8) + (uint32_t)'3'),									// memo manager
-			KNUM_NEWLIB			   = (((uint32_t)'0'<<8) + (uint32_t)'4'),									// newlib module
-			KNUM_RECORD			   = (((uint32_t)'0'<<8) + (uint32_t)'5'),									// record manager
-			KNUM_SYSTEM			   = (((uint32_t)'0'<<8) + (uint32_t)'6'),									// system manager
-			KNUM_TEXT			   = (((uint32_t)'0'<<8) + (uint32_t)'7')									// text manager
+enum : uint32_t {
+			KNUM_ASMP			   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// asmp manager
+			KNUM_CALENDAR		   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// calendar manager
+			KNUM_MACHINE		   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// machine manager
+			KNUM_MEMO			   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// memo manager
+			KNUM_NEWLIB			   = (((uint32_t)'0'<<8u) + (uint32_t)'4'),									// newlib module
+			KNUM_RECORD			   = (((uint32_t)'0'<<8u) + (uint32_t)'5'),									// record manager
+			KNUM_SYSTEM			   = (((uint32_t)'0'<<8u) + (uint32_t)'6'),									// system manager
+			KNUM_TEXT			   = (((uint32_t)'0'<<8u) + (uint32_t)'7')									// text manager
 };
 
 // Lib_peripherals
 
-enum {
-			KNUM_ADC			   = (((uint32_t)'0'<<8) + (uint32_t)'0'),									// adc manager
-			KNUM_BATTERY		   = (((uint32_t)'0'<<8) + (uint32_t)'1'),									// battery manager
-			KNUM_I2C			   = (((uint32_t)'0'<<8) + (uint32_t)'2'),									// i2c manager
-			KNUM_I2C0			   = (((uint32_t)'0'<<8) + (uint32_t)'3'),									// i2c0 manager
-			KNUM_I2C1			   = (((uint32_t)'0'<<8) + (uint32_t)'4'),									// i2c1 manager
-			KNUM_I2C2			   = (((uint32_t)'0'<<8) + (uint32_t)'5'),									// i2c2 manager
-			KNUM_I2C3			   = (((uint32_t)'0'<<8) + (uint32_t)'6'),									// i2c3 manager
-			KNUM_IMAGER			   = (((uint32_t)'0'<<8) + (uint32_t)'7'),									// imager manager
-			KNUM_IMU			   = (((uint32_t)'0'<<8) + (uint32_t)'8'),									// imu manager
-			KNUM_LED			   = (((uint32_t)'0'<<8) + (uint32_t)'9'),									// led manager
-			KNUM_SPI			   = (((uint32_t)'1'<<8) + (uint32_t)'0'),									// spi manager
-			KNUM_SPI0			   = (((uint32_t)'1'<<8) + (uint32_t)'1'),									// spi0 manager
-			KNUM_SPI1			   = (((uint32_t)'1'<<8) + (uint32_t)'2'),									// spi1 manager
-			KNUM_SPI2			   = (((uint32_t)'1'<<8) + (uint32_t)'3'),									// spi2 manager
-			KNUM_SPI3			   = (((uint32_t)'1'<<8) + (uint32_t)'4'),									// spi3 manager
-			KNUM_SWITCH			   = (((uint32_t)'1'<<8) + (uint32_t)'5'),									// switch manager
-			KNUM_TEMPERATURE	   = (((uint32_t)'1'<<8) + (uint32_t)'6'),									// temperature manager
-			KNUM_WATCHDOG		   = (((uint32_t)'1'<<8) + (uint32_t)'7')									// watchdog manager
+enum : uint32_t {
+			KNUM_ADC			   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// adc manager
+			KNUM_BATTERY		   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// battery manager
+			KNUM_I2C			   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// i2c manager
+			KNUM_I2C0			   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// i2c0 manager
+			KNUM_I2C1			   = (((uint32_t)'0'<<8u) + (uint32_t)'4'),									// i2c1 manager
+			KNUM_I2C2			   = (((uint32_t)'0'<<8u) + (uint32_t)'5'),									// i2c2 manager
+			KNUM_I2C3			   = (((uint32_t)'0'<<8u) + (uint32_t)'6'),									// i2c3 manager
+			KNUM_IMAGER			   = (((uint32_t)'0'<<8u) + (uint32_t)'7'),									// imager manager
+			KNUM_IMU			   = (((uint32_t)'0'<<8u) + (uint32_t)'8'),									// imu manager
+			KNUM_LED			   = (((uint32_t)'0'<<8u) + (uint32_t)'9'),									// led manager
+			KNUM_SPI			   = (((uint32_t)'1'<<8u) + (uint32_t)'0'),									// spi manager
+			KNUM_SPI0			   = (((uint32_t)'1'<<8u) + (uint32_t)'1'),									// spi0 manager
+			KNUM_SPI1			   = (((uint32_t)'1'<<8u) + (uint32_t)'2'),									// spi1 manager
+			KNUM_SPI2			   = (((uint32_t)'1'<<8u) + (uint32_t)'3'),									// spi2 manager
+			KNUM_SPI3			   = (((uint32_t)'1'<<8u) + (uint32_t)'4'),									// spi3 manager
+			KNUM_SWITCH			   = (((uint32_t)'1'<<8u) + (uint32_t)'5'),									// switch manager
+			KNUM_TEMPERATURE	   = (((uint32_t)'1'<<8u) + (uint32_t)'6'),									// temperature manager
+			KNUM_WATCHDOG		   = (((uint32_t)'1'<<8u) + (uint32_t)'7')									// watchdog manager
 };
 
 // Lib_serials
 
-enum {
-			KNUM_CDC0			   = (((uint32_t)'0'<<8) + (uint32_t)'0'),									// cdc0 manager
-			KNUM_CDC1			   = (((uint32_t)'0'<<8) + (uint32_t)'1'),									// cdc1 manager
-			KNUM_SERIAL			   = (((uint32_t)'0'<<8) + (uint32_t)'2'),									// serial manager
-			KNUM_URT0			   = (((uint32_t)'0'<<8) + (uint32_t)'3'),									// urt0 manager
-			KNUM_URT1			   = (((uint32_t)'0'<<8) + (uint32_t)'4'),									// urt1 manager
-			KNUM_URT2			   = (((uint32_t)'0'<<8) + (uint32_t)'5'),									// urt2 manager
-			KNUM_URT3			   = (((uint32_t)'0'<<8) + (uint32_t)'6'),									// urt3 manager
-			KNUM_URT4			   = (((uint32_t)'0'<<8) + (uint32_t)'7'),									// urt4 manager
-			KNUM_WFI0			   = (((uint32_t)'0'<<8) + (uint32_t)'8'),									// wfi0 manager
-			KNUM_BLE0			   = (((uint32_t)'0'<<8) + (uint32_t)'9')									// ble0 manager
+enum : uint32_t {
+			KNUM_CDC0			   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// cdc0 manager
+			KNUM_CDC1			   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// cdc1 manager
+			KNUM_SERIAL			   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// serial manager
+			KNUM_URT0			   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// urt0 manager
+			KNUM_URT1			   = (((uint32_t)'0'<<8u) + (uint32_t)'4'),									// urt1 manager
+			KNUM_URT2			   = (((uint32_t)'0'<<8u) + (uint32_t)'5'),									// urt2 manager
+			KNUM_URT3			   = (((uint32_t)'0'<<8u) + (uint32_t)'6'),									// urt3 manager
+			KNUM_URT4			   = (((uint32_t)'0'<<8u) + (uint32_t)'7'),									// urt4 manager
+			KNUM_WFI0			   = (((uint32_t)'0'<<8u) + (uint32_t)'8'),									// wfi0 manager
+			KNUM_BLE0			   = (((uint32_t)'0'<<8u) + (uint32_t)'9')									// ble0 manager
 };
 
 // Lib_cryptographics
 
-enum {
-			KNUM_RANDOM			   = (((uint32_t)'0'<<8) + (uint32_t)'0')									// random manager
+enum : uint32_t {
+			KNUM_RANDOM			   = (((uint32_t)'0'<<8u) + (uint32_t)'0')									// random manager
 };
 
 // Lib_neurals
 
-enum {
-			KNUM_MLPN			   = (((uint32_t)'0'<<8) + (uint32_t)'0')									// mlpn manager
+enum : uint32_t {
+			KNUM_MLPN			   = (((uint32_t)'0'<<8u) + (uint32_t)'0')									// mlpn manager
 };
 
 // CLI
 
-enum {
-			KNUM_BANGLA			   = (((uint32_t)'0'<<8) + (uint32_t)'0'),									// bangla module
-			KNUM_BENCH			   = (((uint32_t)'0'<<8) + (uint32_t)'1'),									// bench module
-			KNUM_CONSOLE		   = (((uint32_t)'0'<<8) + (uint32_t)'2'),									// console module
-			KNUM_CYCLE			   = (((uint32_t)'0'<<8) + (uint32_t)'3'),									// cycle module
-			KNUM_DUMP			   = (((uint32_t)'0'<<8) + (uint32_t)'4'),									// dump module
-			KNUM_DUMP_LOG		   = (((uint32_t)'0'<<8) + (uint32_t)'5'),									// dumplog module
-			KNUM_DUMP_SHARED	   = (((uint32_t)'0'<<8) + (uint32_t)'6'),									// dumplog module
-			KNUM_DUMP_TRACE		   = (((uint32_t)'0'<<8) + (uint32_t)'7'),									// dumptrace module
-			KNUM_DATE			   = (((uint32_t)'0'<<8) + (uint32_t)'8'),									// date management
-			KNUM_ECHO			   = (((uint32_t)'0'<<8) + (uint32_t)'9'),									// echo module
-			KNUM_ESP32			   = (((uint32_t)'1'<<8) + (uint32_t)'0'),									// esp32 module
-			KNUM_FILL			   = (((uint32_t)'1'<<8) + (uint32_t)'1'),									// fill module
-			KNUM_FS				   = (((uint32_t)'1'<<8) + (uint32_t)'2'),									// semaphore module
-			KNUM_GDB			   = (((uint32_t)'1'<<8) + (uint32_t)'3'),									// gdb management
-			KNUM_HEX_LOADER	       = (((uint32_t)'1'<<8) + (uint32_t)'4'),									// hexloader module
-			KNUM_KILL			   = (((uint32_t)'1'<<8) + (uint32_t)'5'),									// kill module
-			KNUM_LIST			   = (((uint32_t)'1'<<8) + (uint32_t)'6'),									// list module
-			KNUM_MEMORY			   = (((uint32_t)'1'<<8) + (uint32_t)'7'),									// memory module
-			KNUM_MAN			   = (((uint32_t)'1'<<8) + (uint32_t)'8'),									// man module
-			KNUM_MEM_CK			   = (((uint32_t)'1'<<8) + (uint32_t)'9'),									// memck module
-			KNUM_MUTEX			   = (((uint32_t)'2'<<8) + (uint32_t)'0'),									// mutex module
-			KNUM_OBJECT			   = (((uint32_t)'2'<<8) + (uint32_t)'1'),									// object module
-			KNUM_POWER			   = (((uint32_t)'2'<<8) + (uint32_t)'2'),									// power module
-			KNUM_PROCESS		   = (((uint32_t)'2'<<8) + (uint32_t)'3'),									// process module
-			KNUM_RND			   = (((uint32_t)'2'<<8) + (uint32_t)'4'),									// rnd module
-			KNUM_ROMABLE_0		   = (((uint32_t)'2'<<8) + (uint32_t)'5'),									// romable module 0
-			KNUM_ROMABLE_1		   = (((uint32_t)'2'<<8) + (uint32_t)'6'),									// romable module 1
-			KNUM_ROMABLE_2		   = (((uint32_t)'2'<<8) + (uint32_t)'7'),									// romable module 2
-			KNUM_ROMABLE_3		   = (((uint32_t)'2'<<8) + (uint32_t)'8'),									// romable module 3
-			KNUM_RUN			   = (((uint32_t)'2'<<8) + (uint32_t)'9'),									// run module
-			KNUM_RUN_DEMO		   = (((uint32_t)'3'<<8) + (uint32_t)'0'),									// run a demo module
-			KNUM_RESTART		   = (((uint32_t)'3'<<8) + (uint32_t)'1'),									// remote module
-			KNUM_S_LOADER		   = (((uint32_t)'3'<<8) + (uint32_t)'2'),									// sloader module
-			KNUM_SEMAPHORE		   = (((uint32_t)'3'<<8) + (uint32_t)'3'),									// semaphore module
-			KNUM_SZ_KERN		   = (((uint32_t)'3'<<8) + (uint32_t)'4'),									// szkern module
-			KNUM_TEST_ASMP		   = (((uint32_t)'3'<<8) + (uint32_t)'5'),									// test of the multi-core asmp layer
-			KNUM_TEST_MALLOC	   = (((uint32_t)'3'<<8) + (uint32_t)'6'),									// test of the memo_malloc module
-			KNUM_TEST_HEAP		   = (((uint32_t)'3'<<8) + (uint32_t)'7'),									// test of the heap
-			KNUM_TEST_RAM		   = (((uint32_t)'3'<<8) + (uint32_t)'8'),									// test of the RAM (hardware) module
-			KNUM_TEST_SDCARD	   = (((uint32_t)'3'<<8) + (uint32_t)'9'),									// test of the sdcard module
-			KNUM_TEST_MCORE		   = (((uint32_t)'4'<<8) + (uint32_t)'0'),									// test of the multi-core mcore layer
-			KNUM_UKOS			   = (((uint32_t)'4'<<8) + (uint32_t)'1'),									// uKOS-X module
-			KNUM_VIEWER			   = (((uint32_t)'4'<<8) + (uint32_t)'2'),									// viewer module
-			KNUM_WK_MICROPYTHON	   = (((uint32_t)'4'<<8) + (uint32_t)'3'),									// micropython module
-			KNUM_WK_SERIAL		   = (((uint32_t)'4'<<8) + (uint32_t)'4'),									// serial module
-			KNUM_WK_I2C			   = (((uint32_t)'4'<<8) + (uint32_t)'5'),									// i2c module
-			KNUM_WK_SPI			   = (((uint32_t)'4'<<8) + (uint32_t)'6'),									// spi module
-			KNUM_X				   = (((uint32_t)'4'<<8) + (uint32_t)'7')									// X module
+enum : uint32_t {
+			KNUM_BANGLA			   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// bangla module
+			KNUM_BENCH			   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// bench module
+			KNUM_CONSOLE		   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// console module
+			KNUM_CYCLE			   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// cycle module
+			KNUM_DUMP			   = (((uint32_t)'0'<<8u) + (uint32_t)'4'),									// dump module
+			KNUM_DUMP_LOG		   = (((uint32_t)'0'<<8u) + (uint32_t)'5'),									// dumplog module
+			KNUM_DUMP_SHARED	   = (((uint32_t)'0'<<8u) + (uint32_t)'6'),									// dumplog module
+			KNUM_DUMP_TRACE		   = (((uint32_t)'0'<<8u) + (uint32_t)'7'),									// dumptrace module
+			KNUM_DATE			   = (((uint32_t)'0'<<8u) + (uint32_t)'8'),									// date management
+			KNUM_ECHO			   = (((uint32_t)'0'<<8u) + (uint32_t)'9'),									// echo module
+			KNUM_ESP32			   = (((uint32_t)'1'<<8u) + (uint32_t)'0'),									// esp32 module
+			KNUM_FILL			   = (((uint32_t)'1'<<8u) + (uint32_t)'1'),									// fill module
+			KNUM_FS				   = (((uint32_t)'1'<<8u) + (uint32_t)'2'),									// semaphore module
+			KNUM_GDB			   = (((uint32_t)'1'<<8u) + (uint32_t)'3'),									// gdb management
+			KNUM_HEX_LOADER	       = (((uint32_t)'1'<<8u) + (uint32_t)'4'),									// hexloader module
+			KNUM_KILL			   = (((uint32_t)'1'<<8u) + (uint32_t)'5'),									// kill module
+			KNUM_LIST			   = (((uint32_t)'1'<<8u) + (uint32_t)'6'),									// list module
+			KNUM_MEMORY			   = (((uint32_t)'1'<<8u) + (uint32_t)'7'),									// memory module
+			KNUM_MAN			   = (((uint32_t)'1'<<8u) + (uint32_t)'8'),									// man module
+			KNUM_MEM_CK			   = (((uint32_t)'1'<<8u) + (uint32_t)'9'),									// memck module
+			KNUM_MUTEX			   = (((uint32_t)'2'<<8u) + (uint32_t)'0'),									// mutex module
+			KNUM_OBJECT			   = (((uint32_t)'2'<<8u) + (uint32_t)'1'),									// object module
+			KNUM_POWER			   = (((uint32_t)'2'<<8u) + (uint32_t)'2'),									// power module
+			KNUM_PROCESS		   = (((uint32_t)'2'<<8u) + (uint32_t)'3'),									// process module
+			KNUM_RND			   = (((uint32_t)'2'<<8u) + (uint32_t)'4'),									// rnd module
+			KNUM_ROMABLE_0		   = (((uint32_t)'2'<<8u) + (uint32_t)'5'),									// romable module 0
+			KNUM_ROMABLE_1		   = (((uint32_t)'2'<<8u) + (uint32_t)'6'),									// romable module 1
+			KNUM_ROMABLE_2		   = (((uint32_t)'2'<<8u) + (uint32_t)'7'),									// romable module 2
+			KNUM_ROMABLE_3		   = (((uint32_t)'2'<<8u) + (uint32_t)'8'),									// romable module 3
+			KNUM_RUN			   = (((uint32_t)'2'<<8u) + (uint32_t)'9'),									// run module
+			KNUM_RUN_DEMO		   = (((uint32_t)'3'<<8u) + (uint32_t)'0'),									// run a demo module
+			KNUM_RESTART		   = (((uint32_t)'3'<<8u) + (uint32_t)'1'),									// remote module
+			KNUM_S_LOADER		   = (((uint32_t)'3'<<8u) + (uint32_t)'2'),									// sloader module
+			KNUM_SEMAPHORE		   = (((uint32_t)'3'<<8u) + (uint32_t)'3'),									// semaphore module
+			KNUM_SZ_KERN		   = (((uint32_t)'3'<<8u) + (uint32_t)'4'),									// szkern module
+			KNUM_TEST_ASMP		   = (((uint32_t)'3'<<8u) + (uint32_t)'5'),									// test of the multi-core asmp layer
+			KNUM_TEST_MALLOC	   = (((uint32_t)'3'<<8u) + (uint32_t)'6'),									// test of the memo_malloc module
+			KNUM_TEST_HEAP		   = (((uint32_t)'3'<<8u) + (uint32_t)'7'),									// test of the heap
+			KNUM_TEST_RAM		   = (((uint32_t)'3'<<8u) + (uint32_t)'8'),									// test of the RAM (hardware) module
+			KNUM_TEST_SDCARD	   = (((uint32_t)'3'<<8u) + (uint32_t)'9'),									// test of the sdcard module
+			KNUM_TEST_MCORE		   = (((uint32_t)'4'<<8u) + (uint32_t)'0'),									// test of the multi-core mcore layer
+			KNUM_UKOS			   = (((uint32_t)'4'<<8u) + (uint32_t)'1'),									// uKOS-X module
+			KNUM_VIEWER			   = (((uint32_t)'4'<<8u) + (uint32_t)'2'),									// viewer module
+			KNUM_WK_MICROPYTHON	   = (((uint32_t)'4'<<8u) + (uint32_t)'3'),									// micropython module
+			KNUM_WK_SERIAL		   = (((uint32_t)'4'<<8u) + (uint32_t)'4'),									// serial module
+			KNUM_WK_I2C			   = (((uint32_t)'4'<<8u) + (uint32_t)'5'),									// i2c module
+			KNUM_WK_SPI			   = (((uint32_t)'4'<<8u) + (uint32_t)'6'),									// spi module
+			KNUM_X				   = (((uint32_t)'4'<<8u) + (uint32_t)'7')									// X module
 };
 
 // Startups
 
-enum {
-			KNUM_BOOT			   = (((uint32_t)'0'<<8) + (uint32_t)'O'),									// boot module
-			KNUM_CMNS			   = (((uint32_t)'0'<<8) + (uint32_t)'1'),									// cmns module
-			KNUM_CRT0			   = (((uint32_t)'0'<<8) + (uint32_t)'2'),									// crt0 module
-			KNUM_EXCE			   = (((uint32_t)'0'<<8) + (uint32_t)'3'),									// exce module
-			KNUM_INIT			   = (((uint32_t)'0'<<8) + (uint32_t)'4')									// init module
+enum : uint32_t {
+			KNUM_BOOT			   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// boot module
+			KNUM_CMNS			   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// cmns module
+			KNUM_CRT0			   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// crt0 module
+			KNUM_EXCE			   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// exce module
+			KNUM_INIT			   = (((uint32_t)'0'<<8u) + (uint32_t)'4')									// init module
 };
 
 // Processes
 
-enum {
-			KNUM_ALIVE			   = (((uint32_t)'0'<<8) + (uint32_t)'0'),									// alive module
-			KNUM_EEPROM			   = (((uint32_t)'0'<<8) + (uint32_t)'1'),									// eeprom module (test)
-			KNUM_GET_IMAGE		   = (((uint32_t)'0'<<8) + (uint32_t)'2'),									// getImage module
-			KNUM_GET_TEMP		   = (((uint32_t)'0'<<8) + (uint32_t)'3'),									// get temp module (demo)
-			KNUM_LAUNCHER		   = (((uint32_t)'0'<<8) + (uint32_t)'4'),									// launcher module
-			KNUM_MCORE			   = (((uint32_t)'0'<<8) + (uint32_t)'5'),									// multi-core module
-			KNUM_NOP			   = (((uint32_t)'0'<<8) + (uint32_t)'6'),									// nop module (test)
-			KNUM_STARTUP		   = (((uint32_t)'0'<<8) + (uint32_t)'7'),									// startup module
-            KNUM_TUSB              = (((uint32_t)'0'<<8) + (uint32_t)'8'),                                  // TinyUSB moduele
-            KNUM_SPLASH            = (((uint32_t)'0'<<8) + (uint32_t)'9')                                   // splash module
+enum : uint32_t {
+			KNUM_ALIVE			   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// alive module
+			KNUM_EEPROM			   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// eeprom module (test)
+			KNUM_GET_IMAGE		   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// getImage module
+			KNUM_GET_TEMP		   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// get temp module (demo)
+			KNUM_LAUNCHER		   = (((uint32_t)'0'<<8u) + (uint32_t)'4'),									// launcher module
+			KNUM_NOP			   = (((uint32_t)'0'<<8u) + (uint32_t)'5'),									// nop module (test)
+			KNUM_STARTUP		   = (((uint32_t)'0'<<8u) + (uint32_t)'6'),									// startup module
+            KNUM_TUSB              = (((uint32_t)'0'<<8u) + (uint32_t)'7'),                                  // TinyUSB moduele
+            KNUM_SPLASH            = (((uint32_t)'0'<<8u) + (uint32_t)'8')                                   // splash module
 };
 
 // Daemons
 
-enum {
-			KNUM_IDLE			   = (((uint32_t)'0'<<8) + (uint32_t)'0'),									// idle module
-			KNUM_RTC			   = (((uint32_t)'0'<<8) + (uint32_t)'1'),									// rtc module
-			KNUM_STIMER			   = (((uint32_t)'0'<<8) + (uint32_t)'2'),									// stimer module
-			KNUM_STACK			   = (((uint32_t)'0'<<8) + (uint32_t)'3')									// stack module
+enum : uint32_t {
+			KNUM_IDLE			   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// idle module
+			KNUM_MCORE			   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// multi-core module
+			KNUM_RTC			   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// rtc module
+			KNUM_STIMER			   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// stimer module
+			KNUM_STACK			   = (((uint32_t)'0'<<8u) + (uint32_t)'4')									// stack module
 };
 
 // Shared
 
-enum {
-			KNUM_SHARED_I2C_0	   = (((uint32_t)'0'<<8) + (uint32_t)'0'),									// shared i2c0 module
-			KNUM_SHARED_I2C_1	   = (((uint32_t)'0'<<8) + (uint32_t)'1'),									// shared i2c1 module
-			KNUM_SHARED_I2C_2	   = (((uint32_t)'0'<<8) + (uint32_t)'2'),									// shared i2c2 module
-			KNUM_SHARED_I2C_3	   = (((uint32_t)'0'<<8) + (uint32_t)'3'),									// shared i2c3 module
-			KNUM_SHARED_SPI_0	   = (((uint32_t)'0'<<8) + (uint32_t)'4'),									// shared spi0 module
-			KNUM_SHARED_SPI_1	   = (((uint32_t)'0'<<8) + (uint32_t)'5'),									// shared spi1 module
-			KNUM_SHARED_SPI_2	   = (((uint32_t)'0'<<8) + (uint32_t)'6'),									// shared spi2 module
-			KNUM_SHARED_SPI_3	   = (((uint32_t)'0'<<8) + (uint32_t)'7')									// shared spi3 module
+enum : uint32_t {
+			KNUM_SHARED_I2C_0	   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// shared i2c0 module
+			KNUM_SHARED_I2C_1	   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// shared i2c1 module
+			KNUM_SHARED_I2C_2	   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// shared i2c2 module
+			KNUM_SHARED_I2C_3	   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// shared i2c3 module
+			KNUM_SHARED_SPI_0	   = (((uint32_t)'0'<<8u) + (uint32_t)'4'),									// shared spi0 module
+			KNUM_SHARED_SPI_1	   = (((uint32_t)'0'<<8u) + (uint32_t)'5'),									// shared spi1 module
+			KNUM_SHARED_SPI_2	   = (((uint32_t)'0'<<8u) + (uint32_t)'6'),									// shared spi2 module
+			KNUM_SHARED_SPI_3	   = (((uint32_t)'0'<<8u) + (uint32_t)'7')									// shared spi3 module
 };
 
 // Storage
 
-enum {
-			KNUM_SDCARD			   = (((uint32_t)'0'<<8) + (uint32_t)'0'),									// sdcard manager
-			KNUM_SDNAND			   = (((uint32_t)'0'<<8) + (uint32_t)'1'),									// sdnand manager
-			KNUM_FLASH			   = (((uint32_t)'0'<<8) + (uint32_t)'2'),									// flash manager
-			KNUM_STORAGE		   = (((uint32_t)'0'<<8) + (uint32_t)'3')									// storage manager
+enum : uint32_t {
+			KNUM_SDCARD			   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// sdcard manager
+			KNUM_SDNAND			   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// sdnand manager
+			KNUM_FLASH			   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// flash manager
+			KNUM_STORAGE		   = (((uint32_t)'0'<<8u) + (uint32_t)'3')									// storage manager
 };
 
 // Applications
 
-enum {
-			KNUM_APPLICATION	   = (((uint32_t)'0'<<8) + (uint32_t)'0')									// user application module
+enum : uint32_t {
+			KNUM_APPLICATION	   = (((uint32_t)'0'<<8u) + (uint32_t)'0')									// user application module
 };
 
 // Third parties
 
-enum {
-			KNUM_FATFS			   = (((uint32_t)'0'<<8) + (uint32_t)'0'),									// FatFs library
-			KNUM_MICROPYTHON	   = (((uint32_t)'0'<<8) + (uint32_t)'1'),									// mpyt (micropython)library
-			KNUM_TFLITE			   = (((uint32_t)'0'<<8) + (uint32_t)'2'),									// tensorflow lite library
-			KNUM_TINYUSB		   = (((uint32_t)'0'<<8) + (uint32_t)'3'),									// tinyusb library
-			KNUM_LVGL			   = (((uint32_t)'0'<<8) + (uint32_t)'4'),									// lvgl library
-			KNUM_DEC_NUMBER		   = (((uint32_t)'0'<<8) + (uint32_t)'5'),									// decnumber library
-			KNUM_INTEL_RDF_MATH	   = (((uint32_t)'0'<<8) + (uint32_t)'6')									// IntelRDFMath library
+enum : uint32_t {
+			KNUM_FATFS			   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// FatFs library
+			KNUM_MICROPYTHON	   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// mpyt (micropython)library
+			KNUM_TFLITE			   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// tensorflow lite library
+			KNUM_TINYUSB		   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// tinyusb library
+			KNUM_LVGL			   = (((uint32_t)'0'<<8u) + (uint32_t)'4'),									// lvgl library
+			KNUM_DEC_NUMBER		   = (((uint32_t)'0'<<8u) + (uint32_t)'5'),									// decnumber library
+			KNUM_INTEL_RDF_MATH	   = (((uint32_t)'0'<<8u) + (uint32_t)'6')									// IntelRDFMath library
 };
 
 #if (defined(__cplusplus))

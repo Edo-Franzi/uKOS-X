@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -55,7 +55,7 @@ typedef struct {
 	volatile	uint32_t	UNUSED;
 } SWI_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	SWI0_NS	reinterpret_cast<SWI_TypeDef *>(0x4101A000u)
 #define	SWI1_NS	reinterpret_cast<SWI_TypeDef *>(0x4101B000u)
 #define	SWI2_NS	reinterpret_cast<SWI_TypeDef *>(0x4101C000u)

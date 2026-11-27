@@ -66,7 +66,6 @@ STRG_LOC_CONST(aStrSemaphore_TX_C0[]) = KUART_SEMAPHORE_TX_C0;
 
 // Prototypes
 
-extern	void	cmns_wait(uint32_t us);
 static	void	local_UART_IRQHandler_C0(void);
 
 /*
@@ -176,8 +175,8 @@ static	int32_t	model_uart_configure_C0(const urtxCnf_t *configure) {
 		default:					   { BAUDRATE(UART0, UART_FREQUENCY_C0, KSERIAL_DEFAULT_BAUDRATE); break; }
 	}
 
-	vWithSemaphore_RX_C0 = ((configure->oKernSync & (uint8_t)(1u<<BSERIAL_SEMAPHORE_RX)) != 0u) ? (true) : (false);
-	vWithSemaphore_TX_C0 = ((configure->oKernSync & (uint8_t)(1u<<BSERIAL_SEMAPHORE_TX)) != 0u) ? (true) : (false);
+	vWithSemaphore_RX_C0 = ((configure->oKernSync & (1u<<BSERIAL_SEMAPHORE_RX)) != 0u) ? (true) : (false);
+	vWithSemaphore_TX_C0 = ((configure->oKernSync & (1u<<BSERIAL_SEMAPHORE_TX)) != 0u) ? (true) : (false);
 	UART_C0->UARTCR |= UART_UARTCR_UARTEN;
 	RETURN_INT_RESTORE(KERR_SERIAL_NOERR);
 }

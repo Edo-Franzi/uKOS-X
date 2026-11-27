@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -62,7 +62,7 @@ typedef struct {
 	volatile	uint32_t	RDATA;
 } FMAC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	FMAC_NS	reinterpret_cast<FMAC_TypeDef *>(0x40021400u)
 #define	FMAC_S	reinterpret_cast<FMAC_TypeDef *>(0x50021400u)
 
@@ -73,67 +73,67 @@ typedef struct {
 
 // X1BUFCFG Configuration
 
-#define	FMAC_X1BUFCFG_FULL_WM		(0x3u<<24)
-#define	FMAC_X1BUFCFG_FULL_WM_0		(0x1u<<24)
-#define	FMAC_X1BUFCFG_X1_BUF_SIZE	(0xFFu<<8)
-#define	FMAC_X1BUFCFG_X1_BUF_SIZE_0	(0x1u<<8)
-#define	FMAC_X1BUFCFG_X1_BASE		(0xFFu<<0)
-#define	FMAC_X1BUFCFG_X1_BASE_0		(0x1u<<0)
+#define	FMAC_X1BUFCFG_FULL_WM		(0x3u<<24u)
+#define	FMAC_X1BUFCFG_FULL_WM_0		(0x1u<<24u)
+#define	FMAC_X1BUFCFG_X1_BUF_SIZE	(0xFFu<<8u)
+#define	FMAC_X1BUFCFG_X1_BUF_SIZE_0	(0x1u<<8u)
+#define	FMAC_X1BUFCFG_X1_BASE		(0xFFu<<0u)
+#define	FMAC_X1BUFCFG_X1_BASE_0		(0x1u<<0u)
 
 // X2BUFCFG Configuration
 
-#define	FMAC_X2BUFCFG_X2_BUF_SIZE	(0xFFu<<8)
-#define	FMAC_X2BUFCFG_X2_BUF_SIZE_0	(0x1u<<8)
-#define	FMAC_X2BUFCFG_X2_BASE		(0xFFu<<0)
-#define	FMAC_X2BUFCFG_X2_BASE_0		(0x1u<<0)
+#define	FMAC_X2BUFCFG_X2_BUF_SIZE	(0xFFu<<8u)
+#define	FMAC_X2BUFCFG_X2_BUF_SIZE_0	(0x1u<<8u)
+#define	FMAC_X2BUFCFG_X2_BASE		(0xFFu<<0u)
+#define	FMAC_X2BUFCFG_X2_BASE_0		(0x1u<<0u)
 
 // YBUFCFG Configuration
 
-#define	FMAC_YBUFCFG_EMPTY_WM		(0x3u<<24)
-#define	FMAC_YBUFCFG_EMPTY_WM_0		(0x1u<<24)
-#define	FMAC_YBUFCFG_Y_BUF_SIZE		(0xFFu<<8)
-#define	FMAC_YBUFCFG_Y_BUF_SIZE_0	(0x1u<<8)
-#define	FMAC_YBUFCFG_Y_BASE			(0xFFu<<0)
-#define	FMAC_YBUFCFG_Y_BASE_0		(0x1u<<0)
+#define	FMAC_YBUFCFG_EMPTY_WM		(0x3u<<24u)
+#define	FMAC_YBUFCFG_EMPTY_WM_0		(0x1u<<24u)
+#define	FMAC_YBUFCFG_Y_BUF_SIZE		(0xFFu<<8u)
+#define	FMAC_YBUFCFG_Y_BUF_SIZE_0	(0x1u<<8u)
+#define	FMAC_YBUFCFG_Y_BASE			(0xFFu<<0u)
+#define	FMAC_YBUFCFG_Y_BASE_0		(0x1u<<0u)
 
 // PARAM Configuration
 
-#define	FMAC_PARAM_P				(0xFFu<<0)
-#define	FMAC_PARAM_P_0				(0x1u<<0)
-#define	FMAC_PARAM_Q				(0xFFu<<8)
-#define	FMAC_PARAM_Q_0				(0x1u<<8)
-#define	FMAC_PARAM_R				(0xFFu<<16)
-#define	FMAC_PARAM_R_0				(0x1u<<16)
-#define	FMAC_PARAM_FUNC				(0x7Fu<<24)
-#define	FMAC_PARAM_FUNC_0			(0x1u<<24)
-#define	FMAC_PARAM_START			(0x1u<<31)
+#define	FMAC_PARAM_P				(0xFFu<<0u)
+#define	FMAC_PARAM_P_0				(0x1u<<0u)
+#define	FMAC_PARAM_Q				(0xFFu<<8u)
+#define	FMAC_PARAM_Q_0				(0x1u<<8u)
+#define	FMAC_PARAM_R				(0xFFu<<16u)
+#define	FMAC_PARAM_R_0				(0x1u<<16u)
+#define	FMAC_PARAM_FUNC				(0x7Fu<<24u)
+#define	FMAC_PARAM_FUNC_0			(0x1u<<24u)
+#define	FMAC_PARAM_START			(0x1u<<31u)
 
 // CR Configuration
 
-#define	FMAC_CR_RIEN				(0x1u<<0)
-#define	FMAC_CR_WIEN				(0x1u<<1)
-#define	FMAC_CR_OVFLIEN				(0x1u<<2)
-#define	FMAC_CR_UNFLIEN				(0x1u<<3)
-#define	FMAC_CR_SATIEN				(0x1u<<4)
-#define	FMAC_CR_DMAREN				(0x1u<<8)
-#define	FMAC_CR_DMAWEN				(0x1u<<9)
-#define	FMAC_CR_CLIPEN				(0x1u<<15)
-#define	FMAC_CR_RESET				(0x1u<<16)
+#define	FMAC_CR_RIEN				(0x1u<<0u)
+#define	FMAC_CR_WIEN				(0x1u<<1u)
+#define	FMAC_CR_OVFLIEN				(0x1u<<2u)
+#define	FMAC_CR_UNFLIEN				(0x1u<<3u)
+#define	FMAC_CR_SATIEN				(0x1u<<4u)
+#define	FMAC_CR_DMAREN				(0x1u<<8u)
+#define	FMAC_CR_DMAWEN				(0x1u<<9u)
+#define	FMAC_CR_CLIPEN				(0x1u<<15u)
+#define	FMAC_CR_RESET				(0x1u<<16u)
 
 // SR Configuration
 
-#define	FMAC_SR_SAT					(0x1u<<10)
-#define	FMAC_SR_UNFL				(0x1u<<9)
-#define	FMAC_SR_OVFL				(0x1u<<8)
-#define	FMAC_SR_X1FULL				(0x1u<<1)
-#define	FMAC_SR_YEMPTY				(0x1u<<0)
+#define	FMAC_SR_SAT					(0x1u<<10u)
+#define	FMAC_SR_UNFL				(0x1u<<9u)
+#define	FMAC_SR_OVFL				(0x1u<<8u)
+#define	FMAC_SR_X1FULL				(0x1u<<1u)
+#define	FMAC_SR_YEMPTY				(0x1u<<0u)
 
 // WDATA Configuration
 
-#define	FMAC_WDATA_WDATA			(0xFFFFu<<0)
-#define	FMAC_WDATA_WDATA_0			(0x1u<<0)
+#define	FMAC_WDATA_WDATA			(0xFFFFu<<0u)
+#define	FMAC_WDATA_WDATA_0			(0x1u<<0u)
 
 // RDATA Configuration
 
-#define	FMAC_RDATA_RDATA			(0xFFFFu<<0)
-#define	FMAC_RDATA_RDATA_0			(0x1u<<0)
+#define	FMAC_RDATA_RDATA			(0xFFFFu<<0u)
+#define	FMAC_RDATA_RDATA_0			(0x1u<<0u)

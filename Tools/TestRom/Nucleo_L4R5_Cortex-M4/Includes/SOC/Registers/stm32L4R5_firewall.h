@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -62,7 +62,7 @@ typedef struct {
 	volatile	uint32_t	CR;
 } FIREWALL_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	FIREWALL	reinterpret_cast<FIREWALL_TypeDef *>(0x40011C00u)
 
 #else
@@ -71,36 +71,36 @@ typedef struct {
 
 // CSSA Configuration
 
-#define	FIREWALL_CSSA_ADD		(0xFFFFu<<8)
-#define	FIREWALL_CSSA_ADD_0		(0x1u<<8)
+#define	FIREWALL_CSSA_ADD		(0xFFFFu<<8u)
+#define	FIREWALL_CSSA_ADD_0		(0x1u<<8u)
 
 // CSL Configuration
 
-#define	FIREWALL_CSL_LENG		(0x3FFFu<<8)
-#define	FIREWALL_CSL_LENG_0		(0x1u<<8)
+#define	FIREWALL_CSL_LENG		(0x3FFFu<<8u)
+#define	FIREWALL_CSL_LENG_0		(0x1u<<8u)
 
 // NVDSSA Configuration
 
-#define	FIREWALL_NVDSSA_ADD		(0xFFFFu<<8)
-#define	FIREWALL_NVDSSA_ADD_0	(0x1u<<8)
+#define	FIREWALL_NVDSSA_ADD		(0xFFFFu<<8u)
+#define	FIREWALL_NVDSSA_ADD_0	(0x1u<<8u)
 
 // NVDSL Configuration
 
-#define	FIREWALL_NVDSL_LENG		(0x3FFFu<<8)
-#define	FIREWALL_NVDSL_LENG_0	(0x1u<<8)
+#define	FIREWALL_NVDSL_LENG		(0x3FFFu<<8u)
+#define	FIREWALL_NVDSL_LENG_0	(0x1u<<8u)
 
 // VDSSA Configuration
 
-#define	FIREWALL_VDSSA_ADD		(0x3FFu<<6)
-#define	FIREWALL_VDSSA_ADD_0	(0x1u<<6)
+#define	FIREWALL_VDSSA_ADD		(0x3FFu<<6u)
+#define	FIREWALL_VDSSA_ADD_0	(0x1u<<6u)
 
 // VDSL Configuration
 
-#define	FIREWALL_VDSL_LENG		(0x3FFu<<6)
-#define	FIREWALL_VDSL_LENG_0	(0x1u<<6)
+#define	FIREWALL_VDSL_LENG		(0x3FFu<<6u)
+#define	FIREWALL_VDSL_LENG_0	(0x1u<<6u)
 
 // CR Configuration
 
-#define	FIREWALL_CR_FPA			(0x1u<<0)
-#define	FIREWALL_CR_VDS			(0x1u<<1)
-#define	FIREWALL_CR_VDE			(0x1u<<2)
+#define	FIREWALL_CR_FPA			(0x1u<<0u)
+#define	FIREWALL_CR_VDS			(0x1u<<1u)
+#define	FIREWALL_CR_VDE			(0x1u<<2u)

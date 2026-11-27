@@ -68,6 +68,7 @@ extern	void		exce_init(void);
 extern	void		cmns_init(void);
 extern	void		cmns_send(serialManager_t serialManager, const char_t *ascii);
 extern	void		cmns_receive(serialManager_t serialManager, char_t *data);
+extern	void		cmns_wait(uint32_t us);
 
 #if (defined(__cplusplus))
 

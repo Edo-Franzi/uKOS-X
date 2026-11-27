@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -58,7 +58,7 @@ typedef struct {
 	volatile	uint32_t	STAT;
 } FWDGT_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	FWDGT	reinterpret_cast<FWDGT_TypeDef *>(0x40003000u)
 
 #else
@@ -67,20 +67,20 @@ typedef struct {
 
 // CTL Configuration
 
-#define	FWDGT_CTL_CMD	(0xFFFFu<<0)
-#define	FWDGT_CTL_CMD_0	(0x1u<<0)
+#define	FWDGT_CTL_CMD	(0xFFFFu<<0u)
+#define	FWDGT_CTL_CMD_0	(0x1u<<0u)
 
 // PSC Configuration
 
-#define	FWDGT_PSC_PSC	(0x7u<<0)
-#define	FWDGT_PSC_PSC_0	(0x1u<<0)
+#define	FWDGT_PSC_PSC	(0x7u<<0u)
+#define	FWDGT_PSC_PSC_0	(0x1u<<0u)
 
 // RLD Configuration
 
-#define	FWDGT_RLD_RLD	(0xFFFu<<0)
-#define	FWDGT_RLD_RLD_0	(0x1u<<0)
+#define	FWDGT_RLD_RLD	(0xFFFu<<0u)
+#define	FWDGT_RLD_RLD_0	(0x1u<<0u)
 
 // STAT Configuration
 
-#define	FWDGT_STAT_RUD	(0x1u<<1)
-#define	FWDGT_STAT_PUD	(0x1u<<0)
+#define	FWDGT_STAT_RUD	(0x1u<<1u)
+#define	FWDGT_STAT_PUD	(0x1u<<0u)

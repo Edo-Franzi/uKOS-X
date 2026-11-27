@@ -174,6 +174,8 @@ int32_t	lcd0_release([[maybe_unused]] reserveMode_t reserveMode) {
  * \return		KERR_LCD0_GEERR	General error
  *
  */
+// Intentional bounded recursion during LCD initialization
+// NOLINTNEXTLINE(misc-no-recursion)
 int32_t	lcd0_setDirection(uint8_t direction) {
 	int32_t		status;
 
@@ -412,6 +414,8 @@ int32_t	lcd0_drawPicture(uint16_t x, uint16_t y, uint16_t width, uint16_t height
  *   has to be called at least once
  *
  */
+// Intentional bounded recursion during LCD initialization
+// NOLINTNEXTLINE(misc-no-recursion)
 static	int32_t	local_init(void) {
 			uint8_t		data;
 	static	bool		vInit = false;

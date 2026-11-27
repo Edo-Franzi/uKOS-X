@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -58,7 +58,7 @@ typedef struct {
 	volatile	uint32_t	DBGMCU_APB2_FZ;
 } DBG_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	DBG	reinterpret_cast<DBG_TypeDef *>(0xE0042000u)
 
 #else
@@ -67,43 +67,43 @@ typedef struct {
 
 // DBGMCU_IDCODE Configuration
 
-#define	DBG_DBGMCU_IDCODE_REV_ID					(0xFFFFu<<16)
-#define	DBG_DBGMCU_IDCODE_REV_ID_0					(0x1u<<16)
-#define	DBG_DBGMCU_IDCODE_DEV_ID					(0xFFFu<<0)
-#define	DBG_DBGMCU_IDCODE_DEV_ID_0					(0x1u<<0)
+#define	DBG_DBGMCU_IDCODE_REV_ID					(0xFFFFu<<16u)
+#define	DBG_DBGMCU_IDCODE_REV_ID_0					(0x1u<<16u)
+#define	DBG_DBGMCU_IDCODE_DEV_ID					(0xFFFu<<0u)
+#define	DBG_DBGMCU_IDCODE_DEV_ID_0					(0x1u<<0u)
 
 // DBGMCU_CR Configuration
 
-#define	DBG_DBGMCU_CR_TRACE_MODE					(0x3u<<6)
-#define	DBG_DBGMCU_CR_TRACE_MODE_0					(0x1u<<6)
-#define	DBG_DBGMCU_CR_TRACE_IOEN					(0x1u<<5)
-#define	DBG_DBGMCU_CR_DBG_STANDBY					(0x1u<<2)
-#define	DBG_DBGMCU_CR_DBG_STOP						(0x1u<<1)
-#define	DBG_DBGMCU_CR_DBG_SLEEP						(0x1u<<0)
+#define	DBG_DBGMCU_CR_TRACE_MODE					(0x3u<<6u)
+#define	DBG_DBGMCU_CR_TRACE_MODE_0					(0x1u<<6u)
+#define	DBG_DBGMCU_CR_TRACE_IOEN					(0x1u<<5u)
+#define	DBG_DBGMCU_CR_DBG_STANDBY					(0x1u<<2u)
+#define	DBG_DBGMCU_CR_DBG_STOP						(0x1u<<1u)
+#define	DBG_DBGMCU_CR_DBG_SLEEP						(0x1u<<0u)
 
 // DBGMCU_APB1_FZ Configuration
 
-#define	DBG_DBGMCU_APB1_FZ_DBG_CAN2_STOP			(0x1u<<26)
-#define	DBG_DBGMCU_APB1_FZ_DBG_CAN1_STOP			(0x1u<<25)
-#define	DBG_DBGMCU_APB1_FZ_DBG_J2C3SMBUS_TIMEOUT	(0x1u<<23)
-#define	DBG_DBGMCU_APB1_FZ_DBG_J2C2_SMBUS_TIMEOUT	(0x1u<<22)
-#define	DBG_DBGMCU_APB1_FZ_DBG_J2C1_SMBUS_TIMEOUT	(0x1u<<21)
-#define	DBG_DBGMCU_APB1_FZ_DBG_IWDEG_STOP			(0x1u<<12)
-#define	DBG_DBGMCU_APB1_FZ_DBG_WWDG_STOP			(0x1u<<11)
-#define	DBG_DBGMCU_APB1_FZ_DBG_TIM14_STOP			(0x1u<<8)
-#define	DBG_DBGMCU_APB1_FZ_DBG_TIM13_STOP			(0x1u<<7)
-#define	DBG_DBGMCU_APB1_FZ_DBG_TIM12_STOP			(0x1u<<6)
-#define	DBG_DBGMCU_APB1_FZ_DBG_TIM7_STOP			(0x1u<<5)
-#define	DBG_DBGMCU_APB1_FZ_DBG_TIM6_STOP			(0x1u<<4)
-#define	DBG_DBGMCU_APB1_FZ_DBG_TIM5_STOP			(0x1u<<3)
-#define	DBG_DBGMCU_APB1_FZ_DBG_TIM4_STOP			(0x1u<<2)
-#define	DBG_DBGMCU_APB1_FZ_DBG_TIM3_STOP			(0x1u<<1)
-#define	DBG_DBGMCU_APB1_FZ_DBG_TIM2_STOP			(0x1u<<0)
+#define	DBG_DBGMCU_APB1_FZ_DBG_CAN2_STOP			(0x1u<<26u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_CAN1_STOP			(0x1u<<25u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_J2C3SMBUS_TIMEOUT	(0x1u<<23u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_J2C2_SMBUS_TIMEOUT	(0x1u<<22u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_J2C1_SMBUS_TIMEOUT	(0x1u<<21u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_IWDEG_STOP			(0x1u<<12u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_WWDG_STOP			(0x1u<<11u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_TIM14_STOP			(0x1u<<8u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_TIM13_STOP			(0x1u<<7u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_TIM12_STOP			(0x1u<<6u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_TIM7_STOP			(0x1u<<5u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_TIM6_STOP			(0x1u<<4u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_TIM5_STOP			(0x1u<<3u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_TIM4_STOP			(0x1u<<2u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_TIM3_STOP			(0x1u<<1u)
+#define	DBG_DBGMCU_APB1_FZ_DBG_TIM2_STOP			(0x1u<<0u)
 
 // DBGMCU_APB2_FZ Configuration
 
-#define	DBG_DBGMCU_APB2_FZ_DBG_TIM11_STOP			(0x1u<<18)
-#define	DBG_DBGMCU_APB2_FZ_DBG_TIM10_STOP			(0x1u<<17)
-#define	DBG_DBGMCU_APB2_FZ_DBG_TIM9_STOP			(0x1u<<16)
-#define	DBG_DBGMCU_APB2_FZ_DBG_TIM8_STOP			(0x1u<<1)
-#define	DBG_DBGMCU_APB2_FZ_DBG_TIM1_STOP			(0x1u<<0)
+#define	DBG_DBGMCU_APB2_FZ_DBG_TIM11_STOP			(0x1u<<18u)
+#define	DBG_DBGMCU_APB2_FZ_DBG_TIM10_STOP			(0x1u<<17u)
+#define	DBG_DBGMCU_APB2_FZ_DBG_TIM9_STOP			(0x1u<<16u)
+#define	DBG_DBGMCU_APB2_FZ_DBG_TIM8_STOP			(0x1u<<1u)
+#define	DBG_DBGMCU_APB2_FZ_DBG_TIM1_STOP			(0x1u<<0u)

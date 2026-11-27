@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -69,7 +69,7 @@ typedef struct {
 	volatile	uint32_t	SIDR;
 } SPDIFRX_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	SPDIFRX	reinterpret_cast<SPDIFRX_TypeDef *>(0x40004000u)
 
 #else
@@ -78,114 +78,114 @@ typedef struct {
 
 // CR Configuration
 
-#define	SPDIFRX_CR_CKSBKPEN		(0x1u<<21)
-#define	SPDIFRX_CR_CKSEN		(0x1u<<20)
-#define	SPDIFRX_CR_INSEL		(0x7u<<16)
-#define	SPDIFRX_CR_INSEL_0		(0x1u<<16)
-#define	SPDIFRX_CR_WFA			(0x1u<<14)
-#define	SPDIFRX_CR_NBTR			(0x3u<<12)
-#define	SPDIFRX_CR_NBTR_0		(0x1u<<12)
-#define	SPDIFRX_CR_CHSEL		(0x1u<<11)
-#define	SPDIFRX_CR_CBDMAEN		(0x1u<<10)
-#define	SPDIFRX_CR_PTMSK		(0x1u<<9)
-#define	SPDIFRX_CR_CUMSK		(0x1u<<8)
-#define	SPDIFRX_CR_VMSK			(0x1u<<7)
-#define	SPDIFRX_CR_PMSK			(0x1u<<6)
-#define	SPDIFRX_CR_DRFMT		(0x3u<<4)
-#define	SPDIFRX_CR_DRFMT_0		(0x1u<<4)
-#define	SPDIFRX_CR_RXSTEO		(0x1u<<3)
-#define	SPDIFRX_CR_RXDMAEN		(0x1u<<2)
-#define	SPDIFRX_CR_SPDIFRXEN	(0x3u<<0)
-#define	SPDIFRX_CR_SPDIFRXEN_0	(0x1u<<0)
+#define	SPDIFRX_CR_CKSBKPEN		(0x1u<<21u)
+#define	SPDIFRX_CR_CKSEN		(0x1u<<20u)
+#define	SPDIFRX_CR_INSEL		(0x7u<<16u)
+#define	SPDIFRX_CR_INSEL_0		(0x1u<<16u)
+#define	SPDIFRX_CR_WFA			(0x1u<<14u)
+#define	SPDIFRX_CR_NBTR			(0x3u<<12u)
+#define	SPDIFRX_CR_NBTR_0		(0x1u<<12u)
+#define	SPDIFRX_CR_CHSEL		(0x1u<<11u)
+#define	SPDIFRX_CR_CBDMAEN		(0x1u<<10u)
+#define	SPDIFRX_CR_PTMSK		(0x1u<<9u)
+#define	SPDIFRX_CR_CUMSK		(0x1u<<8u)
+#define	SPDIFRX_CR_VMSK			(0x1u<<7u)
+#define	SPDIFRX_CR_PMSK			(0x1u<<6u)
+#define	SPDIFRX_CR_DRFMT		(0x3u<<4u)
+#define	SPDIFRX_CR_DRFMT_0		(0x1u<<4u)
+#define	SPDIFRX_CR_RXSTEO		(0x1u<<3u)
+#define	SPDIFRX_CR_RXDMAEN		(0x1u<<2u)
+#define	SPDIFRX_CR_SPDIFRXEN	(0x3u<<0u)
+#define	SPDIFRX_CR_SPDIFRXEN_0	(0x1u<<0u)
 
 // IMR Configuration
 
-#define	SPDIFRX_IMR_IFEIE		(0x1u<<6)
-#define	SPDIFRX_IMR_SYNCDIE		(0x1u<<5)
-#define	SPDIFRX_IMR_SBLKIE		(0x1u<<4)
-#define	SPDIFRX_IMR_OVRIE		(0x1u<<3)
-#define	SPDIFRX_IMR_PERRIE		(0x1u<<2)
-#define	SPDIFRX_IMR_CSRNEIE		(0x1u<<1)
-#define	SPDIFRX_IMR_RXNEIE		(0x1u<<0)
+#define	SPDIFRX_IMR_IFEIE		(0x1u<<6u)
+#define	SPDIFRX_IMR_SYNCDIE		(0x1u<<5u)
+#define	SPDIFRX_IMR_SBLKIE		(0x1u<<4u)
+#define	SPDIFRX_IMR_OVRIE		(0x1u<<3u)
+#define	SPDIFRX_IMR_PERRIE		(0x1u<<2u)
+#define	SPDIFRX_IMR_CSRNEIE		(0x1u<<1u)
+#define	SPDIFRX_IMR_RXNEIE		(0x1u<<0u)
 
 // SR Configuration
 
-#define	SPDIFRX_SR_WIDTH5		(0x7FFFu<<16)
-#define	SPDIFRX_SR_WIDTH5_0		(0x1u<<16)
-#define	SPDIFRX_SR_TERR			(0x1u<<8)
-#define	SPDIFRX_SR_SERR			(0x1u<<7)
-#define	SPDIFRX_SR_FERR			(0x1u<<6)
-#define	SPDIFRX_SR_SYNCD		(0x1u<<5)
-#define	SPDIFRX_SR_SBD			(0x1u<<4)
-#define	SPDIFRX_SR_OVR			(0x1u<<3)
-#define	SPDIFRX_SR_PERR			(0x1u<<2)
-#define	SPDIFRX_SR_CSRNE		(0x1u<<1)
-#define	SPDIFRX_SR_RXNE			(0x1u<<0)
+#define	SPDIFRX_SR_WIDTH5		(0x7FFFu<<16u)
+#define	SPDIFRX_SR_WIDTH5_0		(0x1u<<16u)
+#define	SPDIFRX_SR_TERR			(0x1u<<8u)
+#define	SPDIFRX_SR_SERR			(0x1u<<7u)
+#define	SPDIFRX_SR_FERR			(0x1u<<6u)
+#define	SPDIFRX_SR_SYNCD		(0x1u<<5u)
+#define	SPDIFRX_SR_SBD			(0x1u<<4u)
+#define	SPDIFRX_SR_OVR			(0x1u<<3u)
+#define	SPDIFRX_SR_PERR			(0x1u<<2u)
+#define	SPDIFRX_SR_CSRNE		(0x1u<<1u)
+#define	SPDIFRX_SR_RXNE			(0x1u<<0u)
 
 // IFCR Configuration
 
-#define	SPDIFRX_IFCR_SYNCDCF	(0x1u<<5)
-#define	SPDIFRX_IFCR_SBDCF		(0x1u<<4)
-#define	SPDIFRX_IFCR_OVRCF		(0x1u<<3)
-#define	SPDIFRX_IFCR_PERRCF		(0x1u<<2)
+#define	SPDIFRX_IFCR_SYNCDCF	(0x1u<<5u)
+#define	SPDIFRX_IFCR_SBDCF		(0x1u<<4u)
+#define	SPDIFRX_IFCR_OVRCF		(0x1u<<3u)
+#define	SPDIFRX_IFCR_PERRCF		(0x1u<<2u)
 
 // DR_00 Configuration
 
-#define	SPDIFRX_DR_00_PT		(0x3u<<28)
-#define	SPDIFRX_DR_00_PT_0		(0x1u<<28)
-#define	SPDIFRX_DR_00_C			(0x1u<<27)
-#define	SPDIFRX_DR_00_U			(0x1u<<26)
-#define	SPDIFRX_DR_00_V			(0x1u<<25)
-#define	SPDIFRX_DR_00_PE		(0x1u<<24)
-#define	SPDIFRX_DR_00_DR		(0xFFFFFFu<<0)
-#define	SPDIFRX_DR_00_DR_0		(0x1u<<0)
+#define	SPDIFRX_DR_00_PT		(0x3u<<28u)
+#define	SPDIFRX_DR_00_PT_0		(0x1u<<28u)
+#define	SPDIFRX_DR_00_C			(0x1u<<27u)
+#define	SPDIFRX_DR_00_U			(0x1u<<26u)
+#define	SPDIFRX_DR_00_V			(0x1u<<25u)
+#define	SPDIFRX_DR_00_PE		(0x1u<<24u)
+#define	SPDIFRX_DR_00_DR		(0xFFFFFFu<<0u)
+#define	SPDIFRX_DR_00_DR_0		(0x1u<<0u)
 
 // DR_01 Configuration
 
-#define	SPDIFRX_DR_01_DR		(0xFFFFFFu<<8)
-#define	SPDIFRX_DR_01_DR_0		(0x1u<<8)
-#define	SPDIFRX_DR_01_PT		(0x3u<<4)
-#define	SPDIFRX_DR_01_PT_0		(0x1u<<4)
-#define	SPDIFRX_DR_01_C			(0x1u<<3)
-#define	SPDIFRX_DR_01_U			(0x1u<<2)
-#define	SPDIFRX_DR_01_V			(0x1u<<1)
-#define	SPDIFRX_DR_01_PE		(0x1u<<0)
+#define	SPDIFRX_DR_01_DR		(0xFFFFFFu<<8u)
+#define	SPDIFRX_DR_01_DR_0		(0x1u<<8u)
+#define	SPDIFRX_DR_01_PT		(0x3u<<4u)
+#define	SPDIFRX_DR_01_PT_0		(0x1u<<4u)
+#define	SPDIFRX_DR_01_C			(0x1u<<3u)
+#define	SPDIFRX_DR_01_U			(0x1u<<2u)
+#define	SPDIFRX_DR_01_V			(0x1u<<1u)
+#define	SPDIFRX_DR_01_PE		(0x1u<<0u)
 
 // DR_10 Configuration
 
-#define	SPDIFRX_DR_10_DRNL2		(0xFFFFu<<16)
-#define	SPDIFRX_DR_10_DRNL2_0	(0x1u<<16)
-#define	SPDIFRX_DR_10_DRNL1		(0xFFFFu<<0)
-#define	SPDIFRX_DR_10_DRNL1_0	(0x1u<<0)
+#define	SPDIFRX_DR_10_DRNL2		(0xFFFFu<<16u)
+#define	SPDIFRX_DR_10_DRNL2_0	(0x1u<<16u)
+#define	SPDIFRX_DR_10_DRNL1		(0xFFFFu<<0u)
+#define	SPDIFRX_DR_10_DRNL1_0	(0x1u<<0u)
 
 // CSR Configuration
 
-#define	SPDIFRX_CSR_SOB			(0x1u<<24)
-#define	SPDIFRX_CSR_CS			(0xFFu<<16)
-#define	SPDIFRX_CSR_CS_0		(0x1u<<16)
-#define	SPDIFRX_CSR_USR			(0xFFFFu<<0)
-#define	SPDIFRX_CSR_USR_0		(0x1u<<0)
+#define	SPDIFRX_CSR_SOB			(0x1u<<24u)
+#define	SPDIFRX_CSR_CS			(0xFFu<<16u)
+#define	SPDIFRX_CSR_CS_0		(0x1u<<16u)
+#define	SPDIFRX_CSR_USR			(0xFFFFu<<0u)
+#define	SPDIFRX_CSR_USR_0		(0x1u<<0u)
 
 // DIR Configuration
 
-#define	SPDIFRX_DIR_TLO			(0x1FFFu<<16)
-#define	SPDIFRX_DIR_TLO_0		(0x1u<<16)
-#define	SPDIFRX_DIR_THI			(0x1FFFu<<0)
-#define	SPDIFRX_DIR_THI_0		(0x1u<<0)
+#define	SPDIFRX_DIR_TLO			(0x1FFFu<<16u)
+#define	SPDIFRX_DIR_TLO_0		(0x1u<<16u)
+#define	SPDIFRX_DIR_THI			(0x1FFFu<<0u)
+#define	SPDIFRX_DIR_THI_0		(0x1u<<0u)
 
 // VERR Configuration
 
-#define	SPDIFRX_VERR_MAJREV		(0xFu<<4)
-#define	SPDIFRX_VERR_MAJREV_0	(0x1u<<4)
-#define	SPDIFRX_VERR_MINREV		(0xFu<<0)
-#define	SPDIFRX_VERR_MINREV_0	(0x1u<<0)
+#define	SPDIFRX_VERR_MAJREV		(0xFu<<4u)
+#define	SPDIFRX_VERR_MAJREV_0	(0x1u<<4u)
+#define	SPDIFRX_VERR_MINREV		(0xFu<<0u)
+#define	SPDIFRX_VERR_MINREV_0	(0x1u<<0u)
 
 // IDR Configuration
 
-#define	SPDIFRX_IDR_ID			(0xFFFFFFFFu<<0)
-#define	SPDIFRX_IDR_ID_0		(0x1u<<0)
+#define	SPDIFRX_IDR_ID			(0xFFFFFFFFu<<0u)
+#define	SPDIFRX_IDR_ID_0		(0x1u<<0u)
 
 // SIDR Configuration
 
-#define	SPDIFRX_SIDR_SID		(0xFFFFFFFFu<<0)
-#define	SPDIFRX_SIDR_SID_0		(0x1u<<0)
+#define	SPDIFRX_SIDR_SID		(0xFFFFFFFFu<<0u)
+#define	SPDIFRX_SIDR_SID_0		(0x1u<<0u)

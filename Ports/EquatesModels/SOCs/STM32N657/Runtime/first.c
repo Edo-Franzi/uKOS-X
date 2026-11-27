@@ -55,8 +55,7 @@
 // However rather than start at zero the vector table starts at address 0x00000004,
 // the first four bytes are used to store the starting address of the stack pointer.
 
-extern	void		Reset_C0_Handler(void);
-extern	void		crt0(void);
+void	Reset_C0_Handler(void);
 
 [[gnu::used, gnu::section(".isr_vector")]]
 const	uintptr_t	g_pfnVectors_C0[] = {

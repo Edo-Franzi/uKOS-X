@@ -754,11 +754,12 @@ static	void	listDirectoryTree(const char *path, uint8_t depth) {
 	DIR			localDir;
 	FILINFO		localFile;
 	char_t		next[128];
+	size_t		lnPath, lnName;
 
 	if (f_opendir(&localDir, path) != FR_OK) { return; }
 
 	while (true) {
-		if (f_readdir(&localDir, &localFile) != FR_OK || !localFile.fname[0]) { break; }
+		if ((f_readdir(&localDir, &localFile) != FR_OK) || (localFile.fname[0] == '\0')) { break; }
 		if (localFile.fname[0] == '.') { continue; }
 
 		const	char_t	*name = localFile.fname;
@@ -767,15 +768,28 @@ static	void	listDirectoryTree(const char *path, uint8_t depth) {
 
 // Directory or file
 
-		if ((localFile.fattrib & AM_DIR) != 0) { (void)dprintf(KSYST, "  %s/\n",   name); }
-		else {									 (void)dprintf(KSYST, "     %s\n", name); }
+		if ((localFile.fattrib & AM_DIR) != 0u) { (void)dprintf(KSYST, "  %s/\n",   name); }
+		else									{ (void)dprintf(KSYST, "     %s\n", name); }
+
+// Build the next path and check its length
 
 		if ((localFile.fattrib & AM_DIR) != 0u) {
-			(void)snprintf(next, sizeof(next), "%s/%s", path, name);
-			listDirectoryTree(next, (depth + 1));
+			lnPath = strlen(path);
+			lnName = strlen(name);
+
+			if ((lnPath + lnName + 2u) > sizeof(next)) {
+				(void)dprintf(KSYST, "Path too long\n");
+				continue;
+			}
+
+			memcpy(next, path, lnPath);
+			next[lnPath] = '/';
+			memcpy(&next[lnPath + 1u], name, lnName + 1u);
+
+			listDirectoryTree(next, (depth + 1u));
 		}
 	}
-	f_closedir(&localDir);
+	(void)f_closedir(&localDir);
 }
 
 static	void	test_listDirectoryTree(const char *path, uint8_t depth) {

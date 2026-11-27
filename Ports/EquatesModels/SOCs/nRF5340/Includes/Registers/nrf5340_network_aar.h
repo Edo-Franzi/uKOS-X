@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -81,7 +81,7 @@ typedef struct {
 	volatile	uint32_t	SCRATCHPTR;
 } AAR_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	AAR_NS	reinterpret_cast<AAR_TypeDef *>(0x4100E000u)
 
 #else
@@ -90,130 +90,143 @@ typedef struct {
 
 // TASKS_START Configuration
 
-#define	AAR_TASKS_START_TASKS_START								(0x1u<<0)
-#define	AAR_TASKS_START_TASKS_START_TRIGGER						(0x1u<<0)
+#define	AAR_TASKS_START_TASKS_START								(0x1u<<0u)
+
+#define	AAR_TASKS_START_TASKS_START_TRIGGER						(0x1u<<0u)
 
 // TASKS_STOP Configuration
 
-#define	AAR_TASKS_STOP_TASKS_STOP								(0x1u<<0)
-#define	AAR_TASKS_STOP_TASKS_STOP_TRIGGER						(0x1u<<0)
+#define	AAR_TASKS_STOP_TASKS_STOP								(0x1u<<0u)
+
+#define	AAR_TASKS_STOP_TASKS_STOP_TRIGGER						(0x1u<<0u)
 
 // SUBSCRIBE_START Configuration
 
-#define	AAR_SUBSCRIBE_START_EN									(0x1u<<31)
-#define	AAR_SUBSCRIBE_START_CHIDX								(0xFFu<<0)
-#define	AAR_SUBSCRIBE_START_CHIDX_0								(0x1u<<0)
-#define	AAR_SUBSCRIBE_START_EN_DISABLED							(0x0u<<31)
-#define	AAR_SUBSCRIBE_START_EN_ENABLED							(0x1u<<31)
+#define	AAR_SUBSCRIBE_START_EN									(0x1u<<31u)
+#define	AAR_SUBSCRIBE_START_CHIDX								(0xFFu<<0u)
+#define	AAR_SUBSCRIBE_START_CHIDX_0								(0x1u<<0u)
+
+#define	AAR_SUBSCRIBE_START_EN_DISABLED							(0x0u<<31u)
+#define	AAR_SUBSCRIBE_START_EN_ENABLED							(0x1u<<31u)
 
 // SUBSCRIBE_STOP Configuration
 
-#define	AAR_SUBSCRIBE_STOP_EN									(0x1u<<31)
-#define	AAR_SUBSCRIBE_STOP_CHIDX								(0xFFu<<0)
-#define	AAR_SUBSCRIBE_STOP_CHIDX_0								(0x1u<<0)
-#define	AAR_SUBSCRIBE_STOP_EN_DISABLED							(0x0u<<31)
-#define	AAR_SUBSCRIBE_STOP_EN_ENABLED							(0x1u<<31)
+#define	AAR_SUBSCRIBE_STOP_EN									(0x1u<<31u)
+#define	AAR_SUBSCRIBE_STOP_CHIDX								(0xFFu<<0u)
+#define	AAR_SUBSCRIBE_STOP_CHIDX_0								(0x1u<<0u)
+
+#define	AAR_SUBSCRIBE_STOP_EN_DISABLED							(0x0u<<31u)
+#define	AAR_SUBSCRIBE_STOP_EN_ENABLED							(0x1u<<31u)
 
 // EVENTS_END Configuration
 
-#define	AAR_EVENTS_END_EVENTS_END								(0x1u<<0)
-#define	AAR_EVENTS_END_EVENTS_END_NOTGENERATED					(0x0u<<0)
-#define	AAR_EVENTS_END_EVENTS_END_GENERATED						(0x1u<<0)
+#define	AAR_EVENTS_END_EVENTS_END								(0x1u<<0u)
+
+#define	AAR_EVENTS_END_EVENTS_END_NOTGENERATED					(0x0u<<0u)
+#define	AAR_EVENTS_END_EVENTS_END_GENERATED						(0x1u<<0u)
 
 // EVENTS_RESOLVED Configuration
 
-#define	AAR_EVENTS_RESOLVED_EVENTS_RESOLVED						(0x1u<<0)
-#define	AAR_EVENTS_RESOLVED_EVENTS_RESOLVED_NOTGENERATED		(0x0u<<0)
-#define	AAR_EVENTS_RESOLVED_EVENTS_RESOLVED_GENERATED			(0x1u<<0)
+#define	AAR_EVENTS_RESOLVED_EVENTS_RESOLVED						(0x1u<<0u)
+
+#define	AAR_EVENTS_RESOLVED_EVENTS_RESOLVED_NOTGENERATED		(0x0u<<0u)
+#define	AAR_EVENTS_RESOLVED_EVENTS_RESOLVED_GENERATED			(0x1u<<0u)
 
 // EVENTS_NOTRESOLVED Configuration
 
-#define	AAR_EVENTS_NOTRESOLVED_EVENTS_NOTRESOLVED				(0x1u<<0)
-#define	AAR_EVENTS_NOTRESOLVED_EVENTS_NOTRESOLVED_NOTGENERATED	(0x0u<<0)
-#define	AAR_EVENTS_NOTRESOLVED_EVENTS_NOTRESOLVED_GENERATED		(0x1u<<0)
+#define	AAR_EVENTS_NOTRESOLVED_EVENTS_NOTRESOLVED				(0x1u<<0u)
+
+#define	AAR_EVENTS_NOTRESOLVED_EVENTS_NOTRESOLVED_NOTGENERATED	(0x0u<<0u)
+#define	AAR_EVENTS_NOTRESOLVED_EVENTS_NOTRESOLVED_GENERATED		(0x1u<<0u)
 
 // PUBLISH_END Configuration
 
-#define	AAR_PUBLISH_END_EN										(0x1u<<31)
-#define	AAR_PUBLISH_END_CHIDX									(0xFFu<<0)
-#define	AAR_PUBLISH_END_CHIDX_0									(0x1u<<0)
-#define	AAR_PUBLISH_END_EN_DISABLED								(0x0u<<31)
-#define	AAR_PUBLISH_END_EN_ENABLED								(0x1u<<31)
+#define	AAR_PUBLISH_END_EN										(0x1u<<31u)
+#define	AAR_PUBLISH_END_CHIDX									(0xFFu<<0u)
+#define	AAR_PUBLISH_END_CHIDX_0									(0x1u<<0u)
+
+#define	AAR_PUBLISH_END_EN_DISABLED								(0x0u<<31u)
+#define	AAR_PUBLISH_END_EN_ENABLED								(0x1u<<31u)
 
 // PUBLISH_RESOLVED Configuration
 
-#define	AAR_PUBLISH_RESOLVED_EN									(0x1u<<31)
-#define	AAR_PUBLISH_RESOLVED_CHIDX								(0xFFu<<0)
-#define	AAR_PUBLISH_RESOLVED_CHIDX_0							(0x1u<<0)
-#define	AAR_PUBLISH_RESOLVED_EN_DISABLED						(0x0u<<31)
-#define	AAR_PUBLISH_RESOLVED_EN_ENABLED							(0x1u<<31)
+#define	AAR_PUBLISH_RESOLVED_EN									(0x1u<<31u)
+#define	AAR_PUBLISH_RESOLVED_CHIDX								(0xFFu<<0u)
+#define	AAR_PUBLISH_RESOLVED_CHIDX_0							(0x1u<<0u)
+
+#define	AAR_PUBLISH_RESOLVED_EN_DISABLED						(0x0u<<31u)
+#define	AAR_PUBLISH_RESOLVED_EN_ENABLED							(0x1u<<31u)
 
 // PUBLISH_NOTRESOLVED Configuration
 
-#define	AAR_PUBLISH_NOTRESOLVED_EN								(0x1u<<31)
-#define	AAR_PUBLISH_NOTRESOLVED_CHIDX							(0xFFu<<0)
-#define	AAR_PUBLISH_NOTRESOLVED_CHIDX_0							(0x1u<<0)
-#define	AAR_PUBLISH_NOTRESOLVED_EN_DISABLED						(0x0u<<31)
-#define	AAR_PUBLISH_NOTRESOLVED_EN_ENABLED						(0x1u<<31)
+#define	AAR_PUBLISH_NOTRESOLVED_EN								(0x1u<<31u)
+#define	AAR_PUBLISH_NOTRESOLVED_CHIDX							(0xFFu<<0u)
+#define	AAR_PUBLISH_NOTRESOLVED_CHIDX_0							(0x1u<<0u)
+
+#define	AAR_PUBLISH_NOTRESOLVED_EN_DISABLED						(0x0u<<31u)
+#define	AAR_PUBLISH_NOTRESOLVED_EN_ENABLED						(0x1u<<31u)
 
 // INTENSET Configuration
 
-#define	AAR_INTENSET_NOTRESOLVED								(0x1u<<2)
-#define	AAR_INTENSET_RESOLVED									(0x1u<<1)
-#define	AAR_INTENSET_END										(0x1u<<0)
-#define	AAR_INTENSET_NOTRESOLVED_DISABLED						(0x0u<<2)
-#define	AAR_INTENSET_NOTRESOLVED_ENABLED						(0x1u<<2)
-#define	AAR_INTENSET_NOTRESOLVED_SET							(0x1u<<2)
-#define	AAR_INTENSET_RESOLVED_DISABLED							(0x0u<<1)
-#define	AAR_INTENSET_RESOLVED_ENABLED							(0x1u<<1)
-#define	AAR_INTENSET_RESOLVED_SET								(0x1u<<1)
-#define	AAR_INTENSET_END_DISABLED								(0x0u<<0)
-#define	AAR_INTENSET_END_ENABLED								(0x1u<<0)
-#define	AAR_INTENSET_END_SET									(0x1u<<0)
+#define	AAR_INTENSET_NOTRESOLVED								(0x1u<<2u)
+#define	AAR_INTENSET_RESOLVED									(0x1u<<1u)
+#define	AAR_INTENSET_END										(0x1u<<0u)
+
+#define	AAR_INTENSET_NOTRESOLVED_DISABLED						(0x0u<<2u)
+#define	AAR_INTENSET_NOTRESOLVED_ENABLED						(0x1u<<2u)
+#define	AAR_INTENSET_NOTRESOLVED_SET							(0x1u<<2u)
+#define	AAR_INTENSET_RESOLVED_DISABLED							(0x0u<<1u)
+#define	AAR_INTENSET_RESOLVED_ENABLED							(0x1u<<1u)
+#define	AAR_INTENSET_RESOLVED_SET								(0x1u<<1u)
+#define	AAR_INTENSET_END_DISABLED								(0x0u<<0u)
+#define	AAR_INTENSET_END_ENABLED								(0x1u<<0u)
+#define	AAR_INTENSET_END_SET									(0x1u<<0u)
 
 // INTENCLR Configuration
 
-#define	AAR_INTENCLR_NOTRESOLVED								(0x1u<<2)
-#define	AAR_INTENCLR_RESOLVED									(0x1u<<1)
-#define	AAR_INTENCLR_END										(0x1u<<0)
-#define	AAR_INTENCLR_NOTRESOLVED_DISABLED						(0x0u<<2)
-#define	AAR_INTENCLR_NOTRESOLVED_ENABLED						(0x1u<<2)
-#define	AAR_INTENCLR_NOTRESOLVED_CLEAR							(0x1u<<2)
-#define	AAR_INTENCLR_RESOLVED_DISABLED							(0x0u<<1)
-#define	AAR_INTENCLR_RESOLVED_ENABLED							(0x1u<<1)
-#define	AAR_INTENCLR_RESOLVED_CLEAR								(0x1u<<1)
-#define	AAR_INTENCLR_END_DISABLED								(0x0u<<0)
-#define	AAR_INTENCLR_END_ENABLED								(0x1u<<0)
-#define	AAR_INTENCLR_END_CLEAR									(0x1u<<0)
+#define	AAR_INTENCLR_NOTRESOLVED								(0x1u<<2u)
+#define	AAR_INTENCLR_RESOLVED									(0x1u<<1u)
+#define	AAR_INTENCLR_END										(0x1u<<0u)
+
+#define	AAR_INTENCLR_NOTRESOLVED_DISABLED						(0x0u<<2u)
+#define	AAR_INTENCLR_NOTRESOLVED_ENABLED						(0x1u<<2u)
+#define	AAR_INTENCLR_NOTRESOLVED_CLEAR							(0x1u<<2u)
+#define	AAR_INTENCLR_RESOLVED_DISABLED							(0x0u<<1u)
+#define	AAR_INTENCLR_RESOLVED_ENABLED							(0x1u<<1u)
+#define	AAR_INTENCLR_RESOLVED_CLEAR								(0x1u<<1u)
+#define	AAR_INTENCLR_END_DISABLED								(0x0u<<0u)
+#define	AAR_INTENCLR_END_ENABLED								(0x1u<<0u)
+#define	AAR_INTENCLR_END_CLEAR									(0x1u<<0u)
 
 // STATUS Configuration
 
-#define	AAR_STATUS_STATUS										(0xFu<<0)
-#define	AAR_STATUS_STATUS_0										(0x1u<<0)
+#define	AAR_STATUS_STATUS										(0xFu<<0u)
+#define	AAR_STATUS_STATUS_0										(0x1u<<0u)
 
 // ENABLE Configuration
 
-#define	AAR_ENABLE_ENABLE										(0x3u<<0)
-#define	AAR_ENABLE_ENABLE_0										(0x1u<<0)
-#define	AAR_ENABLE_ENABLE_DISABLED								(0x0u<<0)
-#define	AAR_ENABLE_ENABLE_ENABLED								(0x3u<<0)
+#define	AAR_ENABLE_ENABLE										(0x3u<<0u)
+#define	AAR_ENABLE_ENABLE_0										(0x1u<<0u)
+
+#define	AAR_ENABLE_ENABLE_DISABLED								(0x0u<<0u)
+#define	AAR_ENABLE_ENABLE_ENABLED								(0x3u<<0u)
 
 // NIRK Configuration
 
-#define	AAR_NIRK_NIRK											(0x1Fu<<0)
-#define	AAR_NIRK_NIRK_0											(0x1u<<0)
+#define	AAR_NIRK_NIRK											(0x1Fu<<0u)
+#define	AAR_NIRK_NIRK_0											(0x1u<<0u)
 
 // IRKPTR Configuration
 
-#define	AAR_IRKPTR_IRKPTR										(0xFFFFFFFFu<<0)
-#define	AAR_IRKPTR_IRKPTR_0										(0x1u<<0)
+#define	AAR_IRKPTR_IRKPTR										(0xFFFFFFFFu<<0u)
+#define	AAR_IRKPTR_IRKPTR_0										(0x1u<<0u)
 
 // ADDRPTR Configuration
 
-#define	AAR_ADDRPTR_ADDRPTR										(0xFFFFFFFFu<<0)
-#define	AAR_ADDRPTR_ADDRPTR_0									(0x1u<<0)
+#define	AAR_ADDRPTR_ADDRPTR										(0xFFFFFFFFu<<0u)
+#define	AAR_ADDRPTR_ADDRPTR_0									(0x1u<<0u)
 
 // SCRATCHPTR Configuration
 
-#define	AAR_SCRATCHPTR_SCRATCHPTR								(0xFFFFFFFFu<<0)
-#define	AAR_SCRATCHPTR_SCRATCHPTR_0								(0x1u<<0)
+#define	AAR_SCRATCHPTR_SCRATCHPTR								(0xFFFFFFFFu<<0u)
+#define	AAR_SCRATCHPTR_SCRATCHPTR_0								(0x1u<<0u)

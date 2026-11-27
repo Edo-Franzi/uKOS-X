@@ -73,7 +73,7 @@ static	inline	void	model_cache_D_Enable(void) {
 // Number of ways
 
 	ccsidr        = SCB->CCSIDR;
-	numSets       = ((ccsidr & (0x7FFFu<<13))>>13u);
+	numSets       = ((ccsidr & (0x7FFFu<<13u))>>13u);
 	sShift        = (ccsidr & 7u) + 4u;
 	associativity = ((ccsidr & (0x3FFu<<3u))>>3u);
 	wShift        = (local_clz(associativity) & ((uint32_t)DCACHE_LINE_SIZE - 1u));
@@ -170,7 +170,7 @@ static	inline	void	model_cache_D_Invalidate(void) {
 // Number of ways
 
 	ccsidr        = SCB->CCSIDR;
-	numSets       = ((ccsidr & (0x7FFFu<<13))>>13u);
+	numSets       = ((ccsidr & (0x7FFFu<<13u))>>13u);
 	sShift        = (ccsidr & 7u) + 4u;
 	associativity = ((ccsidr & (0x3FFu<<3u))>>3u);
 	wShift        = (local_clz(associativity) & ((uint32_t)DCACHE_LINE_SIZE - 1u));

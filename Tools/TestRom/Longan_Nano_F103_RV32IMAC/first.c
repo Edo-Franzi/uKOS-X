@@ -54,10 +54,6 @@
 // However rather than start at zero the vector table starts at address 0x00000004,
 // the first four bytes are used to store the starting address of the stack pointer.
 
-// Prototypes
-
-extern	void	crt0(void);
-
 /*
  * \brief Reset_C0_Handler
  *
@@ -68,7 +64,7 @@ extern	void	crt0(void);
  *
  */
 [[gnu::noinline]]
-void	local_fixPC(void) {
+void local_fixPC(void) {
 	register	uint32_t	regRa;
 
 	__asm volatile ("add	%0,ra,zero" : "=r" (regRa));
@@ -76,8 +72,8 @@ void	local_fixPC(void) {
 // Check if the return address is below the flash
 // Move the return address into the flash area
 
-	if (regRa < 0x08000000) {
-		regRa |= 0x08000000;
+	if (regRa < 0x08000000u) {
+		regRa |= 0x08000000u;
 
 		__asm volatile ("add	ra,%0,zero" : : "r" (regRa));
 	}

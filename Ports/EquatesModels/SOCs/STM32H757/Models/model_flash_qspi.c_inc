@@ -100,7 +100,7 @@ int32_t	model_flash_qspi_initialise(void) {
 // Compute the log_2 of the size
 
 	size = KFLASH_xSPI_SZ_FLASH;
-	do { log++; size = size>>1; } while (size != 1u);
+	do { log++; size = size>>1u; } while (size != 1u);
 
 // Initialise the QSPI
 

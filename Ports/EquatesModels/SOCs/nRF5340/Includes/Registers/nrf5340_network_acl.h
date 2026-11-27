@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -86,7 +86,7 @@ typedef struct {
 	volatile	uint32_t	ACL7_PERM;
 } ACL_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	ACL_NS	reinterpret_cast<ACL_TypeDef *>(0x41080000u)
 
 #else
@@ -95,19 +95,20 @@ typedef struct {
 
 // ADDR Configuration
 
-#define	ACL_ACL_ADDR_ADDR			(0xFFFFFFFFu<<0)
-#define	ACL_ACL_ADDR_ADDR_0			(0x1u<<0)
+#define	ACL_ACL_ADDR_ADDR			(0xFFFFFFFFu<<0u)
+#define	ACL_ACL_ADDR_ADDR_0			(0x1u<<0u)
 
 // SIZE Configuration
 
-#define	ACL_ACL_SIZE_SIZE			(0xFFFFFFFFu<<0)
-#define	ACL_ACL_SIZE_SIZE_0			(0x1u<<0)
+#define	ACL_ACL_SIZE_SIZE			(0xFFFFFFFFu<<0u)
+#define	ACL_ACL_SIZE_SIZE_0			(0x1u<<0u)
 
 // PERM Configuration
 
-#define	ACL_ACL_PERM_READ			(0x1u<<2)
-#define	ACL_ACL_PERM_WRITE			(0x1u<<1)
-#define	ACL_ACL_PERM_READ_ENABLE	(0x0u<<2)
-#define	ACL_ACL_PERM_READ_DISABLE	(0x1u<<2)
-#define	ACL_ACL_PERM_WRITE_ENABLE	(0x0u<<1)
-#define	ACL_ACL_PERM_WRITE_DISABLE	(0x1u<<1)
+#define	ACL_ACL_PERM_READ			(0x1u<<2u)
+#define	ACL_ACL_PERM_WRITE			(0x1u<<1u)
+
+#define	ACL_ACL_PERM_READ_ENABLE	(0x0u<<2u)
+#define	ACL_ACL_PERM_READ_DISABLE	(0x1u<<2u)
+#define	ACL_ACL_PERM_WRITE_ENABLE	(0x0u<<1u)
+#define	ACL_ACL_PERM_WRITE_DISABLE	(0x1u<<1u)

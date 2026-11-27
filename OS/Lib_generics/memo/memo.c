@@ -173,7 +173,7 @@ void	*memo_malloc(memoAlignement_t memoAlignement, uint32_t size, const char_t *
 
 	nbBlocks = heapInfo->oNbBlocks;
 	for (nb = 0u; nb < nbBlocks; nb++) {
-		if (curBlock->oMabSignature != (uint32_t)KMAB_SIGNATURE) {
+		if (curBlock->oMabSignature != KMAB_SIGNATURE) {
 			LOG(KFATAL_MANAGER, "memo: malloc broken");
 			exit(EXIT_OS_PANIC_MALLOC_BROKEN);
 		}
@@ -200,12 +200,11 @@ void	*memo_malloc(memoAlignement_t memoAlignement, uint32_t size, const char_t *
 // Add the bloc signature
 // Add the bloc identifier
 
-			newBlock->oPtrPreBlock  =  curBlock;
-			nexBlock				=  curBlock->oPtrNexBlock;
-			curBlock->oPtrNexBlock  =  newBlock;
-
-			newBlock->oMabSignature =  (uint32_t)KMAB_SIGNATURE;
-			newBlock->oIdentifier   =  identifier;
+			newBlock->oPtrPreBlock  = curBlock;
+			nexBlock				= curBlock->oPtrNexBlock;
+			curBlock->oPtrNexBlock  = newBlock;
+			newBlock->oMabSignature = KMAB_SIGNATURE;
+			newBlock->oIdentifier   = identifier;
 
 			if (nexBlock != nullptr) { nexBlock->oPtrPreBlock = newBlock; newBlock->oPtrNexBlock = nexBlock; }
 			else					 {                                    newBlock->oPtrNexBlock = nullptr;	 }
@@ -328,7 +327,7 @@ int32_t memo_readBlocInfo(const void *address, memoMallocInf_t *allocInfo) {
 
 	curBlock = (const memoMab_t *)((uintptr_t)address - (uintptr_t)sizeof(memoMab_t));
 
-	if (curBlock->oMabSignature != (uint32_t)KMAB_SIGNATURE) {
+	if (curBlock->oMabSignature != KMAB_SIGNATURE) {
 		SPIN_UNLOCK(vMemo);
 
 		PRIVILEGE_RESTORE;
@@ -357,6 +356,8 @@ int32_t memo_readBlocInfo(const void *address, memoMallocInf_t *allocInfo) {
  * \param[in]	*address	Ptr on the address bloc to release
  *
  */
+// Intentional bounded recursion during memory manager initialization
+// NOLINTNEXTLINE(misc-no-recursion)
 void	memo_free(void *address) {
 	memoMab_t			*preBlock, *curBlock, *nexBlock;
 	uintptr_t			*stHeap;
@@ -382,7 +383,7 @@ void	memo_free(void *address) {
 
 	kern_lockMutex(vMutex[core], KWAIT_INFINITY);
 
-	if (curBlock->oMabSignature != (uint32_t)KMAB_SIGNATURE) {
+	if (curBlock->oMabSignature != KMAB_SIGNATURE) {
 		kern_unlockMutex(vMutex[core]);
 		SPIN_UNLOCK(vMemo);
 
@@ -461,6 +462,8 @@ void	memo_delayedFree(void *address) {
  *   has to be called at least once
  *
  */
+// Intentional bounded recursion during memory manager initialization
+// NOLINTNEXTLINE(misc-no-recursion)
 static	void	local_init(void) {
 			memoMab_t	*curBlock;
 			uint32_t	core;
@@ -482,14 +485,14 @@ static	void	local_init(void) {
 			lnHeap   = (uintptr_t)linker_lnHeap;
 			curBlock = ALIGNED_PTR(memoMab_t, linker_stHeap);
 
-			curBlock->oIdentifier	=  nullptr;
-			curBlock->oProcess		=  nullptr;
-			curBlock->oMabSignature	=  (uint32_t)KMAB_SIGNATURE;
-			curBlock->oSzAllocated	=  0u;
-			curBlock->oSzAvailable	=  (uint32_t)(lnHeap - sizeof(memoMab_t));
-			curBlock->oPtrPreBlock	=  nullptr;
-			curBlock->oPtrNexBlock	=  nullptr;
-			curBlock->oPadBlock		=  0u;
+			curBlock->oIdentifier	= nullptr;
+			curBlock->oProcess		= nullptr;
+			curBlock->oMabSignature	= KMAB_SIGNATURE;
+			curBlock->oSzAllocated	= 0u;
+			curBlock->oSzAvailable	= (uint32_t)(lnHeap - sizeof(memoMab_t));
+			curBlock->oPtrPreBlock	= nullptr;
+			curBlock->oPtrNexBlock	= nullptr;
+			curBlock->oPadBlock		= 0u;
 
 			vMemo_heapInfo.oNbBlocks	 = 1u;
 			vMemo_heapInfo.oNbMaxBlocks	 = 1u;

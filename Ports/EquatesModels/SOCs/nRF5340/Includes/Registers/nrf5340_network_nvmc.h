@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -69,7 +69,7 @@ typedef struct {
 	volatile	uint32_t	IMISS;
 } NVMC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	NVMC_NS	reinterpret_cast<NVMC_TypeDef *>(0x41080000u)
 
 #else
@@ -78,51 +78,56 @@ typedef struct {
 
 // READY Configuration
 
-#define	NVMC_READY_READY					(0x1u<<0)
-#define	NVMC_READY_READY_BUSY				(0x0u<<0)
-#define	NVMC_READY_READY_READY				(0x1u<<0)
+#define	NVMC_READY_READY					(0x1u<<0u)
+
+#define	NVMC_READY_READY_BUSY				(0x0u<<0u)
+#define	NVMC_READY_READY_READY				(0x1u<<0u)
 
 // READYNEXT Configuration
 
-#define	NVMC_READYNEXT_READYNEXT			(0x1u<<0)
-#define	NVMC_READYNEXT_READYNEXT_BUSY		(0x0u<<0)
-#define	NVMC_READYNEXT_READYNEXT_READY		(0x1u<<0)
+#define	NVMC_READYNEXT_READYNEXT			(0x1u<<0u)
+
+#define	NVMC_READYNEXT_READYNEXT_BUSY		(0x0u<<0u)
+#define	NVMC_READYNEXT_READYNEXT_READY		(0x1u<<0u)
 
 // CONFIG Configuration
 
-#define	NVMC_CONFIG_WEN						(0x7u<<0)
-#define	NVMC_CONFIG_WEN_0					(0x1u<<0)
-#define	NVMC_CONFIG_WEN_REN					(0x0u<<0)
-#define	NVMC_CONFIG_WEN_WEN					(0x1u<<0)
-#define	NVMC_CONFIG_WEN_EEN					(0x2u<<0)
-#define	NVMC_CONFIG_WEN_PEEN				(0x4u<<0)
+#define	NVMC_CONFIG_WEN						(0x7u<<0u)
+#define	NVMC_CONFIG_WEN_0					(0x1u<<0u)
+
+#define	NVMC_CONFIG_WEN_REN					(0x0u<<0u)
+#define	NVMC_CONFIG_WEN_WEN					(0x1u<<0u)
+#define	NVMC_CONFIG_WEN_EEN					(0x2u<<0u)
+#define	NVMC_CONFIG_WEN_PEEN				(0x4u<<0u)
 
 // ERASEALL Configuration
 
-#define	NVMC_ERASEALL_ERASEALL				(0x1u<<0)
-#define	NVMC_ERASEALL_ERASEALL_NOOPERATION	(0x0u<<0)
-#define	NVMC_ERASEALL_ERASEALL_ERASE		(0x1u<<0)
+#define	NVMC_ERASEALL_ERASEALL				(0x1u<<0u)
+
+#define	NVMC_ERASEALL_ERASEALL_NOOPERATION	(0x0u<<0u)
+#define	NVMC_ERASEALL_ERASEALL_ERASE		(0x1u<<0u)
 
 // ERASEPAGEPARTIALCFG Configuration
 
-#define	NVMC_ERASEPAGEPARTIALCFG_DURATION	(0x7Fu<<0)
-#define	NVMC_ERASEPAGEPARTIALCFG_DURATION_0	(0x1u<<0)
+#define	NVMC_ERASEPAGEPARTIALCFG_DURATION	(0x7Fu<<0u)
+#define	NVMC_ERASEPAGEPARTIALCFG_DURATION_0	(0x1u<<0u)
 
 // ICACHECNF Configuration
 
-#define	NVMC_ICACHECNF_CACHEPROFEN			(0x1u<<8)
-#define	NVMC_ICACHECNF_CACHEEN				(0x1u<<0)
-#define	NVMC_ICACHECNF_CACHEPROFEN_DISABLED	(0x0u<<8)
-#define	NVMC_ICACHECNF_CACHEPROFEN_ENABLED	(0x1u<<8)
-#define	NVMC_ICACHECNF_CACHEEN_DISABLED		(0x0u<<0)
-#define	NVMC_ICACHECNF_CACHEEN_ENABLED		(0x1u<<0)
+#define	NVMC_ICACHECNF_CACHEPROFEN			(0x1u<<8u)
+#define	NVMC_ICACHECNF_CACHEEN				(0x1u<<0u)
+
+#define	NVMC_ICACHECNF_CACHEPROFEN_DISABLED	(0x0u<<8u)
+#define	NVMC_ICACHECNF_CACHEPROFEN_ENABLED	(0x1u<<8u)
+#define	NVMC_ICACHECNF_CACHEEN_DISABLED		(0x0u<<0u)
+#define	NVMC_ICACHECNF_CACHEEN_ENABLED		(0x1u<<0u)
 
 // IHIT Configuration
 
-#define	NVMC_IHIT_HITS						(0xFFFFFFFFu<<0)
-#define	NVMC_IHIT_HITS_0					(0x1u<<0)
+#define	NVMC_IHIT_HITS						(0xFFFFFFFFu<<0u)
+#define	NVMC_IHIT_HITS_0					(0x1u<<0u)
 
 // IMISS Configuration
 
-#define	NVMC_IMISS_MISSES					(0xFFFFFFFFu<<0)
-#define	NVMC_IMISS_MISSES_0					(0x1u<<0)
+#define	NVMC_IMISS_MISSES					(0xFFFFFFFFu<<0u)
+#define	NVMC_IMISS_MISSES_0					(0x1u<<0u)

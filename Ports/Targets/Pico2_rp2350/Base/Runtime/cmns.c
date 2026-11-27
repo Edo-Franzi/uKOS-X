@@ -75,10 +75,6 @@ MODULE(
 	0								// Execution cores
 );
 
-// Prototypes
-
-void	cmns_wait(uint32_t us);
-
 /*
  * \brief cmns_init
  *

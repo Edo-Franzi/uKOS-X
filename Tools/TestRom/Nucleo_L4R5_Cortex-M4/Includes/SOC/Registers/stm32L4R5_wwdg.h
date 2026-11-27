@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -57,7 +57,7 @@ typedef struct {
 	volatile	uint32_t	SR;
 } WWDG_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	WWDG	reinterpret_cast<WWDG_TypeDef *>(0x40002C00u)
 
 #else
@@ -66,18 +66,18 @@ typedef struct {
 
 // CR Configuration
 
-#define	WWDG_CR_T			(0x7Fu<<0)
-#define	WWDG_CR_T_0			(0x1u<<0)
-#define	WWDG_CR_WDGA		(0x1u<<7)
+#define	WWDG_CR_T			(0x7Fu<<0u)
+#define	WWDG_CR_T_0			(0x1u<<0u)
+#define	WWDG_CR_WDGA		(0x1u<<7u)
 
 // CFR Configuration
 
-#define	WWDG_CFR_W			(0x7Fu<<0)
-#define	WWDG_CFR_W_0		(0x1u<<0)
-#define	WWDG_CFR_WDGTB		(0x3u<<7)
-#define	WWDG_CFR_WDGTB_0	(0x1u<<7)
-#define	WWDG_CFR_EWI		(0x1u<<9)
+#define	WWDG_CFR_W			(0x7Fu<<0u)
+#define	WWDG_CFR_W_0		(0x1u<<0u)
+#define	WWDG_CFR_WDGTB		(0x3u<<7u)
+#define	WWDG_CFR_WDGTB_0	(0x1u<<7u)
+#define	WWDG_CFR_EWI		(0x1u<<9u)
 
 // SR Configuration
 
-#define	WWDG_SR_EWIF		(0x1u<<0)
+#define	WWDG_SR_EWIF		(0x1u<<0u)

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -60,7 +60,7 @@ typedef struct {
 	volatile	uint32_t	OPTCR;
 } FLASH_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	FLASH	reinterpret_cast<FLASH_TypeDef *>(0x40023C00u)
 
 #else
@@ -69,58 +69,58 @@ typedef struct {
 
 // ACR Configuration
 
-#define	FLASH_ACR_DCRST			(0x1u<<12)
-#define	FLASH_ACR_ICRST			(0x1u<<11)
-#define	FLASH_ACR_DCEN			(0x1u<<10)
-#define	FLASH_ACR_ICEN			(0x1u<<9)
-#define	FLASH_ACR_PRFTEN		(0x1u<<8)
-#define	FLASH_ACR_LATENCY		(0x7u<<0)
-#define	FLASH_ACR_LATENCY_0		(0x1u<<0)
+#define	FLASH_ACR_DCRST			(0x1u<<12u)
+#define	FLASH_ACR_ICRST			(0x1u<<11u)
+#define	FLASH_ACR_DCEN			(0x1u<<10u)
+#define	FLASH_ACR_ICEN			(0x1u<<9u)
+#define	FLASH_ACR_PRFTEN		(0x1u<<8u)
+#define	FLASH_ACR_LATENCY		(0x7u<<0u)
+#define	FLASH_ACR_LATENCY_0		(0x1u<<0u)
 
 // KEYR Configuration
 
-#define	FLASH_KEYR_KEY			(0xFFFFFFFFu<<0)
-#define	FLASH_KEYR_KEY_0		(0x1u<<0)
+#define	FLASH_KEYR_KEY			(0xFFFFFFFFu<<0u)
+#define	FLASH_KEYR_KEY_0		(0x1u<<0u)
 
 // OPTKEYR Configuration
 
-#define	FLASH_OPTKEYR_OPTKEY	(0xFFFFFFFFu<<0)
-#define	FLASH_OPTKEYR_OPTKEY_0	(0x1u<<0)
+#define	FLASH_OPTKEYR_OPTKEY	(0xFFFFFFFFu<<0u)
+#define	FLASH_OPTKEYR_OPTKEY_0	(0x1u<<0u)
 
 // SR Configuration
 
-#define	FLASH_SR_BSY			(0x1u<<16)
-#define	FLASH_SR_PGSERR			(0x1u<<7)
-#define	FLASH_SR_PGPERR			(0x1u<<6)
-#define	FLASH_SR_PGAERR			(0x1u<<5)
-#define	FLASH_SR_WRPERR			(0x1u<<4)
-#define	FLASH_SR_OPERR			(0x1u<<1)
-#define	FLASH_SR_EOP			(0x1u<<0)
+#define	FLASH_SR_BSY			(0x1u<<16u)
+#define	FLASH_SR_PGSERR			(0x1u<<7u)
+#define	FLASH_SR_PGPERR			(0x1u<<6u)
+#define	FLASH_SR_PGAERR			(0x1u<<5u)
+#define	FLASH_SR_WRPERR			(0x1u<<4u)
+#define	FLASH_SR_OPERR			(0x1u<<1u)
+#define	FLASH_SR_EOP			(0x1u<<0u)
 
 // CR Configuration
 
-#define	FLASH_CR_LOCK			(0x1u<<31)
-#define	FLASH_CR_ERRIE			(0x1u<<25)
-#define	FLASH_CR_EOPIE			(0x1u<<24)
-#define	FLASH_CR_STRT			(0x1u<<16)
-#define	FLASH_CR_PSIZE			(0x3u<<8)
-#define	FLASH_CR_PSIZE_0		(0x1u<<8)
-#define	FLASH_CR_SNB			(0xFu<<3)
-#define	FLASH_CR_SNB_0			(0x1u<<3)
-#define	FLASH_CR_MER			(0x1u<<2)
-#define	FLASH_CR_SER			(0x1u<<1)
-#define	FLASH_CR_PG				(0x1u<<0)
+#define	FLASH_CR_LOCK			(0x1u<<31u)
+#define	FLASH_CR_ERRIE			(0x1u<<25u)
+#define	FLASH_CR_EOPIE			(0x1u<<24u)
+#define	FLASH_CR_STRT			(0x1u<<16u)
+#define	FLASH_CR_PSIZE			(0x3u<<8u)
+#define	FLASH_CR_PSIZE_0		(0x1u<<8u)
+#define	FLASH_CR_SNB			(0xFu<<3u)
+#define	FLASH_CR_SNB_0			(0x1u<<3u)
+#define	FLASH_CR_MER			(0x1u<<2u)
+#define	FLASH_CR_SER			(0x1u<<1u)
+#define	FLASH_CR_PG				(0x1u<<0u)
 
 // OPTCR Configuration
 
-#define	FLASH_OPTCR_NWRP		(0xFFFu<<16)
-#define	FLASH_OPTCR_NWRP_0		(0x1u<<16)
-#define	FLASH_OPTCR_RDP			(0xFFu<<8)
-#define	FLASH_OPTCR_RDP_0		(0x1u<<8)
-#define	FLASH_OPTCR_NRST_STDBY	(0x1u<<7)
-#define	FLASH_OPTCR_NRST_STOP	(0x1u<<6)
-#define	FLASH_OPTCR_WDG_SW		(0x1u<<5)
-#define	FLASH_OPTCR_BOR_LEV		(0x3u<<2)
-#define	FLASH_OPTCR_BOR_LEV_0	(0x1u<<2)
-#define	FLASH_OPTCR_OPTSTRT		(0x1u<<1)
-#define	FLASH_OPTCR_OPTLOCK		(0x1u<<0)
+#define	FLASH_OPTCR_NWRP		(0xFFFu<<16u)
+#define	FLASH_OPTCR_NWRP_0		(0x1u<<16u)
+#define	FLASH_OPTCR_RDP			(0xFFu<<8u)
+#define	FLASH_OPTCR_RDP_0		(0x1u<<8u)
+#define	FLASH_OPTCR_NRST_STDBY	(0x1u<<7u)
+#define	FLASH_OPTCR_NRST_STOP	(0x1u<<6u)
+#define	FLASH_OPTCR_WDG_SW		(0x1u<<5u)
+#define	FLASH_OPTCR_BOR_LEV		(0x3u<<2u)
+#define	FLASH_OPTCR_BOR_LEV_0	(0x1u<<2u)
+#define	FLASH_OPTCR_OPTSTRT		(0x1u<<1u)
+#define	FLASH_OPTCR_OPTLOCK		(0x1u<<0u)

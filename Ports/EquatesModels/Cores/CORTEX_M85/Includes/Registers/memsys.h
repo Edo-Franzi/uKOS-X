@@ -82,11 +82,11 @@ typedef	struct {
 
 // MSCR register
 
-#define	MEMSYSCTL_MSCR_CPWRDN				(0x1u<<17)
-#define	MEMSYSCTL_MSCR_DCCLEAN				(0x1u<<16)
-#define	MEMSYSCTL_MSCR_ICACTIVE				(0x1u<<13)
-#define	MEMSYSCTL_MSCR_DCACTIVE				(0x1u<<12)
-#define	MEMSYSCTL_MSCR_TECCCHKDIS			(0x1u<<4)
-#define	MEMSYSCTL_MSCR_EVECCFAULT			(0x1u<<3)
-#define	MEMSYSCTL_MSCR_FORCEWT				(0x1u<<2)
-#define	MEMSYSCTL_MSCR_ECCEN				(0x1u<<1)
+#define	MEMSYSCTL_MSCR_CPWRDN				(0x1u<<17u)
+#define	MEMSYSCTL_MSCR_DCCLEAN				(0x1u<<16u)
+#define	MEMSYSCTL_MSCR_ICACTIVE				(0x1u<<13u)
+#define	MEMSYSCTL_MSCR_DCACTIVE				(0x1u<<12u)
+#define	MEMSYSCTL_MSCR_TECCCHKDIS			(0x1u<<4u)
+#define	MEMSYSCTL_MSCR_EVECCFAULT			(0x1u<<3u)
+#define	MEMSYSCTL_MSCR_FORCEWT				(0x1u<<2u)
+#define	MEMSYSCTL_MSCR_ECCEN				(0x1u<<1u)

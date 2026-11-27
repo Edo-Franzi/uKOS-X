@@ -67,6 +67,6 @@
 #define	RVBB_CSR_SLEEPVALUE		0x811u					//
 #define	RVBB_CSR_TXEVT			0x812u					//
 
-#define	RVBB_MCAUSE_MINHV		(1u<<30)				//
-#define	RVBB_MCAUSE_MPP(m)		((((m) & 0x3u)<<28))	//
-#define	RVBB_MCAUSE_MPIE		(1u<<27)				//
+#define	RVBB_MCAUSE_MINHV		(1u<<30u)				//
+#define	RVBB_MCAUSE_MPP(m)		((((m) & 0x3u)<<28u))	//
+#define	RVBB_MCAUSE_MPIE		(1u<<27u)				//

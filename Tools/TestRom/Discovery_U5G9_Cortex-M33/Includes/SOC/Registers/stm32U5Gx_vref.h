@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -56,7 +56,7 @@ typedef struct {
 	volatile	uint32_t	CCR;
 } VREF_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	VREFBUF_NS	reinterpret_cast<VREF_TypeDef *>(0x46007400u)
 #define	VREFBUF_S	reinterpret_cast<VREF_TypeDef *>(0x56007400u)
 
@@ -67,13 +67,13 @@ typedef struct {
 
 // CSR Configuration
 
-#define	VREF_CSR_VRS	(0x7u<<4)
-#define	VREF_CSR_VRS_0	(0x1u<<4)
-#define	VREF_CSR_VRR	(0x1u<<3)
-#define	VREF_CSR_HIZ	(0x1u<<1)
-#define	VREF_CSR_ENVR	(0x1u<<0)
+#define	VREF_CSR_VRS	(0x7u<<4u)
+#define	VREF_CSR_VRS_0	(0x1u<<4u)
+#define	VREF_CSR_VRR	(0x1u<<3u)
+#define	VREF_CSR_HIZ	(0x1u<<1u)
+#define	VREF_CSR_ENVR	(0x1u<<0u)
 
 // CCR Configuration
 
-#define	VREF_CCR_TRIM	(0x3Fu<<0)
-#define	VREF_CCR_TRIM_0	(0x1u<<0)
+#define	VREF_CCR_TRIM	(0x3Fu<<0u)
+#define	VREF_CCR_TRIM_0	(0x1u<<0u)

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -64,7 +64,7 @@ typedef struct {
 	volatile	uint32_t	ARR;
 } TIM6_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	TIM6	reinterpret_cast<TIM6_TypeDef *>(0x40001000u)
 
 #else
@@ -73,41 +73,41 @@ typedef struct {
 
 // CR1 Configuration
 
-#define	TIM6_CR1_CEN	(0x1u<<0)
-#define	TIM6_CR1_UDIS	(0x1u<<1)
-#define	TIM6_CR1_URS	(0x1u<<2)
-#define	TIM6_CR1_OPM	(0x1u<<3)
-#define	TIM6_CR1_ARPE	(0x1u<<7)
+#define	TIM6_CR1_CEN	(0x1u<<0u)
+#define	TIM6_CR1_UDIS	(0x1u<<1u)
+#define	TIM6_CR1_URS	(0x1u<<2u)
+#define	TIM6_CR1_OPM	(0x1u<<3u)
+#define	TIM6_CR1_ARPE	(0x1u<<7u)
 
 // CR2 Configuration
 
-#define	TIM6_CR2_MMS	(0x7u<<4)
-#define	TIM6_CR2_MMS_0	(0x1u<<4)
+#define	TIM6_CR2_MMS	(0x7u<<4u)
+#define	TIM6_CR2_MMS_0	(0x1u<<4u)
 
 // DIER Configuration
 
-#define	TIM6_DIER_UIE	(0x1u<<0)
-#define	TIM6_DIER_UDE	(0x1u<<8)
+#define	TIM6_DIER_UIE	(0x1u<<0u)
+#define	TIM6_DIER_UDE	(0x1u<<8u)
 
 // SR Configuration
 
-#define	TIM6_SR_UIF		(0x1u<<0)
+#define	TIM6_SR_UIF		(0x1u<<0u)
 
 // EGR Configuration
 
-#define	TIM6_EGR_UG		(0x1u<<0)
+#define	TIM6_EGR_UG		(0x1u<<0u)
 
 // CNT Configuration
 
-#define	TIM6_CNT_CNT	(0xFFFFu<<0)
-#define	TIM6_CNT_CNT_0	(0x1u<<0)
+#define	TIM6_CNT_CNT	(0xFFFFu<<0u)
+#define	TIM6_CNT_CNT_0	(0x1u<<0u)
 
 // PSC Configuration
 
-#define	TIM6_PSC_PSC	(0xFFFFu<<0)
-#define	TIM6_PSC_PSC_0	(0x1u<<0)
+#define	TIM6_PSC_PSC	(0xFFFFu<<0u)
+#define	TIM6_PSC_PSC_0	(0x1u<<0u)
 
 // ARR Configuration
 
-#define	TIM6_ARR_ARR	(0xFFFFu<<0)
-#define	TIM6_ARR_ARR_0	(0x1u<<0)
+#define	TIM6_ARR_ARR	(0xFFFFu<<0u)
+#define	TIM6_ARR_ARR_0	(0x1u<<0u)

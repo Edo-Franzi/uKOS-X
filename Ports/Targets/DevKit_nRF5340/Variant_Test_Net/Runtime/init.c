@@ -93,7 +93,6 @@ struct	gpio {
 // Prototypes
 
 static	void	local_StackLimit_Configuration(void);
-extern	void	cmns_wait(uint32_t us);
 static	void	local_SECU_Configuration(void);
 static	void	local_GPIO_Configuration(void);
 static	void	local_MPU_Configuration(void);

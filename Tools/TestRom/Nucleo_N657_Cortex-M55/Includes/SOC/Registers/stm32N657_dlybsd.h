@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -56,7 +56,7 @@ typedef struct {
 	volatile	uint32_t	STATUS;
 } DLYBSD_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	DLYBSD_NS	reinterpret_cast<DLYBSD_TypeDef *>(0x48028000u)
 #define	DLYBSD_S	reinterpret_cast<DLYBSD_TypeDef *>(0x58028000u)
 #define	DLYBSD2_NS	reinterpret_cast<DLYBSD_TypeDef *>(0x48026C00u)
@@ -71,18 +71,18 @@ typedef struct {
 
 // CFG Configuration
 
-#define	DLYBSD_CFG_SDMMC_DLL_ANTIGLITCH_EN	(0x1u<<22)
-#define	DLYBSD_CFG_SDMMC_DLL_BYP_CMD		(0x1Fu<<17)
-#define	DLYBSD_CFG_SDMMC_DLL_BYP_CMD_0		(0x1u<<17)
-#define	DLYBSD_CFG_SDMMC_DLL_BYP_EN			(0x1u<<16)
-#define	DLYBSD_CFG_SDMMC_RX_TAP_SEL			(0x3Fu<<1)
-#define	DLYBSD_CFG_SDMMC_RX_TAP_SEL_0		(0x1u<<1)
-#define	DLYBSD_CFG_SDMMC_DLL_EN				(0x1u<<0)
+#define	DLYBSD_CFG_SDMMC_DLL_ANTIGLITCH_EN	(0x1u<<22u)
+#define	DLYBSD_CFG_SDMMC_DLL_BYP_CMD		(0x1Fu<<17u)
+#define	DLYBSD_CFG_SDMMC_DLL_BYP_CMD_0		(0x1u<<17u)
+#define	DLYBSD_CFG_SDMMC_DLL_BYP_EN			(0x1u<<16u)
+#define	DLYBSD_CFG_SDMMC_RX_TAP_SEL			(0x3Fu<<1u)
+#define	DLYBSD_CFG_SDMMC_RX_TAP_SEL_0		(0x1u<<1u)
+#define	DLYBSD_CFG_SDMMC_DLL_EN				(0x1u<<0u)
 
-#define	DLYBSD_CFG_SDMMC_DLL_BYP_EN_B_0X0	(0x0u<<16)
-#define	DLYBSD_CFG_SDMMC_DLL_BYP_EN_B_0X1	(0x1u<<16)
+#define	DLYBSD_CFG_SDMMC_DLL_BYP_EN_B_0X0	(0x0u<<16u)
+#define	DLYBSD_CFG_SDMMC_DLL_BYP_EN_B_0X1	(0x1u<<16u)
 
 // STATUS Configuration
 
-#define	DLYBSD_STATUS_SDMMC_RX_TAP_SEL_ACK	(0x1u<<1)
-#define	DLYBSD_STATUS_SDMMC_DLL_LOCK		(0x1u<<0)
+#define	DLYBSD_STATUS_SDMMC_RX_TAP_SEL_ACK	(0x1u<<1u)
+#define	DLYBSD_STATUS_SDMMC_DLL_LOCK		(0x1u<<0u)

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -86,7 +86,7 @@ typedef struct {
 	volatile	uint32_t	DMATB;
 } TIMER4_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	TIMER4	reinterpret_cast<TIMER4_TypeDef *>(0x40000C00u)
 
 #else
@@ -95,163 +95,163 @@ typedef struct {
 
 // CTL0 Configuration
 
-#define	TIMER4_CTL0_CEN				(0x1u<<0)
-#define	TIMER4_CTL0_UPDIS			(0x1u<<1)
-#define	TIMER4_CTL0_UPS				(0x1u<<2)
-#define	TIMER4_CTL0_SPM				(0x1u<<3)
-#define	TIMER4_CTL0_DIR				(0x1u<<4)
-#define	TIMER4_CTL0_CAM				(0x3u<<5)
-#define	TIMER4_CTL0_CAM_0			(0x1u<<5)
-#define	TIMER4_CTL0_ARSE			(0x1u<<7)
-#define	TIMER4_CTL0_CKDIV			(0x3u<<8)
-#define	TIMER4_CTL0_CKDIV_0			(0x1u<<8)
+#define	TIMER4_CTL0_CEN				(0x1u<<0u)
+#define	TIMER4_CTL0_UPDIS			(0x1u<<1u)
+#define	TIMER4_CTL0_UPS				(0x1u<<2u)
+#define	TIMER4_CTL0_SPM				(0x1u<<3u)
+#define	TIMER4_CTL0_DIR				(0x1u<<4u)
+#define	TIMER4_CTL0_CAM				(0x3u<<5u)
+#define	TIMER4_CTL0_CAM_0			(0x1u<<5u)
+#define	TIMER4_CTL0_ARSE			(0x1u<<7u)
+#define	TIMER4_CTL0_CKDIV			(0x3u<<8u)
+#define	TIMER4_CTL0_CKDIV_0			(0x1u<<8u)
 
 // CTL1 Configuration
 
-#define	TIMER4_CTL1_DMAS			(0x1u<<3)
-#define	TIMER4_CTL1_MMC				(0x7u<<4)
-#define	TIMER4_CTL1_MMC_0			(0x1u<<4)
-#define	TIMER4_CTL1_TI0S			(0x1u<<7)
+#define	TIMER4_CTL1_DMAS			(0x1u<<3u)
+#define	TIMER4_CTL1_MMC				(0x7u<<4u)
+#define	TIMER4_CTL1_MMC_0			(0x1u<<4u)
+#define	TIMER4_CTL1_TI0S			(0x1u<<7u)
 
 // SMCFG Configuration
 
-#define	TIMER4_SMCFG_SMC			(0x7u<<0)
-#define	TIMER4_SMCFG_SMC_0			(0x1u<<0)
-#define	TIMER4_SMCFG_TRGS			(0x7u<<4)
-#define	TIMER4_SMCFG_TRGS_0			(0x1u<<4)
-#define	TIMER4_SMCFG_MSM			(0x1u<<7)
-#define	TIMER4_SMCFG_ETFC			(0xFu<<8)
-#define	TIMER4_SMCFG_ETFC_0			(0x1u<<8)
-#define	TIMER4_SMCFG_ETPSC			(0x3u<<12)
-#define	TIMER4_SMCFG_ETPSC_0		(0x1u<<12)
-#define	TIMER4_SMCFG_SMC1			(0x1u<<14)
-#define	TIMER4_SMCFG_ETP			(0x1u<<15)
+#define	TIMER4_SMCFG_SMC			(0x7u<<0u)
+#define	TIMER4_SMCFG_SMC_0			(0x1u<<0u)
+#define	TIMER4_SMCFG_TRGS			(0x7u<<4u)
+#define	TIMER4_SMCFG_TRGS_0			(0x1u<<4u)
+#define	TIMER4_SMCFG_MSM			(0x1u<<7u)
+#define	TIMER4_SMCFG_ETFC			(0xFu<<8u)
+#define	TIMER4_SMCFG_ETFC_0			(0x1u<<8u)
+#define	TIMER4_SMCFG_ETPSC			(0x3u<<12u)
+#define	TIMER4_SMCFG_ETPSC_0		(0x1u<<12u)
+#define	TIMER4_SMCFG_SMC1			(0x1u<<14u)
+#define	TIMER4_SMCFG_ETP			(0x1u<<15u)
 
 // DMAINTEN Configuration
 
-#define	TIMER4_DMAINTEN_UPIE		(0x1u<<0)
-#define	TIMER4_DMAINTEN_CH0IE		(0x1u<<1)
-#define	TIMER4_DMAINTEN_CH1IE		(0x1u<<2)
-#define	TIMER4_DMAINTEN_CH2IE		(0x1u<<3)
-#define	TIMER4_DMAINTEN_CH3IE		(0x1u<<4)
-#define	TIMER4_DMAINTEN_TRGIE		(0x1u<<6)
-#define	TIMER4_DMAINTEN_UPDEN		(0x1u<<8)
-#define	TIMER4_DMAINTEN_CH0DEN		(0x1u<<9)
-#define	TIMER4_DMAINTEN_CH1DEN		(0x1u<<10)
-#define	TIMER4_DMAINTEN_CH2DEN		(0x1u<<11)
-#define	TIMER4_DMAINTEN_CH3DEN		(0x1u<<12)
-#define	TIMER4_DMAINTEN_TRGDEN		(0x1u<<14)
+#define	TIMER4_DMAINTEN_UPIE		(0x1u<<0u)
+#define	TIMER4_DMAINTEN_CH0IE		(0x1u<<1u)
+#define	TIMER4_DMAINTEN_CH1IE		(0x1u<<2u)
+#define	TIMER4_DMAINTEN_CH2IE		(0x1u<<3u)
+#define	TIMER4_DMAINTEN_CH3IE		(0x1u<<4u)
+#define	TIMER4_DMAINTEN_TRGIE		(0x1u<<6u)
+#define	TIMER4_DMAINTEN_UPDEN		(0x1u<<8u)
+#define	TIMER4_DMAINTEN_CH0DEN		(0x1u<<9u)
+#define	TIMER4_DMAINTEN_CH1DEN		(0x1u<<10u)
+#define	TIMER4_DMAINTEN_CH2DEN		(0x1u<<11u)
+#define	TIMER4_DMAINTEN_CH3DEN		(0x1u<<12u)
+#define	TIMER4_DMAINTEN_TRGDEN		(0x1u<<14u)
 
 // INTF Configuration
 
-#define	TIMER4_INTF_UPIF			(0x1u<<0)
-#define	TIMER4_INTF_CH0IF			(0x1u<<1)
-#define	TIMER4_INTF_CH1IF			(0x1u<<2)
-#define	TIMER4_INTF_CH2IF			(0x1u<<3)
-#define	TIMER4_INTF_CH3IF			(0x1u<<4)
-#define	TIMER4_INTF_TRGIF			(0x1u<<6)
-#define	TIMER4_INTF_CH0OF			(0x1u<<9)
-#define	TIMER4_INTF_CH1OF			(0x1u<<10)
-#define	TIMER4_INTF_CH2OF			(0x1u<<11)
-#define	TIMER4_INTF_CH3OF			(0x1u<<12)
+#define	TIMER4_INTF_UPIF			(0x1u<<0u)
+#define	TIMER4_INTF_CH0IF			(0x1u<<1u)
+#define	TIMER4_INTF_CH1IF			(0x1u<<2u)
+#define	TIMER4_INTF_CH2IF			(0x1u<<3u)
+#define	TIMER4_INTF_CH3IF			(0x1u<<4u)
+#define	TIMER4_INTF_TRGIF			(0x1u<<6u)
+#define	TIMER4_INTF_CH0OF			(0x1u<<9u)
+#define	TIMER4_INTF_CH1OF			(0x1u<<10u)
+#define	TIMER4_INTF_CH2OF			(0x1u<<11u)
+#define	TIMER4_INTF_CH3OF			(0x1u<<12u)
 
 // SWEVG Configuration
 
-#define	TIMER4_SWEVG_UPG			(0x1u<<0)
-#define	TIMER4_SWEVG_CH0G			(0x1u<<1)
-#define	TIMER4_SWEVG_CH1G			(0x1u<<2)
-#define	TIMER4_SWEVG_CH2G			(0x1u<<3)
-#define	TIMER4_SWEVG_CH3G			(0x1u<<4)
-#define	TIMER4_SWEVG_TRGG			(0x1u<<6)
+#define	TIMER4_SWEVG_UPG			(0x1u<<0u)
+#define	TIMER4_SWEVG_CH0G			(0x1u<<1u)
+#define	TIMER4_SWEVG_CH1G			(0x1u<<2u)
+#define	TIMER4_SWEVG_CH2G			(0x1u<<3u)
+#define	TIMER4_SWEVG_CH3G			(0x1u<<4u)
+#define	TIMER4_SWEVG_TRGG			(0x1u<<6u)
 
 // CHCTL0 Configuration
 
-#define	TIMER4_CHCTL0_CH0MS			(0x3u<<0)
-#define	TIMER4_CHCTL0_CH0MS_0		(0x1u<<0)
-#define	TIMER4_CHCTL0_CH0COMFEN		(0x1u<<2)
-#define	TIMER4_CHCTL0_CH0COMSEN		(0x1u<<3)
-#define	TIMER4_CHCTL0_CH0COMCTL		(0x7u<<4)
-#define	TIMER4_CHCTL0_CH0COMCTL_0	(0x1u<<4)
-#define	TIMER4_CHCTL0_CH0COMCEN		(0x1u<<7)
-#define	TIMER4_CHCTL0_CH1MS			(0x3u<<8)
-#define	TIMER4_CHCTL0_CH1MS_0		(0x1u<<8)
-#define	TIMER4_CHCTL0_CH1COMFEN		(0x1u<<10)
-#define	TIMER4_CHCTL0_CH1COMSEN		(0x1u<<11)
-#define	TIMER4_CHCTL0_CH1COMCTL		(0x7u<<12)
-#define	TIMER4_CHCTL0_CH1COMCTL_0	(0x1u<<12)
-#define	TIMER4_CHCTL0_CH1COMCEN		(0x1u<<15)
+#define	TIMER4_CHCTL0_CH0MS			(0x3u<<0u)
+#define	TIMER4_CHCTL0_CH0MS_0		(0x1u<<0u)
+#define	TIMER4_CHCTL0_CH0COMFEN		(0x1u<<2u)
+#define	TIMER4_CHCTL0_CH0COMSEN		(0x1u<<3u)
+#define	TIMER4_CHCTL0_CH0COMCTL		(0x7u<<4u)
+#define	TIMER4_CHCTL0_CH0COMCTL_0	(0x1u<<4u)
+#define	TIMER4_CHCTL0_CH0COMCEN		(0x1u<<7u)
+#define	TIMER4_CHCTL0_CH1MS			(0x3u<<8u)
+#define	TIMER4_CHCTL0_CH1MS_0		(0x1u<<8u)
+#define	TIMER4_CHCTL0_CH1COMFEN		(0x1u<<10u)
+#define	TIMER4_CHCTL0_CH1COMSEN		(0x1u<<11u)
+#define	TIMER4_CHCTL0_CH1COMCTL		(0x7u<<12u)
+#define	TIMER4_CHCTL0_CH1COMCTL_0	(0x1u<<12u)
+#define	TIMER4_CHCTL0_CH1COMCEN		(0x1u<<15u)
 
 // CHCTL1 Configuration
 
-#define	TIMER4_CHCTL1_CH2MS			(0x3u<<0)
-#define	TIMER4_CHCTL1_CH2MS_0		(0x1u<<0)
-#define	TIMER4_CHCTL1_CH2COMFEN		(0x1u<<2)
-#define	TIMER4_CHCTL1_CH2COMSEN		(0x1u<<3)
-#define	TIMER4_CHCTL1_CH2COMCTL		(0x7u<<4)
-#define	TIMER4_CHCTL1_CH2COMCTL_0	(0x1u<<4)
-#define	TIMER4_CHCTL1_CH2COMCEN		(0x1u<<7)
-#define	TIMER4_CHCTL1_CH3MS			(0x3u<<8)
-#define	TIMER4_CHCTL1_CH3MS_0		(0x1u<<8)
-#define	TIMER4_CHCTL1_CH3COMFEN		(0x1u<<10)
-#define	TIMER4_CHCTL1_CH3COMSEN		(0x1u<<11)
-#define	TIMER4_CHCTL1_CH3COMCTL		(0x7u<<12)
-#define	TIMER4_CHCTL1_CH3COMCTL_0	(0x1u<<12)
-#define	TIMER4_CHCTL1_CH3COMCEN		(0x1u<<15)
+#define	TIMER4_CHCTL1_CH2MS			(0x3u<<0u)
+#define	TIMER4_CHCTL1_CH2MS_0		(0x1u<<0u)
+#define	TIMER4_CHCTL1_CH2COMFEN		(0x1u<<2u)
+#define	TIMER4_CHCTL1_CH2COMSEN		(0x1u<<3u)
+#define	TIMER4_CHCTL1_CH2COMCTL		(0x7u<<4u)
+#define	TIMER4_CHCTL1_CH2COMCTL_0	(0x1u<<4u)
+#define	TIMER4_CHCTL1_CH2COMCEN		(0x1u<<7u)
+#define	TIMER4_CHCTL1_CH3MS			(0x3u<<8u)
+#define	TIMER4_CHCTL1_CH3MS_0		(0x1u<<8u)
+#define	TIMER4_CHCTL1_CH3COMFEN		(0x1u<<10u)
+#define	TIMER4_CHCTL1_CH3COMSEN		(0x1u<<11u)
+#define	TIMER4_CHCTL1_CH3COMCTL		(0x7u<<12u)
+#define	TIMER4_CHCTL1_CH3COMCTL_0	(0x1u<<12u)
+#define	TIMER4_CHCTL1_CH3COMCEN		(0x1u<<15u)
 
 // CHCTL2 Configuration
 
-#define	TIMER4_CHCTL2_CH0EN			(0x1u<<0)
-#define	TIMER4_CHCTL2_CH0P			(0x1u<<1)
-#define	TIMER4_CHCTL2_CH1EN			(0x1u<<4)
-#define	TIMER4_CHCTL2_CH1P			(0x1u<<5)
-#define	TIMER4_CHCTL2_CH2EN			(0x1u<<8)
-#define	TIMER4_CHCTL2_CH2P			(0x1u<<9)
-#define	TIMER4_CHCTL2_CH3EN			(0x1u<<12)
-#define	TIMER4_CHCTL2_CH3P			(0x1u<<13)
+#define	TIMER4_CHCTL2_CH0EN			(0x1u<<0u)
+#define	TIMER4_CHCTL2_CH0P			(0x1u<<1u)
+#define	TIMER4_CHCTL2_CH1EN			(0x1u<<4u)
+#define	TIMER4_CHCTL2_CH1P			(0x1u<<5u)
+#define	TIMER4_CHCTL2_CH2EN			(0x1u<<8u)
+#define	TIMER4_CHCTL2_CH2P			(0x1u<<9u)
+#define	TIMER4_CHCTL2_CH3EN			(0x1u<<12u)
+#define	TIMER4_CHCTL2_CH3P			(0x1u<<13u)
 
 // CNT Configuration
 
-#define	TIMER4_CNT_CNT				(0xFFFFu<<0)
-#define	TIMER4_CNT_CNT_0			(0x1u<<0)
+#define	TIMER4_CNT_CNT				(0xFFFFu<<0u)
+#define	TIMER4_CNT_CNT_0			(0x1u<<0u)
 
 // PSC Configuration
 
-#define	TIMER4_PSC_PSC				(0xFFFFu<<0)
-#define	TIMER4_PSC_PSC_0			(0x1u<<0)
+#define	TIMER4_PSC_PSC				(0xFFFFu<<0u)
+#define	TIMER4_PSC_PSC_0			(0x1u<<0u)
 
 // CAR Configuration
 
-#define	TIMER4_CAR_CARL				(0xFFFFu<<0)
-#define	TIMER4_CAR_CARL_0			(0x1u<<0)
+#define	TIMER4_CAR_CARL				(0xFFFFu<<0u)
+#define	TIMER4_CAR_CARL_0			(0x1u<<0u)
 
 // CH0CV Configuration
 
-#define	TIMER4_CH0CV_CH0VAL			(0xFFFFu<<0)
-#define	TIMER4_CH0CV_CH0VAL_0		(0x1u<<0)
+#define	TIMER4_CH0CV_CH0VAL			(0xFFFFu<<0u)
+#define	TIMER4_CH0CV_CH0VAL_0		(0x1u<<0u)
 
 // CH1CV Configuration
 
-#define	TIMER4_CH1CV_CH1VAL			(0xFFFFu<<0)
-#define	TIMER4_CH1CV_CH1VAL_0		(0x1u<<0)
+#define	TIMER4_CH1CV_CH1VAL			(0xFFFFu<<0u)
+#define	TIMER4_CH1CV_CH1VAL_0		(0x1u<<0u)
 
 // CH2CV Configuration
 
-#define	TIMER4_CH2CV_CH2VAL			(0xFFFFu<<0)
-#define	TIMER4_CH2CV_CH2VAL_0		(0x1u<<0)
+#define	TIMER4_CH2CV_CH2VAL			(0xFFFFu<<0u)
+#define	TIMER4_CH2CV_CH2VAL_0		(0x1u<<0u)
 
 // CH3CV Configuration
 
-#define	TIMER4_CH3CV_CH3VAL			(0xFFFFu<<0)
-#define	TIMER4_CH3CV_CH3VAL_0		(0x1u<<0)
+#define	TIMER4_CH3CV_CH3VAL			(0xFFFFu<<0u)
+#define	TIMER4_CH3CV_CH3VAL_0		(0x1u<<0u)
 
 // DMACFG Configuration
 
-#define	TIMER4_DMACFG_DMATA			(0x1Fu<<0)
-#define	TIMER4_DMACFG_DMATA_0		(0x1u<<0)
-#define	TIMER4_DMACFG_DMATC			(0x1Fu<<8)
-#define	TIMER4_DMACFG_DMATC_0		(0x1u<<8)
+#define	TIMER4_DMACFG_DMATA			(0x1Fu<<0u)
+#define	TIMER4_DMACFG_DMATA_0		(0x1u<<0u)
+#define	TIMER4_DMACFG_DMATC			(0x1Fu<<8u)
+#define	TIMER4_DMACFG_DMATC_0		(0x1u<<8u)
 
 // DMATB Configuration
 
-#define	TIMER4_DMATB_DMATB			(0xFFFFu<<0)
-#define	TIMER4_DMATB_DMATB_0		(0x1u<<0)
+#define	TIMER4_DMATB_DMATB			(0xFFFFu<<0u)
+#define	TIMER4_DMATB_DMATB_0		(0x1u<<0u)

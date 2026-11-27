@@ -113,7 +113,7 @@ void	stub_startUp_launch(void) {
 
 	serial_setDefSerialManager(KDEF_COMM);
 
-	configureCDCx.oKernSync = (uint8_t)(1u<<BSERIAL_SEMAPHORE_RX);
+	configureCDCx.oKernSync = (1u<<BSERIAL_SEMAPHORE_RX);
 	serial_configure(KCDC0, &configureCDCx);
 
 // Bootstrap ...

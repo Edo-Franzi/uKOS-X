@@ -77,7 +77,6 @@ static	volatile	uint32_t	vTimeStart_C0     = 0u;									// Time-stamp: when the
 static	volatile	uint32_t	vTimeStop_C0      = 0u;									// Time-stamp: when the process was stopped
 static	volatile	uint32_t	vTimeLastStart_C0 = 0u;									// Time-stamp: when the process was started (previous cycle)
 static	volatile	uint64_t	vTickCount_C0	  = 0u;									// 64-bit timer (1-us)
-extern	volatile	bool		vPriv_insideSVC[KNB_CORES];								// Inside an SVC call
 
 // Prototypes
 

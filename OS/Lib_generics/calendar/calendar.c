@@ -141,7 +141,7 @@ int32_t	calendar_setUTCLocation(const char_t *utcLocation) {
 	status = local_init();
 	if (status != KERR_CALENDAR_NOERR) { PRIVILEGE_RESTORE; return (status); }
 
-	strcpy(&calendar_tzUTCShift[core][0], &utcLocation[0]);
+	(void)snprintf(&calendar_tzUTCShift[core][0], sizeof(calendar_tzUTCShift[core]), "%s", &utcLocation[0]);
 	calendar_tzUTCShift[core][3] = (calendar_tzUTCShift[core][3] == '-') ? ('+') : ('-');
 
 //	calendar_tzTimeZone[core][0] = '\0';
@@ -296,9 +296,13 @@ static	int32_t	local_init(void) {
  *
  */
 static	void	local_composeTimeZone(char_t *timeZone, const char_t *utcLocation, const char_t *dstLocation) {
+	size_t	length;
 
-	strcat(&timeZone[0], &utcLocation[0]);
-	strcat(&timeZone[0], &dstLocation[0]);
+	length = strlen(&timeZone[0]);
+	if (length < sizeof(timeZone)) {
+		(void)snprintf(&timeZone[length], (sizeof(timeZone) - length), "%s", &utcLocation[0]);
+		(void)snprintf(&timeZone[length], (sizeof(timeZone) - length), "%s", &dstLocation[0]);
+	}
 }
 
 #if (KCALENDAR_WITH_HW_RTC_S == true)

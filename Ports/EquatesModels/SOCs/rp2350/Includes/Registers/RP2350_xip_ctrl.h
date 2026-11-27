@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -62,9 +62,10 @@ typedef struct {
 	volatile	uint32_t	STREAM_FIFO;
 } XIP_CTRL_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	XIP_CTRL_NS	reinterpret_cast<XIP_CTRL_TypeDef *>(0x400C8000u)
 #define	XIP_CTRL_S	reinterpret_cast<XIP_CTRL_TypeDef *>(0x400C8000u)
+
 #else
 #define	XIP_CTRL_NS	((XIP_CTRL_TypeDef *)0x400C8000u)
 #define	XIP_CTRL_S	((XIP_CTRL_TypeDef *)0x400C8000u)
@@ -72,44 +73,44 @@ typedef struct {
 
 // CTRL Configuration
 
-#define	XIP_CTRL_CTRL_EN_SECURE					(0x1u<<0)
-#define	XIP_CTRL_CTRL_EN_NONSECURE				(0x1u<<1)
-#define	XIP_CTRL_CTRL_POWER_DOWN				(0x1u<<3)
-#define	XIP_CTRL_CTRL_NO_UNCACHED_SEC			(0x1u<<4)
-#define	XIP_CTRL_CTRL_NO_UNCACHED_NONSEC		(0x1u<<5)
-#define	XIP_CTRL_CTRL_NO_UNTRANSLATED_SEC		(0x1u<<6)
-#define	XIP_CTRL_CTRL_NO_UNTRANSLATED_NONSEC	(0x1u<<7)
-#define	XIP_CTRL_CTRL_MAINT_NONSEC				(0x1u<<8)
-#define	XIP_CTRL_CTRL_SPLIT_WAYS				(0x1u<<9)
-#define	XIP_CTRL_CTRL_WRITABLE_M0				(0x1u<<10)
-#define	XIP_CTRL_CTRL_WRITABLE_M1				(0x1u<<11)
+#define	XIP_CTRL_CTRL_EN_SECURE					(0x1u<<0u)
+#define	XIP_CTRL_CTRL_EN_NONSECURE				(0x1u<<1u)
+#define	XIP_CTRL_CTRL_POWER_DOWN				(0x1u<<3u)
+#define	XIP_CTRL_CTRL_NO_UNCACHED_SEC			(0x1u<<4u)
+#define	XIP_CTRL_CTRL_NO_UNCACHED_NONSEC		(0x1u<<5u)
+#define	XIP_CTRL_CTRL_NO_UNTRANSLATED_SEC		(0x1u<<6u)
+#define	XIP_CTRL_CTRL_NO_UNTRANSLATED_NONSEC	(0x1u<<7u)
+#define	XIP_CTRL_CTRL_MAINT_NONSEC				(0x1u<<8u)
+#define	XIP_CTRL_CTRL_SPLIT_WAYS				(0x1u<<9u)
+#define	XIP_CTRL_CTRL_WRITABLE_M0				(0x1u<<10u)
+#define	XIP_CTRL_CTRL_WRITABLE_M1				(0x1u<<11u)
 
 // STAT Configuration
 
-#define	XIP_CTRL_STAT_FIFO_EMPTY				(0x1u<<1)
-#define	XIP_CTRL_STAT_FIFO_FULL					(0x1u<<2)
+#define	XIP_CTRL_STAT_FIFO_EMPTY				(0x1u<<1u)
+#define	XIP_CTRL_STAT_FIFO_FULL					(0x1u<<2u)
 
 // CTR_HIT Configuration
 
-#define	XIP_CTRL_CTR_HIT_CTR_HIT				(0xFFFFFFFFu<<0)
-#define	XIP_CTRL_CTR_HIT_CTR_HIT_0				(0x1u<<0)
+#define	XIP_CTRL_CTR_HIT_CTR_HIT				(0xFFFFFFFFu<<0u)
+#define	XIP_CTRL_CTR_HIT_CTR_HIT_0				(0x1u<<0u)
 
 // CTR_ACC Configuration
 
-#define	XIP_CTRL_CTR_ACC_CTR_ACC				(0xFFFFFFFFu<<0)
-#define	XIP_CTRL_CTR_ACC_CTR_ACC_0				(0x1u<<0)
+#define	XIP_CTRL_CTR_ACC_CTR_ACC				(0xFFFFFFFFu<<0u)
+#define	XIP_CTRL_CTR_ACC_CTR_ACC_0				(0x1u<<0u)
 
 // STREAM_ADDR Configuration
 
-#define	XIP_CTRL_STREAM_ADDR_STREAM_ADDR		(0x3FFFFFFFu<<2)
-#define	XIP_CTRL_STREAM_ADDR_STREAM_ADDR_0		(0x1u<<2)
+#define	XIP_CTRL_STREAM_ADDR_STREAM_ADDR		(0x3FFFFFFFu<<2u)
+#define	XIP_CTRL_STREAM_ADDR_STREAM_ADDR_0		(0x1u<<2u)
 
 // STREAM_CTR Configuration
 
-#define	XIP_CTRL_STREAM_CTR_STREAM_CTR			(0x3FFFFFu<<0)
-#define	XIP_CTRL_STREAM_CTR_STREAM_CTR_0		(0x1u<<0)
+#define	XIP_CTRL_STREAM_CTR_STREAM_CTR			(0x3FFFFFu<<0u)
+#define	XIP_CTRL_STREAM_CTR_STREAM_CTR_0		(0x1u<<0u)
 
 // STREAM_FIFO Configuration
 
-#define	XIP_CTRL_STREAM_FIFO_STREAM_FIFO		(0xFFFFFFFFu<<0)
-#define	XIP_CTRL_STREAM_FIFO_STREAM_FIFO_0		(0x1u<<0)
+#define	XIP_CTRL_STREAM_FIFO_STREAM_FIFO		(0xFFFFFFFFu<<0u)
+#define	XIP_CTRL_STREAM_FIFO_STREAM_FIFO_0		(0x1u<<0u)

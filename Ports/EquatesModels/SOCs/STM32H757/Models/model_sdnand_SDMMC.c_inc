@@ -212,7 +212,7 @@ int32_t	model_sdnand_initialise(sdnand_specification_t *specification) {
 // Extract "Device size"
 // Extract "Speed"
 
-	specification->oVoltage = (uint16_t)((ocr>>15) & 0x1FFu);
+	specification->oVoltage = (uint16_t)((ocr>>15u) & 0x1FFu);
 	if ((csd[0] & 0xC0u) == 0x40u) {
 
 // CSD v2 : SDHC / SDXC

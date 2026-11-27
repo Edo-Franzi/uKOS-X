@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -55,7 +55,7 @@ typedef struct {
 	volatile	uint32_t	ACTRL;
 } SCB_ACTRL_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	SCB_ACTRL	reinterpret_cast<SCB_ACTRL_TypeDef *>(0xE000E008u)
 
 #else
@@ -64,7 +64,7 @@ typedef struct {
 
 // ACTRL Configuration
 
-#define	SCB_ACTRL_ACTRL_DISITMATBFLUSH	(0x1u<<12)
-#define	SCB_ACTRL_ACTRL_DISRAMODE		(0x1u<<11)
-#define	SCB_ACTRL_ACTRL_FPEXCODIS		(0x1u<<10)
-#define	SCB_ACTRL_ACTRL_DISFOLD			(0x1u<<2)
+#define	SCB_ACTRL_ACTRL_DISITMATBFLUSH	(0x1u<<12u)
+#define	SCB_ACTRL_ACTRL_DISRAMODE		(0x1u<<11u)
+#define	SCB_ACTRL_ACTRL_FPEXCODIS		(0x1u<<10u)
+#define	SCB_ACTRL_ACTRL_DISFOLD			(0x1u<<2u)

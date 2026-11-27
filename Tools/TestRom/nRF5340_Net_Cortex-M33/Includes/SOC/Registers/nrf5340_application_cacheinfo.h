@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -310,7 +310,7 @@ typedef struct {
 	volatile	uint32_t	SET255_WAY[2];
 } CACHEINFO_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	CACHEINFO_S	reinterpret_cast<CACHEINFO_TypeDef *>(0x00F08000u)
 
 #else
@@ -319,11 +319,12 @@ typedef struct {
 
 // WAY Configuration
 
-#define	CACHEINFO_SET_WAY_MRU		(0x1u<<31)
-#define	CACHEINFO_SET_WAY_V			(0x1u<<30)
-#define	CACHEINFO_SET_WAY_TAG		(0x1FFFFu<<0)
-#define	CACHEINFO_SET_WAY_TAG_0		(0x1u<<0)
-#define	CACHEINFO_SET_WAY_MRU_WAY0	(0x0u<<31)
-#define	CACHEINFO_SET_WAY_MRU_WAY1	(0x1u<<31)
-#define	CACHEINFO_SET_WAY_V_INVALID	(0x0u<<30)
-#define	CACHEINFO_SET_WAY_V_VALID	(0x1u<<30)
+#define	CACHEINFO_SET_WAY_MRU		(0x1u<<31u)
+#define	CACHEINFO_SET_WAY_V			(0x1u<<30u)
+#define	CACHEINFO_SET_WAY_TAG		(0x1FFFFu<<0u)
+#define	CACHEINFO_SET_WAY_TAG_0		(0x1u<<0u)
+
+#define	CACHEINFO_SET_WAY_MRU_WAY0	(0x0u<<31u)
+#define	CACHEINFO_SET_WAY_MRU_WAY1	(0x1u<<31u)
+#define	CACHEINFO_SET_WAY_V_INVALID	(0x0u<<30u)
+#define	CACHEINFO_SET_WAY_V_VALID	(0x1u<<30u)

@@ -47,6 +47,8 @@
 ;------------------------------------------------------------------------
 */
 
+// Required for independent model inclusion
+// NOLINTNEXTLINE(readability-redundant-declaration)
 extern	proc_t	*vKern_runProc[KNB_CORES];
 
 /*

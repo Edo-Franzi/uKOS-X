@@ -512,8 +512,8 @@ static	int32_t	local_confImag(const imagerCnf_t *configure) {
 
 // The semaphore mode
 
-	vWithSemaphore_IM = ((configure->oKernSync & (uint8_t)(1u<<BIMAGER_SEMAPHORE_IM)) != 0u) ? (true) : (false);
-	vWithSemaphore_VS = ((configure->oKernSync & (uint8_t)(1u<<BIMAGER_SEMAPHORE_VS)) != 0u) ? (true) : (false);
+	vWithSemaphore_IM = ((configure->oKernSync & (1u<<BIMAGER_SEMAPHORE_IM)) != 0u) ? (true) : (false);
+	vWithSemaphore_VS = ((configure->oKernSync & (1u<<BIMAGER_SEMAPHORE_VS)) != 0u) ? (true) : (false);
 
 // The interruption callbacks
 // Start the stream
@@ -588,8 +588,8 @@ static	void	local_DMA2_Stream1_IRQHandler(void) {
 	const	void		*add  = (void *)&vRowXX[0];
 	const	size_t		cols0 = (size_t)vFrameNbCols;
 	const	size_t		size0 = (size_t)vSize;
-	const	uint8_t		page  = (uint8_t)vPage;
-	const	bool		sBuf  = (bool)vSingleBuffer;
+	const	uint8_t		page  = vPage;
+	const	bool		sBuf  = vSingleBuffer;
 
 // This interruption is extremely critical.
 // We need to reactivate the DMA AsAp (during the H blanking)

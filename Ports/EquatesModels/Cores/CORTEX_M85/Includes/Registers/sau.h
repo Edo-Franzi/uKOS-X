@@ -73,43 +73,43 @@ typedef struct {
 
 // CTRL Configuration
 
-#define	SAU_CTRL_ENABLE		(0x1u<<0)
-#define	SAU_CTRL_ALLNS		(0x1u<<1)
+#define	SAU_CTRL_ENABLE		(0x1u<<0u)
+#define	SAU_CTRL_ALLNS		(0x1u<<1u)
 
 // TYPE Configuration
 
-#define	SAU_TYPE_SREGION	(0xFFu<<0)
-#define	SAU_TYPE_SREGION_0	(0x1u<<0)
+#define	SAU_TYPE_SREGION	(0xFFu<<0u)
+#define	SAU_TYPE_SREGION_0	(0x1u<<0u)
 
 // RNR Configuration
 
-#define	SAU_RNR_REGION		(0xFFu<<0)
-#define	SAU_RNR_REGION_0	(0x1u<<0)
+#define	SAU_RNR_REGION		(0xFFu<<0u)
+#define	SAU_RNR_REGION_0	(0x1u<<0u)
 
 // RBAR Configuration
 
-#define	SAU_RBAR_BADDR		(0x7FFFFFFu<<5)
-#define	SAU_RBAR_BADDR_0	(0x1u<<5)
+#define	SAU_RBAR_BADDR		(0x7FFFFFFu<<5u)
+#define	SAU_RBAR_BADDR_0	(0x1u<<5u)
 
 // RLAR Configuration
 
-#define	SAU_RLAR_ENABLE		(0x1u<<0)
-#define	SAU_RLAR_NSC		(0x1u<<1)
-#define	SAU_RLAR_LADDR		(0x7FFFFFFu<<5)
-#define	SAU_RLAR_LADDR_0	(0x1u<<5)
+#define	SAU_RLAR_ENABLE		(0x1u<<0u)
+#define	SAU_RLAR_NSC		(0x1u<<1u)
+#define	SAU_RLAR_LADDR		(0x7FFFFFFu<<5u)
+#define	SAU_RLAR_LADDR_0	(0x1u<<5u)
 
 // SFSR Configuration
 
-#define	SAU_SFSR_INVEP		(0x1u<<0)
-#define	SAU_SFSR_INVIS		(0x1u<<1)
-#define	SAU_SFSR_INVER		(0x1u<<2)
-#define	SAU_SFSR_AUVIOL		(0x1u<<3)
-#define	SAU_SFSR_INVTRAN	(0x1u<<4)
-#define	SAU_SFSR_LSPERR		(0x1u<<5)
-#define	SAU_SFSR_SFARVALID	(0x1u<<6)
-#define	SAU_SFSR_LSERR		(0x1u<<7)
+#define	SAU_SFSR_INVEP		(0x1u<<0u)
+#define	SAU_SFSR_INVIS		(0x1u<<1u)
+#define	SAU_SFSR_INVER		(0x1u<<2u)
+#define	SAU_SFSR_AUVIOL		(0x1u<<3u)
+#define	SAU_SFSR_INVTRAN	(0x1u<<4u)
+#define	SAU_SFSR_LSPERR		(0x1u<<5u)
+#define	SAU_SFSR_SFARVALID	(0x1u<<6u)
+#define	SAU_SFSR_LSERR		(0x1u<<7u)
 
 // SFAR Configuration
 
-#define	SAU_SFAR_ADDRESS	(0xFFFFFFFFu<<0)
-#define	SAU_SFAR_ADDRESS_0	(0x1u<<0)
+#define	SAU_SFAR_ADDRESS	(0xFFFFFFFFu<<0u)
+#define	SAU_SFAR_ADDRESS_0	(0x1u<<0u)

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -56,7 +56,7 @@ typedef struct {
 	volatile	uint32_t	CFGR;
 } DLYB_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	DLYBOS1_NS	reinterpret_cast<DLYB_TypeDef *>(0x420CF000u)
 #define	DLYBOS1_S	reinterpret_cast<DLYB_TypeDef *>(0x520CF000u)
 #define	DLYBOS2_NS	reinterpret_cast<DLYB_TypeDef *>(0x420CF400u)
@@ -79,15 +79,15 @@ typedef struct {
 
 // CR Configuration
 
-#define	DLYB_CR_SEN			(0x1u<<1)
-#define	DLYB_CR_DEN			(0x1u<<0)
+#define	DLYB_CR_SEN			(0x1u<<1u)
+#define	DLYB_CR_DEN			(0x1u<<0u)
 
 // CFGR Configuration
 
-#define	DLYB_CFGR_LNGF		(0x1u<<31)
-#define	DLYB_CFGR_LNG		(0xFFFu<<16)
-#define	DLYB_CFGR_LNG_0		(0x1u<<16)
-#define	DLYB_CFGR_UNIT		(0x7Fu<<8)
-#define	DLYB_CFGR_UNIT_0	(0x1u<<8)
-#define	DLYB_CFGR_SEL		(0xFu<<0)
-#define	DLYB_CFGR_SEL_0		(0x1u<<0)
+#define	DLYB_CFGR_LNGF		(0x1u<<31u)
+#define	DLYB_CFGR_LNG		(0xFFFu<<16u)
+#define	DLYB_CFGR_LNG_0		(0x1u<<16u)
+#define	DLYB_CFGR_UNIT		(0x7Fu<<8u)
+#define	DLYB_CFGR_UNIT_0	(0x1u<<8u)
+#define	DLYB_CFGR_SEL		(0xFu<<0u)
+#define	DLYB_CFGR_SEL_0		(0x1u<<0u)

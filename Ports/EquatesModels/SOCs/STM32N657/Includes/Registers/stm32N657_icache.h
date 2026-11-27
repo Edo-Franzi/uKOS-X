@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -60,7 +60,7 @@ typedef struct {
 	volatile	uint32_t	MMONR;
 } ICACHE_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	ICACHE_NS	reinterpret_cast<ICACHE_TypeDef *>(0x48035000u)
 #define	ICACHE_S	reinterpret_cast<ICACHE_TypeDef *>(0x58035000u)
 
@@ -71,68 +71,68 @@ typedef struct {
 
 // CR Configuration
 
-#define	ICACHE_CR_MISSMRST			(0x1u<<19)
-#define	ICACHE_CR_HITMRST			(0x1u<<18)
-#define	ICACHE_CR_MISSMEN			(0x1u<<17)
-#define	ICACHE_CR_HITMEN			(0x1u<<16)
-#define	ICACHE_CR_WAYSEL			(0x1u<<2)
-#define	ICACHE_CR_CACHEINV			(0x1u<<1)
-#define	ICACHE_CR_EN				(0x1u<<0)
+#define	ICACHE_CR_MISSMRST			(0x1u<<19u)
+#define	ICACHE_CR_HITMRST			(0x1u<<18u)
+#define	ICACHE_CR_MISSMEN			(0x1u<<17u)
+#define	ICACHE_CR_HITMEN			(0x1u<<16u)
+#define	ICACHE_CR_WAYSEL			(0x1u<<2u)
+#define	ICACHE_CR_CACHEINV			(0x1u<<1u)
+#define	ICACHE_CR_EN				(0x1u<<0u)
 
-#define	ICACHE_CR_MISSMRST_B_0X0	(0x0u<<19)
-#define	ICACHE_CR_MISSMRST_B_0X1	(0x1u<<19)
-#define	ICACHE_CR_HITMRST_B_0X0		(0x0u<<18)
-#define	ICACHE_CR_HITMRST_B_0X1		(0x1u<<18)
-#define	ICACHE_CR_MISSMEN_B_0X0		(0x0u<<17)
-#define	ICACHE_CR_MISSMEN_B_0X1		(0x1u<<17)
-#define	ICACHE_CR_HITMEN_B_0X0		(0x0u<<16)
-#define	ICACHE_CR_HITMEN_B_0X1		(0x1u<<16)
-#define	ICACHE_CR_WAYSEL_B_0X0		(0x0u<<2)
-#define	ICACHE_CR_WAYSEL_B_0X1		(0x1u<<2)
-#define	ICACHE_CR_CACHEINV_B_0X0	(0x0u<<1)
-#define	ICACHE_CR_CACHEINV_B_0X1	(0x1u<<1)
-#define	ICACHE_CR_EN_B_0X0			(0x0u<<0)
-#define	ICACHE_CR_EN_B_0X1			(0x1u<<0)
+#define	ICACHE_CR_MISSMRST_B_0X0	(0x0u<<19u)
+#define	ICACHE_CR_MISSMRST_B_0X1	(0x1u<<19u)
+#define	ICACHE_CR_HITMRST_B_0X0		(0x0u<<18u)
+#define	ICACHE_CR_HITMRST_B_0X1		(0x1u<<18u)
+#define	ICACHE_CR_MISSMEN_B_0X0		(0x0u<<17u)
+#define	ICACHE_CR_MISSMEN_B_0X1		(0x1u<<17u)
+#define	ICACHE_CR_HITMEN_B_0X0		(0x0u<<16u)
+#define	ICACHE_CR_HITMEN_B_0X1		(0x1u<<16u)
+#define	ICACHE_CR_WAYSEL_B_0X0		(0x0u<<2u)
+#define	ICACHE_CR_WAYSEL_B_0X1		(0x1u<<2u)
+#define	ICACHE_CR_CACHEINV_B_0X0	(0x0u<<1u)
+#define	ICACHE_CR_CACHEINV_B_0X1	(0x1u<<1u)
+#define	ICACHE_CR_EN_B_0X0			(0x0u<<0u)
+#define	ICACHE_CR_EN_B_0X1			(0x1u<<0u)
 
 // SR Configuration
 
-#define	ICACHE_SR_ERRF				(0x1u<<2)
-#define	ICACHE_SR_BSYENDF			(0x1u<<1)
-#define	ICACHE_SR_BUSYF				(0x1u<<0)
+#define	ICACHE_SR_ERRF				(0x1u<<2u)
+#define	ICACHE_SR_BSYENDF			(0x1u<<1u)
+#define	ICACHE_SR_BUSYF				(0x1u<<0u)
 
-#define	ICACHE_SR_ERRF_B_0X0		(0x0u<<2)
-#define	ICACHE_SR_ERRF_B_0X1		(0x1u<<2)
-#define	ICACHE_SR_BSYENDF_B_0X0		(0x0u<<1)
-#define	ICACHE_SR_BSYENDF_B_0X1		(0x1u<<1)
-#define	ICACHE_SR_BUSYF_B_0X0		(0x0u<<0)
-#define	ICACHE_SR_BUSYF_B_0X1		(0x1u<<0)
+#define	ICACHE_SR_ERRF_B_0X0		(0x0u<<2u)
+#define	ICACHE_SR_ERRF_B_0X1		(0x1u<<2u)
+#define	ICACHE_SR_BSYENDF_B_0X0		(0x0u<<1u)
+#define	ICACHE_SR_BSYENDF_B_0X1		(0x1u<<1u)
+#define	ICACHE_SR_BUSYF_B_0X0		(0x0u<<0u)
+#define	ICACHE_SR_BUSYF_B_0X1		(0x1u<<0u)
 
 // IER Configuration
 
-#define	ICACHE_IER_ERRIE			(0x1u<<2)
-#define	ICACHE_IER_BSYENDIE			(0x1u<<1)
+#define	ICACHE_IER_ERRIE			(0x1u<<2u)
+#define	ICACHE_IER_BSYENDIE			(0x1u<<1u)
 
-#define	ICACHE_IER_ERRIE_B_0X0		(0x0u<<2)
-#define	ICACHE_IER_ERRIE_B_0X1		(0x1u<<2)
-#define	ICACHE_IER_BSYENDIE_B_0X0	(0x0u<<1)
-#define	ICACHE_IER_BSYENDIE_B_0X1	(0x1u<<1)
+#define	ICACHE_IER_ERRIE_B_0X0		(0x0u<<2u)
+#define	ICACHE_IER_ERRIE_B_0X1		(0x1u<<2u)
+#define	ICACHE_IER_BSYENDIE_B_0X0	(0x0u<<1u)
+#define	ICACHE_IER_BSYENDIE_B_0X1	(0x1u<<1u)
 
 // FCR Configuration
 
-#define	ICACHE_FCR_CERRF			(0x1u<<2)
-#define	ICACHE_FCR_CBSYENDF			(0x1u<<1)
+#define	ICACHE_FCR_CERRF			(0x1u<<2u)
+#define	ICACHE_FCR_CBSYENDF			(0x1u<<1u)
 
-#define	ICACHE_FCR_CERRF_B_0X0		(0x0u<<2)
-#define	ICACHE_FCR_CERRF_B_0X1		(0x1u<<2)
-#define	ICACHE_FCR_CBSYENDF_B_0X0	(0x0u<<1)
-#define	ICACHE_FCR_CBSYENDF_B_0X1	(0x1u<<1)
+#define	ICACHE_FCR_CERRF_B_0X0		(0x0u<<2u)
+#define	ICACHE_FCR_CERRF_B_0X1		(0x1u<<2u)
+#define	ICACHE_FCR_CBSYENDF_B_0X0	(0x0u<<1u)
+#define	ICACHE_FCR_CBSYENDF_B_0X1	(0x1u<<1u)
 
 // HMONR Configuration
 
-#define	ICACHE_HMONR_HITMON			(0xFFFFFFFFu<<0)
-#define	ICACHE_HMONR_HITMON_0		(0x1u<<0)
+#define	ICACHE_HMONR_HITMON			(0xFFFFFFFFu<<0u)
+#define	ICACHE_HMONR_HITMON_0		(0x1u<<0u)
 
 // MMONR Configuration
 
-#define	ICACHE_MMONR_MISSMON		(0xFFFFu<<0)
-#define	ICACHE_MMONR_MISSMON_0		(0x1u<<0)
+#define	ICACHE_MMONR_MISSMON		(0xFFFFu<<0u)
+#define	ICACHE_MMONR_MISSMON_0		(0x1u<<0u)

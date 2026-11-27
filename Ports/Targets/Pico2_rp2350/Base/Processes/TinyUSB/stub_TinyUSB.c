@@ -64,6 +64,8 @@
 #pragma GCC diagnostic	ignored	"-Wpedantic"
 #include	"tusb.h"
 
+extern	mutx_t	*vTinyUSB_API[KNB_CORES];
+
 // Restore the GCC diagnostic
 //
 #pragma GCC	diagnostic	pop

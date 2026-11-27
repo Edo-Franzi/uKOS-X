@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -2102,7 +2102,7 @@ typedef struct {
 	volatile	uint32_t	SET255_WAY1_DATA3;
 } CACHEDATA_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	CACHEDATA_S	reinterpret_cast<CACHEDATA_TypeDef *>(0x00F00000u)
 
 #else
@@ -2111,20 +2111,20 @@ typedef struct {
 
 // DATA0 Configuration
 
-#define	CACHEDATA_SET_WAY_DATA0_DATA	(0xFFFFFFFFu<<0)
-#define	CACHEDATA_SET_WAY_DATA0_DATA_0	(0x1u<<0)
+#define	CACHEDATA_SET_WAY_DATA0_DATA	(0xFFFFFFFFu<<0u)
+#define	CACHEDATA_SET_WAY_DATA0_DATA_0	(0x1u<<0u)
 
 // DATA1 Configuration
 
-#define	CACHEDATA_SET_WAY_DATA1_DATA	(0xFFFFFFFFu<<0)
-#define	CACHEDATA_SET_WAY_DATA1_DATA_0	(0x1u<<0)
+#define	CACHEDATA_SET_WAY_DATA1_DATA	(0xFFFFFFFFu<<0u)
+#define	CACHEDATA_SET_WAY_DATA1_DATA_0	(0x1u<<0u)
 
 // DATA2 Configuration
 
-#define	CACHEDATA_SET_WAY_DATA2_DATA	(0xFFFFFFFFu<<0)
-#define	CACHEDATA_SET_WAY_DATA2_DATA_0	(0x1u<<0)
+#define	CACHEDATA_SET_WAY_DATA2_DATA	(0xFFFFFFFFu<<0u)
+#define	CACHEDATA_SET_WAY_DATA2_DATA_0	(0x1u<<0u)
 
 // DATA3 Configuration
 
-#define	CACHEDATA_SET_WAY_DATA3_DATA	(0xFFFFFFFFu<<0)
-#define	CACHEDATA_SET_WAY_DATA3_DATA_0	(0x1u<<0)
+#define	CACHEDATA_SET_WAY_DATA3_DATA	(0xFFFFFFFFu<<0u)
+#define	CACHEDATA_SET_WAY_DATA3_DATA_0	(0x1u<<0u)

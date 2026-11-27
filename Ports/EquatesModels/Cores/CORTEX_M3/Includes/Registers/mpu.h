@@ -75,43 +75,43 @@ typedef struct {
 
 // TYPER Configuration
 
-#define	MPU_TYPER_IREGION		(0xFFu<<16)
-#define	MPU_TYPER_IREGION_0		(0x1u<<16)
-#define	MPU_TYPER_DREGION		(0xFFu<<8)
-#define	MPU_TYPER_DREGION_0		(0x1u<<8)
-#define	MPU_TYPER_SEPARATE		(0x1u<<0)
+#define	MPU_TYPER_IREGION		(0xFFu<<16u)
+#define	MPU_TYPER_IREGION_0		(0x1u<<16u)
+#define	MPU_TYPER_DREGION		(0xFFu<<8u)
+#define	MPU_TYPER_DREGION_0		(0x1u<<8u)
+#define	MPU_TYPER_SEPARATE		(0x1u<<0u)
 
 // CTRL Configuration
 
-#define	MPU_CTRL_PRIVDEFENA		(0x1u<<2)
-#define	MPU_CTRL_HFNMIENA		(0x1u<<1)
-#define	MPU_CTRL_ENABLE			(0x1u<<0)
+#define	MPU_CTRL_PRIVDEFENA		(0x1u<<2u)
+#define	MPU_CTRL_HFNMIENA		(0x1u<<1u)
+#define	MPU_CTRL_ENABLE			(0x1u<<0u)
 
 // RNR Configuration
 
-#define	MPU_RNR_REGION			(0xFFu<<0)
-#define	MPU_RNR_REGION_0		(0x1u<<0)
+#define	MPU_RNR_REGION			(0xFFu<<0u)
+#define	MPU_RNR_REGION_0		(0x1u<<0u)
 
 // RBAR Configuration
 
-#define	MPU_RBAR_ADDR			(0x7FFFFFFu<<5)
-#define	MPU_RBAR_ADDR_0			(0x1u<<5)
-#define	MPU_RBAR_VALID			(0x1u<<4)
-#define	MPU_RBAR_REGION			(0xFu<<0)
-#define	MPU_RBAR_REGION_0		(0x1u<<0)
+#define	MPU_RBAR_ADDR			(0x7FFFFFFu<<5u)
+#define	MPU_RBAR_ADDR_0			(0x1u<<5u)
+#define	MPU_RBAR_VALID			(0x1u<<4u)
+#define	MPU_RBAR_REGION			(0xFu<<0u)
+#define	MPU_RBAR_REGION_0		(0x1u<<0u)
 
 // RASR Configuration
 
-#define	MPU_RASR_XN				(0x1u<<28)
-#define	MPU_RASR_AP				(0x7u<<24)
-#define	MPU_RASR_AP_0			(0x1u<<24)
-#define	MPU_RASR_TEX			(0x7u<<19)
-#define	MPU_RASR_TEX_0			(0x1u<<19)
-#define	MPU_RASR_S				(0x1u<<18)
-#define	MPU_RASR_C				(0x1u<<17)
-#define	MPU_RASR_B				(0x1u<<16)
-#define	MPU_RASR_SRD			(0xFFu<<8)
-#define	MPU_RASR_SRD_0			(0x1u<<8)
-#define	MPU_RASR_SIZE			(0x1Fu<<1)
-#define	MPU_RASR_SIZE_0			(0x1u<<1)
-#define	MPU_RASR_ENABLE			(0x1u<<0)
+#define	MPU_RASR_XN				(0x1u<<28u)
+#define	MPU_RASR_AP				(0x7u<<24u)
+#define	MPU_RASR_AP_0			(0x1u<<24u)
+#define	MPU_RASR_TEX			(0x7u<<19u)
+#define	MPU_RASR_TEX_0			(0x1u<<19u)
+#define	MPU_RASR_S				(0x1u<<18u)
+#define	MPU_RASR_C				(0x1u<<17u)
+#define	MPU_RASR_B				(0x1u<<16u)
+#define	MPU_RASR_SRD			(0xFFu<<8u)
+#define	MPU_RASR_SRD_0			(0x1u<<8u)
+#define	MPU_RASR_SIZE			(0x1Fu<<1u)
+#define	MPU_RASR_SIZE_0			(0x1u<<1u)
+#define	MPU_RASR_ENABLE			(0x1u<<0u)

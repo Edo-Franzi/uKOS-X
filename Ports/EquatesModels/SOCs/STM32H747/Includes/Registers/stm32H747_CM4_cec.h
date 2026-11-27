@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -60,7 +60,7 @@ typedef struct {
 	volatile	uint32_t	IER;
 } CEC_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	CEC	reinterpret_cast<CEC_TypeDef *>(0x40006C00u)
 
 #else
@@ -69,62 +69,62 @@ typedef struct {
 
 // CR Configuration
 
-#define	CEC_CR_TXEOM		(0x1u<<2)
-#define	CEC_CR_TXSOM		(0x1u<<1)
-#define	CEC_CR_CECEN		(0x1u<<0)
+#define	CEC_CR_TXEOM		(0x1u<<2u)
+#define	CEC_CR_TXSOM		(0x1u<<1u)
+#define	CEC_CR_CECEN		(0x1u<<0u)
 
 // CFGR Configuration
 
-#define	CEC_CFGR_LSTN		(0x1u<<31)
-#define	CEC_CFGR_OAR		(0x7FFFu<<16)
-#define	CEC_CFGR_OAR_0		(0x1u<<16)
-#define	CEC_CFGR_SFTOPT		(0x1u<<8)
-#define	CEC_CFGR_BRDNOGEN	(0x1u<<7)
-#define	CEC_CFGR_LBPEGEN	(0x1u<<6)
-#define	CEC_CFGR_BREGEN		(0x1u<<5)
-#define	CEC_CFGR_BRESTP		(0x1u<<4)
-#define	CEC_CFGR_RXTOL		(0x1u<<3)
-#define	CEC_CFGR_SFT		(0x7u<<0)
-#define	CEC_CFGR_SFT_0		(0x1u<<0)
+#define	CEC_CFGR_LSTN		(0x1u<<31u)
+#define	CEC_CFGR_OAR		(0x7FFFu<<16u)
+#define	CEC_CFGR_OAR_0		(0x1u<<16u)
+#define	CEC_CFGR_SFTOPT		(0x1u<<8u)
+#define	CEC_CFGR_BRDNOGEN	(0x1u<<7u)
+#define	CEC_CFGR_LBPEGEN	(0x1u<<6u)
+#define	CEC_CFGR_BREGEN		(0x1u<<5u)
+#define	CEC_CFGR_BRESTP		(0x1u<<4u)
+#define	CEC_CFGR_RXTOL		(0x1u<<3u)
+#define	CEC_CFGR_SFT		(0x7u<<0u)
+#define	CEC_CFGR_SFT_0		(0x1u<<0u)
 
 // TXDR Configuration
 
-#define	CEC_TXDR_TXD		(0xFFu<<0)
-#define	CEC_TXDR_TXD_0		(0x1u<<0)
+#define	CEC_TXDR_TXD		(0xFFu<<0u)
+#define	CEC_TXDR_TXD_0		(0x1u<<0u)
 
 // RXDR Configuration
 
-#define	CEC_RXDR_RXD		(0xFFu<<0)
-#define	CEC_RXDR_RXD_0		(0x1u<<0)
+#define	CEC_RXDR_RXD		(0xFFu<<0u)
+#define	CEC_RXDR_RXD_0		(0x1u<<0u)
 
 // ISR Configuration
 
-#define	CEC_ISR_TXACKE		(0x1u<<12)
-#define	CEC_ISR_TXERR		(0x1u<<11)
-#define	CEC_ISR_TXUDR		(0x1u<<10)
-#define	CEC_ISR_TXEND		(0x1u<<9)
-#define	CEC_ISR_TXBR		(0x1u<<8)
-#define	CEC_ISR_ARBLST		(0x1u<<7)
-#define	CEC_ISR_RXACKE		(0x1u<<6)
-#define	CEC_ISR_LBPE		(0x1u<<5)
-#define	CEC_ISR_SBPE		(0x1u<<4)
-#define	CEC_ISR_BRE			(0x1u<<3)
-#define	CEC_ISR_RXOVR		(0x1u<<2)
-#define	CEC_ISR_RXEND		(0x1u<<1)
-#define	CEC_ISR_RXBR		(0x1u<<0)
+#define	CEC_ISR_TXACKE		(0x1u<<12u)
+#define	CEC_ISR_TXERR		(0x1u<<11u)
+#define	CEC_ISR_TXUDR		(0x1u<<10u)
+#define	CEC_ISR_TXEND		(0x1u<<9u)
+#define	CEC_ISR_TXBR		(0x1u<<8u)
+#define	CEC_ISR_ARBLST		(0x1u<<7u)
+#define	CEC_ISR_RXACKE		(0x1u<<6u)
+#define	CEC_ISR_LBPE		(0x1u<<5u)
+#define	CEC_ISR_SBPE		(0x1u<<4u)
+#define	CEC_ISR_BRE			(0x1u<<3u)
+#define	CEC_ISR_RXOVR		(0x1u<<2u)
+#define	CEC_ISR_RXEND		(0x1u<<1u)
+#define	CEC_ISR_RXBR		(0x1u<<0u)
 
 // IER Configuration
 
-#define	CEC_IER_TXACKIE		(0x1u<<12)
-#define	CEC_IER_TXERRIE		(0x1u<<11)
-#define	CEC_IER_TXUDRIE		(0x1u<<10)
-#define	CEC_IER_TXENDIE		(0x1u<<9)
-#define	CEC_IER_TXBRIE		(0x1u<<8)
-#define	CEC_IER_ARBLSTIE	(0x1u<<7)
-#define	CEC_IER_RXACKIE		(0x1u<<6)
-#define	CEC_IER_LBPEIE		(0x1u<<5)
-#define	CEC_IER_SBPEIE		(0x1u<<4)
-#define	CEC_IER_BREIE		(0x1u<<3)
-#define	CEC_IER_RXOVRIE		(0x1u<<2)
-#define	CEC_IER_RXENDIE		(0x1u<<1)
-#define	CEC_IER_RXBRIE		(0x1u<<0)
+#define	CEC_IER_TXACKIE		(0x1u<<12u)
+#define	CEC_IER_TXERRIE		(0x1u<<11u)
+#define	CEC_IER_TXUDRIE		(0x1u<<10u)
+#define	CEC_IER_TXENDIE		(0x1u<<9u)
+#define	CEC_IER_TXBRIE		(0x1u<<8u)
+#define	CEC_IER_ARBLSTIE	(0x1u<<7u)
+#define	CEC_IER_RXACKIE		(0x1u<<6u)
+#define	CEC_IER_LBPEIE		(0x1u<<5u)
+#define	CEC_IER_SBPEIE		(0x1u<<4u)
+#define	CEC_IER_BREIE		(0x1u<<3u)
+#define	CEC_IER_RXOVRIE		(0x1u<<2u)
+#define	CEC_IER_RXENDIE		(0x1u<<1u)
+#define	CEC_IER_RXBRIE		(0x1u<<0u)

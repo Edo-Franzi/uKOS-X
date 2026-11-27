@@ -159,7 +159,7 @@ enum {
 #endif
 
 #if (!defined(INTERRUPTION_OFF))
-#define	INTERRUPTION_OFF		[[maybe_unused]] volatile	uint32_t	__saveECLIC_msk;										\
+#define	INTERRUPTION_OFF		volatile	uint32_t	__saveECLIC_msk [[maybe_unused]];										\
 								__saveECLIC_msk = (uint32_t)ECLIC->MTH;															\
 								(void)__saveECLIC_msk;																			\
 								ECLIC->MTH = KINT_IMASK_OFF
@@ -167,12 +167,6 @@ enum {
 
 #if (!defined(INTERRUPTION_RESTORE))
 #define	INTERRUPTION_RESTORE	ECLIC->MTH = (uint8_t)__saveECLIC_msk
-#endif
-
-#if (!defined(RETURN_INT_RESTORE))
-#define	RETURN_INT_RESTORE(status)																								\
-								INTERRUPTION_RESTORE;																			\
-								return (status)
 #endif
 
 #if (!defined(INTERRUPTION_OFF_CRITICAL))

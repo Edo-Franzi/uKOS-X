@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -66,9 +66,10 @@ typedef struct {
 	volatile	uint32_t	BOOTLOCK7;
 } BOOTRAM_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	BOOTRAM_NS	reinterpret_cast<BOOTRAM_TypeDef *>(0x400E0000u)
 #define	BOOTRAM_S	reinterpret_cast<BOOTRAM_TypeDef *>(0x400E0000u)
+
 #else
 #define	BOOTRAM_NS	((BOOTRAM_TypeDef *)0x400E0000u)
 #define	BOOTRAM_S	((BOOTRAM_TypeDef *)0x400E0000u)
@@ -76,55 +77,55 @@ typedef struct {
 
 // WRITE_ONCE0 Configuration
 
-#define	BOOTRAM_WRITE_ONCE0_WRITE_ONCE0			(0xFFFFFFFFu<<0)
-#define	BOOTRAM_WRITE_ONCE0_WRITE_ONCE0_0		(0x1u<<0)
+#define	BOOTRAM_WRITE_ONCE0_WRITE_ONCE0			(0xFFFFFFFFu<<0u)
+#define	BOOTRAM_WRITE_ONCE0_WRITE_ONCE0_0		(0x1u<<0u)
 
 // WRITE_ONCE1 Configuration
 
-#define	BOOTRAM_WRITE_ONCE1_WRITE_ONCE1			(0xFFFFFFFFu<<0)
-#define	BOOTRAM_WRITE_ONCE1_WRITE_ONCE1_0		(0x1u<<0)
+#define	BOOTRAM_WRITE_ONCE1_WRITE_ONCE1			(0xFFFFFFFFu<<0u)
+#define	BOOTRAM_WRITE_ONCE1_WRITE_ONCE1_0		(0x1u<<0u)
 
 // BOOTLOCK_STAT Configuration
 
-#define	BOOTRAM_BOOTLOCK_STAT_BOOTLOCK_STAT		(0xFFu<<0)
-#define	BOOTRAM_BOOTLOCK_STAT_BOOTLOCK_STAT_0	(0x1u<<0)
+#define	BOOTRAM_BOOTLOCK_STAT_BOOTLOCK_STAT		(0xFFu<<0u)
+#define	BOOTRAM_BOOTLOCK_STAT_BOOTLOCK_STAT_0	(0x1u<<0u)
 
 // BOOTLOCK0 Configuration
 
-#define	BOOTRAM_BOOTLOCK0_BOOTLOCK0				(0xFFFFFFFFu<<0)
-#define	BOOTRAM_BOOTLOCK0_BOOTLOCK0_0			(0x1u<<0)
+#define	BOOTRAM_BOOTLOCK0_BOOTLOCK0				(0xFFFFFFFFu<<0u)
+#define	BOOTRAM_BOOTLOCK0_BOOTLOCK0_0			(0x1u<<0u)
 
 // BOOTLOCK1 Configuration
 
-#define	BOOTRAM_BOOTLOCK1_BOOTLOCK1				(0xFFFFFFFFu<<0)
-#define	BOOTRAM_BOOTLOCK1_BOOTLOCK1_0			(0x1u<<0)
+#define	BOOTRAM_BOOTLOCK1_BOOTLOCK1				(0xFFFFFFFFu<<0u)
+#define	BOOTRAM_BOOTLOCK1_BOOTLOCK1_0			(0x1u<<0u)
 
 // BOOTLOCK2 Configuration
 
-#define	BOOTRAM_BOOTLOCK2_BOOTLOCK2				(0xFFFFFFFFu<<0)
-#define	BOOTRAM_BOOTLOCK2_BOOTLOCK2_0			(0x1u<<0)
+#define	BOOTRAM_BOOTLOCK2_BOOTLOCK2				(0xFFFFFFFFu<<0u)
+#define	BOOTRAM_BOOTLOCK2_BOOTLOCK2_0			(0x1u<<0u)
 
 // BOOTLOCK3 Configuration
 
-#define	BOOTRAM_BOOTLOCK3_BOOTLOCK3				(0xFFFFFFFFu<<0)
-#define	BOOTRAM_BOOTLOCK3_BOOTLOCK3_0			(0x1u<<0)
+#define	BOOTRAM_BOOTLOCK3_BOOTLOCK3				(0xFFFFFFFFu<<0u)
+#define	BOOTRAM_BOOTLOCK3_BOOTLOCK3_0			(0x1u<<0u)
 
 // BOOTLOCK4 Configuration
 
-#define	BOOTRAM_BOOTLOCK4_BOOTLOCK4				(0xFFFFFFFFu<<0)
-#define	BOOTRAM_BOOTLOCK4_BOOTLOCK4_0			(0x1u<<0)
+#define	BOOTRAM_BOOTLOCK4_BOOTLOCK4				(0xFFFFFFFFu<<0u)
+#define	BOOTRAM_BOOTLOCK4_BOOTLOCK4_0			(0x1u<<0u)
 
 // BOOTLOCK5 Configuration
 
-#define	BOOTRAM_BOOTLOCK5_BOOTLOCK5				(0xFFFFFFFFu<<0)
-#define	BOOTRAM_BOOTLOCK5_BOOTLOCK5_0			(0x1u<<0)
+#define	BOOTRAM_BOOTLOCK5_BOOTLOCK5				(0xFFFFFFFFu<<0u)
+#define	BOOTRAM_BOOTLOCK5_BOOTLOCK5_0			(0x1u<<0u)
 
 // BOOTLOCK6 Configuration
 
-#define	BOOTRAM_BOOTLOCK6_BOOTLOCK6				(0xFFFFFFFFu<<0)
-#define	BOOTRAM_BOOTLOCK6_BOOTLOCK6_0			(0x1u<<0)
+#define	BOOTRAM_BOOTLOCK6_BOOTLOCK6				(0xFFFFFFFFu<<0u)
+#define	BOOTRAM_BOOTLOCK6_BOOTLOCK6_0			(0x1u<<0u)
 
 // BOOTLOCK7 Configuration
 
-#define	BOOTRAM_BOOTLOCK7_BOOTLOCK7				(0xFFFFFFFFu<<0)
-#define	BOOTRAM_BOOTLOCK7_BOOTLOCK7_0			(0x1u<<0)
+#define	BOOTRAM_BOOTLOCK7_BOOTLOCK7				(0xFFFFFFFFu<<0u)
+#define	BOOTRAM_BOOTLOCK7_BOOTLOCK7_0			(0x1u<<0u)

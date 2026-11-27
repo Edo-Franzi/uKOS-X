@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -69,7 +69,7 @@ typedef struct {
 	volatile	uint32_t	RX_ORDEXT2;
 } UCPD_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	UCPD1_NS	reinterpret_cast<UCPD_TypeDef *>(0x4000DC00u)
 #define	UCPD1_S		reinterpret_cast<UCPD_TypeDef *>(0x5000DC00u)
 
@@ -80,154 +80,154 @@ typedef struct {
 
 // CFGR1 Configuration
 
-#define	UCPD_CFGR1_UCPDEN				(0x1u<<31)
-#define	UCPD_CFGR1_RXDMAEN				(0x1u<<30)
-#define	UCPD_CFGR1_TXDMAEN				(0x1u<<29)
-#define	UCPD_CFGR1_RXORDSETEN			(0x1FFu<<20)
-#define	UCPD_CFGR1_RXORDSETEN_0			(0x1u<<20)
-#define	UCPD_CFGR1_PSC_USBPDCLK			(0x7u<<17)
-#define	UCPD_CFGR1_PSC_USBPDCLK_0		(0x1u<<17)
-#define	UCPD_CFGR1_TRANSWIN				(0x1Fu<<11)
-#define	UCPD_CFGR1_TRANSWIN_0			(0x1u<<11)
-#define	UCPD_CFGR1_IFRGAP				(0x1Fu<<6)
-#define	UCPD_CFGR1_IFRGAP_0				(0x1u<<6)
-#define	UCPD_CFGR1_HBITCLKDIV			(0x3Fu<<0)
-#define	UCPD_CFGR1_HBITCLKDIV_0			(0x1u<<0)
+#define	UCPD_CFGR1_UCPDEN				(0x1u<<31u)
+#define	UCPD_CFGR1_RXDMAEN				(0x1u<<30u)
+#define	UCPD_CFGR1_TXDMAEN				(0x1u<<29u)
+#define	UCPD_CFGR1_RXORDSETEN			(0x1FFu<<20u)
+#define	UCPD_CFGR1_RXORDSETEN_0			(0x1u<<20u)
+#define	UCPD_CFGR1_PSC_USBPDCLK			(0x7u<<17u)
+#define	UCPD_CFGR1_PSC_USBPDCLK_0		(0x1u<<17u)
+#define	UCPD_CFGR1_TRANSWIN				(0x1Fu<<11u)
+#define	UCPD_CFGR1_TRANSWIN_0			(0x1u<<11u)
+#define	UCPD_CFGR1_IFRGAP				(0x1Fu<<6u)
+#define	UCPD_CFGR1_IFRGAP_0				(0x1u<<6u)
+#define	UCPD_CFGR1_HBITCLKDIV			(0x3Fu<<0u)
+#define	UCPD_CFGR1_HBITCLKDIV_0			(0x1u<<0u)
 
 // CFGR2 Configuration
 
-#define	UCPD_CFGR2_WUPEN				(0x1u<<3)
-#define	UCPD_CFGR2_FORCECLK				(0x1u<<2)
-#define	UCPD_CFGR2_RXFILT2N3			(0x1u<<1)
-#define	UCPD_CFGR2_RXFILTDIS			(0x1u<<0)
+#define	UCPD_CFGR2_WUPEN				(0x1u<<3u)
+#define	UCPD_CFGR2_FORCECLK				(0x1u<<2u)
+#define	UCPD_CFGR2_RXFILT2N3			(0x1u<<1u)
+#define	UCPD_CFGR2_RXFILTDIS			(0x1u<<0u)
 
 // CFGR3 Configuration
 
-#define	UCPD_CFGR3_TRIM2_NG_CC3A0		(0xFu<<25)
-#define	UCPD_CFGR3_TRIM2_NG_CC3A0_0		(0x1u<<25)
-#define	UCPD_CFGR3_TRIM2_NG_CCRPD		(0xFu<<16)
-#define	UCPD_CFGR3_TRIM2_NG_CCRPD_0		(0x1u<<16)
-#define	UCPD_CFGR3_TRIM1_NG_CC3A0		(0xFu<<9)
-#define	UCPD_CFGR3_TRIM1_NG_CC3A0_0		(0x1u<<9)
-#define	UCPD_CFGR3_TRIM1_NG_CCRPD		(0xFu<<0)
-#define	UCPD_CFGR3_TRIM1_NG_CCRPD_0		(0x1u<<0)
+#define	UCPD_CFGR3_TRIM2_NG_CC3A0		(0xFu<<25u)
+#define	UCPD_CFGR3_TRIM2_NG_CC3A0_0		(0x1u<<25u)
+#define	UCPD_CFGR3_TRIM2_NG_CCRPD		(0xFu<<16u)
+#define	UCPD_CFGR3_TRIM2_NG_CCRPD_0		(0x1u<<16u)
+#define	UCPD_CFGR3_TRIM1_NG_CC3A0		(0xFu<<9u)
+#define	UCPD_CFGR3_TRIM1_NG_CC3A0_0		(0x1u<<9u)
+#define	UCPD_CFGR3_TRIM1_NG_CCRPD		(0xFu<<0u)
+#define	UCPD_CFGR3_TRIM1_NG_CCRPD_0		(0x1u<<0u)
 
 // CR Configuration
 
-#define	UCPD_CR_CC2TCDIS				(0x1u<<21)
-#define	UCPD_CR_CC1TCDIS				(0x1u<<20)
-#define	UCPD_CR_RDCH					(0x1u<<18)
-#define	UCPD_CR_FRSTX					(0x1u<<17)
-#define	UCPD_CR_FRSRXEN					(0x1u<<16)
-#define	UCPD_CR_CCENABLE				(0x3u<<10)
-#define	UCPD_CR_CCENABLE_0				(0x1u<<10)
-#define	UCPD_CR_ANAMODE					(0x1u<<9)
-#define	UCPD_CR_ANASUBMODE				(0x3u<<7)
-#define	UCPD_CR_ANASUBMODE_0			(0x1u<<7)
-#define	UCPD_CR_PHYCCSEL				(0x1u<<6)
-#define	UCPD_CR_PHYRXEN					(0x1u<<5)
-#define	UCPD_CR_RXMODE					(0x1u<<4)
-#define	UCPD_CR_TXHRST					(0x1u<<3)
-#define	UCPD_CR_TXSEND					(0x1u<<2)
-#define	UCPD_CR_TXMODE					(0x3u<<0)
-#define	UCPD_CR_TXMODE_0				(0x1u<<0)
+#define	UCPD_CR_CC2TCDIS				(0x1u<<21u)
+#define	UCPD_CR_CC1TCDIS				(0x1u<<20u)
+#define	UCPD_CR_RDCH					(0x1u<<18u)
+#define	UCPD_CR_FRSTX					(0x1u<<17u)
+#define	UCPD_CR_FRSRXEN					(0x1u<<16u)
+#define	UCPD_CR_CCENABLE				(0x3u<<10u)
+#define	UCPD_CR_CCENABLE_0				(0x1u<<10u)
+#define	UCPD_CR_ANAMODE					(0x1u<<9u)
+#define	UCPD_CR_ANASUBMODE				(0x3u<<7u)
+#define	UCPD_CR_ANASUBMODE_0			(0x1u<<7u)
+#define	UCPD_CR_PHYCCSEL				(0x1u<<6u)
+#define	UCPD_CR_PHYRXEN					(0x1u<<5u)
+#define	UCPD_CR_RXMODE					(0x1u<<4u)
+#define	UCPD_CR_TXHRST					(0x1u<<3u)
+#define	UCPD_CR_TXSEND					(0x1u<<2u)
+#define	UCPD_CR_TXMODE					(0x3u<<0u)
+#define	UCPD_CR_TXMODE_0				(0x1u<<0u)
 
 // IMR Configuration
 
-#define	UCPD_IMR_FRSEVTIE				(0x1u<<20)
-#define	UCPD_IMR_TYPECEVT2IE			(0x1u<<15)
-#define	UCPD_IMR_TYPECEVT1IE			(0x1u<<14)
-#define	UCPD_IMR_RXMSGENDIE				(0x1u<<12)
-#define	UCPD_IMR_RXOVRIE				(0x1u<<11)
-#define	UCPD_IMR_RXHRSTDETIE			(0x1u<<10)
-#define	UCPD_IMR_RXORDDETIE				(0x1u<<9)
-#define	UCPD_IMR_RXNEIE					(0x1u<<8)
-#define	UCPD_IMR_TXUNDIE				(0x1u<<6)
-#define	UCPD_IMR_HRSTSENTIE				(0x1u<<5)
-#define	UCPD_IMR_HRSTDISCIE				(0x1u<<4)
-#define	UCPD_IMR_TXMSGABTIE				(0x1u<<3)
-#define	UCPD_IMR_TXMSGSENTIE			(0x1u<<2)
-#define	UCPD_IMR_TXMSGDISCIE			(0x1u<<1)
-#define	UCPD_IMR_TXISIE					(0x1u<<0)
+#define	UCPD_IMR_FRSEVTIE				(0x1u<<20u)
+#define	UCPD_IMR_TYPECEVT2IE			(0x1u<<15u)
+#define	UCPD_IMR_TYPECEVT1IE			(0x1u<<14u)
+#define	UCPD_IMR_RXMSGENDIE				(0x1u<<12u)
+#define	UCPD_IMR_RXOVRIE				(0x1u<<11u)
+#define	UCPD_IMR_RXHRSTDETIE			(0x1u<<10u)
+#define	UCPD_IMR_RXORDDETIE				(0x1u<<9u)
+#define	UCPD_IMR_RXNEIE					(0x1u<<8u)
+#define	UCPD_IMR_TXUNDIE				(0x1u<<6u)
+#define	UCPD_IMR_HRSTSENTIE				(0x1u<<5u)
+#define	UCPD_IMR_HRSTDISCIE				(0x1u<<4u)
+#define	UCPD_IMR_TXMSGABTIE				(0x1u<<3u)
+#define	UCPD_IMR_TXMSGSENTIE			(0x1u<<2u)
+#define	UCPD_IMR_TXMSGDISCIE			(0x1u<<1u)
+#define	UCPD_IMR_TXISIE					(0x1u<<0u)
 
 // SR Configuration
 
-#define	UCPD_SR_FRSEVT					(0x1u<<20)
-#define	UCPD_SR_TYPEC_VSTATE_CC2		(0x3u<<18)
-#define	UCPD_SR_TYPEC_VSTATE_CC2_0		(0x1u<<18)
-#define	UCPD_SR_TYPEC_VSTATE_CC1		(0x3u<<16)
-#define	UCPD_SR_TYPEC_VSTATE_CC1_0		(0x1u<<16)
-#define	UCPD_SR_TYPECEVT2				(0x1u<<15)
-#define	UCPD_SR_TYPECEVT1				(0x1u<<14)
-#define	UCPD_SR_RXERR					(0x1u<<13)
-#define	UCPD_SR_RXMSGEND				(0x1u<<12)
-#define	UCPD_SR_RXOVR					(0x1u<<11)
-#define	UCPD_SR_RXHRSTDET				(0x1u<<10)
-#define	UCPD_SR_RXORDDET				(0x1u<<9)
-#define	UCPD_SR_RXNE					(0x1u<<8)
-#define	UCPD_SR_TXUND					(0x1u<<6)
-#define	UCPD_SR_HRSTSENT				(0x1u<<5)
-#define	UCPD_SR_HRSTDISC				(0x1u<<4)
-#define	UCPD_SR_TXMSGABT				(0x1u<<3)
-#define	UCPD_SR_TXMSGSENT				(0x1u<<2)
-#define	UCPD_SR_TXMSGDISC				(0x1u<<1)
-#define	UCPD_SR_TXIS					(0x1u<<0)
+#define	UCPD_SR_FRSEVT					(0x1u<<20u)
+#define	UCPD_SR_TYPEC_VSTATE_CC2		(0x3u<<18u)
+#define	UCPD_SR_TYPEC_VSTATE_CC2_0		(0x1u<<18u)
+#define	UCPD_SR_TYPEC_VSTATE_CC1		(0x3u<<16u)
+#define	UCPD_SR_TYPEC_VSTATE_CC1_0		(0x1u<<16u)
+#define	UCPD_SR_TYPECEVT2				(0x1u<<15u)
+#define	UCPD_SR_TYPECEVT1				(0x1u<<14u)
+#define	UCPD_SR_RXERR					(0x1u<<13u)
+#define	UCPD_SR_RXMSGEND				(0x1u<<12u)
+#define	UCPD_SR_RXOVR					(0x1u<<11u)
+#define	UCPD_SR_RXHRSTDET				(0x1u<<10u)
+#define	UCPD_SR_RXORDDET				(0x1u<<9u)
+#define	UCPD_SR_RXNE					(0x1u<<8u)
+#define	UCPD_SR_TXUND					(0x1u<<6u)
+#define	UCPD_SR_HRSTSENT				(0x1u<<5u)
+#define	UCPD_SR_HRSTDISC				(0x1u<<4u)
+#define	UCPD_SR_TXMSGABT				(0x1u<<3u)
+#define	UCPD_SR_TXMSGSENT				(0x1u<<2u)
+#define	UCPD_SR_TXMSGDISC				(0x1u<<1u)
+#define	UCPD_SR_TXIS					(0x1u<<0u)
 
 // ICR Configuration
 
-#define	UCPD_ICR_FRSEVTCF				(0x1u<<20)
-#define	UCPD_ICR_TYPECEVT2CF			(0x1u<<15)
-#define	UCPD_ICR_TYPECEVT1CF			(0x1u<<14)
-#define	UCPD_ICR_RXMSGENDCF				(0x1u<<12)
-#define	UCPD_ICR_RXOVRCF				(0x1u<<11)
-#define	UCPD_ICR_RXHRSTDETCF			(0x1u<<10)
-#define	UCPD_ICR_RXORDDETCF				(0x1u<<9)
-#define	UCPD_ICR_TXUNDCF				(0x1u<<6)
-#define	UCPD_ICR_HRSTSENTCF				(0x1u<<5)
-#define	UCPD_ICR_HRSTDISCCF				(0x1u<<4)
-#define	UCPD_ICR_TXMSGABTCF				(0x1u<<3)
-#define	UCPD_ICR_TXMSGSENTCF			(0x1u<<2)
-#define	UCPD_ICR_TXMSGDISCCF			(0x1u<<1)
+#define	UCPD_ICR_FRSEVTCF				(0x1u<<20u)
+#define	UCPD_ICR_TYPECEVT2CF			(0x1u<<15u)
+#define	UCPD_ICR_TYPECEVT1CF			(0x1u<<14u)
+#define	UCPD_ICR_RXMSGENDCF				(0x1u<<12u)
+#define	UCPD_ICR_RXOVRCF				(0x1u<<11u)
+#define	UCPD_ICR_RXHRSTDETCF			(0x1u<<10u)
+#define	UCPD_ICR_RXORDDETCF				(0x1u<<9u)
+#define	UCPD_ICR_TXUNDCF				(0x1u<<6u)
+#define	UCPD_ICR_HRSTSENTCF				(0x1u<<5u)
+#define	UCPD_ICR_HRSTDISCCF				(0x1u<<4u)
+#define	UCPD_ICR_TXMSGABTCF				(0x1u<<3u)
+#define	UCPD_ICR_TXMSGSENTCF			(0x1u<<2u)
+#define	UCPD_ICR_TXMSGDISCCF			(0x1u<<1u)
 
 // TX_ORDSET Configuration
 
-#define	UCPD_TX_ORDSET_TXORDSET			(0xFFFFFu<<0)
-#define	UCPD_TX_ORDSET_TXORDSET_0		(0x1u<<0)
+#define	UCPD_TX_ORDSET_TXORDSET			(0xFFFFFu<<0u)
+#define	UCPD_TX_ORDSET_TXORDSET_0		(0x1u<<0u)
 
 // TX_PAYSZ Configuration
 
-#define	UCPD_TX_PAYSZ_TXPAYSZ			(0x3FFu<<0)
-#define	UCPD_TX_PAYSZ_TXPAYSZ_0			(0x1u<<0)
+#define	UCPD_TX_PAYSZ_TXPAYSZ			(0x3FFu<<0u)
+#define	UCPD_TX_PAYSZ_TXPAYSZ_0			(0x1u<<0u)
 
 // TXDR Configuration
 
-#define	UCPD_TXDR_TXDATA				(0xFFu<<0)
-#define	UCPD_TXDR_TXDATA_0				(0x1u<<0)
+#define	UCPD_TXDR_TXDATA				(0xFFu<<0u)
+#define	UCPD_TXDR_TXDATA_0				(0x1u<<0u)
 
 // RX_ORDSET Configuration
 
-#define	UCPD_RX_ORDSET_RXSOPKINVALID	(0x7u<<4)
-#define	UCPD_RX_ORDSET_RXSOPKINVALID_0	(0x1u<<4)
-#define	UCPD_RX_ORDSET_RXSOP3OF4		(0x1u<<3)
-#define	UCPD_RX_ORDSET_RXORDSET			(0x7u<<0)
-#define	UCPD_RX_ORDSET_RXORDSET_0		(0x1u<<0)
+#define	UCPD_RX_ORDSET_RXSOPKINVALID	(0x7u<<4u)
+#define	UCPD_RX_ORDSET_RXSOPKINVALID_0	(0x1u<<4u)
+#define	UCPD_RX_ORDSET_RXSOP3OF4		(0x1u<<3u)
+#define	UCPD_RX_ORDSET_RXORDSET			(0x7u<<0u)
+#define	UCPD_RX_ORDSET_RXORDSET_0		(0x1u<<0u)
 
 // RX_PAYSZ Configuration
 
-#define	UCPD_RX_PAYSZ_RXPAYSZ			(0x3FFu<<0)
-#define	UCPD_RX_PAYSZ_RXPAYSZ_0			(0x1u<<0)
+#define	UCPD_RX_PAYSZ_RXPAYSZ			(0x3FFu<<0u)
+#define	UCPD_RX_PAYSZ_RXPAYSZ_0			(0x1u<<0u)
 
 // RXDR Configuration
 
-#define	UCPD_RXDR_RXDATA				(0xFFu<<0)
-#define	UCPD_RXDR_RXDATA_0				(0x1u<<0)
+#define	UCPD_RXDR_RXDATA				(0xFFu<<0u)
+#define	UCPD_RXDR_RXDATA_0				(0x1u<<0u)
 
 // RX_ORDEXT1 Configuration
 
-#define	UCPD_RX_ORDEXT1_RXSOPX1			(0xFFFFFu<<0)
-#define	UCPD_RX_ORDEXT1_RXSOPX1_0		(0x1u<<0)
+#define	UCPD_RX_ORDEXT1_RXSOPX1			(0xFFFFFu<<0u)
+#define	UCPD_RX_ORDEXT1_RXSOPX1_0		(0x1u<<0u)
 
 // RX_ORDEXT2 Configuration
 
-#define	UCPD_RX_ORDEXT2_RXSOPX2			(0xFFFFFu<<0)
-#define	UCPD_RX_ORDEXT2_RXSOPX2_0		(0x1u<<0)
+#define	UCPD_RX_ORDEXT2_RXSOPX2			(0xFFFFFu<<0u)
+#define	UCPD_RX_ORDEXT2_RXSOPX2_0		(0x1u<<0u)

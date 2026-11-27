@@ -71,7 +71,6 @@ STRG_LOC_CONST(aStrHelp[])		  = "Launch a function module\n"
 static	int32_t		prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 static	int32_t		pre_init(uint32_t argc, const char_t *argv[]);
 
-extern	uint8_t		linker_stUMemo[];
 extern	uint8_t		linker_stExtFlash[];
 
 MODULE(
@@ -114,7 +113,7 @@ static	int32_t prgm(uint32_t argc, const char_t *argv[]) {
 // Verify the size
 
 		if ((size_t)flashHeader.oLnApplication > demoSize) {
-			(void)dprintf(KSYST, "Demo application is too large: %" PRIuPTR " bytes.\n\n", (uintptr_t)flashHeader.oLnApplication);
+			(void)dprintf(KSYST, "Demo application is too large: %" PRIuPTR " bytes.\n\n", flashHeader.oLnApplication);
 			return (EXIT_OS_FAILURE);
 		}
 

@@ -91,7 +91,7 @@
 
 // Command setup
 
-#define	KAPS_XSPI_MR_OPCODE(op, shift)	((op)<<(shift))
+#define	KAPS_XSPI_MR_OPCODE(op, shift)	(((uint32_t)(op))<<((uint32_t)(shift)))
 #define	KAPS_XSPI_PROGRAM_BURST_COMMANDS()																											\
 										XSPI_APSRAM->IR  = KAPS_XSPI_READ_INSTRUCTION;																\
 										XSPI_APSRAM->WIR = KAPS_XSPI_WRITE_INSTRUCTION

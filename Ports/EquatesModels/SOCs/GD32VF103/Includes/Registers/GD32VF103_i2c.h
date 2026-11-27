@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -71,7 +71,7 @@ typedef struct {
 	volatile	uint16_t	RT;
 } I2C_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	I2C0	reinterpret_cast<I2C_TypeDef *>(0x40005400u)
 #define	I2C1	reinterpret_cast<I2C_TypeDef *>(0x40005800u)
 
@@ -82,88 +82,88 @@ typedef struct {
 
 // CTL0 Configuration
 
-#define	I2C_CTL0_I2CEN			(0x1u<<0)
-#define	I2C_CTL0_SMBEN			(0x1u<<1)
-#define	I2C_CTL0_SMBSEL			(0x1u<<3)
-#define	I2C_CTL0_ARPEN			(0x1u<<4)
-#define	I2C_CTL0_PECEN			(0x1u<<5)
-#define	I2C_CTL0_GCEN			(0x1u<<6)
-#define	I2C_CTL0_SS				(0x1u<<7)
-#define	I2C_CTL0_START			(0x1u<<8)
-#define	I2C_CTL0_STOP			(0x1u<<9)
-#define	I2C_CTL0_ACKEN			(0x1u<<10)
-#define	I2C_CTL0_POAP			(0x1u<<11)
-#define	I2C_CTL0_PECTRANS		(0x1u<<12)
-#define	I2C_CTL0_SALT			(0x1u<<13)
-#define	I2C_CTL0_SRESET			(0x1u<<15)
+#define	I2C_CTL0_I2CEN			(0x1u<<0u)
+#define	I2C_CTL0_SMBEN			(0x1u<<1u)
+#define	I2C_CTL0_SMBSEL			(0x1u<<3u)
+#define	I2C_CTL0_ARPEN			(0x1u<<4u)
+#define	I2C_CTL0_PECEN			(0x1u<<5u)
+#define	I2C_CTL0_GCEN			(0x1u<<6u)
+#define	I2C_CTL0_SS				(0x1u<<7u)
+#define	I2C_CTL0_START			(0x1u<<8u)
+#define	I2C_CTL0_STOP			(0x1u<<9u)
+#define	I2C_CTL0_ACKEN			(0x1u<<10u)
+#define	I2C_CTL0_POAP			(0x1u<<11u)
+#define	I2C_CTL0_PECTRANS		(0x1u<<12u)
+#define	I2C_CTL0_SALT			(0x1u<<13u)
+#define	I2C_CTL0_SRESET			(0x1u<<15u)
 
 // CTL1 Configuration
 
-#define	I2C_CTL1_I2CCLK			(0x3Fu<<0)
-#define	I2C_CTL1_I2CCLK_0		(0x1u<<0)
-#define	I2C_CTL1_ERRIE			(0x1u<<8)
-#define	I2C_CTL1_EVIE			(0x1u<<9)
-#define	I2C_CTL1_BUFIE			(0x1u<<10)
-#define	I2C_CTL1_DMAON			(0x1u<<11)
-#define	I2C_CTL1_DMALST			(0x1u<<12)
+#define	I2C_CTL1_I2CCLK			(0x3Fu<<0u)
+#define	I2C_CTL1_I2CCLK_0		(0x1u<<0u)
+#define	I2C_CTL1_ERRIE			(0x1u<<8u)
+#define	I2C_CTL1_EVIE			(0x1u<<9u)
+#define	I2C_CTL1_BUFIE			(0x1u<<10u)
+#define	I2C_CTL1_DMAON			(0x1u<<11u)
+#define	I2C_CTL1_DMALST			(0x1u<<12u)
 
 // SADDR0 Configuration
 
-#define	I2C_SADDR0_ADDRESS0		(0x1u<<0)
-#define	I2C_SADDR0_ADDRESS7_1	(0x7Fu<<1)
-#define	I2C_SADDR0_ADDRESS7_1_0	(0x1u<<1)
-#define	I2C_SADDR0_ADDRESS9_8	(0x3u<<8)
-#define	I2C_SADDR0_ADDRESS9_8_0	(0x1u<<8)
-#define	I2C_SADDR0_ADDFORMAT	(0x1u<<15)
+#define	I2C_SADDR0_ADDRESS0		(0x1u<<0u)
+#define	I2C_SADDR0_ADDRESS7_1	(0x7Fu<<1u)
+#define	I2C_SADDR0_ADDRESS7_1_0	(0x1u<<1u)
+#define	I2C_SADDR0_ADDRESS9_8	(0x3u<<8u)
+#define	I2C_SADDR0_ADDRESS9_8_0	(0x1u<<8u)
+#define	I2C_SADDR0_ADDFORMAT	(0x1u<<15u)
 
 // SADDR1 Configuration
 
-#define	I2C_SADDR1_DUADEN		(0x1u<<0)
-#define	I2C_SADDR1_ADDRESS2		(0x7Fu<<1)
-#define	I2C_SADDR1_ADDRESS2_0	(0x1u<<1)
+#define	I2C_SADDR1_DUADEN		(0x1u<<0u)
+#define	I2C_SADDR1_ADDRESS2		(0x7Fu<<1u)
+#define	I2C_SADDR1_ADDRESS2_0	(0x1u<<1u)
 
 // DATA Configuration
 
-#define	I2C_DATA_TRB			(0xFFu<<0)
-#define	I2C_DATA_TRB_0			(0x1u<<0)
+#define	I2C_DATA_TRB			(0xFFu<<0u)
+#define	I2C_DATA_TRB_0			(0x1u<<0u)
 
 // STAT0 Configuration
 
-#define	I2C_STAT0_SBSEND		(0x1u<<0)
-#define	I2C_STAT0_ADDSEND		(0x1u<<1)
-#define	I2C_STAT0_BTC			(0x1u<<2)
-#define	I2C_STAT0_ADD10SEND		(0x1u<<3)
-#define	I2C_STAT0_STPDET		(0x1u<<4)
-#define	I2C_STAT0_RBNE			(0x1u<<6)
-#define	I2C_STAT0_TBE			(0x1u<<7)
-#define	I2C_STAT0_BERR			(0x1u<<8)
-#define	I2C_STAT0_LOSTARB		(0x1u<<9)
-#define	I2C_STAT0_AERR			(0x1u<<10)
-#define	I2C_STAT0_OUERR			(0x1u<<11)
-#define	I2C_STAT0_PECERR		(0x1u<<12)
-#define	I2C_STAT0_SMBTO			(0x1u<<14)
-#define	I2C_STAT0_SMBALT		(0x1u<<15)
+#define	I2C_STAT0_SBSEND		(0x1u<<0u)
+#define	I2C_STAT0_ADDSEND		(0x1u<<1u)
+#define	I2C_STAT0_BTC			(0x1u<<2u)
+#define	I2C_STAT0_ADD10SEND		(0x1u<<3u)
+#define	I2C_STAT0_STPDET		(0x1u<<4u)
+#define	I2C_STAT0_RBNE			(0x1u<<6u)
+#define	I2C_STAT0_TBE			(0x1u<<7u)
+#define	I2C_STAT0_BERR			(0x1u<<8u)
+#define	I2C_STAT0_LOSTARB		(0x1u<<9u)
+#define	I2C_STAT0_AERR			(0x1u<<10u)
+#define	I2C_STAT0_OUERR			(0x1u<<11u)
+#define	I2C_STAT0_PECERR		(0x1u<<12u)
+#define	I2C_STAT0_SMBTO			(0x1u<<14u)
+#define	I2C_STAT0_SMBALT		(0x1u<<15u)
 
 // STAT1 Configuration
 
-#define	I2C_STAT1_MASTER		(0x1u<<0)
-#define	I2C_STAT1_I2CBSY		(0x1u<<1)
-#define	I2C_STAT1_TR			(0x1u<<2)
-#define	I2C_STAT1_RXGC			(0x1u<<4)
-#define	I2C_STAT1_DEFSMB		(0x1u<<5)
-#define	I2C_STAT1_HSTSMB		(0x1u<<6)
-#define	I2C_STAT1_DUMODF		(0x1u<<7)
-#define	I2C_STAT1_PECV			(0xFFu<<8)
-#define	I2C_STAT1_PECV_0		(0x1u<<8)
+#define	I2C_STAT1_MASTER		(0x1u<<0u)
+#define	I2C_STAT1_I2CBSY		(0x1u<<1u)
+#define	I2C_STAT1_TR			(0x1u<<2u)
+#define	I2C_STAT1_RXGC			(0x1u<<4u)
+#define	I2C_STAT1_DEFSMB		(0x1u<<5u)
+#define	I2C_STAT1_HSTSMB		(0x1u<<6u)
+#define	I2C_STAT1_DUMODF		(0x1u<<7u)
+#define	I2C_STAT1_PECV			(0xFFu<<8u)
+#define	I2C_STAT1_PECV_0		(0x1u<<8u)
 
 // CKCFG Configuration
 
-#define	I2C_CKCFG_CLKC			(0xFFFu<<0)
-#define	I2C_CKCFG_CLKC_0		(0x1u<<0)
-#define	I2C_CKCFG_DTCY			(0x1u<<14)
-#define	I2C_CKCFG_FAST			(0x1u<<15)
+#define	I2C_CKCFG_CLKC			(0xFFFu<<0u)
+#define	I2C_CKCFG_CLKC_0		(0x1u<<0u)
+#define	I2C_CKCFG_DTCY			(0x1u<<14u)
+#define	I2C_CKCFG_FAST			(0x1u<<15u)
 
 // RT Configuration
 
-#define	I2C_RT_RISETIME			(0x3Fu<<0)
-#define	I2C_RT_RISETIME_0		(0x1u<<0)
+#define	I2C_RT_RISETIME			(0x3Fu<<0u)
+#define	I2C_RT_RISETIME_0		(0x1u<<0u)

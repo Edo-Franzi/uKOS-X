@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -58,7 +58,7 @@ typedef struct {
 	volatile	uint32_t	VREGRADIO_VREQHREADY;
 } VREQCTRL_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	VREQCTRL_NS	reinterpret_cast<VREQCTRL_TypeDef *>(0x41004000u)
 
 #else
@@ -67,12 +67,14 @@ typedef struct {
 
 // VREQH Configuration
 
-#define	VREQCTRL_VREGRADIO_VREQH_VREQH					(0x1u<<0)
-#define	VREQCTRL_VREGRADIO_VREQH_VREQH_DISABLED			(0x0u<<0)
-#define	VREQCTRL_VREGRADIO_VREQH_VREQH_ENABLED			(0x1u<<0)
+#define	VREQCTRL_VREGRADIO_VREQH_VREQH					(0x1u<<0u)
+
+#define	VREQCTRL_VREGRADIO_VREQH_VREQH_DISABLED			(0x0u<<0u)
+#define	VREQCTRL_VREGRADIO_VREQH_VREQH_ENABLED			(0x1u<<0u)
 
 // VREQHREADY Configuration
 
-#define	VREQCTRL_VREGRADIO_VREQHREADY_READY				(0x1u<<0)
-#define	VREQCTRL_VREGRADIO_VREQHREADY_READY_NOTREADY	(0x0u<<0)
-#define	VREQCTRL_VREGRADIO_VREQHREADY_READY_READY		(0x1u<<0)
+#define	VREQCTRL_VREGRADIO_VREQHREADY_READY				(0x1u<<0u)
+
+#define	VREQCTRL_VREGRADIO_VREQHREADY_READY_NOTREADY	(0x0u<<0u)
+#define	VREQCTRL_VREGRADIO_VREQHREADY_READY_READY		(0x1u<<0u)

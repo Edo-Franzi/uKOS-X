@@ -122,7 +122,7 @@ enum {
 
 // Card versions
 
-enum {
+enum : uint8_t {
 			KSDNAND_CT_MMC		= 0x01u,						// MMC sdnand Ver 3 (not supported)
 			KSDNAND_CT_SD1		= 0x02u,						// SDC sdnand Ver 1 (not supported)
 			KSDNAND_CT_SD2		= 0x04u,						// SDC sdnand Ver 2

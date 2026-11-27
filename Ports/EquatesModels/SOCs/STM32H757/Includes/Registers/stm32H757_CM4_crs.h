@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -58,7 +58,7 @@ typedef struct {
 	volatile	uint32_t	ICR;
 } CRS_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	CRS	reinterpret_cast<CRS_TypeDef *>(0x40008400u)
 
 #else
@@ -67,44 +67,44 @@ typedef struct {
 
 // CR Configuration
 
-#define	CRS_CR_TRIM			(0x3Fu<<8)
-#define	CRS_CR_TRIM_0		(0x1u<<8)
-#define	CRS_CR_SWSYNC		(0x1u<<7)
-#define	CRS_CR_AUTOTRIMEN	(0x1u<<6)
-#define	CRS_CR_CEN			(0x1u<<5)
-#define	CRS_CR_ESYNCIE		(0x1u<<3)
-#define	CRS_CR_ERRIE		(0x1u<<2)
-#define	CRS_CR_SYNCWARNIE	(0x1u<<1)
-#define	CRS_CR_SYNCOKIE		(0x1u<<0)
+#define	CRS_CR_TRIM			(0x3Fu<<8u)
+#define	CRS_CR_TRIM_0		(0x1u<<8u)
+#define	CRS_CR_SWSYNC		(0x1u<<7u)
+#define	CRS_CR_AUTOTRIMEN	(0x1u<<6u)
+#define	CRS_CR_CEN			(0x1u<<5u)
+#define	CRS_CR_ESYNCIE		(0x1u<<3u)
+#define	CRS_CR_ERRIE		(0x1u<<2u)
+#define	CRS_CR_SYNCWARNIE	(0x1u<<1u)
+#define	CRS_CR_SYNCOKIE		(0x1u<<0u)
 
 // CFGR Configuration
 
-#define	CRS_CFGR_SYNCPOL	(0x1u<<31)
-#define	CRS_CFGR_SYNCSRC	(0x3u<<28)
-#define	CRS_CFGR_SYNCSRC_0	(0x1u<<28)
-#define	CRS_CFGR_SYNCDIV	(0x7u<<24)
-#define	CRS_CFGR_SYNCDIV_0	(0x1u<<24)
-#define	CRS_CFGR_FELIM		(0xFFu<<16)
-#define	CRS_CFGR_FELIM_0	(0x1u<<16)
-#define	CRS_CFGR_RELOAD		(0xFFFFu<<0)
-#define	CRS_CFGR_RELOAD_0	(0x1u<<0)
+#define	CRS_CFGR_SYNCPOL	(0x1u<<31u)
+#define	CRS_CFGR_SYNCSRC	(0x3u<<28u)
+#define	CRS_CFGR_SYNCSRC_0	(0x1u<<28u)
+#define	CRS_CFGR_SYNCDIV	(0x7u<<24u)
+#define	CRS_CFGR_SYNCDIV_0	(0x1u<<24u)
+#define	CRS_CFGR_FELIM		(0xFFu<<16u)
+#define	CRS_CFGR_FELIM_0	(0x1u<<16u)
+#define	CRS_CFGR_RELOAD		(0xFFFFu<<0u)
+#define	CRS_CFGR_RELOAD_0	(0x1u<<0u)
 
 // ISR Configuration
 
-#define	CRS_ISR_FECAP		(0xFFFFu<<16)
-#define	CRS_ISR_FECAP_0		(0x1u<<16)
-#define	CRS_ISR_FEDIR		(0x1u<<15)
-#define	CRS_ISR_TRIMOVF		(0x1u<<10)
-#define	CRS_ISR_SYNCMISS	(0x1u<<9)
-#define	CRS_ISR_SYNCERR		(0x1u<<8)
-#define	CRS_ISR_ESYNCF		(0x1u<<3)
-#define	CRS_ISR_ERRF		(0x1u<<2)
-#define	CRS_ISR_SYNCWARNF	(0x1u<<1)
-#define	CRS_ISR_SYNCOKF		(0x1u<<0)
+#define	CRS_ISR_FECAP		(0xFFFFu<<16u)
+#define	CRS_ISR_FECAP_0		(0x1u<<16u)
+#define	CRS_ISR_FEDIR		(0x1u<<15u)
+#define	CRS_ISR_TRIMOVF		(0x1u<<10u)
+#define	CRS_ISR_SYNCMISS	(0x1u<<9u)
+#define	CRS_ISR_SYNCERR		(0x1u<<8u)
+#define	CRS_ISR_ESYNCF		(0x1u<<3u)
+#define	CRS_ISR_ERRF		(0x1u<<2u)
+#define	CRS_ISR_SYNCWARNF	(0x1u<<1u)
+#define	CRS_ISR_SYNCOKF		(0x1u<<0u)
 
 // ICR Configuration
 
-#define	CRS_ICR_ESYNCC		(0x1u<<3)
-#define	CRS_ICR_ERRC		(0x1u<<2)
-#define	CRS_ICR_SYNCWARNC	(0x1u<<1)
-#define	CRS_ICR_SYNCOKC		(0x1u<<0)
+#define	CRS_ICR_ESYNCC		(0x1u<<3u)
+#define	CRS_ICR_ERRC		(0x1u<<2u)
+#define	CRS_ICR_SYNCWARNC	(0x1u<<1u)
+#define	CRS_ICR_SYNCOKC		(0x1u<<0u)

@@ -5,7 +5,7 @@
 ; SPDX-License-Identifier: MIT
 ;
 ;------------------------------------------------------------------------
-; Author:	Generated using the .svd description	The 2025-01-01
+; Author:	Generated using the .svd description	The 2026-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
@@ -66,7 +66,7 @@ typedef struct {
 	volatile	uint32_t	APB4FZ2;
 } DBGMCU_TypeDef;
 
-#if (defined(__cplusplus))
+#if	(defined(__cplusplus))
 #define	DBGMCU	reinterpret_cast<DBGMCU_TypeDef *>(0x5C001000u)
 
 #else
@@ -75,104 +75,104 @@ typedef struct {
 
 // IDC Configuration
 
-#define	DBGMCU_IDC_REV_ID			(0xFFFFu<<16)
-#define	DBGMCU_IDC_REV_ID_0			(0x1u<<16)
-#define	DBGMCU_IDC_DEV_ID			(0xFFFu<<0)
-#define	DBGMCU_IDC_DEV_ID_0			(0x1u<<0)
+#define	DBGMCU_IDC_REV_ID			(0xFFFFu<<16u)
+#define	DBGMCU_IDC_REV_ID_0			(0x1u<<16u)
+#define	DBGMCU_IDC_DEV_ID			(0xFFFu<<0u)
+#define	DBGMCU_IDC_DEV_ID_0			(0x1u<<0u)
 
 // CR Configuration
 
-#define	DBGMCU_CR_TRGOEN			(0x1u<<28)
-#define	DBGMCU_CR_D3DBGCKEN			(0x1u<<22)
-#define	DBGMCU_CR_D1DBGCKEN			(0x1u<<21)
-#define	DBGMCU_CR_TRACECLKEN		(0x1u<<20)
-#define	DBGMCU_CR_DBGSTBD3			(0x1u<<8)
-#define	DBGMCU_CR_DBGSTPD3			(0x1u<<7)
-#define	DBGMCU_CR_DBGSTBD2			(0x1u<<5)
-#define	DBGMCU_CR_DBGSTPD2			(0x1u<<4)
-#define	DBGMCU_CR_DBGSLPD2			(0x1u<<3)
-#define	DBGMCU_CR_DBGSTBD1			(0x1u<<2)
-#define	DBGMCU_CR_DBGSTPD1			(0x1u<<1)
-#define	DBGMCU_CR_DBGSLPD1			(0x1u<<0)
+#define	DBGMCU_CR_TRGOEN			(0x1u<<28u)
+#define	DBGMCU_CR_D3DBGCKEN			(0x1u<<22u)
+#define	DBGMCU_CR_D1DBGCKEN			(0x1u<<21u)
+#define	DBGMCU_CR_TRACECLKEN		(0x1u<<20u)
+#define	DBGMCU_CR_DBGSTBD3			(0x1u<<8u)
+#define	DBGMCU_CR_DBGSTPD3			(0x1u<<7u)
+#define	DBGMCU_CR_DBGSTBD2			(0x1u<<5u)
+#define	DBGMCU_CR_DBGSTPD2			(0x1u<<4u)
+#define	DBGMCU_CR_DBGSLPD2			(0x1u<<3u)
+#define	DBGMCU_CR_DBGSTBD1			(0x1u<<2u)
+#define	DBGMCU_CR_DBGSTPD1			(0x1u<<1u)
+#define	DBGMCU_CR_DBGSLPD1			(0x1u<<0u)
 
 // APB3FZ1 Configuration
 
-#define	DBGMCU_APB3FZ1_WWDG1		(0x1u<<6)
+#define	DBGMCU_APB3FZ1_WWDG1		(0x1u<<6u)
 
 // APB3FZ2 Configuration
 
-#define	DBGMCU_APB3FZ2_WWDG1		(0x1u<<6)
+#define	DBGMCU_APB3FZ2_WWDG1		(0x1u<<6u)
 
 // APB1LFZ1 Configuration
 
-#define	DBGMCU_APB1LFZ1_DBG_I2C3	(0x1u<<23)
-#define	DBGMCU_APB1LFZ1_DBG_I2C2	(0x1u<<22)
-#define	DBGMCU_APB1LFZ1_DBG_I2C1	(0x1u<<21)
-#define	DBGMCU_APB1LFZ1_DBG_WWDG2	(0x1u<<11)
-#define	DBGMCU_APB1LFZ1_DBG_LPTIM1	(0x1u<<9)
-#define	DBGMCU_APB1LFZ1_DBG_TIM14	(0x1u<<8)
-#define	DBGMCU_APB1LFZ1_DBG_TIM13	(0x1u<<7)
-#define	DBGMCU_APB1LFZ1_DBG_TIM12	(0x1u<<6)
-#define	DBGMCU_APB1LFZ1_DBG_TIM7	(0x1u<<5)
-#define	DBGMCU_APB1LFZ1_DBG_TIM6	(0x1u<<4)
-#define	DBGMCU_APB1LFZ1_DBG_TIM5	(0x1u<<3)
-#define	DBGMCU_APB1LFZ1_DBG_TIM4	(0x1u<<2)
-#define	DBGMCU_APB1LFZ1_DBG_TIM3	(0x1u<<1)
-#define	DBGMCU_APB1LFZ1_DBG_TIM2	(0x1u<<0)
+#define	DBGMCU_APB1LFZ1_DBG_I2C3	(0x1u<<23u)
+#define	DBGMCU_APB1LFZ1_DBG_I2C2	(0x1u<<22u)
+#define	DBGMCU_APB1LFZ1_DBG_I2C1	(0x1u<<21u)
+#define	DBGMCU_APB1LFZ1_DBG_WWDG2	(0x1u<<11u)
+#define	DBGMCU_APB1LFZ1_DBG_LPTIM1	(0x1u<<9u)
+#define	DBGMCU_APB1LFZ1_DBG_TIM14	(0x1u<<8u)
+#define	DBGMCU_APB1LFZ1_DBG_TIM13	(0x1u<<7u)
+#define	DBGMCU_APB1LFZ1_DBG_TIM12	(0x1u<<6u)
+#define	DBGMCU_APB1LFZ1_DBG_TIM7	(0x1u<<5u)
+#define	DBGMCU_APB1LFZ1_DBG_TIM6	(0x1u<<4u)
+#define	DBGMCU_APB1LFZ1_DBG_TIM5	(0x1u<<3u)
+#define	DBGMCU_APB1LFZ1_DBG_TIM4	(0x1u<<2u)
+#define	DBGMCU_APB1LFZ1_DBG_TIM3	(0x1u<<1u)
+#define	DBGMCU_APB1LFZ1_DBG_TIM2	(0x1u<<0u)
 
 // APB1LFZ2 Configuration
 
-#define	DBGMCU_APB1LFZ2_DBG_I2C3	(0x1u<<23)
-#define	DBGMCU_APB1LFZ2_DBG_I2C2	(0x1u<<22)
-#define	DBGMCU_APB1LFZ2_DBG_I2C1	(0x1u<<21)
-#define	DBGMCU_APB1LFZ2_DBG_WWDG2	(0x1u<<11)
-#define	DBGMCU_APB1LFZ2_DBG_LPTIM1	(0x1u<<9)
-#define	DBGMCU_APB1LFZ2_DBG_TIM14	(0x1u<<8)
-#define	DBGMCU_APB1LFZ2_DBG_TIM13	(0x1u<<7)
-#define	DBGMCU_APB1LFZ2_DBG_TIM12	(0x1u<<6)
-#define	DBGMCU_APB1LFZ2_DBG_TIM7	(0x1u<<5)
-#define	DBGMCU_APB1LFZ2_DBG_TIM6	(0x1u<<4)
-#define	DBGMCU_APB1LFZ2_DBG_TIM5	(0x1u<<3)
-#define	DBGMCU_APB1LFZ2_DBG_TIM4	(0x1u<<2)
-#define	DBGMCU_APB1LFZ2_DBG_TIM3	(0x1u<<1)
-#define	DBGMCU_APB1LFZ2_DBG_TIM2	(0x1u<<0)
+#define	DBGMCU_APB1LFZ2_DBG_I2C3	(0x1u<<23u)
+#define	DBGMCU_APB1LFZ2_DBG_I2C2	(0x1u<<22u)
+#define	DBGMCU_APB1LFZ2_DBG_I2C1	(0x1u<<21u)
+#define	DBGMCU_APB1LFZ2_DBG_WWDG2	(0x1u<<11u)
+#define	DBGMCU_APB1LFZ2_DBG_LPTIM1	(0x1u<<9u)
+#define	DBGMCU_APB1LFZ2_DBG_TIM14	(0x1u<<8u)
+#define	DBGMCU_APB1LFZ2_DBG_TIM13	(0x1u<<7u)
+#define	DBGMCU_APB1LFZ2_DBG_TIM12	(0x1u<<6u)
+#define	DBGMCU_APB1LFZ2_DBG_TIM7	(0x1u<<5u)
+#define	DBGMCU_APB1LFZ2_DBG_TIM6	(0x1u<<4u)
+#define	DBGMCU_APB1LFZ2_DBG_TIM5	(0x1u<<3u)
+#define	DBGMCU_APB1LFZ2_DBG_TIM4	(0x1u<<2u)
+#define	DBGMCU_APB1LFZ2_DBG_TIM3	(0x1u<<1u)
+#define	DBGMCU_APB1LFZ2_DBG_TIM2	(0x1u<<0u)
 
 // APB2FZ1 Configuration
 
-#define	DBGMCU_APB2FZ1_DBG_HRTIM	(0x1u<<29)
-#define	DBGMCU_APB2FZ1_DBG_TIM17	(0x1u<<18)
-#define	DBGMCU_APB2FZ1_DBG_TIM16	(0x1u<<17)
-#define	DBGMCU_APB2FZ1_DBG_TIM15	(0x1u<<16)
-#define	DBGMCU_APB2FZ1_DBG_TIM8		(0x1u<<1)
-#define	DBGMCU_APB2FZ1_DBG_TIM1		(0x1u<<0)
+#define	DBGMCU_APB2FZ1_DBG_HRTIM	(0x1u<<29u)
+#define	DBGMCU_APB2FZ1_DBG_TIM17	(0x1u<<18u)
+#define	DBGMCU_APB2FZ1_DBG_TIM16	(0x1u<<17u)
+#define	DBGMCU_APB2FZ1_DBG_TIM15	(0x1u<<16u)
+#define	DBGMCU_APB2FZ1_DBG_TIM8		(0x1u<<1u)
+#define	DBGMCU_APB2FZ1_DBG_TIM1		(0x1u<<0u)
 
 // APB2FZ2 Configuration
 
-#define	DBGMCU_APB2FZ2_DBG_HRTIM	(0x1u<<29)
-#define	DBGMCU_APB2FZ2_DBG_TIM17	(0x1u<<18)
-#define	DBGMCU_APB2FZ2_DBG_TIM16	(0x1u<<17)
-#define	DBGMCU_APB2FZ2_DBG_TIM15	(0x1u<<16)
-#define	DBGMCU_APB2FZ2_DBG_TIM8		(0x1u<<1)
-#define	DBGMCU_APB2FZ2_DBG_TIM1		(0x1u<<0)
+#define	DBGMCU_APB2FZ2_DBG_HRTIM	(0x1u<<29u)
+#define	DBGMCU_APB2FZ2_DBG_TIM17	(0x1u<<18u)
+#define	DBGMCU_APB2FZ2_DBG_TIM16	(0x1u<<17u)
+#define	DBGMCU_APB2FZ2_DBG_TIM15	(0x1u<<16u)
+#define	DBGMCU_APB2FZ2_DBG_TIM8		(0x1u<<1u)
+#define	DBGMCU_APB2FZ2_DBG_TIM1		(0x1u<<0u)
 
 // APB4FZ1 Configuration
 
-#define	DBGMCU_APB4FZ1_DBG_WDGLSD2	(0x1u<<19)
-#define	DBGMCU_APB4FZ1_DBG_WDGLSD1	(0x1u<<18)
-#define	DBGMCU_APB4FZ1_DBG_RTC		(0x1u<<16)
-#define	DBGMCU_APB4FZ1_DBG_LPTIM5	(0x1u<<12)
-#define	DBGMCU_APB4FZ1_DBG_LPTIM4	(0x1u<<11)
-#define	DBGMCU_APB4FZ1_DBG_LPTIM3	(0x1u<<10)
-#define	DBGMCU_APB4FZ1_DBG_LPTIM2	(0x1u<<9)
-#define	DBGMCU_APB4FZ1_DBG_I2C4		(0x1u<<7)
+#define	DBGMCU_APB4FZ1_DBG_WDGLSD2	(0x1u<<19u)
+#define	DBGMCU_APB4FZ1_DBG_WDGLSD1	(0x1u<<18u)
+#define	DBGMCU_APB4FZ1_DBG_RTC		(0x1u<<16u)
+#define	DBGMCU_APB4FZ1_DBG_LPTIM5	(0x1u<<12u)
+#define	DBGMCU_APB4FZ1_DBG_LPTIM4	(0x1u<<11u)
+#define	DBGMCU_APB4FZ1_DBG_LPTIM3	(0x1u<<10u)
+#define	DBGMCU_APB4FZ1_DBG_LPTIM2	(0x1u<<9u)
+#define	DBGMCU_APB4FZ1_DBG_I2C4		(0x1u<<7u)
 
 // APB4FZ2 Configuration
 
-#define	DBGMCU_APB4FZ2_DBG_WDGLSD2	(0x1u<<19)
-#define	DBGMCU_APB4FZ2_DBG_WDGLSD1	(0x1u<<18)
-#define	DBGMCU_APB4FZ2_DBG_RTC		(0x1u<<16)
-#define	DBGMCU_APB4FZ2_DBG_LPTIM5	(0x1u<<12)
-#define	DBGMCU_APB4FZ2_DBG_LPTIM4	(0x1u<<11)
-#define	DBGMCU_APB4FZ2_DBG_LPTIM3	(0x1u<<10)
-#define	DBGMCU_APB4FZ2_DBG_LPTIM2	(0x1u<<9)
-#define	DBGMCU_APB4FZ2_DBG_I2C4		(0x1u<<7)
+#define	DBGMCU_APB4FZ2_DBG_WDGLSD2	(0x1u<<19u)
+#define	DBGMCU_APB4FZ2_DBG_WDGLSD1	(0x1u<<18u)
+#define	DBGMCU_APB4FZ2_DBG_RTC		(0x1u<<16u)
+#define	DBGMCU_APB4FZ2_DBG_LPTIM5	(0x1u<<12u)
+#define	DBGMCU_APB4FZ2_DBG_LPTIM4	(0x1u<<11u)
+#define	DBGMCU_APB4FZ2_DBG_LPTIM3	(0x1u<<10u)
+#define	DBGMCU_APB4FZ2_DBG_LPTIM2	(0x1u<<9u)
+#define	DBGMCU_APB4FZ2_DBG_I2C4		(0x1u<<7u)

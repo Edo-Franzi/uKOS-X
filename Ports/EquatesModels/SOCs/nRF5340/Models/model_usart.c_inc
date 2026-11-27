@@ -101,7 +101,7 @@ int32_t	model_usart_init(void) {
 	USART->CONFIG		 = 0u;
 	USART->RXD_PTR		 = (uint32_t)&vPseudoFIFO[0];
 	USART->RXD_MAXCNT	 = 1u;
-	USART->INTENSET		 = (1u<<2);
+	USART->INTENSET		 = (1u<<2u);
 	USART->TASKS_STARTRX = 1u;
 
 	cb_init();
@@ -120,13 +120,13 @@ int32_t	model_usart_configure(const urtxCnf_t *configure) {
 	USART->CONFIG = 0;
 
 	switch (configure->oParity) {
-		case KSERIAL_PARITY_EVEN: { USART->CONFIG |= (7u<<1); break; }
-		case KSERIAL_PARITY_ODD:  { USART->CONFIG |= (1u<<8); break; }
+		case KSERIAL_PARITY_EVEN: { USART->CONFIG |= (7u<<1u); break; }
+		case KSERIAL_PARITY_ODD:  { USART->CONFIG |= (1u<<8u); break; }
 		default:
-		case KSERIAL_PARITY_NONE: {							  break; }
+		case KSERIAL_PARITY_NONE: {							   break; }
 	}
 
-	USART->CONFIG |= (configure->oStopBits == KSERIAL_STOPBITS_2) ? (1u<<4) : (0);
+	USART->CONFIG |= (configure->oStopBits == KSERIAL_STOPBITS_2) ? (1u<<4u) : (0);
 
 	switch (configure->oBaudRate) {
 		case KSERIAL_BAUDRATE_DEFAULT: { USART->BAUDRATE = BAUDRATE_NRF(KSERIAL_DEFAULT_BAUDRATE); break; }
@@ -150,8 +150,8 @@ int32_t	model_usart_configure(const urtxCnf_t *configure) {
 		default:					   { USART->BAUDRATE = BAUDRATE_NRF(KSERIAL_DEFAULT_BAUDRATE); break; }
 	}
 
-	vWithSemaphore_RX = ((configure->oKernSync & (uint8_t)(1u<<BSERIAL_SEMAPHORE_RX)) != 0u) ? (true) : (false);
-	vWithSemaphore_TX = ((configure->oKernSync & (uint8_t)(1u<<BSERIAL_SEMAPHORE_TX)) != 0u) ? (true) : (false);
+	vWithSemaphore_RX = ((configure->oKernSync & (1u<<BSERIAL_SEMAPHORE_RX)) != 0u) ? (true) : (false);
+	vWithSemaphore_TX = ((configure->oKernSync & (1u<<BSERIAL_SEMAPHORE_TX)) != 0u) ? (true) : (false);
 	RETURN_INT_RESTORE(KERR_SERIAL_NOERR);
 }
 
@@ -195,7 +195,7 @@ int32_t	model_usart_write(const uint8_t *buffer, uint32_t size) {
 
 		USART->TXD_PTR	  = (uint32_t)vSndBuffer;
 		USART->TXD_MAXCNT = newSize;
-		USART->INTENSET	  = (1u<<8);
+		USART->INTENSET	  = (1u<<8u);
 		USART->TASKS_STARTTX = 1u;
 	}
 	busy = false;
@@ -319,7 +319,7 @@ static	void	local_USART_IRQHandler(void) {
 		PREEMPTION_THRESHOLD(core);
 	}
 
-	if ((USART->EVENTS_ENDTX & 0x1) != 0u) {
+	if ((USART->EVENTS_ENDTX & 0x1u) != 0u) {
 		USART->EVENTS_ENDTX = 0u;
 
 // TX interruption
