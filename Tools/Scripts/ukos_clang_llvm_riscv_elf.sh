@@ -101,6 +101,10 @@ echo "Start of build: $(date)" > "${LOG_FILE}"
 
 cmake -S "${PACKS_LLVM}"/riscv-software/embedded -B "${BUILD}" -GNinja \
 	-DCMAKE_BUILD_TYPE=Release \
+	-DLLVM_DEFAULT_TARGET_TRIPLE="riscv64-unknown-elf" \
+	-DLLVM_TOOLCHAIN_ENABLE_PICOLIBC=OFF \
+	-DLLVM_TOOLCHAIN_ENABLE_NEWLIB=ON  \
+	-DLLVM_TOOLCHAIN_ENABLE_LLVMLIBC=OFF \
 	-DCMAKE_INSTALL_PREFIX="${CROSS}" -Wno-dev
 cmake --build "${BUILD}" --parallel ${PARALLEL_JOBS} --target llvm-toolchain 2>/dev/null
 ninja -C "${BUILD}" install-llvm-toolchain

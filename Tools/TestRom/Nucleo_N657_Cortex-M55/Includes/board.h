@@ -54,8 +54,8 @@
 
 #define	LED_BLUE_ON			(REG(GPIOG)->ODR &= (uint32_t)~(1u<<BLED_0))	//
 #define	LED_BLUE_OFF		(REG(GPIOG)->ODR |=  		   (1u<<BLED_0))	//
-#define	LED_BLUE_TOGGLE		(REG(GPIOG)->ODR ^=			   (1u<<BLED_1))	//
-#define	LED_RED_ON			(REG(GPIOG)->ODR &= (uint32_t)~)				//
+#define	LED_BLUE_TOGGLE		(REG(GPIOG)->ODR ^=			   (1u<<BLED_0))	//
+#define	LED_RED_ON			(REG(GPIOG)->ODR &= (uint32_t)~(1u<<BLED_1))	//
 #define	LED_RED_OFF			(REG(GPIOG)->ODR |=  		   (1u<<BLED_1))	//
 #define	LED_RED_TOGGLE		(REG(GPIOG)->ODR ^=			   (1u<<BLED_1))	//
 #define	LED_GREEN_ON		(REG(GPIOG)->ODR &= (uint32_t)~(1u<<BLED_2))	//

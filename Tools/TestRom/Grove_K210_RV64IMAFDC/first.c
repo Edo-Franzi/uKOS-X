@@ -58,6 +58,7 @@
 
 static	void		local_interruptions(uint32_t core, uint64_t number);
 static	void		local_exception(uint32_t core, uint64_t number, uint64_t message);
+		void		crt0(void);
 
 [[gnu::naked]]
 void	Reset_Handler([[maybe_unused]] uint32_t core) {

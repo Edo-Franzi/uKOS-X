@@ -196,7 +196,7 @@ static	int32_t prgm(uint32_t argc, const char_t *argv[]) {
 // mktime() reads more of the structure than the six fields above, so start
 // from a cleared one rather than from whatever the stack held
 
-			(void)memset(&currentTime, 0, sizeof currentTime);
+			(void)memset(&currentTime, 0, sizeof(currentTime));
 			currentTime.tm_mday	 = mday;
 			currentTime.tm_mon	 = mon - 1;
 			currentTime.tm_year	 = year - 1900;

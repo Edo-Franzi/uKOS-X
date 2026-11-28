@@ -586,9 +586,9 @@ static	kError	local_directory(const char_t *device) {
 	FS_CLOSE_DIR(dir, status);
 	if (status == KNO_ERR) {
 		(void)dprintf(KSYST, "%d dirs, %d files.\n\n", nbDir, nbFile);
-		(void)dprintf(KSYST, "Device: %10" PRIu64 " [Bytes] \n"
-							 "Used:   %10" PRIu64 " [Bytes] \n"
-							 "Free:   %10" PRIu64 " [Bytes] \n",
+		(void)dprintf(KSYST, "Device: %13" PRIu64 " [Bytes] \n"
+							 "Used:   %13" PRIu64 " [Bytes] \n"
+							 "Free:   %13" PRIu64 " [Bytes] \n",
 							 totalBytes, usedBytes, freeBytes);
 	}
 	return (status);

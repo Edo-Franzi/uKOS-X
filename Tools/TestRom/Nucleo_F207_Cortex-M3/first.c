@@ -55,6 +55,7 @@
 // the first four bytes are used to store the starting address of the stack pointer.
 
 void	Reset_C0_Handler(void);
+void	crt0(void);
 
 [[gnu::used, gnu::section(".isr_vector")]]
 const	uintptr_t	g_pfnVectors_C0[] = {
