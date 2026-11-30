@@ -1,6 +1,6 @@
 # Third-Party Notices — uKOS-X
 
-(c) 2025-2026, Edo. Franzi, 2026-11-28
+(c) 2025-2026, Edo. Franzi, 2026-11-30
 
 
 
@@ -105,7 +105,7 @@ the third-party components shipped in this repository.
 ### 2.10) TinyUSB-micro
 - Location: `Third_Parties/TinyUSB/`
 - Upstream: https://github.com/hathach/tinyusb.git
-- Version: 0.21.0 / commit 40b1797
+- Version: 0.21.0 / commit befe85e
 - License: MIT
 - Copyright:
   -  Copyright (c) 2018, hathach (tinyusb.org)

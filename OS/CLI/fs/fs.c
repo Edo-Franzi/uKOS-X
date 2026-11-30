@@ -20,6 +20,7 @@
 ;			Create folder:         fs device -mkdir /folder/.../
 ;			Read (display) a file: fs device -read /folder/.../file.xx
 ;			Write file:            fs device -write /folder/.../file.xx
+;           Remove file/folder:    fs device -rm /folder/.../file.xx
 ;			Disk directory:        fs device -dir
 ;			Disk tree:             fs device -tree
 ;
@@ -29,6 +30,7 @@
 ;			fs /sdnand -mount
 ;			fs /sdnand -mkdir /myfolder/
 ;			fs /sdnand -write /myfolder/mybinary.bin
+;			fs /sdnand -rm /myfolder/mybinary.bin
 ;			fs /sdnand -tree
 ;			fs /sdnand -read /myfolder/mybinary.bin
 ;			fs /sdnand -unmount
@@ -90,6 +92,7 @@ STRG_LOC_CONST(aStrHelp[])		  = "fs\n"
 									"Create folder:         fs device -mkdir /folder/.../\n"
 									"Read (display) a file: fs device -read /folder/.../file.xx\n"
 									"Write file:            fs device -write /folder/.../file.xx\n"
+									"Erase file (folder):   fs device -rm /folder/.../file.xx\n"
 									"Disk directory:        fs device -dir\n"
 									"Disk tree:             fs device -tree\n\n"
 
@@ -154,9 +157,10 @@ static	kError		local_mkfs(const char_t *device);
 static	kError		local_mount(const char_t *device);
 static	kError		local_unmount(const char_t *device);
 static	kError		local_mkdir(const char_t *device, const char_t *folder);
-static	kError		local_readFile(const char_t *device, const char_t *file);
-static	kError		local_writeFile(const char_t *device, const char_t *file);
-static	kError		local_directory(const char_t *device);
+static	kError		local_read(const char_t *device, const char_t *file);
+static	kError		local_write(const char_t *device, const char_t *file);
+static	kError		local_rm(const char_t *device, const char_t *file);
+static	kError		local_dir(const char_t *device);
 static	kError		local_tree(const char_t *device);
 static	FATFS		*local_getFs(const char_t *device);
 static	MKFS_PARM	*local_getOpt(const char_t *device);
@@ -201,7 +205,7 @@ static	int32_t	prgm(uint32_t argc, const char_t *argv[]) {
 			}
 			text_checkAsciiBuffer(argv[2], "-dir", &equals);
 			if (equals == true) {
-				error = local_directory(argv[1]);
+				error = local_dir(argv[1]);
 				break;
 			}
 			text_checkAsciiBuffer(argv[2], "-tree", &equals);
@@ -217,6 +221,7 @@ static	int32_t	prgm(uint32_t argc, const char_t *argv[]) {
 // storage device -mkdir /folder/.../\n\n"
 // storage device -read /folder/.../file.xx\n\n"
 // storage device -write /folder/.../file.xx\n\n"
+// storage device -rm /folder/.../file.xx\n\n"
 
 		case 4: {
 			text_checkAsciiBuffer(argv[2], "-mkdir", &equals);
@@ -226,12 +231,17 @@ static	int32_t	prgm(uint32_t argc, const char_t *argv[]) {
 			}
 			text_checkAsciiBuffer(argv[2], "-read", &equals);
 			if (equals == true) {
-				error = local_readFile(argv[1], argv[3]);
+				error = local_read(argv[1], argv[3]);
 				break;
 			}
 			text_checkAsciiBuffer(argv[2], "-write", &equals);
 			if (equals == true) {
-				error = local_writeFile(argv[1], argv[3]);
+				error = local_write(argv[1], argv[3]);
+				break;
+			}
+			text_checkAsciiBuffer(argv[2], "-rm", &equals);
+			if (equals == true) {
+				error = local_rm(argv[1], argv[3]);
 				break;
 			}
 			break;
@@ -270,13 +280,12 @@ static	kError	local_mkfs(const char_t *device) {
 	static	BYTE		vWork[FF_MAX_SS];
 
 // Get the format options for a device
+// Format the device device
 
 	opt = local_getOpt(device);
 	if (opt == nullptr) {
 		return (KERR_NO_DEVICE);
 	}
-
-// Format the device device
 
 	(void)dprintf(KSYST, "f_mkfs needs some time ...\n");
 	res = f_mkfs(device, opt, vWork, sizeof vWork);
@@ -372,14 +381,14 @@ static	kError	local_mkdir(const char_t *device, const char_t *folder) {
 }
 
 /*
- * \brief local_readFile
+ * \brief local_read
  *
  * - Read a file (skip the header)
  *
  * Ex. fs /flash -read /set_up.x
  *
  */
-static	kError	local_readFile(const char_t *device, const char_t *file) {
+static	kError	local_read(const char_t *device, const char_t *file) {
 			uKOS_header_t	header;
 			FRESULT			res;
 			kError			status = KNO_ERR;
@@ -389,6 +398,7 @@ static	kError	local_readFile(const char_t *device, const char_t *file) {
 	static	FIL				vFil;
 
 // Open the file
+// Read and verify the uKOS-X header
 
 	FS_PATH(path, device, file);
 
@@ -397,8 +407,6 @@ static	kError	local_readFile(const char_t *device, const char_t *file) {
 		FS_ERROR("f_open", path, res);
 		return (KERR_PAR_FS);
 	}
-
-// Read and verify the uKOS-X header
 
 	res = f_read(&vFil, &header, sizeof(header), &br);
 	if (res != FR_OK) {
@@ -456,7 +464,7 @@ static	kError	local_readFile(const char_t *device, const char_t *file) {
 }
 
 /*
- * \brief local_writeFile
+ * \brief local_write
  *
  * - Write a file
  *   The content of the download memory is saved in a file
@@ -464,7 +472,7 @@ static	kError	local_readFile(const char_t *device, const char_t *file) {
  * Ex. fs /flash -write /set_up.x
  *
  */
-static	kError	local_writeFile(const char_t *device, const char_t *file) {
+static	kError	local_write(const char_t *device, const char_t *file) {
 			uKOS_header_t	header;
 			FRESULT			res;
 			kError			status = KNO_ERR;
@@ -502,11 +510,35 @@ static	kError	local_writeFile(const char_t *device, const char_t *file) {
 }
 
 /*
- * \brief local_directory
+ * \brief local_rm
+ *
+ * - Remove a file or (empty folder)
+ *
+ * Ex. fs /flash -rm /set_up.x
+ *
+ */
+static	kError	local_rm(const char_t *device, const char_t *file) {
+	FRESULT			res;
+	kError			status = KNO_ERR;
+	char_t			path[80];
+
+	FS_PATH(path, device, file);
+	res = f_unlink(path);
+	if (res != FR_OK) {
+		FS_ERROR("f_unlink", path, res);
+		return (KERR_PAR_FS);
+	}
+
+	(void)dprintf(KSYST, "%s removed\n", file);
+	return (status);
+}
+
+/*
+ * \brief local_dir
  *
  * - Display the device directory
  *
- * Ex. fs /flash -directory
+ * Ex. fs /flash -dir
  *
  * Directory /flash/
  *   <DIR>   SNUPPET
@@ -514,7 +546,7 @@ static	kError	local_writeFile(const char_t *device, const char_t *file) {
  *   <DIR>   TRUPPET
  *
  */
-static	kError	local_directory(const char_t *device) {
+static	kError	local_dir(const char_t *device) {
 	FATFS		*fs;
 	FRESULT		res;
 	DIR			dir;
@@ -666,10 +698,9 @@ static	kError	local_tree(const char *device) {
 	char_t	path[80];
 
 // Complete the path
+// Display the device tree
 
 	FS_PATH(path, device, "/");
-
-// Display the device tree
 
 	(void)dprintf(KSYST, "\nDevice %s\n", path);
 	listDirectoryTree(path, 0u);
