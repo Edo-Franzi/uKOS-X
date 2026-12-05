@@ -288,7 +288,7 @@ static	kError	local_mkfs(const char_t *device) {
 	}
 
 	(void)dprintf(KSYST, "f_mkfs needs some time ...\n");
-	res = f_mkfs(device, opt, vWork, sizeof vWork);
+	res = f_mkfs(device, opt, vWork, sizeof(vWork));
 	if (res != FR_OK) {
 		FS_ERROR("f_mkfs", device, res);
 		return (KERR_PAR_FS);
@@ -368,7 +368,7 @@ static	kError	local_mkdir(const char_t *device, const char_t *folder) {
 	char_t		path[80];
 
 // Complete the path
-// Mount the device
+// Create the folder
 
 	FS_PATH(path, device, folder);
 	res = f_mkdir(path);

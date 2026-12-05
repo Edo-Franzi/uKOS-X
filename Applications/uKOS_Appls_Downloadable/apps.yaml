@@ -530,6 +530,9 @@ p_Specials:
     - Nucleo_N657
     - Pico2_rp2350
 
+  file_sys:
+    - Alastor_H743
+
   sdcard:
     - Alastor_H743
     - Firefly_H743

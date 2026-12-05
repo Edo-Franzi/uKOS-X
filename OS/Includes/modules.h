@@ -326,7 +326,8 @@ enum : uint32_t {
 			KNUM_SDCARD			   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// sdcard manager
 			KNUM_SDNAND			   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// sdnand manager
 			KNUM_FLASH			   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// flash manager
-			KNUM_STORAGE		   = (((uint32_t)'0'<<8u) + (uint32_t)'3')									// storage manager
+			KNUM_STORAGE		   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// storage manager
+			KNUM_FSYS			   = (((uint32_t)'0'<<8u) + (uint32_t)'4')									// fsys manager
 };
 
 // Applications

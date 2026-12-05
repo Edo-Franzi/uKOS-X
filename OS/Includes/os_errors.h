@@ -495,6 +495,37 @@ enum : int32_t {
 	KERR_STORAGE_NOEMP											// the device is not empty
 };
 
+// fsys manager errors
+// -------------------
+
+//							Negative	   Family Lib Id			Manager Id
+#define	KFSYS_ERR			(0x80000000u | (KID_FAM_STORAGE<<16u) | (KNUM_FSYS<<8u))
+
+enum : int32_t {
+	KERR_FSYS_NOERR = 0,										// No error
+	KERR_FSYS_SYCNA = (int32_t)(KFSYS_ERR + 1u),				// System call not available
+	KERR_FSYS_GEERR,											// General error
+	KERR_FSYS_CHBSY,											// The manager is busy
+	KERR_FSYS_NODEV,											// The device does not exist
+	KERR_FSYS_NOVOL,											// The volume does not exist
+	KERR_FSYS_NOOPE,											// The volume is not mounted or the file is not open
+	KERR_FSYS_ALOPE,											// The volume is already mounted or the file is already open
+	KERR_FSYS_FEXIS,											// The file or folder already exists
+	KERR_FSYS_INVAL,											// Invalid parameter
+	KERR_FSYS_BADOP,											// Invalid open option
+	KERR_FSYS_PLONG,											// Path too long
+	KERR_FSYS_NOFIL,											// The file or folder does not exist
+	KERR_FSYS_VOLBY,											// The volume is busy
+	KERR_FSYS_NOSPC,											// No space left on the volume
+	KERR_FSYS_DENIE,											// Access denied
+	KERR_FSYS_IOERR,											// Input/output error
+	KERR_FSYS_NORDY,											// The device is not ready
+	KERR_FSYS_WRPRO,											// The device is write protected
+	KERR_FSYS_NOFSY,											// No valid file system
+	KERR_FSYS_TMOUT,											// Timeout error
+	KERR_FSYS_TMOPF												// Too many open files
+};
+
 // Third parties libraries
 // =======================
 

@@ -232,7 +232,7 @@ extern	int32_t	kern_waitSignal(sign_t *handle, uint32_t *signals, proc_t *fromPr
  * \endcode
  *
  * \param[in]	*handle			Ptr on the handle
- * \param[out]	*waitingSignals	Ptr to variable which will hold resulting bit mask
+ * \param[out]	*waitingSignals	Ptr on the variable which will hold resulting bit mask
  * \return		KERR_KERN_NOERR	OK
  * \return		KERR_KERN_NOGRO	The signal group does not exist
  *

@@ -1,4 +1,4 @@
-From 93757297b7161309b8d9456267b15efdb4fda792 Mon Sep 17 00:00:00 2001
+From 237751a909961588d97c4f68dee1c9ab7f330f41 Mon Sep 17 00:00:00 2001
 From: Laur59 <148864407+Laur59@users.noreply.github.com>
 Date: Thu, 27 Aug 2026 13:12:05 +0300
 Subject: [PATCH 3/5] Move to picolibc version 1.8.12

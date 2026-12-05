@@ -1,4 +1,4 @@
-From 5843f2b3f76c879492b18def2e59ce2544742e95 Mon Sep 17 00:00:00 2001
+From 9406d38fbfac9f773e123802129d339370496618 Mon Sep 17 00:00:00 2001
 From: Laur59 <148864407+Laur59@users.noreply.github.com>
 Date: Sun, 23 Aug 2026 23:18:43 +0300
 Subject: [PATCH 2/5] newlib, llvm-libc: use microsecond also for 32-bit Arm

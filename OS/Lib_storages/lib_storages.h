@@ -74,6 +74,9 @@
 
 // IWYU pragma: begin_exports
 
+#if (defined(CONFIG_MAN_FSYS_S))
+#include	"fsys/fsys.h"
+#endif
 #if (defined(CONFIG_MAN_STORAGE_S))
 #include	"storage/storage.h"
 #endif

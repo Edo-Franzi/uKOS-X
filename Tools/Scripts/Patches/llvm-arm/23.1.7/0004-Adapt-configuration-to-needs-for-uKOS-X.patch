@@ -1,4 +1,4 @@
-From d020f59eea22ae4ebfbef68bb3877a29b42acdb6 Mon Sep 17 00:00:00 2001
+From 88e5d5d97a5a3c343c085cb1fbf14d800bc7c112 Mon Sep 17 00:00:00 2001
 From: Laur59 <148864407+Laur59@users.noreply.github.com>
 Date: Fri, 4 Sep 2026 07:12:40 +0300
 Subject: [PATCH 4/5] Adapt configuration to needs for uKOS-X

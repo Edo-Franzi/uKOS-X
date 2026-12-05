@@ -224,7 +224,7 @@ extern	int32_t	serial_write(serialManager_t serialManager, const uint8_t *buffer
  *
  * \param[in]		serialManager		Serial Communication Manager
  * \param[in]		*buffer				Ptr on the buffer
- * \param[in, out]	*size				Ptr to a variable storing the size, initialized with the size of the buffer
+ * \param[in, out]	*size				Ptr on the variable storing the size, initialized with the size of the buffer
  * \return			KERR_SERIAL_NOERR	OK
  * \return			KERR_SERIAL_NODEV	No corresponding Serial Communication Manager
  * \return			KERR_SERIAL_xxxxx	Depends on the "xxxx" Serial Communication Manager

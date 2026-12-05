@@ -82,6 +82,7 @@ PATH_PORT				=  $(PATH_UKOS)/Ports
 PATH_LIB_MICROPYTHON	=  $(PATH_UKOS)/Third_Parties/MicroPython/Library/$(CORE)
 MICROPYTHON				=  libMicroPython
 
+PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/FatFs/Construction/Interface/Models
 PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/FatFs/Construction/System
 PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/FatFs/FatFs-current/source
 PATH_LIB_FATFS			=  $(PATH_UKOS)/Third_Parties/FatFs/Library/$(CORE)
@@ -240,6 +241,9 @@ LIBX_P			+= $(PATH_OSYS)/Lib_storages/sdcard/sdcard.c
 # With the STORAGE manager
 CONF_SYSTEM		+= -DCONFIG_MAN_STORAGE_S
 LIBX_P			+= $(PATH_OSYS)/Lib_storages/storage/storage.c
+# With the FSYS manager
+CONF_SYSTEM		+= -DCONFIG_MAN_FSYS_S
+LIBX_P			+= $(PATH_OSYS)/Lib_storages/fsys/fsys.c
 LIBX_P			+=												$(PATH_BASE)/Lib_cryptographics/random/stub_random.c
 LIBX_P			+=												$(PATH_BASE)/Lib_generics/machine/stub_machine.c
 LIBX_P			+=												$(PATH_BASE)/Lib_peripherals/battery/stub_battery_bq27510g3.c
