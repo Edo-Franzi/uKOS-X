@@ -72,6 +72,11 @@ enum {
 		DEV_FLASH								// Map flash to physical drive 2
 };
 
+// Prototypes
+
+static	bool	local_manager(BYTE pdrv, storage_manager_t *manager);
+static	int32_t	local_release(storage_manager_t manager, int32_t status);
+
 /*
  * \brief disk_status
  *
@@ -79,37 +84,13 @@ enum {
  *
  */
 DSTATUS		disk_status(BYTE pdrv) {
+	storage_manager_t	manager;
+	int32_t				status;
 
-	switch (pdrv) {
-		case DEV_SDCARD: {
-			if (storage_reserve(KSDCARD, KMODE_READ_WRITE, KWAIT_INFINITY)	!= KERR_STORAGE_NOERR) { return (STA_NODISK); }
-			if (storage_isPresent(KSDCARD)									!= KERR_STORAGE_NOERR) { return (STA_NODISK); }
-			if (storage_release(KSDCARD, KMODE_READ_WRITE)					!= KERR_STORAGE_NOERR) { return (STA_NODISK); }
-
-			return (0);
-		}
-
-		case DEV_SDNAND: {
-			if (storage_reserve(KSDNAND, KMODE_READ_WRITE, KWAIT_INFINITY)	!= KERR_STORAGE_NOERR) { return (STA_NODISK); }
-			if (storage_isPresent(KSDNAND)									!= KERR_STORAGE_NOERR) { return (STA_NODISK); }
-			if (storage_release(KSDNAND, KMODE_READ_WRITE)					!= KERR_STORAGE_NOERR) { return (STA_NODISK); }
-
-			return (0);
-		}
-
-		case DEV_FLASH: {
-			if (storage_reserve(KFLASH, KMODE_READ_WRITE, KWAIT_INFINITY)	!= KERR_STORAGE_NOERR) { return (STA_NODISK); }
-			if (storage_isPresent(KFLASH)									!= KERR_STORAGE_NOERR) { return (STA_NODISK); }
-			if (storage_release(KFLASH, KMODE_READ_WRITE)					!= KERR_STORAGE_NOERR) { return (STA_NODISK); }
-
-			return (0);
-		}
-
-		default: {
-			return (STA_NODISK);
-		}
-
-	}
+	if (local_manager(pdrv, &manager) == false)											  { return (STA_NODISK); }
+	if (storage_reserve(manager, KMODE_READ_WRITE, KWAIT_INFINITY) != KERR_STORAGE_NOERR) { return (STA_NODISK); }
+	status = storage_isPresent(manager);
+	return (local_release(manager, status) == KERR_STORAGE_NOERR) ? (0u) : (STA_NODISK);
 }
 
 /*
@@ -119,37 +100,21 @@ DSTATUS		disk_status(BYTE pdrv) {
  *
  */
 DSTATUS		disk_initialize(BYTE pdrv) {
+	storage_manager_t	manager;
+	void				*specification;
+	int32_t				status;
 
+	if (local_manager(pdrv, &manager) == false)											  { return (STA_NOINIT); }
 	switch (pdrv) {
-		case DEV_SDCARD: {
-			if (storage_reserve(KSDCARD, KMODE_READ_WRITE, KWAIT_INFINITY)	!= KERR_STORAGE_NOERR) { return (STA_NOINIT); }
-			if (storage_initialise(KSDCARD, &vSdCard)						!= KERR_STORAGE_NOERR) { return (STA_NOINIT); }
-			if (storage_release(KSDCARD, KMODE_READ_WRITE)					!= KERR_STORAGE_NOERR) { return (STA_NOINIT); }
-
-			return (0);
-		}
-
-		case DEV_SDNAND: {
-			if (storage_reserve(KSDNAND, KMODE_READ_WRITE, KWAIT_INFINITY)	!= KERR_STORAGE_NOERR) { return (STA_NOINIT); }
-			if (storage_initialise(KSDNAND, &vSdNand)						!= KERR_STORAGE_NOERR) { return (STA_NOINIT); }
-			if (storage_release(KSDNAND, KMODE_READ_WRITE)					!= KERR_STORAGE_NOERR) { return (STA_NOINIT); }
-
-			return (0);
-		}
-
-		case DEV_FLASH: {
-			if (storage_reserve(KFLASH, KMODE_READ_WRITE, KWAIT_INFINITY)	!= KERR_STORAGE_NOERR) { return (STA_NOINIT); }
-			if (storage_initialise(KFLASH, nullptr)							!= KERR_STORAGE_NOERR) { return (STA_NOINIT); }
-			if (storage_release(KFLASH, KMODE_READ_WRITE)					!= KERR_STORAGE_NOERR) { return (STA_NOINIT); }
-
-			return (0);
-		}
-
-		default: {
-			return (STA_NOINIT);
-		}
-
+		case DEV_SDCARD: { specification = &vSdCard; break; }
+		case DEV_SDNAND: { specification = &vSdNand; break; }
+		default:		 { specification = nullptr;	 break; }
 	}
+
+	if (storage_reserve(manager, KMODE_READ_WRITE, KWAIT_INFINITY) != KERR_STORAGE_NOERR) { return (STA_NOINIT); }
+
+	status = storage_initialise(manager, specification);
+	return (local_release(manager, status) == KERR_STORAGE_NOERR) ? (0u) : (STA_NOINIT);
 }
 
 /*
@@ -159,41 +124,18 @@ DSTATUS		disk_initialize(BYTE pdrv) {
  *
  */
 DRESULT		disk_read(BYTE pdrv, BYTE *buff, LBA_t sector, UINT count) {
-	uint16_t	szSector;
+	storage_manager_t	manager;
+	uint16_t			szSector;
+	int32_t				status;
 
-	switch (pdrv) {
-		case DEV_SDCARD: {
-			if (storage_reserve(KSDCARD, KMODE_READ_WRITE, KWAIT_INFINITY)								!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_ioctl(KSDCARD, KGET_SECTOR_SIZE, (void *)&szSector)								!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_read(KSDCARD, (uint8_t *)buff, (uint32_t)(count * szSector), (uint32_t)sector)	!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_release(KSDCARD, KMODE_READ_WRITE)												!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
+	if (local_manager(pdrv, &manager) == false)											  { return (RES_PARERR); }
+	if (storage_reserve(manager, KMODE_READ_WRITE, KWAIT_INFINITY) != KERR_STORAGE_NOERR) { return (RES_ERROR);	 }
 
-			return (RES_OK);
-		}
-
-		case DEV_SDNAND: {
-			if (storage_reserve(KSDNAND, KMODE_READ_WRITE, KWAIT_INFINITY)								!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_ioctl(KSDNAND, KGET_SECTOR_SIZE, (void *)&szSector)								!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_read(KSDNAND, (uint8_t *)buff, (uint32_t)(count * szSector), (uint32_t)sector)	!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_release(KSDNAND, KMODE_READ_WRITE)												!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-
-			return (RES_OK);
-		}
-
-		case DEV_FLASH: {
-			if (storage_reserve(KFLASH, KMODE_READ_WRITE, KWAIT_INFINITY)								!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_ioctl(KFLASH, KGET_SECTOR_SIZE, (void *)&szSector)								!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_read(KFLASH, (uint8_t *)buff, (uint32_t)(count * szSector), (uint32_t)sector)	!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_release(KFLASH, KMODE_READ_WRITE)												!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-
-			return (RES_OK);
-		}
-
-		default: {
-			return (RES_PARERR);
-		}
-
+	status = storage_ioctl(manager, KGET_SECTOR_SIZE, (void *)&szSector);
+	if (status == KERR_STORAGE_NOERR) {
+		status = storage_read(manager, (uint8_t *)buff, (uint32_t)(count * szSector), (uint32_t)sector);
 	}
+	return (local_release(manager, status) == KERR_STORAGE_NOERR) ? (RES_OK) : (RES_ERROR);
 }
 
 /*
@@ -203,41 +145,18 @@ DRESULT		disk_read(BYTE pdrv, BYTE *buff, LBA_t sector, UINT count) {
  *
  */
 DRESULT		disk_write(BYTE pdrv, const BYTE *buff, LBA_t sector, UINT count) {
-	uint16_t	szSector;
+	storage_manager_t	manager;
+	uint16_t			szSector;
+	int32_t				status;
 
-	switch (pdrv) {
-		case DEV_SDCARD: {
-			if (storage_reserve(KSDCARD, KMODE_READ_WRITE, KWAIT_INFINITY)										!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_ioctl(KSDCARD, KGET_SECTOR_SIZE, (void *)&szSector)										!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_write(KSDCARD, (const uint8_t *)buff, (uint32_t)(count * szSector), (uint32_t)sector)	!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_release(KSDCARD, KMODE_READ_WRITE)														!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
+	if (local_manager(pdrv, &manager) == false)											  { return (RES_PARERR); }
+	if (storage_reserve(manager, KMODE_READ_WRITE, KWAIT_INFINITY) != KERR_STORAGE_NOERR) { return (RES_ERROR);  }
 
-			return (RES_OK);
-		}
-
-		case DEV_SDNAND: {
-			if (storage_reserve(KSDNAND, KMODE_READ_WRITE, KWAIT_INFINITY)										!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_ioctl(KSDNAND, KGET_SECTOR_SIZE, (void *)&szSector)										!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_write(KSDNAND, (const uint8_t *)buff, (uint32_t)(count * szSector), (uint32_t)sector)	!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_release(KSDNAND, KMODE_READ_WRITE)														!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-
-			return (RES_OK);
-		}
-
-		case DEV_FLASH: {
-			if (storage_reserve(KFLASH, KMODE_READ_WRITE, KWAIT_INFINITY)										!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_ioctl(KFLASH, KGET_SECTOR_SIZE, (void *)&szSector)										!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_write(KFLASH, (const uint8_t *)buff, (uint32_t)(count * szSector), (uint32_t)sector)	!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_release(KFLASH, KMODE_READ_WRITE)														!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-
-			return (RES_OK);
-		}
-
-		default: {
-			return (RES_PARERR);
-		}
-
+	status = storage_ioctl(manager, KGET_SECTOR_SIZE, (void *)&szSector);
+	if (status == KERR_STORAGE_NOERR) {
+		status = storage_write(manager, (const uint8_t *)buff, (uint32_t)(count * szSector), (uint32_t)sector);
 	}
+	return (local_release(manager, status) == KERR_STORAGE_NOERR) ? (RES_OK) : (RES_ERROR);
 }
 
 /*
@@ -247,37 +166,14 @@ DRESULT		disk_write(BYTE pdrv, const BYTE *buff, LBA_t sector, UINT count) {
  *
  */
 DRESULT		disk_ioctl(BYTE pdrv, BYTE cmd, void *buff) {
+	storage_manager_t	manager;
+	int32_t				status;
 
-	switch (pdrv) {
-		case DEV_SDCARD: {
-			if (storage_reserve(KSDCARD, KMODE_READ_WRITE, KWAIT_INFINITY)	!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_ioctl(KSDCARD, (storageIoctl_t)cmd, buff)			!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_release(KSDCARD, KMODE_READ_WRITE)					!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
+	if (local_manager(pdrv, &manager) == false)											  { return (RES_PARERR); }
+	if (storage_reserve(manager, KMODE_READ_WRITE, KWAIT_INFINITY) != KERR_STORAGE_NOERR) { return (RES_ERROR);  }
 
-			return (RES_OK);
-		}
-
-		case DEV_SDNAND: {
-			if (storage_reserve(KSDNAND, KMODE_READ_WRITE, KWAIT_INFINITY)	!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_ioctl(KSDNAND, (storageIoctl_t)cmd, buff)			!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_release(KSDNAND, KMODE_READ_WRITE)					!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-
-			return (RES_OK);
-		}
-
-		case DEV_FLASH: {
-			if (storage_reserve(KFLASH, KMODE_READ_WRITE, KWAIT_INFINITY)	!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_ioctl(KFLASH, (storageIoctl_t)cmd, buff)			!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-			if (storage_release(KFLASH, KMODE_READ_WRITE)					!= KERR_STORAGE_NOERR) { return (RES_ERROR); }
-
-			return (RES_OK);
-		}
-
-		default: {
-			return (RES_PARERR);
-		}
-
-	}
+	status = storage_ioctl(manager, (storageIoctl_t)cmd, buff);
+	return (local_release(manager, status) == KERR_STORAGE_NOERR) ? (RES_OK) : (RES_ERROR);
 }
 
 /*
@@ -295,6 +191,37 @@ DWORD	get_fattime (void) {
 
 	return ( ((DWORD)localTime.tm_mday<<16u) | ((DWORD)(localTime.tm_mon + 1)<<21u) | ((DWORD)(localTime.tm_year - 80)<<25u)
 		   | ((DWORD)localTime.tm_hour<<11u) | ((DWORD)localTime.tm_min<<5u)		| ((DWORD)localTime.tm_sec>>1u));
+}
 
+// Local routines
+// ==============
 
+/*
+ * \brief local_manager
+ *
+ * - Map a physical drive to its storage manager
+ *
+ */
+static	bool	local_manager(BYTE pdrv, storage_manager_t *manager) {
+
+	switch (pdrv) {
+		case DEV_SDCARD: { *manager = KSDCARD; return (true);  }
+		case DEV_SDNAND: { *manager = KSDNAND; return (true);  }
+		case DEV_FLASH:	 { *manager = KFLASH;  return (true);  }
+		default:		 {					   return (false); }
+	}
+}
+
+/*
+ * \brief local_release
+ *
+ * - Release the device, whatever the operation returned
+ * - The reservation is a recursive kernel mutex: a path that returns
+ *	 without releasing it keeps the device away from every other process
+ *
+ */
+static	int32_t	local_release(storage_manager_t manager, int32_t status) {
+
+	if (storage_release(manager, KMODE_READ_WRITE) != KERR_STORAGE_NOERR) { return (KERR_STORAGE_CAREL); }
+	return (status);
 }
