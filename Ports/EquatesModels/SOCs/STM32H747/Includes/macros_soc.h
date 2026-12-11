@@ -74,12 +74,11 @@
 // Baudrate macro
 // --------------
 
-#define	DIV(ck, baudrate)		((uint32_t)(ck / (baudrate * 16u)))
-#define	REM(ck, baudrate)		((uint32_t)((((ck / (baudrate * 16.0)) - DIV(ck, baudrate)) * 16.0) + 0.5))
-#define	BAUDRATE(ck, baudrate)	(DIV(ck, baudrate)<<4u | REM(ck, baudrate))
-
+#define	DIV(ck, baudrate)		((uint32_t)((ck) / ((baudrate) * 16u)))
+#define	REM(ck, baudrate)		((uint32_t)(((((ck) / ((baudrate) * 16.0)) - DIV((ck), (baudrate))) * 16.0) + 0.5))
+#define	BAUDRATE(ck, baudrate)	((DIV((ck), (baudrate))<<4u) | REM((ck), (baudrate)))
 #define	BAUDRATE_LP(ck, baudrate)																								\
-								(uint32_t)((256u * (uint64_t)ck) / baudrate)
+								(uint32_t)((256u * (uint64_t)(ck)) / (baudrate))
 
 // Interruption macros
 // -------------------
@@ -137,22 +136,22 @@ enum {
 #define	BKERN_PREEMPTION		28u
 
 #if (defined(CORTEX_M7_S))
-#define	EXCEPTION_VECTOR(vectorNb, address)																						\
-								vExce_indExcVectors[GET_RUNNING_CORE][(int32_t)vectorNb + (int32_t)KNB_EXCEPTIONS] = address;	\
-								STRONG_BARRIER;																					\
+#define	EXCEPTION_VECTOR(vectorNb, address)																							\
+								vExce_indExcVectors[GET_RUNNING_CORE][(int32_t)(vectorNb) + (int32_t)(KNB_EXCEPTIONS)] = (address);	\
+								STRONG_BARRIER;																						\
 								cache_D_Clean()
 
-#define	INTERRUPT_VECTOR(vectorNb, address)																						\
-								vExce_indIntVectors[GET_RUNNING_CORE][vectorNb] = address;										\
-								STRONG_BARRIER;																					\
+#define	INTERRUPT_VECTOR(vectorNb, address)																							\
+								vExce_indIntVectors[GET_RUNNING_CORE][(vectorNb)] = (address);										\
+								STRONG_BARRIER;																						\
 								cache_D_Clean()
 
 #else
-#define	EXCEPTION_VECTOR(vectorNb, address)																						\
-								vExce_indExcVectors[GET_RUNNING_CORE][(int32_t)vectorNb + (int32_t)KNB_EXCEPTIONS] = address;	\
+#define	EXCEPTION_VECTOR(vectorNb, address)																							\
+								vExce_indExcVectors[GET_RUNNING_CORE][(int32_t)(vectorNb) + (int32_t)(KNB_EXCEPTIONS)] = (address);	\
 								STRONG_BARRIER
 
-#define	INTERRUPT_VECTOR(vectorNb, address)																						\
-								vExce_indIntVectors[GET_RUNNING_CORE][vectorNb] = address;										\
+#define	INTERRUPT_VECTOR(vectorNb, address)																							\
+								vExce_indIntVectors[GET_RUNNING_CORE][(vectorNb)] = (address);										\
 								STRONG_BARRIER
 #endif

@@ -50,6 +50,7 @@
 #pragma	once
 
 #include	"modules.h"
+#include	"macros.h"
 
 // Lib_kernels managers
 // ====================
@@ -64,8 +65,8 @@
 //					mm		Manager
 //					ee		error code
 //
-//							Negative	   Family Lib Id			Manager Id
-#define	KKERN_ERR			(0x80000000u | (KID_FAM_KERNELS<<16u) | (KNUM_KERN<<8u))
+
+#define	KKERN_ERR			ERROR_ID(KID_FAM_KERNELS, KNUM_KERN)
 
 enum : int32_t {
 	KERR_KERN_NOERR = 0,										// No error
@@ -83,10 +84,10 @@ enum : int32_t {
 	KERR_KERN_NOSTK,											// No memory for the stack
 	KERR_KERN_PRIVI,											// Privilege violation
 
-	KERR_KERN_SEFUL,											// No more semaphore
+	KERR_KERN_SEFUL,											// No more semaphores available
 	KERR_KERN_NOSEM,											// The semaphore does not exist
 	KERR_KERN_IDSEM,											// The semaphore identifier is already used
-	KERR_KERN_SETME,											// The semaphore counts too many events
+	KERR_KERN_SETME,											// The semaphore counter limit has been reached
 	KERR_KERN_SEKIL,											// The semaphore has been killed (with processes in its list)
 	KERR_KERN_SENOW,											// The process is not the owner of the semaphore
 
@@ -127,7 +128,7 @@ enum : int32_t {
 	KERR_KERN_CFSTI,											// The software timer cannot be configured
 
 	KERR_KERN_POFUL,											// No more memory pool
-	KERR_KERN_BKFUL,											// No more block
+	KERR_KERN_BKFUL,											// No more blocks available
 	KERR_KERN_NOPOI,											// The memory pool does not exist
 	KERR_KERN_IDPOI,											// The memory pool identifier is already used
 	KERR_KERN_PONCF,											// The memory pool is not configured
@@ -145,8 +146,7 @@ enum : int32_t {
 // serial manager errors
 // ---------------------
 
-//							Negative	   Family Lib Id			Manager Id
-#define	KSERIAL_ERR			(0x80000000u | (KID_FAM_SERIALS<<16u) | (KNUM_SERIAL<<8u))
+#define	KSERIAL_ERR			ERROR_ID(KID_FAM_SERIALS, KNUM_SERIAL)
 
 enum : int32_t {
 	KERR_SERIAL_NOERR = 0,										// No error
@@ -184,8 +184,7 @@ enum : int32_t {
 // asmp manager errors
 // -------------------
 
-//							Negative	   Family Lib Id			 Manager Id
-#define	KASMP_ERR			(0x80000000u | (KID_FAM_GENERICS<<16u) | (KNUM_ASMP<<8u))
+#define	KASMP_ERR			ERROR_ID(KID_FAM_GENERICS, KNUM_ASMP)
 
 enum : int32_t {
 	KERR_ASMP_NOERR = 0,										// No error
@@ -201,8 +200,7 @@ enum : int32_t {
 // memo manager errors
 // -------------------
 
-//							Negative	   Family Lib Id			 Manager Id
-#define	KMEMO_ERR			(0x80000000u | (KID_FAM_GENERICS<<16u) | (KNUM_MEMO<<8u))
+#define	KMEMO_ERR			ERROR_ID(KID_FAM_GENERICS, KNUM_MEMO)
 
 enum : int32_t {
 	KERR_MEMO_NOERR = 0,										// No error
@@ -214,8 +212,7 @@ enum : int32_t {
 // record manager errors
 // ---------------------
 
-//							Negative	   Family Lib Id			 Manager Id
-#define	KRECORD_ERR			(0x80000000u | (KID_FAM_GENERICS<<16u) | (KNUM_RECORD<<8u))
+#define	KRECORD_ERR			ERROR_ID(KID_FAM_GENERICS, KNUM_RECORD)
 
 enum : int32_t {
 	KERR_RECORD_NOERR = 0,										// No error
@@ -226,8 +223,7 @@ enum : int32_t {
 // system manager errors
 // ---------------------
 
-//							Negative	   Family Lib Id			 Manager Id
-#define	KSYSTEM_ERR			(0x80000000u | (KID_FAM_GENERICS<<16u) | (KNUM_SYSTEM<<8u))
+#define	KSYSTEM_ERR			ERROR_ID(KID_FAM_GENERICS, KNUM_SYSTEM)
 
 enum : int32_t {
 	KERR_SYSTEM_NOERR = 0,										// No error
@@ -245,8 +241,7 @@ enum : int32_t {
 // machine manager errors
 // ---------------------
 
-//							Negative	   Family Lib Id			  Manager Id
-#define	KMACHINE_ERR		(0x80000000u | (KID_FAM_GENERICS<<16u) | (KNUM_MACHINE<<8u))
+#define	KMACHINE_ERR		ERROR_ID(KID_FAM_GENERICS, KNUM_MACHINE)
 
 enum : int32_t {
 	KERR_MACHINE_NOERR = 0,										// No error
@@ -257,8 +252,7 @@ enum : int32_t {
 // text manager errors
 // -------------------
 
-//							Negative	   Family Lib Id			 Manager Id
-#define	KTEXT_ERR			(0x80000000u | (KID_FAM_GENERICS<<16u) | (KNUM_TEXT<<8u))
+#define	KTEXT_ERR			ERROR_ID(KID_FAM_GENERICS, KNUM_TEXT)
 
 enum : int32_t {
 	KERR_TEXT_NOERR = 0,										// No error
@@ -271,8 +265,7 @@ enum : int32_t {
 // calendar manager errors
 // -----------------------
 
-//							Negative	   Family Lib Id			 Manager Id
-#define	KCALENDAR_ERR		(0x80000000u | (KID_FAM_GENERICS<<16u) | (KNUM_CALENDAR<<8u))
+#define	KCALENDAR_ERR		ERROR_ID(KID_FAM_GENERICS, KNUM_CALENDAR)
 
 enum : int32_t {
 	KERR_CALENDAR_NOERR = 0,									// No error
@@ -283,8 +276,7 @@ enum : int32_t {
 // newlib manager errors
 // ---------------------
 
-//							Negative	   Family Lib Id			 Manager Id
-#define	KNEWLIB_ERR			(0x80000000u | (KID_FAM_GENERICS<<16u) | (KNUM_NEWLIB<<8u))
+#define	KNEWLIB_ERR			ERROR_ID(KID_FAM_GENERICS, KNUM_NEWLIB)
 
 enum : int32_t {
 	KERR_NEWLIB_NOERR = 0										// No error
@@ -296,8 +288,7 @@ enum : int32_t {
 // mlpn manager errors
 // -------------------
 
-//							Negative	   Family Lib Id			Manager Id
-#define	KMLPN_ERR			(0x80000000u | (KID_FAM_NEURALS<<16u) | (KNUM_MLPN<<8u))
+#define	KMLPN_ERR			ERROR_ID(KID_FAM_NEURALS, KNUM_MLPN)
 
 enum : int32_t {
 	KERR_MLPN_NOERR = 0,										// No error
@@ -316,8 +307,7 @@ enum : int32_t {
 // adc manager errors
 // ------------------
 
-//							Negative	   Family Lib Id				Manager Id
-#define	KADC_ERR			(0x80000000u | (KID_FAM_PERIPHERALS<<16u) | (KNUM_ADC<<8u))
+#define	KADC_ERR			ERROR_ID(KID_FAM_PERIPHERALS, KNUM_ADC)
 
 enum : int32_t {
 	KERR_ADC_NOERR = 0,											// No error
@@ -331,8 +321,7 @@ enum : int32_t {
 // battery manager errors
 // ----------------------
 
-//							Negative	   Family Lib Id				Manager Id
-#define	KBATTERY_ERR		(0x80000000u | (KID_FAM_PERIPHERALS<<16u) | (KNUM_BATTERY<<8u))
+#define	KBATTERY_ERR		ERROR_ID(KID_FAM_PERIPHERALS, KNUM_BATTERY)
 
 enum : int32_t {
 	KERR_BATTERY_NOERR = 0,										// No error
@@ -345,8 +334,7 @@ enum : int32_t {
 // i2c manager errors
 // ------------------
 
-//							Negative	   Family Lib Id				Manager Id
-#define	KI2C_ERR			(0x80000000u | (KID_FAM_PERIPHERALS<<16u) | (KNUM_I2C<<8u))
+#define	KI2C_ERR			ERROR_ID(KID_FAM_PERIPHERALS, KNUM_I2C)
 
 enum : int32_t {
 	KERR_I2C_NOERR = 0,											// No error
@@ -362,8 +350,7 @@ enum : int32_t {
 // imager manager errors
 // ---------------------
 
-//							Negative	   Family Lib Id				Manager Id
-#define	KIMAGER_ERR			(0x80000000u | (KID_FAM_PERIPHERALS<<16u) | (KNUM_IMAGER<<8u))
+#define	KIMAGER_ERR			ERROR_ID(KID_FAM_PERIPHERALS, KNUM_IMAGER)
 
 enum : int32_t {
 	KERR_IMAGER_NOERR = 0,										// No error
@@ -381,8 +368,7 @@ enum : int32_t {
 // imu manager errors
 // ------------------
 
-//							Negative	   Family Lib Id				Manager Id
-#define	KIMU_ERR			(0x80000000u | (KID_FAM_PERIPHERALS<<16u) | (KNUM_IMU<<8u))
+#define	KIMU_ERR			ERROR_ID(KID_FAM_PERIPHERALS, KNUM_IMU)
 
 enum : int32_t {
 	KERR_IMU_NOERR = 0,											// No error
@@ -395,8 +381,7 @@ enum : int32_t {
 // spi manager errors
 // ------------------
 
-//							Negative	   Family Lib Id				Manager Id
-#define	KSPI_ERR			(0x80000000u | (KID_FAM_PERIPHERALS<<16u) | (KNUM_SPI<<8u))
+#define	KSPI_ERR			ERROR_ID(KID_FAM_PERIPHERALS, KNUM_SPI)
 
 enum : int32_t {
 	KERR_SPI_NOERR = 0,											// No error
@@ -412,8 +397,7 @@ enum : int32_t {
 // temperature manager errors
 // --------------------------
 
-//							Negative	   Family Lib Id				Manager Id
-#define	KTEMPERATURE_ERR	(0x80000000u | (KID_FAM_PERIPHERALS<<16u) | (KNUM_TEMPERATURE<<8u))
+#define	KTEMPERATURE_ERR	ERROR_ID(KID_FAM_PERIPHERALS, KNUM_TEMPERATURE)
 
 enum : int32_t {
 	KERR_TEMPERATURE_NOERR = 0,									// No error
@@ -426,8 +410,7 @@ enum : int32_t {
 // wdog manager errors
 // -------------------
 
-//							Negative	   Family Lib Id				Manager Id
-#define	KWATCHDOG_ERR		(0x80000000u | (KID_FAM_PERIPHERALS<<16u) | (KNUM_WATCHDOG<<8u))
+#define	KWATCHDOG_ERR		ERROR_ID(KID_FAM_PERIPHERALS, KNUM_WATCHDOG)
 
 enum : int32_t {
 	KERR_WATCHDOG_NOERR = 0										// No error
@@ -436,8 +419,7 @@ enum : int32_t {
 // led manager errors
 // ------------------
 
-//							Negative	   Family Lib Id				Manager Id
-#define	KLED_ERR			(0x80000000u | (KID_FAM_PERIPHERALS<<16u) | (KNUM_LED<<8u))
+#define	KLED_ERR			ERROR_ID(KID_FAM_PERIPHERALS, KNUM_LED)
 
 enum : int32_t {
 	KERR_LED_NOERR = 0,											// No error
@@ -449,8 +431,7 @@ enum : int32_t {
 // switch manager errors
 // ---------------------
 
-//							Negative	   Family Lib Id				Manager Id
-#define	KSWITCH_ERR			(0x80000000u | (KID_FAM_PERIPHERALS<<16u) | (KNUM_SWITCH<<8u))
+#define	KSWITCH_ERR			ERROR_ID(KID_FAM_PERIPHERALS, KNUM_SWITCH)
 
 enum : int32_t {
 	KERR_SWITCH_NOERR = 0,										// No error
@@ -464,8 +445,7 @@ enum : int32_t {
 // rand manager errors
 // -------------------
 
-//							Negative	   Family Lib Id				   Manager Id
-#define	KRANDOM_ERR			(0x80000000u | (KID_FAM_CRYPTOGRAPHICS<<16u) | (KNUM_RANDOM<<8u))
+#define	KRANDOM_ERR			ERROR_ID(KID_FAM_CRYPTOGRAPHICS, KNUM_RANDOM)
 
 enum : int32_t {
 	KERR_RANDOM_NOERR = 0,										// No error
@@ -479,8 +459,7 @@ enum : int32_t {
 // storage manager errors
 // ----------------------
 
-//							Negative	   Family Lib Id			Manager Id
-#define	KSTORAGE_ERR		(0x80000000u | (KID_FAM_STORAGE<<16u) | (KNUM_STORAGE<<8u))
+#define	KSTORAGE_ERR		ERROR_ID(KID_FAM_STORAGE, KNUM_STORAGE)
 
 enum : int32_t {
 	KERR_STORAGE_NOERR = 0,										// No error
@@ -498,8 +477,7 @@ enum : int32_t {
 // fsys manager errors
 // -------------------
 
-//							Negative	   Family Lib Id			Manager Id
-#define	KFSYS_ERR			(0x80000000u | (KID_FAM_STORAGE<<16u) | (KNUM_FSYS<<8u))
+#define	KFSYS_ERR			ERROR_ID(KID_FAM_STORAGE, KNUM_FSYS)
 
 enum : int32_t {
 	KERR_FSYS_NOERR = 0,										// No error
@@ -532,8 +510,7 @@ enum : int32_t {
 // micropython library errors
 // --------------------------
 
-//							Negative	   Family Lib Id				  Manager Id
-#define	KMICROPYTHON_ERR	(0x80000000u | (KID_FAM_THIRD_PARTIES<<16u) | (KNUM_MICROPYTHON<<8u))
+#define	KMICROPYTHON_ERR	ERROR_ID(KID_FAM_THIRD_PARTIES, KNUM_MICROPYTHON)
 
 enum : int32_t {
 	KERR_MICROPYTHON_NOERR = 0,									// No error

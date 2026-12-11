@@ -49,6 +49,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 // DVP config register
 // -------------------
 
@@ -143,3 +145,5 @@ typedef	struct	[[gnu::packed, gnu::aligned(4)]] _dvp {
 } dvp_t;
 
 #define	dvp		((volatile	dvp_t *)0x50430000u)
+
+// NOLINTEND(bugprone-reserved-identifier)

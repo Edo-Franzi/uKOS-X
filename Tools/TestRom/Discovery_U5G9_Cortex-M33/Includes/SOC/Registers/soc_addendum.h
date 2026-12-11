@@ -343,35 +343,35 @@ typedef struct {
 
 // WRPCR Configuration
 
-#define	DSI_WRPCR_BC			(0x3u<<29)
-#define	DSI_WRPCR_BC_0			(0x1u<<29)
+#define	DSI_WRPCR_BC			(0x3u<<29u)
+#define	DSI_WRPCR_BC_0			(0x1u<<29u)
 
 // WPTR Configuration
 
-#define	DSI_WPTR_CP				(0xFu<<8)
-#define	DSI_WPTR_CP_0			(0x1u<<8)
-#define	DSI_WPTR_LPF			(0xFu<<12)
-#define	DSI_WPTR_LPF_0			(0x1u<<12)
+#define	DSI_WPTR_CP				(0xFu<<8u)
+#define	DSI_WPTR_CP_0			(0x1u<<8u)
+#define	DSI_WPTR_LPF			(0xFu<<12u)
+#define	DSI_WPTR_LPF_0			(0x1u<<12u)
 
 // DPDL0HSOCR Configuration
 
-#define	DSI_DPDL0HSOCR			(0xFu<<4)
-#define	DSI_DPDL0HSOCR_0		(0x1u<<4)
+#define	DSI_DPDL0HSOCR			(0xFu<<4u)
+#define	DSI_DPDL0HSOCR_0		(0x1u<<4u)
 
 // DPDL0LPXOCR Configuration
 
-#define	DSI_DPDL0LPXOCR			(0xFu<<0)
-#define	DDSI_DPDL0LPXOCR_0		(0x1u<<0)
+#define	DSI_DPDL0LPXOCR			(0xFu<<0u)
+#define	DDSI_DPDL0LPXOCR_0		(0x1u<<0u)
 
 // DSI_DPDL1HSOCR Configuration
 
-#define	DSI_DSI_DPDL1HSOCR		(0xFu<<4)
-#define	DDSI_DSI_DPDL1HSOCR_0	(0x1u<<4)
+#define	DSI_DSI_DPDL1HSOCR		(0xFu<<4u)
+#define	DDSI_DSI_DPDL1HSOCR_0	(0x1u<<4u)
 
 // DSI_DPDL1LPXOCR Configuration
 
-#define	DSI_DSI_DPDL1LPXOCR		(0xFu<<0)
-#define	DDSI_DSI_DPDL1LPXOCR_0	(0x1u<<0)
+#define	DSI_DSI_DPDL1LPXOCR		(0xFu<<0u)
+#define	DDSI_DSI_DPDL1LPXOCR_0	(0x1u<<0u)
 
 // LTDC additional definitions
 // ---------------------------
@@ -462,9 +462,9 @@ typedef struct {
 // LxPFCR Configuration
 
 #define	LTDC_LxPFCR_PF			LTDC_L1PFCR_PF
-#define	LTDC_LxPFCR_PF_0		(0x1u<<0)
-#define	LTDC_LxPFCR_PF_1		(0x1u<<1)
-#define	LTDC_LxPFCR_PF_2		(0x1u<<2)
+#define	LTDC_LxPFCR_PF_0		(0x1u<<0u)
+#define	LTDC_LxPFCR_PF_1		(0x1u<<1u)
+#define	LTDC_LxPFCR_PF_2		(0x1u<<2u)
 
 enum : uint32_t {
 	LTDC_LxPFCR_PF_ARGB8888				= 0,
@@ -496,13 +496,13 @@ enum : uint32_t {
 // LxBFCR Configuration
 
 #define	LTDC_LxBFCR_BF1			LTDC_L1BFCR_BF1
-#define	LTDC_LxBFCR_BF1_0		(0x1u<<8)
-#define	LTDC_LxBFCR_BF1_1		(0x1u<<9)
-#define	LTDC_LxBFCR_BF1_2		(0x1u<<10)
+#define	LTDC_LxBFCR_BF1_0		(0x1u<<8u)
+#define	LTDC_LxBFCR_BF1_1		(0x1u<<9u)
+#define	LTDC_LxBFCR_BF1_2		(0x1u<<10u)
 #define	LTDC_LxBFCR_BF2			LTDC_L1BFCR_BF2
-#define	LTDC_LxBFCR_BF2_0		(0x1u<<0)
-#define	LTDC_LxBFCR_BF2_1		(0x1u<<1)
-#define	LTDC_LxBFCR_BF2_2		(0x1u<<2)
+#define	LTDC_LxBFCR_BF2_0		(0x1u<<0u)
+#define	LTDC_LxBFCR_BF2_1		(0x1u<<1u)
+#define	LTDC_LxBFCR_BF2_2		(0x1u<<2u)
 
 enum : uint32_t {
 	LTDC_LxBFCR_BF1_CONSTANT_ALPHA						= LTDC_LxBFCR_BF1_2,

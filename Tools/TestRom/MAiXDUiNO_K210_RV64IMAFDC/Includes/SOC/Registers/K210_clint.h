@@ -49,6 +49,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 #define	CLINT_MSIP				0x0000u
 #define	CLINT_MSIP_SIZE			0x4u
 #define	CLINT_MTIMECMP			0x4000u
@@ -122,3 +124,5 @@ typedef	struct	[[gnu::packed, gnu::aligned(4)]] _clint {
 } clint_t;
 
 #define	clint	((volatile clint_t *)0x02000000u)
+
+// NOLINTEND(bugprone-reserved-identifier)

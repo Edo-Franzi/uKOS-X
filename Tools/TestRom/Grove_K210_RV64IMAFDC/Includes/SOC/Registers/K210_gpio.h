@@ -49,6 +49,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 // GPIO address definitions
 // ------------------------
 
@@ -126,3 +128,5 @@ typedef	struct	[[gnu::packed, gnu::aligned(4)]] _gpio {
 } gpio_t;
 
 #define	gpio	((volatile	gpio_t *)0x50200000u)
+
+// NOLINTEND(bugprone-reserved-identifier)

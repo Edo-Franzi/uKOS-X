@@ -87,9 +87,9 @@ static	inline	uint64_t	core_getCSR(uint64_t reg) {
 [[gnu::always_inline]]
 static	inline	void	core_putCSR(uint64_t reg, uint64_t value) {
 
-	if (__builtin_constant_p(value) && ((uint64_t)(value) < 32u)) {
+	if (__builtin_constant_p(value) && (value < 32u)) {
 		__asm volatile (
-		"csrw		%0,%1"
+		"csrwi		%0,%1"
 		:
 		: "i" (reg), "i" (value)
 		);
@@ -117,9 +117,9 @@ static	inline	void	core_putCSR(uint64_t reg, uint64_t value) {
 [[gnu::always_inline]]
 static	inline	void	core_setBitCSR(uint64_t reg, uint64_t mask) {
 
-	if (__builtin_constant_p(mask) && ((uint64_t)(mask) < 32u)) {
+	if (__builtin_constant_p(mask) && (mask < 32u)) {
 		__asm volatile (
-		"csrs		%0,%1"
+		"csrsi		%0,%1"
 		:
 		: "i" (reg), "i" (mask)
 		);
@@ -147,7 +147,7 @@ static	inline	void	core_setBitCSR(uint64_t reg, uint64_t mask) {
 [[gnu::always_inline]]
 static	inline	void	core_clrBitCSR(uint64_t reg, uint64_t mask) {
 
-	if (__builtin_constant_p(mask) && ((uint64_t)(mask) < 32u)) {
+	if (__builtin_constant_p(mask) && (mask < 32u)) {
 		__asm volatile (
 		"csrci		%0,%1"
 		:

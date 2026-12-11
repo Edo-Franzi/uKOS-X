@@ -50,6 +50,10 @@
 #include	"tests.h"
 #include	"linker.h"
 
+			void	(*vExce_indExcVectors[KNB_CORES][KNB_EXCEPTIONS])(void);
+			void	(*vExce_indIntVectors[KNB_CORES][KNB_INTERRUPTIONS])(void);
+volatile	bool	vPriv_insideException[KNB_CORES] = MCSET(false);
+
 // Vector table: ...
 // However rather than start at zero the vector table starts at address 0x00000004,
 // the first four bytes are used to store the starting address of the stack pointer.

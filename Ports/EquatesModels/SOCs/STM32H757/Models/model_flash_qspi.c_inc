@@ -97,27 +97,30 @@ int32_t	model_flash_qspi_initialise(void) {
 
 	cb_enable();
 
+	if ((QSPI->CR & QUADSPI_CR_EN) == 0u) {
+
 // Compute the log_2 of the size
 
-	size = KFLASH_xSPI_SZ_FLASH;
-	do { log++; size = size>>1u; } while (size != 1u);
+		size = KFLASH_xSPI_SZ_FLASH;
+		do { log++; size = size>>1u; } while (size != 1u);
 
 // Initialise the QSPI
 
-	prescaler = KQSPI_FREQUENCY / KQSPI_SPEED;
+		prescaler = KQSPI_FREQUENCY / KQSPI_SPEED;
 
-	if (prescaler != 0u)  { prescaler--;	  }
-	if (prescaler > 255u) { prescaler = 255u; }
+		if (prescaler != 0u)  { prescaler--;	  }
+		if (prescaler > 255u) { prescaler = 255u; }
 
-	QSPI->CR  = 0u;
-	QSPI->FCR = QUADSPI_FCR_CTEF | QUADSPI_FCR_CTCF | QUADSPI_FCR_CSMF | QUADSPI_FCR_CTOF;
-	QSPI->DCR = ((log - 1u) * QUADSPI_DCR_FSIZE_0)
-			  | (1u * QUADSPI_DCR_CSHT_0);
+		QSPI->CR  = 0u;
+		QSPI->FCR = QUADSPI_FCR_CTEF | QUADSPI_FCR_CTCF | QUADSPI_FCR_CSMF | QUADSPI_FCR_CTOF;
+		QSPI->DCR = ((log - 1u) * QUADSPI_DCR_FSIZE_0)
+				  | (1u * QUADSPI_DCR_CSHT_0);
 
-	QSPI->CR  = (prescaler * QUADSPI_CR_PRESCALER_0)
-			  | (0u * QUADSPI_CR_FTHRES_0)
-			  | QUADSPI_CR_EN;
-
+		QSPI->CR  = (prescaler * QUADSPI_CR_PRESCALER_0)
+				  | (0u * QUADSPI_CR_FTHRES_0)
+				  | QUADSPI_CR_EN;
+	}
+	cb_select();
 	local_flash_qspi_quad_enable();
 	return (KERR_STORAGE_NOERR);
 }

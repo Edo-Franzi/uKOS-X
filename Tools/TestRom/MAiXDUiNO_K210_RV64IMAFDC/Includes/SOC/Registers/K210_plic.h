@@ -49,6 +49,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 #define	PLIC_NUM_SOURCES		(EINT_MAX - 1u)
 #define	PLIC_NUM_PRIORITIES		7u
 #define	PLIC_NUM_CORES			2u
@@ -240,3 +242,5 @@ typedef	struct	[[gnu::packed, gnu::aligned(4)]] _plic {
 } plic_t;
 
 #define	plic	((volatile plic_t *)0x0C000000u)
+
+// NOLINTEND(bugprone-reserved-identifier)

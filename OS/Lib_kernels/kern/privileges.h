@@ -101,8 +101,8 @@ extern	void	privileges_init(void);
  *
  * - This function allows to change the execution mode (Privileged / user)
  *
- * \param[in]	mode			KPROC_USER, Reduction the process rights in the user mode
- *								KPROC_PRIVILEGED, Elevate the process rights in the privileged mode
+ * \param[in]	mode			KPROC_USER, reduce the process privileges to user mode
+ *								KPROC_PRIVILEGED, elevate the process privileges to privileged mode
  * \return		KERR_KERN_NOERR	OK
  *
  */

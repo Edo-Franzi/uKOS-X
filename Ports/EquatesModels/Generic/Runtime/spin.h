@@ -131,25 +131,19 @@ static	inline	void	spin_lockCore(corelock_t *lock) {
 			return;
 		}
 
-		else if (lock->oCore == core) {
+		if (lock->oCore == core) {
 			lock->oCount++;
 			spin_unLock(&lock->oLock);
 			return;
         }
 
-		else {
-
 // Lock held by another core : try again
-
-		 }
 
 		spin_unLock(&lock->oLock);
 
-		while (spin_tryLockCore(lock) == true) {
-
 // Busy, wait
 
-		}
+		while (spin_tryLockCore(lock) == true) { ; }
 		return;
 	}
 }

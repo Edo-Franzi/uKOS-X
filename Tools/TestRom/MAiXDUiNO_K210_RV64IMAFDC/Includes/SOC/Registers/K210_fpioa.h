@@ -49,6 +49,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 // FPIOA address definitions
 // -------------------------
 
@@ -712,3 +714,5 @@ typedef	struct	[[gnu::packed, gnu::aligned(4)]] _fpioa	{
 } fpioa_t;
 
 #define	fpioa	((volatile	fpioa_t *)0x502B0000u)
+
+// NOLINTEND(bugprone-reserved-identifier)

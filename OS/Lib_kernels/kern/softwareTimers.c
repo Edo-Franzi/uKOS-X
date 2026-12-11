@@ -201,15 +201,15 @@ int32_t	kern_createSoftwareTimer(const char_t *identifier, stim_t **handle) {
  * Call example in C:
  *
  * \code{.c}
- * static     void    _changeStateLed(void);
+ * static    void    _changeStateLed([[maybe_unused]] const void *argument);
  *
  * int32_t    status;
  * tspc_t     configure;
  * stim_t     *softwareTimer;
  *
  *    configure.oMode        = KSTIM_CONTINUOUS;
- *    configure.oInitialTime = 10000;
- *    configure.oTime        = 1000;
+ *    configure.oInitialTime = 10000u;
+ *    configure.oTime        = 1000u;
  *    configure.oArgument    = nullptr;
  *    configure.oCode        = _changeStateLed;
  *
@@ -217,7 +217,7 @@ int32_t	kern_createSoftwareTimer(const char_t *identifier, stim_t **handle) {
  *
  *    // My callback routine
  *
- *    static    void    _changeStateLed(void) {
+ *    static void _changeStateLed([[maybe_unused]] const void *argument) {
  *
  *        led_toggle(KLED_0);
  *    }

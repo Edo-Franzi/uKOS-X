@@ -192,34 +192,37 @@
 
 // GPIO configure macro
 
-#define	CNFGPIO(port,																		\
-				a15, a14, a13, a12, a11, a10, a9, a8, a7, a6, a5, a4, a3, a2, a1, a0,		\
-				b15, b14, b13, b12, b11, b10, b9, b8, b7, b6, b5, b4, b3, b2, b1, b0,		\
-				c15, c14, c13, c12, c11, c10, c9, c8, c7, c6, c5, c4, c3, c2, c1, c0,		\
-				d15, d14, d13, d12, d11, d10, d9, d8, d7, d6, d5, d4, d3, d2, d1, d0,		\
-				e15, e14, e13, e12, e11, e10, e9, e8, e7, e6, e5, e4, e3, e2, e1, e0,		\
-				f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0)		\
-				GPIO##port->AFRH =		(d15<<28u) | (d14<<24u) | (d13<<20u) | (d12<<16u) |	\
-										(d11<<12u) | (d10<<8u)  | (d9<<4u)   | (d8<<0u); 	\
-				GPIO##port->AFRL =		(d7<<28u)  | (d6<<24u)  | (d5<<20u)  | (d4<<16u)  |	\
-										(d3<<12u)  | (d2<<8u)   | (d1<<4u)   | (d0<<0u); 	\
-				GPIO##port->OSPEEDR =	(b15<<30u) | (b14<<28u) | (b13<<26u) | (b12<<24u) |	\
-										(b11<<22u) | (b10<<20u) | (b9<<18u)  | (b8<<16u)  |	\
-										(b7<<14u)  | (b6<<12u)  | (b5<<10u)  | (b4<<8u)   |	\
-										(b3<<6u)   | (b2<<4u)   | (b1<<2u)   | (b0<<0u); 	\
-				GPIO##port->OTYPER =	(e15<<15u) | (e14<<14u) | (e13<<13u) | (e12<<12u) |	\
-										(e11<<11u) | (e10<<10u) | (e9<<9u)   | (e8<<8u)   |	\
-										(e7<<7u)   | (e6<<6u)   | (e5<<5u)   | (e4<<4u)   |	\
-										(e3<<3u)   | (e2<<2u)   | (e1<<1u)   | (e0<<0u); 	\
-				GPIO##port->MODER =		(a15<<30u) | (a14<<28u) | (a13<<26u) | (a12<<24u) |	\
-										(a11<<22u) | (a10<<20u) | (a9<<18u)  | (a8<<16u)  |	\
-										(a7<<14u)  | (a6<<12u)  | (a5<<10u)  | (a4<<8u)   |	\
-										(a3<<6u)   | (a2<<4u)   | (a1<<2u)   | (a0<<0u); 	\
-				GPIO##port->PUPDR =		(c15<<30u) | (c14<<28u) | (c13<<26u) | (c12<<24u) |	\
-										(c11<<22u) | (c10<<20u) | (c9<<18u)  | (c8<<16u)  |	\
-										(c7<<14u)  | (c6<<12u)  | (c5<<10u)  | (c4<<8u)   |	\
-										(c3<<6u)   | (c2<<4u)   | (c1<<2u)   | (c0<<0u); 	\
-				GPIO##port->ODR |=		(f15<<15u) | (f14<<14u) | (f13<<13u) | (f12<<12u) |	\
-										(f11<<11u) | (f10<<10u) | (f9<<9u)   | (f8<<8u)   |	\
-										(f7<<7u)   | (f6<<6u)   | (f5<<5u)   | (f4<<4u)   |	\
-										(f3<<3u)   | (f2<<2u)   | (f1<<1u)   | (f0<<0u);
+#define	CNFGPIO(port,																												\
+				a15, a14, a13, a12, a11, a10, a9, a8, a7, a6, a5, a4, a3, a2, a1, a0,												\
+				b15, b14, b13, b12, b11, b10, b9, b8, b7, b6, b5, b4, b3, b2, b1, b0,												\
+				c15, c14, c13, c12, c11, c10, c9, c8, c7, c6, c5, c4, c3, c2, c1, c0,												\
+				d15, d14, d13, d12, d11, d10, d9, d8, d7, d6, d5, d4, d3, d2, d1, d0,												\
+				e15, e14, e13, e12, e11, e10, e9, e8, e7, e6, e5, e4, e3, e2, e1, e0,												\
+				f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0)												\
+																																	\
+	do {																															\
+		GPIO##port->AFRH =		((uint32_t)(d15)<<28u) | ((uint32_t)(d14)<<24u) | ((uint32_t)(d13)<<20u) | ((uint32_t)(d12)<<16u) |	\
+								((uint32_t)(d11)<<12u) | ((uint32_t)(d10)<<8u)  | ((uint32_t)(d9)<<4u)   | ((uint32_t)(d8)<<0u);	\
+		GPIO##port->AFRL =		((uint32_t)(d7)<<28u)  | ((uint32_t)(d6)<<24u)  | ((uint32_t)(d5)<<20u)  | ((uint32_t)(d4)<<16u)  |	\
+								((uint32_t)(d3)<<12u)  | ((uint32_t)(d2)<<8u)   | ((uint32_t)(d1)<<4u)   | ((uint32_t)(d0)<<0u);	\
+		GPIO##port->OSPEEDR =	((uint32_t)(b15)<<30u) | ((uint32_t)(b14)<<28u) | ((uint32_t)(b13)<<26u) | ((uint32_t)(b12)<<24u) |	\
+								((uint32_t)(b11)<<22u) | ((uint32_t)(b10)<<20u) | ((uint32_t)(b9)<<18u)  | ((uint32_t)(b8)<<16u)  |	\
+								((uint32_t)(b7)<<14u)  | ((uint32_t)(b6)<<12u)  | ((uint32_t)(b5)<<10u)  | ((uint32_t)(b4)<<8u)   |	\
+								((uint32_t)(b3)<<6u)   | ((uint32_t)(b2)<<4u)   | ((uint32_t)(b1)<<2u)   | ((uint32_t)(b0)<<0u);	\
+		GPIO##port->OTYPER =	((uint32_t)(e15)<<15u) | ((uint32_t)(e14)<<14u) | ((uint32_t)(e13)<<13u) | ((uint32_t)(e12)<<12u) |	\
+								((uint32_t)(e11)<<11u) | ((uint32_t)(e10)<<10u) | ((uint32_t)(e9)<<9u)   | ((uint32_t)(e8)<<8u)   |	\
+								((uint32_t)(e7)<<7u)   | ((uint32_t)(e6)<<6u)   | ((uint32_t)(e5)<<5u)   | ((uint32_t)(e4)<<4u)   |	\
+								((uint32_t)(e3)<<3u)   | ((uint32_t)(e2)<<2u)   | ((uint32_t)(e1)<<1u)   | ((uint32_t)(e0)<<0u);	\
+		GPIO##port->MODER =		((uint32_t)(a15)<<30u) | ((uint32_t)(a14)<<28u) | ((uint32_t)(a13)<<26u) | ((uint32_t)(a12)<<24u) |	\
+								((uint32_t)(a11)<<22u) | ((uint32_t)(a10)<<20u) | ((uint32_t)(a9)<<18u)  | ((uint32_t)(a8)<<16u)  |	\
+								((uint32_t)(a7)<<14u)  | ((uint32_t)(a6)<<12u)  | ((uint32_t)(a5)<<10u)  | ((uint32_t)(a4)<<8u)   |	\
+								((uint32_t)(a3)<<6u)   | ((uint32_t)(a2)<<4u)   | ((uint32_t)(a1)<<2u)   | ((uint32_t)(a0)<<0u);	\
+		GPIO##port->PUPDR =		((uint32_t)(c15)<<30u) | ((uint32_t)(c14)<<28u) | ((uint32_t)(c13)<<26u) | ((uint32_t)(c12)<<24u) |	\
+								((uint32_t)(c11)<<22u) | ((uint32_t)(c10)<<20u) | ((uint32_t)(c9)<<18u)  | ((uint32_t)(c8)<<16u)  |	\
+								((uint32_t)(c7)<<14u)  | ((uint32_t)(c6)<<12u)  | ((uint32_t)(c5)<<10u)  | ((uint32_t)(c4)<<8u)   |	\
+								((uint32_t)(c3)<<6u)   | ((uint32_t)(c2)<<4u)   | ((uint32_t)(c1)<<2u)   | ((uint32_t)(c0)<<0u);	\
+		GPIO##port->ODR |=		((uint32_t)(f15)<<15u) | ((uint32_t)(f14)<<14u) | ((uint32_t)(f13)<<13u) | ((uint32_t)(f12)<<12u) |	\
+								((uint32_t)(f11)<<11u) | ((uint32_t)(f10)<<10u) | ((uint32_t)(f9)<<9u)   | ((uint32_t)(f8)<<8u)   |	\
+								((uint32_t)(f7)<<7u)   | ((uint32_t)(f6)<<6u)   | ((uint32_t)(f5)<<5u)   | ((uint32_t)(f4)<<4u)   |	\
+								((uint32_t)(f3)<<3u)   | ((uint32_t)(f2)<<2u)   | ((uint32_t)(f1)<<1u)   | ((uint32_t)(f0)<<0u);	\
+	} while (0)

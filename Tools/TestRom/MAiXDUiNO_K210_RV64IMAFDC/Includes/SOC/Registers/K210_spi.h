@@ -49,6 +49,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 // SPI device number
 // -----------------
 
@@ -175,3 +177,5 @@ typedef	struct	[[gnu::packed, gnu::aligned(4)]] _spi {
 #define	spi0	((volatile	spi_t *)0x52000000u)
 #define	spi1	((volatile	spi_t *)0x53000000u)
 #define	spi3	((volatile	spi_t *)0x54000000u)
+
+// NOLINTEND(bugprone-reserved-identifier)

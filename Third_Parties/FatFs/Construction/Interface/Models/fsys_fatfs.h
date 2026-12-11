@@ -80,6 +80,8 @@ struct fsysVolume {
 // fsys file
 // ---------
 
+typedef	struct	fsysFile	fsysFile_t;
+
 struct	fsysFile {
 	FIL				oFile;										// FatFs file object
 	bool			oOpened;									// File is open

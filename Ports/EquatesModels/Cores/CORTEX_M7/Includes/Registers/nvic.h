@@ -84,18 +84,20 @@ typedef struct {
 
 // NVIC macros
 
-#define	NVIC_EnableIRQ(IRQn) \
-		NVIC->ISER[((uint32_t)IRQn) / 32u] = (((uint32_t)1u)<<(((uint32_t)(IRQn)) % 32u))
+#define	NVIC_EnableIRQ(IRQn)																								\
+		(NVIC->ISER[((uint32_t)(IRQn)) / 32u] = (1u<<((uint32_t)(IRQn) % 32u)))
 
-#define	NVIC_DisableIRQ(IRQn) \
-		NVIC->ICER[((uint32_t)IRQn) / 32u] = (((uint32_t)1u)<<(((uint32_t)(IRQn)) % 32u))
+#define	NVIC_DisableIRQ(IRQn)																								\
+		(NVIC->ICER[((uint32_t)(IRQn)) / 32u] = (1u<<((uint32_t)(IRQn) % 32u)))
 
-#define	NVIC_SetPendingIRQ(IRQn) \
-		NVIC->ISPR[((uint32_t)IRQn) / 32u] = (((uint32_t)1u)<<(((uint32_t)(IRQn)) % 32u))
+#define	NVIC_SetPendingIRQ(IRQn)																							\
+		(NVIC->ISPR[((uint32_t)(IRQn)) / 32u] = (1u<<((uint32_t)(IRQn) % 32u)))
 
-#define	NVIC_ClearPendingIRQ(IRQn) \
-		NVIC->ICPR[((uint32_t)IRQn) / 32u] = (((uint32_t)1u)<<(((uint32_t)(IRQn)) % 32u))
+#define	NVIC_ClearPendingIRQ(IRQn)																							\
+		(NVIC->ICPR[((uint32_t)(IRQn)) / 32u] = (1u<<((uint32_t)(IRQn) % 32u)))
 
-#define	NVIC_SetPriority(IRQn, priority) \
-		if (IRQn >= 0) { NVIC->IP[(uint32_t)IRQn] = (uint32_t)(((uint32_t)priority)<<(uint32_t)KNVIC_PRIORITY_SHIFT); } \
-		else		   { SCB->SHP[((uint32_t)IRQn & 0xFu) - 4u] = ((uint32_t)priority<<(uint32_t)KNVIC_PRIORITY_SHIFT); }
+#define	NVIC_SetPriority(IRQn, priority)																					\
+		do {																												\
+			if ((IRQn) >= 0) { NVIC->IP[(uint32_t)(IRQn)] = ((uint32_t)(priority)<<KNVIC_PRIORITY_SHIFT); }					\
+			else			 { SCB->SHP[((uint32_t)(IRQn) & 0xFu) - 4u] = ((uint32_t)(priority)<<KNVIC_PRIORITY_SHIFT); }	\
+		} while (0)

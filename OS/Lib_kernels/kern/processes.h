@@ -88,35 +88,35 @@
 
 #define	SPECIFICATIONS(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority, kind, stackMode)									\
 			spec_t		specification = {																															\
-							.oIdentifier	= identifier,																											\
-							.oText 			= infoStr,																												\
+							.oIdentifier	= (identifier),																											\
+							.oText 			= (infoStr),																											\
 							.oStackStart	= &vStack_##index[0],																									\
-							.oStack			= &vStack_##index[(((lenStackNbWords) - KSTACK_ALIGNMENT) & KSTACK_ALIGNMENT_MASK)],									\
-							.oStackSize		= (((lenStackNbWords) - KSTACK_ALIGNMENT) & KSTACK_ALIGNMENT_MASK),														\
-							.oCode			= (void (*)(const void *argument))code,																					\
-							.oStackMode		= stackMode,																											\
-							.oKind			= kind,																													\
+							.oStack			= &vStack_##index[(((lenStackNbWords) - (KSTACK_ALIGNMENT)) & (KSTACK_ALIGNMENT_MASK))],								\
+							.oStackSize		= (((lenStackNbWords) - (KSTACK_ALIGNMENT)) & (KSTACK_ALIGNMENT_MASK)),													\
+							.oCode			= (void (*)(const void *argument))(code),																				\
+							.oStackMode		= (stackMode),																											\
+							.oKind			= (kind),																												\
 							.oMode			= KPROC_USER,																											\
-							.oPriority		= priority,																												\
-							.oSerialManager	= serialManager,																										\
-							.oScheduleHook	= nullptr																													\
-						};
+							.oPriority		= (priority),																											\
+							.oSerialManager	= (serialManager),																										\
+							.oScheduleHook	= nullptr																												\
+						}
 
 #define	SPECIFICATIONS_DAEMON(core, specification, infoStr, stack, lenStackNbWords, code, identifier, serialManager, priority, kind, stackMode)						\
 			spec_t		specification = {																															\
-							.oIdentifier	= identifier,																											\
-							.oText 			= infoStr,																												\
-							.oStackStart	= &stack[core][0],																										\
-							.oStack			= &stack[core][(((lenStackNbWords) - KSTACK_ALIGNMENT) & KSTACK_ALIGNMENT_MASK)],										\
-							.oStackSize		= (((lenStackNbWords) - KSTACK_ALIGNMENT) & KSTACK_ALIGNMENT_MASK),														\
-							.oCode			= (void (*)(const void *argument))code,																					\
-							.oStackMode		= stackMode,																											\
-							.oKind			= kind,																													\
+							.oIdentifier	= (identifier),																											\
+							.oText 			= (infoStr),																											\
+							.oStackStart	= &(stack)[(core)][0],																									\
+							.oStack			= &(stack)[(core)][(((lenStackNbWords) - (KSTACK_ALIGNMENT)) & (KSTACK_ALIGNMENT_MASK))],								\
+							.oStackSize		= (((lenStackNbWords) - (KSTACK_ALIGNMENT)) & (KSTACK_ALIGNMENT_MASK)),													\
+							.oCode			= (void (*)(const void *argument))(code),																				\
+							.oStackMode		= (stackMode),																											\
+							.oKind			= (kind),																												\
 							.oMode			= KPROC_PRIVILEGED,																										\
-							.oPriority		= priority,																												\
-							.oSerialManager	= serialManager,																										\
-							.oScheduleHook	= nullptr																													\
-						};
+							.oPriority		= (priority),																											\
+							.oSerialManager	= (serialManager),																										\
+							.oScheduleHook	= nullptr																												\
+						}
 
 // Support of the user/privileged modes
 // ------------------------------------
@@ -129,13 +129,13 @@
 #define	PROCESS_PRIVILEGED(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority)												\
 	[[gnu::aligned(KSTACK_ALIGNMENT), gnu::section(".privileged")]] static uintptr_t vStack_##index[lenStackNbWords]; 												\
 																																									\
-	SPECIFICATIONS(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority, KPROC_NORMAL, KPROC_STACK_STATIC);
+	SPECIFICATIONS(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority, KPROC_NORMAL, KPROC_STACK_STATIC)
 
 #else
 #define	PROCESS_PRIVILEGED(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority)												\
 	[[gnu::aligned(KSTACK_ALIGNMENT), gnu::section(".user")]] static uintptr_t vStack_##index[lenStackNbWords]; 													\
 																																									\
-	SPECIFICATIONS(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority, KPROC_NORMAL, KPROC_STACK_STATIC);
+	SPECIFICATIONS(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority, KPROC_NORMAL, KPROC_STACK_STATIC)
 #endif
 
 // Define a process
@@ -145,7 +145,7 @@
 #define	PROCESS(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority)															\
 	[[gnu::aligned(KSTACK_ALIGNMENT), gnu::section(".user")]] static uintptr_t vStack_##index[lenStackNbWords]; 													\
 																																									\
-	SPECIFICATIONS(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority, KPROC_NORMAL, KPROC_STACK_STATIC);
+	SPECIFICATIONS(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority, KPROC_NORMAL, KPROC_STACK_STATIC)
 
 // Define a process
 // - Dynamic stacks
@@ -154,14 +154,14 @@
 #define	PROCESS_STACKMALLOC(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority)												\
 	uintptr_t	*vStack_##index = (uintptr_t *)memo_malloc(KSTACK_ALIGNMENT_MEMO, ((lenStackNbWords) * sizeof(uintptr_t)), "stack");								\
 																																									\
-	SPECIFICATIONS(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority, KPROC_NORMAL, KPROC_STACK_DYNAMIC);
+	SPECIFICATIONS(index, specification, infoStr, lenStackNbWords, code, identifier, serialManager, priority, KPROC_NORMAL, KPROC_STACK_DYNAMIC)
 
 // Define a daemon
 // - Static stacks
 // - Mode privileged
 
 #define	DAEMON_PRIVILEGED(core, specification, infoStr, stack, lenStackNbWords, code, identifier, serialManager, priority)											\
-	SPECIFICATIONS_DAEMON(core, specification, infoStr, stack, lenStackNbWords, code, identifier, serialManager, priority, KPROC_DAEMON, KPROC_STACK_STATIC);
+	SPECIFICATIONS_DAEMON(core, specification, infoStr, stack, lenStackNbWords, code, identifier, serialManager, priority, KPROC_DAEMON, KPROC_STACK_STATIC)
 
 // Structure for the process specification
 // ---------------------------------------
@@ -171,7 +171,7 @@ struct spec {
 	const	char_t				*oText;												// Ptr on the process identifier text
 			uintptr_t			*oStackStart;										// Ptr on the begin of the process stack
 			uintptr_t			*oStack;											// Ptr on the process stack (has to be aligned to boundary of 8-bytes)
-			uint32_t			oStackSize;											// Size (number of uint32_t) of the process stack
+			uint32_t			oStackSize;											// Stack size in uintptr_t words
 
 			void				(*oCode)(const void *argument);						// Ptr on the process code
 
@@ -233,7 +233,7 @@ struct work {
 			void			*oLocal;												// Ptr on a general local structure
 };
 
-#define	KSTATE_EOT_MASK		((1u<<BPROC_SUSP_TIME) | (1u<<BPROC_SUSP_SIGN) | (1u<<BPROC_SUSP_SEMA) | (1u<<BPROC_SUSP_MBOX_E) | (1u<<BPROC_SUSP_MBOX_F))
+#define	KSTATE_EOT_MASK		((1u<<BPROC_SUSP_TIME) | (1u<<BPROC_SUSP_SIGN) | (1u<<BPROC_SUSP_SEMA) | (1u<<BPROC_SUSP_MUTX) | (1u<<BPROC_SUSP_MBOX_E) | (1u<<BPROC_SUSP_MBOX_F))
 
 // Structure for the statistics
 // ----------------------------
@@ -387,7 +387,7 @@ extern	int32_t	kern_createProcess(const spec_t *specification, const void *argum
  * int32_t    status;
  * proc_t     *process;
  *
- *    status = kern_killProcess();
+ *    status = kern_killProcess(process);
  * \endcode
  *
  * - Disconnect a process from the list to which it is connected
@@ -430,9 +430,9 @@ extern	int32_t	kern_setPriority(proc_t *handle, priority_t priority);
  * Call example in C:
  *
  * \code{.c}
- * int32_t    status;
- * uint8_t    priority
- * proc_t     *process;
+ * int32_t       status;
+ * priority_t    priority
+ * proc_t        *process;
  *
  *    status = kern_getPriority(process, &priority);
  * \endcode

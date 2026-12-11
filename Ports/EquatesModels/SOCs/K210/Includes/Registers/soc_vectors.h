@@ -51,6 +51,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 //			Internal interruptions				Internal exceptions
 //
 // 0		User Software Interrupt				Instruction Address Misaligned
@@ -248,3 +250,5 @@ typedef	enum	_external_Interruption {
 #define	KNB_INT_INTERRUPTIONS	IINT_MAX
 #define	KNB_INT_EXCEPTIONS		IEXC_MAX
 #define	KNB_EXT_INTERRUPTIONS	EINT_MAX
+
+// NOLINTEND(bugprone-reserved-identifier)

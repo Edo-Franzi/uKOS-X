@@ -192,13 +192,13 @@ int32_t	kern_createPreciseSignal(const char_t *identifier, prcs_t **handle) {
  * Call example in C:
  *
  * \code{.c}
- * #define    KTOPACQ    (1u<<0) | (1u<<28)
+ * #define    KTOPACQ    ((1u<<0) | (1u<<28))
  *
  *    static  void     aProcess(const void *argument) {
  *        uint32_t     signal;
  *        prcs_t       *preciseSignal;
  *        proc_t       *process23;
- *        sign_t       *oSignalGroup = nullptr;
+ *        sign_t       *signalGroup = nullptr;
  *
  *        // In this example the "signal" is hard-coded. The user can also use the
  *        // system call kern_createBitSignal to automatically obtain a signal.
@@ -206,8 +206,8 @@ int32_t	kern_createPreciseSignal(const char_t *identifier, prcs_t **handle) {
  *        // Create and initialise a precise signal "Test_prcs"
  *        //     Continuous run, period = 200-us, generate the signals (1u<<0) | (1u<<28) on the default signal group, selectively to the process 23
  *
- *        if (kern_createPreciseSignal("Test_prcs", &preciseSignal)                                         != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
- *        if (kern_setPreciseSignal(preciseSignal, &signalGroup, process23, 200, KPRCS_CONTINUOUS, KTOPACQ) != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
+ *        if (kern_createPreciseSignal("Test_prcs", &preciseSignal)                                          != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
+ *        if (kern_setPreciseSignal(preciseSignal, &signalGroup, process23, 200u, KPRCS_CONTINUOUS, KTOPACQ) != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
  *
  *        while (true) {
  *
@@ -319,7 +319,7 @@ int32_t	kern_killPreciseSignal(prcs_t *handle) {
  *          prcs_t     *preciseSignal;
  * const    char_t     identifier[] = ”Top acquisition”;
  *
- *    status = kern_getPreciseSignalById(identifier, &softwareTimer);
+ *    status = kern_getPreciseSignalById(identifier, &preciseSignal);
  * \endcode
  *
  * - This function returns the handle of the precise signal

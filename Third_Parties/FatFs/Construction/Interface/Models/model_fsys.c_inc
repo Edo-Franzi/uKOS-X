@@ -49,6 +49,13 @@
 
 #include	"fsys_fatfs.h"
 
+#define FS_DEVICE_ALIAS(device)															\
+	do {																				\
+		if (strcmp((device), "/flash") == 0) {											\
+			(device) = "/flash0";														\
+		}																				\
+	} while (0)
+
 #define FS_PATH(dst, device, suffix)													\
 	do {																				\
 		int32_t _n = snprintf((dst), sizeof(dst), "%s%s", (device), (suffix));			\
@@ -64,19 +71,20 @@
 
 #define	KFSYS_TREE_MAX_DEPTH	4u
 
-static			BYTE			vWork[FF_MAX_SS];
-
 static	const	MKFS_PARM		vOptFat1216	= { .fmt = FM_FAT,   .n_fat = 1, .align = 0, .n_root = 512, .au_size = 4096 };
 static	const	MKFS_PARM		vOptFat32	= { .fmt = FM_FAT32, .n_fat = 2, .align = 0, .n_root = 0,   .au_size = 0    };
 static			fsysVolume_t	vFsSdcard	= { 0 };
 static			fsysVolume_t	vFsSdnand	= { 0 };
-static			fsysVolume_t	vFsFlash	= { 0 };
+static			fsysVolume_t	vFsFlash0	= { 0 };
+static			fsysVolume_t	vFsFlash1	= { 0 };
 
 // Prototypes
 
 static			int32_t			local_getError(FRESULT res);
 static	const	MKFS_PARM		*local_getOpt(const char_t *device);
 static			fsysVolume_t	*local_getVolume(const char_t *device);
+static			void			local_printDate(serialManager_t serialManager, uint16_t date, uint16_t time);
+static			void			local_printIndent(serialManager_t serialManager, uint32_t depth);
 
 /*
  * \brief stub_fsys_mkfs
@@ -87,6 +95,7 @@ static			fsysVolume_t	*local_getVolume(const char_t *device);
 int32_t	stub_fsys_mkfs(const char_t *device) {
 			FRESULT			res;
 			fsysVolume_t	*volume;
+			BYTE			*work;
 	const	MKFS_PARM		*opt;
 
 	if (device == nullptr) {
@@ -95,6 +104,7 @@ int32_t	stub_fsys_mkfs(const char_t *device) {
 
 // Get the volume and the format options
 
+	FS_DEVICE_ALIAS(device);
 	volume = local_getVolume(device);
 	opt	   = local_getOpt(device);
 
@@ -108,7 +118,14 @@ int32_t	stub_fsys_mkfs(const char_t *device) {
 
 // Format
 
-	res = f_mkfs(device, opt, vWork, sizeof (vWork));
+	work = (BYTE *)memo_malloc(KMEMO_ALIGN_8, FF_MAX_SS, "f_mkfs");
+	if (work == nullptr) {
+		(void)dprintf(KSYST, "ERR: Cannot allocate mkfs workspace\n");
+		return (KERR_FSYS_GEERR);
+	}
+
+	res = f_mkfs(device, opt, work, FF_MAX_SS);
+	memo_free(work);
 	if (res != FR_OK) {
 		return (local_getError(res));
 	}
@@ -131,6 +148,7 @@ int32_t	stub_fsys_mount(const char_t *device) {
 		return (KERR_FSYS_INVAL);
 	}
 
+	FS_DEVICE_ALIAS(device);
 	volume = local_getVolume(device);
 	if (volume == nullptr) {
 		return (KERR_FSYS_NOVOL);
@@ -176,6 +194,7 @@ int32_t	stub_fsys_unmount(const char_t *device) {
 		return (KERR_FSYS_INVAL);
 	}
 
+	FS_DEVICE_ALIAS(device);
 	volume = local_getVolume(device);
 	if (volume == nullptr) {
 		return (KERR_FSYS_NOVOL);
@@ -216,6 +235,7 @@ int32_t	stub_fsys_mkdir(const char_t *device, const char_t *folder) {
 		return (KERR_FSYS_INVAL);
 	}
 
+	FS_DEVICE_ALIAS(device);
 	volume = local_getVolume(device);
 	if (volume == nullptr) {
 		return (KERR_FSYS_NOVOL);
@@ -251,6 +271,7 @@ int32_t	stub_fsys_open(const char_t *device, const char_t *file, const char_t *o
 		return (KERR_FSYS_INVAL);
 	}
 
+	FS_DEVICE_ALIAS(device);
 	volume = local_getVolume(device);
 	if (volume == nullptr) {
 		return (KERR_FSYS_NOVOL);
@@ -418,6 +439,7 @@ int32_t	stub_fsys_rm(const char_t *device, const char_t *file) {
 		return (KERR_FSYS_INVAL);
 	}
 
+	FS_DEVICE_ALIAS(device);
 	volume = local_getVolume(device);
 	if (volume == nullptr) {
 		return (KERR_FSYS_NOVOL);
@@ -472,6 +494,7 @@ int32_t	stub_fsys_dir(const char_t *device, serialManager_t serialManager) {
 		return (KERR_FSYS_INVAL);
 	}
 
+	FS_DEVICE_ALIAS(device);
 	volume = local_getVolume(device);
 	if (volume == nullptr) {
 		return (KERR_FSYS_NOVOL);
@@ -566,106 +589,140 @@ int32_t	stub_fsys_dir(const char_t *device, serialManager_t serialManager) {
  *
  * Ex. fs /flash -tree
  *
- * Device /flash/
- * 01-01-2000   03:42:02  SNUPPET/
- * 01-01-2000   03:42:10     TEST_1.TXT
- * 01-01-2000   03:42:04  BLOOPET/
- * 01-01-2000   03:42:12     TEST_2.TXT
- * 01-01-2000   03:42:06  TRUPPET/
- * 01-01-2000   03:42:12     TEST_3.TXT
+ * Device /flash0/
+ * 01-01-2000   01:07:18  |-- test.txt
+ * 01-01-2000   01:21:02  |-- lala/
+ * 01-01-2000   01:21:48  |   |-- bubu.txt
+ * 01-01-2000   01:22:28  |   |-- tralala/
+ * 01-01-2000   01:22:48  |   |   |-- lolette.txt
+ * 01-01-2000   01:23:48  |-- lolette.txt
  *
  */
-static	void	local_print_date(serialManager_t serialManager, uint16_t date, uint16_t time) {
-	uint16_t	years, months, days, hours, minutes, seconds;
+typedef struct {
+	DIR		oDir;
+	char_t	oPath[80];
+} treeLevel_t;
 
-	years	= ((date>>9u) + 1980u);
-	months	= ((uint32_t)date>>5u) & 0xFu;
-	days	= date & 0x1Fu;
-	hours	= time>>11u;
-	minutes = ((uint32_t)time>>5u) & 0x3Fu;
-	seconds	= (time & 0x1Fu) * 2u;
+typedef struct {
+	treeLevel_t	oLevel[KFSYS_TREE_MAX_DEPTH];
+	FILINFO		oFile;
+} treeWork_t;
 
-	(void)dprintf(serialManager, "%02d-%02d-%04d   %02d:%02d:%02d", days, months, years, hours, minutes, seconds);
-}
+// Iterative directory tree traversal
 
-// Recursive directory tree traversal
-// NOLINTNEXTLINE(misc-no-recursion)
-static	int32_t	local_listDirectoryTree(serialManager_t serialManager, const char_t *path, uint8_t depth) {
+static	int32_t	local_listDirectoryTree(serialManager_t serialManager, treeWork_t *work) {
 	FRESULT		res;
-	int32_t		n;
 	int32_t		status = KERR_FSYS_NOERR;
-	DIR			dir;
-	FILINFO		file;
-	char_t		next[80];
+	uint32_t	depth = 0u;
 
-// Limit the recursion depth
-// Open the directory
+// Open the root directory
 
-	if (depth >= KFSYS_TREE_MAX_DEPTH) {
-		return (KERR_FSYS_NOERR);
-	}
-
-	res = f_opendir(&dir, path);
+	res = f_opendir(&work->oLevel[0].oDir, work->oLevel[0].oPath);
 	if (res != FR_OK) {
 		return (local_getError(res));
 	}
 
-// Display the directory
+// Display the directory tree
 
 	while (true) {
-		res = f_readdir(&dir, &file);
+		treeLevel_t *level = &work->oLevel[depth];
+
+		res = f_readdir(&level->oDir, &work->oFile);
 		if (res != FR_OK) {
 			status = local_getError(res);
 			break;
 		}
 
-		if (file.fname[0] == 0) {
-			break;
+// End of the current directory
+
+		if (work->oFile.fname[0] == '\0') {
+			res = f_closedir(&level->oDir);
+
+			if (res != FR_OK) {
+				status = local_getError(res);
+			}
+			if (depth == 0u) {
+				return (status);
+			}
+
+			depth--;
+			if (status != KERR_FSYS_NOERR) {
+				break;
+			}
+			continue;
 		}
 
-		const	char_t	*name = file.fname;
+// Skip the current and parent directory entries
+
+		const char_t *name = work->oFile.fname;
+
 		if ((strcmp(name, ".") == 0) || (strcmp(name, "..") == 0)) {
 			continue;
 		}
 
-		local_print_date(serialManager, (uint16_t)file.fdate, (uint16_t)file.ftime);
+// Display the date, time and indentation
 
-// Directory or file
+		local_printDate(serialManager, (uint16_t)work->oFile.fdate, (uint16_t)work->oFile.ftime);
+		(void)dprintf(serialManager, "  ");
+		local_printIndent(serialManager, depth);
 
-		if ((file.fattrib & AM_DIR) != 0u) {
-			(void)dprintf(serialManager, "  %*s%s/\n", (int)depth * 3, "", name);
+// Display a file
 
-			if ((depth + 1u) >= KFSYS_TREE_MAX_DEPTH) {
-				continue;
-			}
-
-			n = snprintf(next, sizeof(next), "%s%s/", path, name);
-			if (n < 0) {
-				status = KERR_FSYS_GEERR;
-				break;
-			}
-
-			if ((size_t)n >= sizeof(next)) {
-				(void)dprintf(serialManager, "Path too long\n");
-				status = KERR_FSYS_PLONG;
-				break;
-			}
-
-			status = local_listDirectoryTree(serialManager, next, (uint8_t)(depth + 1u));
-			if (status != KERR_FSYS_NOERR) {
-				break;
-			}
+		if (((DWORD)work->oFile.fattrib & (DWORD)AM_DIR) == 0u) {
+			(void)dprintf(serialManager, "%s\n", name);
+			continue;
 		}
-		else {
-			(void)dprintf(serialManager, "  %*s%s\n", (int)depth * 3, "", name);
+
+// Display a directory
+// Limit the traversal depth
+
+		(void)dprintf(serialManager, "%s/\n", name);
+		if ((depth + 1u) >= KFSYS_TREE_MAX_DEPTH) {
+			continue;
 		}
+
+// Keep the parent directory open to resume reading it after the child
+
+		treeLevel_t *child = &work->oLevel[depth + 1u];
+		size_t pathLen = strlen(level->oPath);
+		size_t nameLen = strlen(name);
+
+		if ((pathLen + nameLen + 2u) > sizeof(child->oPath)) {
+			(void)dprintf(serialManager, "Path too long\n");
+			status = KERR_FSYS_PLONG;
+			break;
+		}
+
+// Build the child directory path
+
+		(void)memmove(child->oPath, level->oPath, pathLen);
+		(void)memmove(&child->oPath[pathLen], name, nameLen);
+
+		child->oPath[pathLen + nameLen]		= '/';
+		child->oPath[pathLen + nameLen + 1u]	= '\0';
+
+// Open the child directory
+
+		res = f_opendir(&child->oDir, child->oPath);
+		if (res != FR_OK) {
+			status = local_getError(res);
+			break;
+		}
+
+		depth++;
 	}
 
-// Close the directory
+// Close all remaining open directories
 
-	res = f_closedir(&dir);
-	if ((res != FR_OK) && (status == KERR_FSYS_NOERR)) {
-		status = local_getError(res);
+	while (true) {
+		res = f_closedir(&work->oLevel[depth].oDir);
+		if ((res != FR_OK) && (status == KERR_FSYS_NOERR)) {
+			status = local_getError(res);
+		}
+		if (depth == 0u) {
+			break;
+		}
+		depth--;
 	}
 	return (status);
 }
@@ -674,11 +731,13 @@ int32_t	stub_fsys_tree(const char_t *device, serialManager_t serialManager) {
 	fsysVolume_t	*volume;
 	int32_t			status;
 	char_t			path[80];
+	treeWork_t		*work;
 
 	if (device == nullptr) {
 		return (KERR_FSYS_INVAL);
 	}
 
+	FS_DEVICE_ALIAS(device);
 	volume = local_getVolume(device);
 	if (volume == nullptr) {
 		return (KERR_FSYS_NOVOL);
@@ -689,13 +748,30 @@ int32_t	stub_fsys_tree(const char_t *device, serialManager_t serialManager) {
 	}
 
 // Complete the path
-// Display the device tree
 
 	FS_PATH(path, device, "/");
 
+// Allocate the directory tree workspace
+
+	work = (treeWork_t *)memo_malloc(KMEMO_ALIGN_8, sizeof(treeWork_t), "fs_tree");
+	if (work == nullptr) {
+		(void)dprintf(serialManager, "ERR: Cannot allocate directory tree workspace\n");
+		return (KERR_FSYS_GEERR);
+	}
+
+	(void)memcpy(work->oLevel[0].oPath, path, strlen(path) + 1u);
+
+// Display the device tree
+
 	(void)dprintf(serialManager, "\nDevice %s\n", path);
-	status = local_listDirectoryTree(serialManager, path, 0u);
+
+	volume->oOpenCount++;
+	status = local_listDirectoryTree(serialManager, work);
+	volume->oOpenCount--;
+
+	memo_free(work);
 	(void)dprintf(serialManager, "\n");
+
 	return (status);
 }
 
@@ -750,7 +826,10 @@ static	const	MKFS_PARM	*local_getOpt(const char_t *device) {
 	text_checkAsciiBuffer(device, "/sdnand", &equals);
 	if (equals == true) { return (&vOptFat32); }
 
-	text_checkAsciiBuffer(device, "/flash", &equals);
+	text_checkAsciiBuffer(device, "/flash0", &equals);
+	if (equals == true) { return (&vOptFat1216); }
+
+	text_checkAsciiBuffer(device, "/flash1", &equals);
 	if (equals == true) { return (&vOptFat1216); }
 
 	return (nullptr);
@@ -771,8 +850,45 @@ static	fsysVolume_t	*local_getVolume(const char_t *device) {
 	text_checkAsciiBuffer(device, "/sdnand", &equals);
 	if (equals == true) { return (&vFsSdnand); }
 
-	text_checkAsciiBuffer(device, "/flash", &equals);
-	if (equals == true) { return (&vFsFlash); }
+	text_checkAsciiBuffer(device, "/flash0", &equals);
+	if (equals == true) { return (&vFsFlash0); }
+
+	text_checkAsciiBuffer(device, "/flash1", &equals);
+	if (equals == true) { return (&vFsFlash1); }
 
 	return (nullptr);
+}
+
+/*
+ * \brief local_printDate
+ *
+ * - Print the date
+ *
+ */
+static	void	local_printDate(serialManager_t serialManager, uint16_t date, uint16_t time) {
+	uint16_t	years, months, days, hours, minutes, seconds;
+
+	years	= ((date>>9u) + 1980u);
+	months	= ((uint32_t)date>>5u) & 0xFu;
+	days	= date & 0x1Fu;
+	hours	= time>>11u;
+	minutes = ((uint32_t)time>>5u) & 0x3Fu;
+	seconds	= (time & 0x1Fu) * 2u;
+
+	(void)dprintf(serialManager, "%02d-%02d-%04d   %02d:%02d:%02d", days, months, years, hours, minutes, seconds);
+}
+
+/*
+ * \brief local_printIndent
+ *
+ * - Print the indentation for the tree
+ *
+ */
+static	void	local_printIndent(serialManager_t serialManager, uint32_t depth) {
+	uint32_t	i;
+
+	for (i = 0u; i < depth; i++) {
+		(void)dprintf(serialManager, "|   ");
+	}
+	(void)dprintf(serialManager, "|-- ");
 }

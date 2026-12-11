@@ -69,7 +69,7 @@
 								do {																							\
 									extern	proc_t	*vKern_runProc[KNB_CORES]; 													\
 																																\
-									if (vKern_runProc[(uint32_t)core]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {		\
+									if (vKern_runProc[(uint32_t)(core)]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {	\
 										PREEMPTION;																				\
 									}																							\
 								} while (0)

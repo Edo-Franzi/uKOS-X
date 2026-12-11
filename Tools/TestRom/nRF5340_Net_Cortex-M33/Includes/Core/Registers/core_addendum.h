@@ -140,42 +140,46 @@
 
 #define	SET_MPU8_INDEX(idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8)										\
 																													\
-	MEMO_SYNC_BARRIER;																								\
-	REG(MPU)->CTRL = 0x00000000u;																					\
+	do {																											\
+		MEMO_SYNC_BARRIER;																							\
+		REG(MPU)->CTRL = 0x00000000u;																				\
 																													\
-	REG(MPU)->MAIR0 = ((idx0)<<KMPU_INDEX0)																			\
-					| ((idx1)<<KMPU_INDEX1)																			\
-					| ((idx2)<<KMPU_INDEX2)																			\
-					| ((idx3)<<KMPU_INDEX3);																		\
-	REG(MPU)->MAIR1 = ((idx4)<<KMPU_INDEX0)																			\
-					| ((idx5)<<KMPU_INDEX1)																			\
-					| ((idx6)<<KMPU_INDEX2)																			\
-					| ((idx7)<<KMPU_INDEX3);																		\
+		REG(MPU)->MAIR0 = ((uint32_t)(idx0)<<KMPU_INDEX0)															\
+						| ((uint32_t)(idx1)<<KMPU_INDEX1)															\
+						| ((uint32_t)(idx2)<<KMPU_INDEX2)															\
+						| ((uint32_t)(idx3)<<KMPU_INDEX3);															\
+		REG(MPU)->MAIR1 = ((uint32_t)(idx4)<<KMPU_INDEX0)															\
+						| ((uint32_t)(idx5)<<KMPU_INDEX1)															\
+						| ((uint32_t)(idx6)<<KMPU_INDEX2)															\
+						| ((uint32_t)(idx7)<<KMPU_INDEX3);															\
 																													\
-	MEMO_SYNC_BARRIER;
+		MEMO_SYNC_BARRIER;																							\
+	} while (0)
 
 // MPU
 
 #define	SET_MPU8_REGION(regionNb, start, end, executable, access, index, sharable)									\
 																													\
-extern	uint8_t	linker_##start[];																					\
-extern	uint8_t	linker_##end[];																						\
+	do {																											\
+		extern	uint8_t	linker_##start[];																			\
+		extern	uint8_t	linker_##end[];																				\
 																													\
-	MEMO_SYNC_BARRIER;																								\
-	INST_SYNC_BARRIER;																								\
+		MEMO_SYNC_BARRIER;																							\
+		INST_SYNC_BARRIER;																							\
 																													\
-	REG(MPU)->CTRL = 0x00000000u;																					\
+		REG(MPU)->CTRL = 0x00000000u;																				\
 																													\
-	REG(MPU)->RNR  = regionNb;																						\
-	REG(MPU)->RBAR = ((uint32_t)linker_##start & 0xFFFFFFE0u)														\
-				   | (executable * MPU_RBAR_XN_0)																	\
-				   | (access * MPU_RBAR_AP_0)																		\
-				   | (sharable * MPU_RBAR_SH_0);																	\
-	REG(MPU)->RLAR = ((uint32_t)linker_##end & 0xFFFFFFE0u)															\
-				   | (index * MPU_ATTRINDEX_0)																		\
-				   | (1u * MPU_RLAR_E_0);																			\
+		REG(MPU)->RNR  = (regionNb);																				\
+		REG(MPU)->RBAR = ((uint32_t)(linker_##start) & 0xFFFFFFE0u)													\
+					   | ((executable) * MPU_RBAR_XN_0)																\
+					   | ((access) * MPU_RBAR_AP_0)																	\
+					   | ((sharable) * MPU_RBAR_SH_0);																\
+		REG(MPU)->RLAR = ((uint32_t)(linker_##end) & 0xFFFFFFE0u)													\
+					   | ((index) * MPU_ATTRINDEX_0)																\
+					   | (1u * MPU_RLAR_E_0);																		\
 																													\
-	REG(MPU)->CTRL = MPU_CTRL_PRIVDEFENA | MPU_CTRL_ENABLE;															\
+		REG(MPU)->CTRL = MPU_CTRL_PRIVDEFENA | MPU_CTRL_ENABLE;														\
 																													\
-	MEMO_SYNC_BARRIER;																								\
-	INST_SYNC_BARRIER;
+		MEMO_SYNC_BARRIER;																							\
+		INST_SYNC_BARRIER;																							\
+	} while (0)

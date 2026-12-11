@@ -218,7 +218,7 @@
 
 // Number of volumes (logical drives) to be used. (1-10)
 
-#define	FF_VOLUMES			3
+#define	FF_VOLUMES			4
 
 // FF_STR_VOLUME_ID switches support for volume ID in arbitrary strings.
 // When FF_STR_VOLUME_ID is set to 1 or 2, arbitrary strings can be used as drive
@@ -231,7 +231,7 @@
 // const char* VolumeStr[FF_VOLUMES] = {"ram","flash","sd","usb",...
 
 #define	FF_STR_VOLUME_ID	2
-#define	FF_VOLUME_STRS		"sdcard", "sdnand", "flash"
+#define	FF_VOLUME_STRS		"sdcard", "sdnand", "flash0", "flash1"
 
 // This option switches support for multiple volumes on the physical drive.
 // By default (0), each logical drive number is bound to the same physical drive

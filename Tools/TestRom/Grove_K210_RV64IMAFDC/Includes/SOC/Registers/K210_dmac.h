@@ -49,6 +49,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 #define	DMAC_CHANNEL_COUNT	DMAC_CHANNEL_MAX						//
 
 // DMA device number
@@ -289,3 +291,5 @@ typedef	union	_dmac_ch_cfg_u {
 } dmac_ch_cfg_u_t;
 
 #define	dmac	((volatile	dmac_t *)0x50000000u)
+
+// NOLINTEND(bugprone-reserved-identifier)

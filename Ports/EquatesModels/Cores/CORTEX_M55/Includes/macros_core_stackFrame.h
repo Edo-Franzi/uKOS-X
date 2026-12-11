@@ -65,14 +65,14 @@
 
 #if (!defined(CHECK_STACK_SANITY))
 #define CHECK_STACK_SANITY(core)																								\
-								if ((vKern_runProc[core]->oInternal.oState != 0u) && 											\
-									((vKern_runProc[core]->oInternal.oState & (1u<<BPROC_FIRST)) == 0u)) {						\
-									if ((vKern_runProc[core]->oSpecification.oStackStart > vKern_stackProc[core]) ||			\
-										(vKern_runProc[core]->oSpecification.oStackStart[core] != KMAGICSTACK)) {			  	\
-										LOG(KFATAL_KERNEL, "kern: stack underflow");										  	\
-										BREAK_IFDEBUGGING;															  			\
-										exit(EXIT_OS_PANIC_STACK_UNDERFLOW);											  		\
-									}																				  			\
+								if ((vKern_runProc[(core)]->oInternal.oState != 0u) && 											\
+									((vKern_runProc[(core)]->oInternal.oState & (1u<<BPROC_FIRST)) == 0u)) {					\
+									if ((vKern_runProc[(core)]->oSpecification.oStackStart > vKern_stackProc[(core)]) ||		\
+										(vKern_runProc[(core)]->oSpecification.oStackStart[(core)] != KMAGICSTACK)) {			\
+										LOG(KFATAL_KERNEL, "kern: stack underflow");											\
+										BREAK_IFDEBUGGING;																		\
+										exit(EXIT_OS_PANIC_STACK_UNDERFLOW);													\
+									}																							\
 								}
 #endif
 
@@ -143,24 +143,24 @@
 
 #if (!defined(KERN_PREPARE_FRAME))
 #define KERN_PREPARE_FRAME(stack, code, core, argument, priority)																\
-								*(--stack) = 0x01000000u;																		\
-								*(--stack) = (uintptr_t)code;																	\
-								*(--stack) = (uintptr_t)exit_terminate;															\
-								*(--stack) = 0x12121212u;																		\
-								*(--stack) = 0x03030303u;																		\
-								*(--stack) = 0x02020202u;																		\
-								*(--stack) = 0x01010101u;																		\
-								*(--stack) = (uintptr_t)argument;																\
-								*(--stack) = 0x11111111u;																		\
-								*(--stack) = 0x10101010u;																		\
-								*(--stack) = 0x09090909u;																		\
-								*(--stack) = 0x08080808u;																		\
-								*(--stack) = 0x07070707u;																		\
-								*(--stack) = 0x06060606u;																		\
-								*(--stack) = 0x05050505u;																		\
-								*(--stack) = 0x04040404u;																		\
-								*(--stack) = ((uintptr_t)priority<<(uintptr_t)KNVIC_PRIORITY_SHIFT);							\
-								*(--stack) = 0xFFFFFFFDu;																		\
+								*(--(stack)) = 0x01000000u;																		\
+								*(--(stack)) = (uintptr_t)(code);																\
+								*(--(stack)) = (uintptr_t)exit_terminate;														\
+								*(--(stack)) = 0x12121212u;																		\
+								*(--(stack)) = 0x03030303u;																		\
+								*(--(stack)) = 0x02020202u;																		\
+								*(--(stack)) = 0x01010101u;																		\
+								*(--(stack)) = (uintptr_t)(argument);															\
+								*(--(stack)) = 0x11111111u;																		\
+								*(--(stack)) = 0x10101010u;																		\
+								*(--(stack)) = 0x09090909u;																		\
+								*(--(stack)) = 0x08080808u;																		\
+								*(--(stack)) = 0x07070707u;																		\
+								*(--(stack)) = 0x06060606u;																		\
+								*(--(stack)) = 0x05050505u;																		\
+								*(--(stack)) = 0x04040404u;																		\
+								*(--(stack)) = ((uintptr_t)(priority)<<(uintptr_t)(KNVIC_PRIORITY_SHIFT));						\
+								*(--(stack)) = 0xFFFFFFFDu;																		\
 								UNUSED(core)
 #endif
 

@@ -86,8 +86,11 @@
 #if (defined(CONFIG_MAN_SDNAND_S))
 #include	"sdnand/sdnand.h"
 #endif
-#if (defined(CONFIG_MAN_FLASH_S))
-#include	"flash/flash.h"
+#if (defined(CONFIG_MAN_FLASH0_S))
+#include	"flash0/flash0.h"
+#endif
+#if (defined(CONFIG_MAN_FLASH1_S))
+#include	"flash1/flash1.h"
 #endif
 
 // IWYU pragma: end_exports

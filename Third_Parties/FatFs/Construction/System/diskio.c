@@ -54,7 +54,8 @@
 #include	"storage.h"
 #include	"sdcard.h"
 #include	"sdnand.h"
-#include	"flash.h"
+#include	"flash0.h"
+#include	"flash1.h"
 #include	"macros.h"
 #include	<time.h>
 
@@ -69,7 +70,9 @@ static	sdnand_specification_t	vSdNand;
 enum {
 		DEV_SDCARD = 0u,						// Map sdcard to physical drive 0
 		DEV_SDNAND,								// Map sdnand to physical drive 1
-		DEV_FLASH								// Map flash to physical drive 2
+		DEV_FLASH,								// Map flash to physical drive 2
+		DEV_FLASH0 = DEV_FLASH,					// Alias for backward compatibility
+		DEV_FLASH1								// Map flash1 to physical drive 3
 };
 
 // Prototypes
@@ -207,7 +210,8 @@ static	bool	local_manager(BYTE pdrv, storage_manager_t *manager) {
 	switch (pdrv) {
 		case DEV_SDCARD: { *manager = KSDCARD; return (true);  }
 		case DEV_SDNAND: { *manager = KSDNAND; return (true);  }
-		case DEV_FLASH:	 { *manager = KFLASH;  return (true);  }
+		case DEV_FLASH0: { *manager = KFLASH0; return (true);  }
+		case DEV_FLASH1: { *manager = KFLASH1; return (true);  }
 		default:		 {					   return (false); }
 	}
 }

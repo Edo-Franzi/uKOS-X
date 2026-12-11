@@ -72,10 +72,6 @@
 #include	"tests.h"
 #include	"coreDump.c_inc"
 
-			void	(*vExce_indExcVectors[KNB_CORES][KNB_EXCEPTIONS])(void);
-			void	(*vExce_indIntVectors[KNB_CORES][KNB_INTERRUPTIONS])(void);
-volatile	bool	vPriv_insideException[KNB_CORES] = MCSET(false);
-
 #if 0
 [[noreturn]]
 void	model_coreDump_displayExceptions([[maybe_unused]] uintptr_t lr, [[maybe_unused]] uintptr_t *msp) {

@@ -1,6 +1,6 @@
 /*
-; stub_flash.
-; ===========
+; stub_flash0.
+; ============
 ;
 ; SPDX-License-Identifier: MIT
 ; SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
@@ -10,7 +10,7 @@
 ; Modifs:
 ;
 ; Project:	uKOS-X
-; Goal:		stub for the connection of the "flash" manager device by qspi device.
+; Goal:		stub for the connection of the "flash0" manager device by qspi device.
 ;
 ;   (c) 2025-2026, Edo. Franzi
 ;   --------------------------
@@ -53,12 +53,14 @@
 // Connect the physical device to the logical manager
 // --------------------------------------------------
 
-#define	model_flash_qspi_init			stub_flash_init
-#define	model_flash_qspi_initialise		stub_flash_initialise
-#define	model_flash_qspi_isPresent		stub_flash_isPresent
-#define	model_flash_qspi_read			stub_flash_read
-#define	model_flash_qspi_write			stub_flash_write
-#define	model_flash_qspi_ioctl			stub_flash_ioctl
+#define	KQSPI_UNIT						0u
+
+#define	model_flash_qspi_init			stub_flash0_init
+#define	model_flash_qspi_initialise		stub_flash0_initialise
+#define	model_flash_qspi_isPresent		stub_flash0_isPresent
+#define	model_flash_qspi_read			stub_flash0_read
+#define	model_flash_qspi_write			stub_flash0_write
+#define	model_flash_qspi_ioctl			stub_flash0_ioctl
 
 #define	QSPI							QUADSPI
 #define	KQSPI_SPEED						50000000u
@@ -77,6 +79,19 @@
 static	void	cb_enable(void) {
 
 	RCC->AHB3ENR |= RCC_AHB3ENR_QSPIEN;
+}
+
+/*
+ * \brief cb_select
+ *
+ * - Select the flash x (bank 1 or 2)
+ *
+ */
+static	void	cb_select(void) {
+
+	while ((QSPI->SR & QUADSPI_SR_BUSY) != 0u) { kern_switchFast(); }
+
+	QSPI->CR = (QSPI->CR & (uint32_t)~QUADSPI_CR_FSEL) | (KQSPI_UNIT * QUADSPI_CR_FSEL);
 }
 
 #include	"model_flash_qspi.c_inc"

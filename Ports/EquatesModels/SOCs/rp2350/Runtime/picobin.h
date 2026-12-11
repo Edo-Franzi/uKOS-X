@@ -84,6 +84,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 #ifndef	_BOOT_PICOBIN_H
 #define	_BOOT_PICOBIN_H
 
@@ -255,3 +257,5 @@ static	inline	bool	picobin_load_map_is_relative(const picobin_load_map *lm) {
 
 #endif
 #endif
+
+// NOLINTEND(bugprone-reserved-identifier)

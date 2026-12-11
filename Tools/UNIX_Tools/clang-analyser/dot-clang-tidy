@@ -59,16 +59,16 @@ Checks: >
 
   cert-*,
   -cert-dcl37-c,
-  -cert-msc24-c,
-  -cert-msc33-c,
-  -cert-dcl51-cpp,
+   -cert-dcl51-cpp,
   -cert-dcl16-c,
+  -cert-int09-c,
 
   performance-*,
   -performance-no-int-to-ptr,
 
   portability-*,
   -portability-no-assembler,
+  -portability-avoid-pragma-once,
 
   modernize-*,
   -modernize-macro-to-enum,
@@ -77,6 +77,7 @@ Checks: >
   misc-*,
   -misc-include-cleaner,
   -misc-use-internal-linkage,
+  -misc-confusable-identifiers,
 
   readability-*,
   -readability-uppercase-literal-suffix,
@@ -93,19 +94,15 @@ Checks: >
   -readability-trivial-switch,
   -readability-redundant-nested-if,
   -readability-suspicious-call-argument,
+  -readability-enum-initial-value,
+  -readability-redundant-declaration,
 
   clang-analyzer-*,
   -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
   -clang-analyzer-optin.performance.Padding,
   -clang-analyzer-optin.core.FixedAddressDereference,
 
-  -google-*,
-  -fuchsia-*,
-  -altera-*,
-  -llvm-*,
-  -hicpp-*
-
 CheckOptions: []
-HeaderFilterRegex: '.*\.c_inc$'
+HeaderFilterRegex: '.*/(OS|Ports)/.*\.(h|c_inc)$'
 WarningsAsErrors: ''
 FormatStyle: none

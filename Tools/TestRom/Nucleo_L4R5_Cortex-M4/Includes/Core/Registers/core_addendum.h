@@ -93,27 +93,29 @@
 
 #define	SET_MPU7_REGION(regionNb, subRegion, start, size, executable, access, tex, sharable, cachable, bufferable)	\
 																													\
-extern	uint8_t	linker_##start[];																					\
-extern	uint8_t	linker_##size[];																					\
+	do {																											\
+		extern	uint8_t	linker_##start[];																			\
+		extern	uint8_t	linker_##size[];																			\
 																													\
-	MEMO_SYNC_BARRIER;																								\
-	INST_SYNC_BARRIER;																								\
+		MEMO_SYNC_BARRIER;																							\
+		INST_SYNC_BARRIER;																							\
 																													\
-	MPU->CTRL = 0x00000000u;																						\
+		MPU->CTRL = 0x00000000u;																					\
 																													\
-	MPU->RNR  = regionNb;																							\
-	MPU->RBAR = ((uint32_t)linker_##start & 0xFFFFFFE0u);															\
-	MPU->RASR = (executable * MPU_RASR_XN)																			\
-			  | (access * MPU_RASR_AP_0)																			\
-			  | (tex * MPU_RASR_TEX_0)																				\
-			  | (sharable * MPU_RASR_S)																				\
-			  | (cachable * MPU_RASR_C)																				\
-			  | (bufferable * MPU_RASR_B)																			\
-			  | (subRegion * MPU_RASR_SRD_0)																		\
-			  | ((uint32_t)linker_##size<<1u)																		\
-			  | MPU_RASR_ENABLE;																					\
+		MPU->RNR  = (regionNb);																						\
+		MPU->RBAR = ((uint32_t)(linker_##start) & 0xFFFFFFE0u);														\
+		MPU->RASR = ((executable) * MPU_RASR_XN)																	\
+				  | ((access) * MPU_RASR_AP_0)																		\
+				  | ((tex) * MPU_RASR_TEX_0)																		\
+				  | ((sharable) * MPU_RASR_S)																		\
+				  | ((cachable) * MPU_RASR_C)																		\
+				  | ((bufferable) * MPU_RASR_B)																		\
+				  | ((subRegion) * MPU_RASR_SRD_0)																	\
+				  | ((uint32_t)(linker_##size)<<1u)																	\
+				  | MPU_RASR_ENABLE;																				\
 																													\
-	MPU->CTRL = MPU_CTRL_PRIVDEFENA | MPU_CTRL_ENABLE;																\
+		MPU->CTRL = MPU_CTRL_PRIVDEFENA | MPU_CTRL_ENABLE;															\
 																													\
-	MEMO_SYNC_BARRIER;																								\
-	INST_SYNC_BARRIER;
+		MEMO_SYNC_BARRIER;																							\
+		INST_SYNC_BARRIER;																							\
+	} while (0)

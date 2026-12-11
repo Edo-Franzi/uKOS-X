@@ -51,6 +51,8 @@
 
 #include	<stdint.h>
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 // RTC register table
 // ------------------
 
@@ -159,3 +161,5 @@ typedef	struct	[[gnu::packed, gnu::aligned(4)]] _rtc {
 } rtc_t;
 
 #define	rtc		((volatile rtc_t *)0x50460000u)
+
+// NOLINTEND(bugprone-reserved-identifier)

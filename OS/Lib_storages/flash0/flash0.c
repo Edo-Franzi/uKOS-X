@@ -1,6 +1,6 @@
 /*
-; flash.
-; ======
+; flash0.
+; =======
 ;
 ; SPDX-License-Identifier: MIT
 ; SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
@@ -10,7 +10,7 @@
 ; Modifs:
 ;
 ; Project:	uKOS-X
-; Goal:		flash manager.
+; Goal:		flash0 manager.
 ;
 ;   (c) 2025-2026, Edo. Franzi
 ;   --------------------------
@@ -49,15 +49,15 @@
 
 #include	"uKOS.h"
 
-#if (defined(CONFIG_MAN_FLASH_S))
+#if (defined(CONFIG_MAN_FLASH0_S))
 
 // uKOS-X specific (see the module.h)
 // ==================================
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"flash        flash manager.                            (c) EFr-2026";
-STRG_LOC_CONST(aStrHelp[])		  = "flash manager\n"
+STRG_LOC_CONST(aStrApplication[]) =	"flash0       flash0 manager.                            (c) EFr-2026";
+STRG_LOC_CONST(aStrHelp[])		  = "flash0 manager\n"
 									"=============\n\n"
 
 									"This manager ...\n\n"
@@ -67,7 +67,7 @@ STRG_LOC_CONST(aStrHelp[])		  = "flash manager\n"
 MODULE(
 	Flash,							// Module name (the first letter has to be upper case)
 	KID_FAM_STORAGE,				// Family (defined in the module.h)
-	KNUM_FLASH,						// Module identifier (defined in the module.h)
+	KNUM_FLASH0,					// Module identifier (defined in the module.h)
 	nullptr,						// Address of the initialisation code (early pre-init)
 	nullptr,						// Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
 	nullptr,						// Address of the clean code (clean the module)
@@ -83,27 +83,27 @@ static	mutx_t		*vMutex_Reserve[KNB_CORES];
 
 // Prototypes
 
-extern	int32_t		stub_flash_init(void);
-extern	int32_t		stub_flash_initialise(void);
-extern	int32_t		stub_flash_isPresent(void);
-extern	int32_t		stub_flash_read(uint8_t *buffer, uint32_t size, uint32_t sector);
-extern	int32_t		stub_flash_write(const uint8_t *buffer, uint32_t size, uint32_t sector);
-extern	int32_t		stub_flash_ioctl(storageIoctl_t command, void *buffer);
+extern	int32_t		stub_flash0_init(void);
+extern	int32_t		stub_flash0_initialise(void);
+extern	int32_t		stub_flash0_isPresent(void);
+extern	int32_t		stub_flash0_read(uint8_t *buffer, uint32_t size, uint32_t sector);
+extern	int32_t		stub_flash0_write(const uint8_t *buffer, uint32_t size, uint32_t sector);
+extern	int32_t		stub_flash0_ioctl(storageIoctl_t command, void *buffer);
 static	int32_t		local_init(void);
 
 /*
- * \brief Reserve the flash manager
+ * \brief Reserve the flash0 manager
  *
  * Call example in C:
  *
  * \code{.c}
  * int32_t    status;
  *
- *    status = flash_reserve(KMODE_READ_WRITE, 1234u);
+ *    status = flash0_reserve(KMODE_READ_WRITE, 1234u);
  *    ....
- *    flash_xyz();
+ *    flash0_xyz();
  *    ....
- *    status = flash_release(KMODE_READ_WRITE);
+ *    status = flash0_release(KMODE_READ_WRITE);
  * \endcode
  *
  * \param[in]	reserveMode			Any mode
@@ -115,7 +115,7 @@ static	int32_t		local_init(void);
  * \return		KERR_STORAGE_CHBSY	The manager is busy
  *
  */
-int32_t	flash_reserve([[maybe_unused]] reserveMode_t reserveMode, uint32_t timeout) {
+int32_t	flash0_reserve([[maybe_unused]] reserveMode_t reserveMode, uint32_t timeout) {
 	int32_t		status;
 	uint32_t	core;
 
@@ -136,14 +136,14 @@ int32_t	flash_reserve([[maybe_unused]] reserveMode_t reserveMode, uint32_t timeo
 }
 
 /*
- * \brief Release the flash manager
+ * \brief Release the flash0 manager
  *
  * Call example in C:
  *
  * \code{.c}
  * int32_t    status;
  *
- *    status = flash_release(KMODE_READ_WRITE);
+ *    status = flash0_release(KMODE_READ_WRITE);
  * \endcode
  *
  * \param[in]	reserveMode			Any mode
@@ -152,7 +152,7 @@ int32_t	flash_reserve([[maybe_unused]] reserveMode_t reserveMode, uint32_t timeo
  * \return		KERR_STORAGE_CAREL	Cannot release the manager
  *
  */
-int32_t	flash_release([[maybe_unused]] reserveMode_t reserveMode) {
+int32_t	flash0_release([[maybe_unused]] reserveMode_t reserveMode) {
 	int32_t		status;
 	uint32_t	core;
 
@@ -173,14 +173,14 @@ int32_t	flash_release([[maybe_unused]] reserveMode_t reserveMode) {
 }
 
 /*
- * \brief Initialise the flash
+ * \brief Initialise the flash0
  *
  * Call example in C:
  *
  * \code{.c}
  * int32_t    status;
  *
- *    status = flash_initialise();
+ *    status = flash0_initialise();
  *    if (status != KERR_STORAGE_NOERR) {
  *        exit(EXIT_OS_FAILURE);
  *    }
@@ -190,46 +190,46 @@ int32_t	flash_release([[maybe_unused]] reserveMode_t reserveMode) {
  * \return		KERR_STORAGE_GEERR	General error
  *
  */
-int32_t	flash_initialise(void) {
+int32_t	flash0_initialise(void) {
 	int32_t		status;
 
 	PRIVILEGE_ELEVATE;
 	status = local_init();
 	if (status != KERR_STORAGE_NOERR) { PRIVILEGE_RESTORE; return (status); }
 
-	status = stub_flash_initialise();
+	status = stub_flash0_initialise();
 	PRIVILEGE_RESTORE;
 	return (status);
 }
 
 /*
- * \brief Is the flash present
+ * \brief Is the flash0 present
  *
  * Call example in C:
  *
  * \code{.c}
  * int32_t    status;
  *
- *    status = flash_isPresent();
+ *    status = flash0_isPresent();
  * \endcode
  *
  * \return		KERR_STORAGE_NOERR	OK
  *
  */
-int32_t	flash_isPresent(void) {
+int32_t	flash0_isPresent(void) {
 	int32_t		status;
 
 	PRIVILEGE_ELEVATE;
 	status = local_init();
 	if (status != KERR_STORAGE_NOERR) { PRIVILEGE_RESTORE; return (status); }
 
-	status = stub_flash_isPresent();
+	status = stub_flash0_isPresent();
 	PRIVILEGE_RESTORE;
 	return (status);
 }
 
 /*
- * \brief Read 1 or more sectors from the flash
+ * \brief Read 1 or more sectors from the flash0
  *
  * Call example in C:
  *
@@ -239,7 +239,7 @@ int32_t	flash_isPresent(void) {
  * int32_t    status;
  * int8_t     readBuffer[KNB_BYTES];
  *
- *    status = flash_read(&readBuffer[], KNB_BYTES, 5);
+ *    status = flash0_read(&readBuffer[], KNB_BYTES, 5);
  *    if (status != KERR_STORAGE_NOERR) {
  *        exit(EXIT_OS_FAILURE);
  *    }
@@ -253,20 +253,20 @@ int32_t	flash_isPresent(void) {
  * \return		KERR_STORAGE_LNBU0	The number of sectors is = 0
  *
  */
-int32_t	flash_read(uint8_t *buffer, uint32_t size, uint32_t sector) {
+int32_t	flash0_read(uint8_t *buffer, uint32_t size, uint32_t sector) {
 	int32_t		status;
 
 	PRIVILEGE_ELEVATE;
 	status = local_init();
 	if (status != KERR_STORAGE_NOERR) { PRIVILEGE_RESTORE; return (status); }
 
-	status = stub_flash_read(buffer, size, sector);
+	status = stub_flash0_read(buffer, size, sector);
 	PRIVILEGE_RESTORE;
 	return (status);
 }
 
 /*
- * \brief Write 1 or more sectors to the flash
+ * \brief Write 1 or more sectors to the flash0
  *
  * Call example in C:
  *
@@ -276,7 +276,7 @@ int32_t	flash_read(uint8_t *buffer, uint32_t size, uint32_t sector) {
  *          int32_t    status;
  * const    int8_t     writeBuffer[KNB_BYTES];
  *
- *    status = flash_write(&writeBuffer[], KNB_BYTES, 5);
+ *    status = flash0_write(&writeBuffer[], KNB_BYTES, 5);
  *    if (status != KERR_STORAGE_NOERR) {
  *        exit(EXIT_OS_FAILURE);
  *    }
@@ -290,14 +290,14 @@ int32_t	flash_read(uint8_t *buffer, uint32_t size, uint32_t sector) {
  * \return		KERR_STORAGE_LNBU0	The number of sectors is = 0
  *
  */
-int32_t	flash_write(const uint8_t *buffer, uint32_t size, uint32_t sector) {
+int32_t	flash0_write(const uint8_t *buffer, uint32_t size, uint32_t sector) {
 	int32_t		status;
 
 	PRIVILEGE_ELEVATE;
 	status = local_init();
 	if (status != KERR_STORAGE_NOERR) { PRIVILEGE_RESTORE; return (status); }
 
-	status = stub_flash_write(buffer, size, sector);
+	status = stub_flash0_write(buffer, size, sector);
 	PRIVILEGE_RESTORE;
 	return (status);
 }
@@ -312,7 +312,7 @@ int32_t	flash_write(const uint8_t *buffer, uint32_t size, uint32_t sector) {
  *
  * int32_t    status;
  *
- *    status = flash_ioctl(KGET_BLOCK_SIZE, buffer);
+ *    status = flash0_ioctl(KGET_BLOCK_SIZE, buffer);
  *    if (status != KERR_STORAGE_NOERR) {
  *        exit(EXIT_OS_FAILURE);
  *    }
@@ -324,14 +324,14 @@ int32_t	flash_write(const uint8_t *buffer, uint32_t size, uint32_t sector) {
  * \return		KERR_STORAGE_GEERR	General error
  *
  */
-int32_t	flash_ioctl(storageIoctl_t command, void *buffer) {
+int32_t	flash0_ioctl(storageIoctl_t command, void *buffer) {
 	int32_t		status;
 
 	PRIVILEGE_ELEVATE;
 	status = local_init();
 	if (status != KERR_STORAGE_NOERR) { PRIVILEGE_RESTORE; return (status); }
 
-	status = stub_flash_ioctl(command, buffer);
+	status = stub_flash0_ioctl(command, buffer);
 	PRIVILEGE_RESTORE;
 	return (status);
 }
@@ -357,9 +357,9 @@ static	int32_t	local_init(void) {
 	if (vInit[core] == false) {
 		vInit[core] = true;
 
-		if (kern_createMutex(KFLASH_MUTEX_RESERVE, &vMutex_Reserve[core]) != KERR_KERN_NOERR) { LOG(KFATAL_MANAGER, "flash: create mutx"); exit(EXIT_OS_PANIC); }
+		if (kern_createMutex(KFLASH0_MUTEX_RESERVE, &vMutex_Reserve[core]) != KERR_KERN_NOERR) { LOG(KFATAL_MANAGER, "flash0: create mutx"); exit(EXIT_OS_PANIC); }
 
-		status = stub_flash_init();
+		status = stub_flash0_init();
 	}
 	RETURN_INT_RESTORE(status);
 }

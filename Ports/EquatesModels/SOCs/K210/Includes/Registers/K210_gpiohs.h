@@ -49,6 +49,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 // GPIOHS address definitions
 // --------------------------
 
@@ -170,3 +172,5 @@ typedef	struct	[[gnu::packed, gnu::aligned(4)]] _gpiohs {
 } gpiohs_t;
 
 #define	gpiohs	((volatile	gpiohs_t *)0x38001000u)
+
+// NOLINTEND(bugprone-reserved-identifier)

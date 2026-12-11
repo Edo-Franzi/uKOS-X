@@ -169,7 +169,7 @@ add_source_with_define(libx_p ${PATH_OSYS}/Lib_peripherals/watchdog/watchdog.c C
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/cdc0/cdc0.c CONFIG_MAN_CDC0_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/cdc1/cdc1.c CONFIG_MAN_CDC1_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/serial/serial.c CONFIG_MAN_SERIAL_S)
-add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/flash/flash.c CONFIG_MAN_FLASH_S)
+add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/flash0/flash0.c CONFIG_MAN_FLASH0_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/sdcard/sdcard.c CONFIG_MAN_SDCARD_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/sdnand/sdnand.c CONFIG_MAN_SDNAND_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/storage/storage.c CONFIG_MAN_STORAGE_S)
@@ -182,7 +182,7 @@ target_sources(libx_p PRIVATE
 	${PATH_BASE}/Lib_peripherals/watchdog/stub_watchdog.c
 	${PATH_BASE}/Lib_peripherals/led/stub_led.c
 	${PATH_BASE}/Lib_peripherals/switch/stub_switch.c
-	${PATH_BASE}/Lib_storages/flash/stub_flash.c
+	${PATH_BASE}/Lib_storages/flash0/stub_flash0.c
 	${PATH_BASE}/Lib_storages/sdcard/stub_sdcard.c
 	${PATH_BASE}/Lib_storages/sdnand/stub_sdnand.c
 	${PATH_COMX}/Lib_generics/asmp/stub_asmp_hsem.c

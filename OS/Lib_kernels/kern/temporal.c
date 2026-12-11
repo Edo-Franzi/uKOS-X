@@ -273,7 +273,7 @@ int32_t	kern_resumeProcessWithTimeout(proc_t *handle) {
  *    status = kern_readRemainingProcessTimeout(&timeout);
  * \endcode
  *
- * \param[in]	*timeout		Ptr on the timeout
+ * \param[in]	*timeout		Ptr on the remaining timeout
  * \return		KERR_KERN_NOERR	OK
  *
  */
@@ -375,7 +375,7 @@ int32_t	kern_readTickCount(uint64_t *tickCount) {
  *    status = kern_waitAtLeast(KWAITMIN);
  * \endcode
  *
- * - Return when the time is reached. Max. 65536-us
+ * - Return when the time is reached. Max. 65535-us
  *   This call ensure the minimum time but not the maximum
  *
  * \param[in]	time			Suspend the process for a time (1-us of resolution)

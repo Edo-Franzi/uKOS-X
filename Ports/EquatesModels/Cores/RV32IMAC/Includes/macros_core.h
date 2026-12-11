@@ -78,7 +78,7 @@
 								do {																							\
 									extern	proc_t	*vKern_runProc[KNB_CORES]; 													\
 																																\
-									if (vKern_runProc[(uint32_t)core]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {		\
+									if (vKern_runProc[(uint32_t)(core)]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {	\
 										PREEMPTION;																				\
 									}																							\
 								} while (0)
@@ -262,10 +262,10 @@ extern	bool	vExce_isException[KNB_CORES];
 // Moved from macros_soc.h for IWYU compliance (eliminates circular dependency)
 
 #define	EXCEPTION_VECTOR(vectorNb, address)																						\
-								vExce_indExcVectors[GET_RUNNING_CORE][vectorNb] = address
+								(vExce_indExcVectors[GET_RUNNING_CORE][(vectorNb)] = (address))
 
 #define	INTERRUPT_VECTOR(vectorNb, address)																						\
-								vExce_indIntVectors[GET_RUNNING_CORE][vectorNb] = address
+								(vExce_indIntVectors[GET_RUNNING_CORE][(vectorNb)] = (address))
 
 // Misc assembler macro
 // --------------------

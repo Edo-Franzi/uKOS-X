@@ -187,7 +187,7 @@ static	void	local_GPIO_Configuration(void) {
 			{ 47u,    FUNC_CMOS_PCLK,		FPIOA_DRIVING_0,  0u,     0u,      0u,      0u,      0u,  0u,  0u,     0u,   1u,    0u,      0u,      1u,  0u,      0u,       0u,     0u }
 		};
 
-#define	KNBCNF		(sizeof(aGPIO_Cnf)/sizeof(mainGpio_t))
+#define	KNBCNF		(sizeof(aGPIO_Cnf) / sizeof(mainGpio_t))
 
 	sysctl->clk_en_cent.apb0_clk_en  = 1u;			// Turn on APB0
 	sysctl->clk_en_peri.fpioa_clk_en = 1u;			// Turn on the FPIOA

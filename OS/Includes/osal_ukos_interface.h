@@ -12,10 +12,10 @@
 ; Project:	uKOS-X
 ; Goal:		Osal kernel interface for standalone libraries.
 ;
-;			This file export the major kernel and uKOS-X components necessary to
+;			This file exports the major kernel and uKOS-X components necessary to
 ;			build standalone libraries that use the kernel (i.e. TinyUSB, FatFs, etc.).
 ;
-;			Tipically, the following components are needed:
+;			Typically, the following components are needed:
 ;			mbox
 ;			sema
 ;			mutx
@@ -108,7 +108,7 @@ typedef	struct	mcnf			mcnf_t;
 #define	KERR_KERN_NOERR			0								// No error
 #define	KWAIT_INFINITY			((uint32_t)(-1))				// Waiting forever
 #define	KWAIT_REMAINING_TIMEOUT	((uint32_t)(-2))				// Waiting for the remaining timeout
-#define	UNUSED(x)				(void)(x)						// Unused variable
+#define	UNUSED(x)				((void)(x))						// Unused variable
 
 // List equates
 // ------------
@@ -208,7 +208,7 @@ struct spec {
 	const	char_t				*oText;														// Ptr on the process identifier text
 			uintptr_t			*oStackStart;												// Ptr on the begin of the process stack
 			uintptr_t			*oStack;													// Ptr on the process stack (has to be aligned to boundary of 8-bytes)
-			uint32_t			oStackSize;													// Size (number of uint32_t) of the process stack
+			uint32_t			oStackSize;													// Stack size in uintptr_t words
 
 			void				(*oCode)(const void *argument);								// Ptr on the process code
 
@@ -250,7 +250,7 @@ struct work {
 			#define				BPROC_INSTALLED				1u								// Process installed
 			#define				BPROC_RUNNING				2u								// Process running
 			#define				BPROC_SUSP_TIME				3u								// Process suspended for a time
-			#define				BPROC_SUSP_SIGN				4u								// Process suspended for an signal
+			#define				BPROC_SUSP_SIGN				4u								// Process suspended for a signal
 			#define				BPROC_SUSP_SEMA				5u								// Process suspended for a semaphore
 			#define				BPROC_SUSP_MUTX				6u								// Process suspended for a mutex
 			#define				BPROC_SUSP_MBOX_E			7u								// Process suspended for a mailbox (empty)
@@ -262,13 +262,13 @@ struct work {
 			uint32_t			oNestedPrivilege;											// Nested privilege elevation counter
 			int32_t				oStatus;													// Status
 			uint32_t			oTimeout;													// Process timeout
-			uint16_t			oSkip;														// Number of time that the process was skipped
+			uint16_t			oSkip;														// Number of times that the process was skipped
 			priority_t			oDynamicPriority;											// Process priority	dynamic
 			void				*oLocal;													// Ptr on a general local structure
 };
 
 struct stts {
-			uint64_t			oNbExecutions;												// Number of time that the process has been scheduled
+			uint64_t			oNbExecutions;												// Number of times that the process has been scheduled
 			uint64_t			oNbKernCalls;												// Number of uKernel system calls
 
 			#if (KKERN_WITH_STATISTICS_S == true)

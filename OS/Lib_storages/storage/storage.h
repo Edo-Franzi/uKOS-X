@@ -67,7 +67,9 @@
 typedef	enum : uint32_t {
 			KSDCARD = (((uint32_t)'s'<<24u) | ((uint32_t)'d'<<16u) | ((uint32_t)'c'<<8u) | (uint32_t)'d'),	// sdcard manager
 			KSDNAND = (((uint32_t)'s'<<24u) | ((uint32_t)'d'<<16u) | ((uint32_t)'n'<<8u) | (uint32_t)'d'),	// sdnand manager
-			KFLASH	= (((uint32_t)'s'<<24u) | ((uint32_t)'f'<<16u) | ((uint32_t)'l'<<8u) | (uint32_t)'h')	// flash manager
+			KFLASH	= (((uint32_t)'s'<<24u) | ((uint32_t)'f'<<16u) | ((uint32_t)'l'<<8u) | (uint32_t)'0'),	// flash manager (alias flash 0)
+			KFLASH0	= (((uint32_t)'s'<<24u) | ((uint32_t)'f'<<16u) | ((uint32_t)'l'<<8u) | (uint32_t)'0'),	// flash 0
+			KFLASH1	= (((uint32_t)'s'<<24u) | ((uint32_t)'f'<<16u) | ((uint32_t)'l'<<8u) | (uint32_t)'1')	// flash 1
 } storage_manager_t;
 
 // For ioctl (!! Maintain the same order than suggested by FatFs)

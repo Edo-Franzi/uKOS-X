@@ -239,8 +239,8 @@ LIBX_P			+= $(PATH_OSYS)/Lib_serials/cdc1/cdc1.c
 CONF_SYSTEM		+= -DCONFIG_MAN_SERIAL_S
 LIBX_P			+= $(PATH_OSYS)/Lib_serials/serial/serial.c
 # With the FLASH manager
-CONF_SYSTEM		+= -DCONFIG_MAN_FLASH_S
-LIBX_P			+= $(PATH_OSYS)/Lib_storages/flash/flash.c
+CONF_SYSTEM		+= -DCONFIG_MAN_FLASH0_S
+LIBX_P			+= $(PATH_OSYS)/Lib_storages/flash0/flash0.c
 # With the SDCARD manager
 CONF_SYSTEM		+= -DCONFIG_MAN_SDCARD_S
 LIBX_P			+= $(PATH_OSYS)/Lib_storages/sdcard/sdcard.c
@@ -260,7 +260,7 @@ LIBX_P			+=  											$(PATH_BASE)/Lib_peripherals/led/stub_led.c
 LIBX_P			+=  											$(PATH_BASE)/Lib_peripherals/switch/stub_switch.c
 LIBX_P			+=												$(PATH_BASE)/Lib_storages/sdcard/stub_sdcard.c
 LIBX_P			+=												$(PATH_BASE)/Lib_storages/sdnand/stub_sdnand.c
-LIBX_P			+=												$(PATH_BASE)/Lib_storages/flash/stub_flash.c
+LIBX_P			+=												$(PATH_BASE)/Lib_storages/flash0/stub_flash0.c
 LIBX_P			+= 												$(PATH_COMX)/Lib_generics/asmp/stub_asmp_hsem.c
 
 # The Lib_xxxx components (user)

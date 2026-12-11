@@ -12,7 +12,7 @@
 ; Project:	uKOS-X
 ; Goal:		Kern - Memory pools.
 ;
-;			This module implements the software primitives.
+;			This module implements the memory pool primitives.
 ;
 ;			Memory pool system calls
 ;			------------------------
@@ -158,20 +158,20 @@ extern	int32_t	kern_setPool(pool_t *handle, const pcnf_t *configure);
  * \endcode
  *
  * \param[in]	*handle			Ptr on the handle
- * \param[out]	**address		Ptr on the pool address
+ * \param[out]	**address		Pointer to the allocated block address
  * \param[in]	timeout			Timeout (1-ms of resolution)
  *								KWAIT_INFINITY, waiting forever
  *								KWAIT_REMAINING_TIMEOUT, waiting for the remaining timeout
  * \return		KERR_KERN_NOERR	OK
  * \return		KERR_KERN_NOPOI	The memory pool does not exist
  * \return		KERR_KERN_PONCF	The memory pool is not configured
- * \return		KERR_KERN_BKFUL	No more block
+ * \return		KERR_KERN_BKFUL	No more blocks available
  *
  */
 extern	int32_t	kern_allocateBlock(pool_t *handle, void **address, uint32_t timeout);
 
 /*!
- * \brief deallocate a block in a memory pool
+ * \brief Deallocate a block in a memory pool
  *
  * Call example in C:
  *
@@ -184,7 +184,7 @@ extern	int32_t	kern_allocateBlock(pool_t *handle, void **address, uint32_t timeo
  * \endcode
  *
  * \param[in]	*handle			Ptr on the handle
- * \param[in]	*address		Ptr on the pool address
+ * \param[in]	*address		Pointer to the allocated block address
  * \return		KERR_KERN_NOERR	OK
  * \return		KERR_KERN_NOPOI	The memory pool does not exist
  * \return		KERR_KERN_PONCF	The memory pool is not configured

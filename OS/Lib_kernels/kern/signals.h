@@ -26,7 +26,7 @@
 ;			int32_t	kern_clearPendingSignal(sign_t *handle, uint32_t toClearMask);
 ;			int32_t	kern_killSignalGroup(sign_t *handle);
 ;			int32_t	kern_killBitSignal(sign_t *handle, uint8_t bitSignal);
-;			int32_t	kern_getSignalGroupById(char_t *identifier, sign_t **handle);
+;			int32_t	kern_getSignalGroupById(const char_t *identifier, sign_t **handle);
 ;
 ;   (c) 2025-2026, Edo. Franzi
 ;   --------------------------
@@ -143,7 +143,7 @@ extern	int32_t	kern_createBitSignal(sign_t *handle, uint8_t *bitSignal);
  *
  * \code{.c}
  * int32_t      status;
- * uint32_t     Signals;
+ * uint32_t     signals;
  * sign_t       *signalGroup;
  * proc_t       *toProcess;
  *
@@ -190,11 +190,11 @@ extern	int32_t	kern_signalSignal(sign_t *handle, uint32_t signals, proc_t *toPro
  * sign_t       *signalGroup;
  * proc_t       *fromProcess;
  *
- * #define    BMYSIGNAL    3
+ * #define    BMYSIGNAL    3u
  *
  *    status = kern_getSignalGroupById(“Chrono trigger”, &signalGroup);
  *
- *    waitSignals = (1u<<BMYSIGNAL)
+ *    waitSignals = (1u<<BMYSIGNAL);
  *    status = kern_waitSignal(signalGroup, &waitSignals, fromProcess, 1000);
  * \endcode
  *
@@ -225,7 +225,7 @@ extern	int32_t	kern_waitSignal(sign_t *handle, uint32_t *signals, proc_t *fromPr
  *
  * \code{.c}
  * int32_t      status;
- * uint32_t     signal = 0x00000003
+ * uint32_t     signal = 0x00000003;
  * sign_t       *signalGroup;
  *
  *    status = kern_getWaitingSignalMask(signalGroup, &signal);
@@ -246,7 +246,7 @@ extern	int32_t kern_getWaitingSignalMask(sign_t *handle, uint32_t *waitingSignal
  *
  * \code{.c}
  * int32_t      status;
- * uint32_t     mask = 0x00000003
+ * uint32_t     mask = 0x00000003;
  * sign_t       *signalGroup;
  *
  *    status = kern_clearPendingSignal(signalGroup, mask);
@@ -272,7 +272,7 @@ extern	int32_t kern_clearPendingSignal(sign_t *handle, uint32_t toClearMask);
  *    status = kern_killSignalGroup(signalGroup);
  * \endcode
  *
- * - If (process still connected to the signal list)
+ * - If (a process is still connected to the signal list)
  *   - Then return error
  *
  * \param[in]	*handle			Ptr on the handle

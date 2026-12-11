@@ -1,16 +1,16 @@
 /*
-; stub_flash.
-; ===========
+; stub_flash0.
+; ============
 ;
 ; SPDX-License-Identifier: MIT
 ; SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
 ;
 ;------------------------------------------------------------------------
-; Author:	Edo. Franzi		The 2026-06-16
+; Author:	Edo. Franzi		The 2025-01-01
 ; Modifs:
 ;
 ; Project:	uKOS-X
-; Goal:		stub for the connection of the "flash" manager device by qspi device.
+; Goal:		stub for the connection of the "flash0" manager device by spi0 device.
 ;
 ;   (c) 2025-2026, Edo. Franzi
 ;   --------------------------
@@ -48,35 +48,85 @@
 */
 
 #include	"uKOS.h"
-#include	"W25Q128J/W25Q128J.h"
+#include	"MX25R6435/MX25R6435.h"
+#include	"shared_spi0/shared_spi0.h"
 
 // Connect the physical device to the logical manager
 // --------------------------------------------------
 
-#define	model_flash_qspi_init			stub_flash_init
-#define	model_flash_qspi_initialise		stub_flash_initialise
-#define	model_flash_qspi_isPresent		stub_flash_isPresent
-#define	model_flash_qspi_read			stub_flash_read
-#define	model_flash_qspi_write			stub_flash_write
-#define	model_flash_qspi_ioctl			stub_flash_ioctl
+#define	model_flash_spi_init		stub_flash0_init
+#define	model_flash_spi_initialise	stub_flash0_initialise
+#define	model_flash_spi_isPresent	stub_flash0_isPresent
+#define	model_flash_spi_read		stub_flash0_read
+#define	model_flash_spi_write		stub_flash0_write
+#define	model_flash_spi_ioctl		stub_flash0_ioctl
 
-#define	QSPI							QUADSPI
-#define	KQSPI_SPEED						50000000u
-#define	KQSPI_FREQUENCY					KFREQUENCY_AHB3
-#define	KQSPI_READ_CHUNK				1024u
+enum {
+		KFLASH_INIT = 0u,
+		KFLASH_RESERVE_SPI,
+		KFLASH_RELEASE_SPI,
+		KFLASH_SELECT,
+		KFLASH_DESELECT
+};
 
 // Model callbacks
 // ---------------
 
 /*
- * \brief cb_enable
+ * \brief cb_control
  *
- * - Enable the qspi
+ * - Control of the SPI interface
+ *   - Initialise
+ *   - Select
+ *   - Deselect
  *
  */
-static	void	cb_enable(void) {
+static	void	cb_control(uint8_t mode) {
 
-	RCC->AHB3ENR |= RCC_AHB3ENR_QSPIEN;
+	switch (mode) {
+		case KFLASH_INIT: {
+			GPIOB->ODR |= (1u<<BSEL_FLASH);
+
+			GPIOA->ODR |= (1u<<BRZ_FLASH);
+			kern_suspendProcess(1u);
+			GPIOA->ODR &= (uint32_t)~(1u<<BRZ_FLASH);
+			kern_suspendProcess(1u);
+
+			GPIOA->ODR |= (1u<<BRZ_FLASH);
+			break;
+		}
+		case KFLASH_RESERVE_SPI: {
+			RESERVE_SHARED_SPI0(KMEMORY);
+			break;
+		}
+		case KFLASH_RELEASE_SPI: {
+			RELEASE_SHARED_SPI0;
+			break;
+		}
+		case KFLASH_SELECT: {
+			shared_spi0_select(KMEMORY);
+			break;
+		}
+		default:
+		case KFLASH_DESELECT: {
+			shared_spi0_deselect(KMEMORY);
+			break;
+		}
+	}
 }
 
-#include	"model_flash_qspi.c_inc"
+/*
+ * \brief cb_writeRead
+ *
+ * - Write / read
+ *
+ */
+static	uint8_t		cb_writeRead(uint8_t data) {
+	uint8_t		wRData;
+
+	wRData = data;
+	shared_spi0_writeRead(&wRData);
+	return (wRData);
+}
+
+#include	"model_flash_spi.c_inc"

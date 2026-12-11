@@ -110,21 +110,21 @@ struct uKOS_module {
 			#define				BCORE_3					3u													// Only for core 3
 };
 
-#define	MODULE(name, family, idModule, init, execution, clean, revision, flag, executionCore)															\
-	C_DECLARE	const	uKOS_module_t		a##name##_Specifications = {																				\
-												.oIdModule		 = ( ((uint32_t)family<<24u) | ((uint32_t)idModule<<8u) | ((uint32_t)(uint8_t)'_')),	\
-												.oStrApplication = aStrApplication,																		\
-												.oStrHelp		 = aStrHelp,																			\
-												.oInit			 = (int32_t (*)(uint32_t argc, const char_t *argv[]))init,								\
-												.oExecution		 = (int32_t (*)(uint32_t argc, const char_t *argv[]))execution,							\
-												.oClean			 = (int32_t (*)(uint32_t argc, const char_t *argv[]))clean,								\
-												.oStrRevision	 = revision,																			\
-												.oFlag			 = flag,																				\
-												.oExecutionCore	 = executionCore																		\
-											};																											\
-	C_DECLARE	const	uKOS_directory_t	dir##name [[gnu::section(".directory")]] = {																\
-												.oModuleLocation = KBUILD_IN,																			\
-												.oModule		 = (const uKOS_module_t *)&a##name##_Specifications										\
+#define	MODULE(name, family, idModule, init, execution, clean, revision, flag, executionCore)																\
+	C_DECLARE	const	uKOS_module_t		a##name##_Specifications = {																					\
+												.oIdModule		 = ( ((uint32_t)(family)<<24u) | ((uint32_t)(idModule)<<8u) | ((uint32_t)(uint8_t)'_')),	\
+												.oStrApplication = aStrApplication,																			\
+												.oStrHelp		 = aStrHelp,																				\
+												.oInit			 = (int32_t (*)(uint32_t argc, const char_t *argv[]))(init),								\
+												.oExecution		 = (int32_t (*)(uint32_t argc, const char_t *argv[]))(execution),							\
+												.oClean			 = (int32_t (*)(uint32_t argc, const char_t *argv[]))(clean),								\
+												.oStrRevision	 = (revision),																				\
+												.oFlag			 = (flag),																					\
+												.oExecutionCore	 = (executionCore)																			\
+											};																												\
+	C_DECLARE	const	uKOS_directory_t	dir##name [[gnu::section(".directory")]] = {																	\
+												.oModuleLocation = KBUILD_IN,																				\
+												.oModule		 = (const uKOS_module_t *)&a##name##_Specifications											\
 											}
 
 // ID of the library families
@@ -325,9 +325,10 @@ enum : uint32_t {
 enum : uint32_t {
 			KNUM_SDCARD			   = (((uint32_t)'0'<<8u) + (uint32_t)'0'),									// sdcard manager
 			KNUM_SDNAND			   = (((uint32_t)'0'<<8u) + (uint32_t)'1'),									// sdnand manager
-			KNUM_FLASH			   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// flash manager
-			KNUM_STORAGE		   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// storage manager
-			KNUM_FSYS			   = (((uint32_t)'0'<<8u) + (uint32_t)'4')									// fsys manager
+			KNUM_FLASH0			   = (((uint32_t)'0'<<8u) + (uint32_t)'2'),									// flash0 manager
+			KNUM_FLASH1			   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// flash1 manager
+			KNUM_STORAGE		   = (((uint32_t)'0'<<8u) + (uint32_t)'4'),									// storage manager
+			KNUM_FSYS			   = (((uint32_t)'0'<<8u) + (uint32_t)'5')									// fsys manager
 };
 
 // Applications

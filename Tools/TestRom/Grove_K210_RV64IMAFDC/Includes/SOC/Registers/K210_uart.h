@@ -49,6 +49,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 // UART FCR Register
 // -----------------
 
@@ -158,3 +160,5 @@ typedef	struct	_uart {
 #define	uart1	((volatile	uart_t *)0x50210000u)
 #define	uart2	((volatile	uart_t *)0x50220000u)
 #define	uart3	((volatile	uart_t *)0x50230000u)
+
+// NOLINTEND(bugprone-reserved-identifier)

@@ -85,7 +85,6 @@ MODULE(
 
 static	mutx_t		*vFsys_API[KNB_CORES];
 
-
 		#if (KNB_CORES > 1)
 		spinlock_t	vFsys = SPIN_LOCK_INIT;
 		#endif

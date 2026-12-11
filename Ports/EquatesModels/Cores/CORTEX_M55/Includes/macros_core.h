@@ -90,7 +90,7 @@
 								do {																							\
 									extern	proc_t	*vKern_runProc[KNB_CORES]; 													\
 																																\
-									if (vKern_runProc[(uint32_t)core]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {		\
+									if (vKern_runProc[(uint32_t)(core)]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {	\
 										PREEMPTION;																				\
 									}																							\
 								} while (0)
@@ -154,7 +154,7 @@
 
 #if (!defined(GET_ADDRESS_CALLER))
 #define GET_ADDRESS_CALLER(address)																								\
-								address = core_getLR()
+								((address) = core_getLR())
 #endif
 
 #if (!defined(CALL_FNCT_ELEVATION))
@@ -180,11 +180,11 @@
 // -------------------
 
 #if (!defined(INTERRUPTION_SET))
-#define	INTERRUPTION_SET		core_setBASEPRI((uint32_t)KINT_IMASK_ALL<<(uint32_t)KNVIC_PRIORITY_SHIFT)
+#define	INTERRUPTION_SET		core_setBASEPRI((uint32_t)(KINT_IMASK_ALL)<<(uint32_t)(KNVIC_PRIORITY_SHIFT))
 #endif
 
 #if (!defined(INTERRUPTION_SET_PERIPH))
-#define	INTERRUPTION_SET_PERIPH	core_setBASEPRI((uint32_t)KINT_IMASK_PERIPHERALS<<(uint32_t)KNVIC_PRIORITY_SHIFT)
+#define	INTERRUPTION_SET_PERIPH	core_setBASEPRI((uint32_t)(KINT_IMASK_PERIPHERALS)<<(uint32_t)(KNVIC_PRIORITY_SHIFT))
 #endif
 
 #if (!defined(INTERRUPTION_OFF_HARD))
@@ -212,7 +212,7 @@
 																																\
 								saveBASEPRI = core_getBASEPRI();																\
 								(void)saveBASEPRI;																				\
-								core_setBASEPRI((uint32_t)KINT_IMASK_OFF<<(uint32_t)KNVIC_PRIORITY_SHIFT)
+								core_setBASEPRI((uint32_t)(KINT_IMASK_OFF)<<(uint32_t)(KNVIC_PRIORITY_SHIFT))
 #endif
 
 #if (!defined(INTERRUPTION_RESTORE))
@@ -221,19 +221,23 @@
 
 #if (!defined(RETURN_INT_RESTORE))
 #define	RETURN_INT_RESTORE(status)																								\
-								INTERRUPTION_RESTORE;																			\
-								return (status)
+								do {																							\
+									INTERRUPTION_RESTORE;																		\
+									return (status);																			\
+								} while (0)
 #endif
 
 #if (!defined(INTERRUPTION_OFF_CRITICAL))
 #define	INTERRUPTION_OFF_CRITICAL(savemMask)																					\
-								savemMask = core_getBASEPRI();																	\
-								core_setBASEPRI((uint32_t)KINT_IMASK_OFF<<(uint32_t)KNVIC_PRIORITY_SHIFT)
+								do {																							\
+									(savemMask) = core_getBASEPRI();															\
+									core_setBASEPRI((uint32_t)(KINT_IMASK_OFF)<<(uint32_t)(KNVIC_PRIORITY_SHIFT));				\
+								} while (0)
 #endif
 
 #if (!defined(INTERRUPTION_RESTORE_CRITICAL))
 #define	INTERRUPTION_RESTORE_CRITICAL(savemMask)																				\
-								core_setBASEPRI(savemMask)
+								core_setBASEPRI((savemMask))
 #endif
 
 #if (!defined(WAITING_INTERRUPTION))
@@ -250,24 +254,23 @@
 
 #if (!defined(GET_CURRENT_PROCESS_STACK))
 #define GET_CURRENT_PROCESS_STACK(stack)										 												\
-								stack = core_getPSP()
+								((stack) = core_getPSP())
 #endif
 
 #if (!defined(EXCEPTION_SPECIFIC_HANDLER))
 #define KEXCEPTION				0u
 
-extern	volatile	bool	vPriv_insideException[KNB_CORES];
-extern				void	(*vExce_indExcVectors[KNB_CORES][KNB_EXCEPTIONS])(void);
+extern	void	(*vExce_indExcVectors[KNB_CORES][KNB_EXCEPTIONS])(void);
 
 [[noreturn]]
-extern				void	model_coreDump_displayExceptions(uintptr_t lr, uintptr_t *msp);
+extern	void	model_coreDump_displayExceptions(uintptr_t lr, uintptr_t *msp);
 
 #define	EXCEPTION_SPECIFIC_HANDLER(exc)																							\
 								void exc##_local_IRQHandler(uintptr_t lr, uintptr_t *msp) {										\
 									uint32_t	core = GET_RUNNING_CORE;														\
 									void		(*go)(void);																	\
 																																\
-									go = vExce_indExcVectors[core][(int32_t)exc##_IRQn + (int32_t)KNB_EXCEPTIONS];				\
+									go = vExce_indExcVectors[core][(int32_t)(exc##_IRQn) + (int32_t)KNB_EXCEPTIONS];			\
 									if (go == nullptr) {																		\
 										model_coreDump_displayExceptions(lr, msp);												\
 									}																							\
@@ -300,7 +303,7 @@ extern	void	model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp);
 									uint32_t	core = GET_RUNNING_CORE;														\
 									void		(*go)(void);																	\
 																																\
-									go = vExce_indIntVectors[core][(int32_t)irq##_IRQn];										\
+									go = vExce_indIntVectors[core][(int32_t)(irq##_IRQn)];										\
 									if (go == nullptr) {																		\
 										model_coreDump_displayInterruptions(lr, msp);											\
 									}																							\
@@ -324,11 +327,11 @@ extern	void	model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp);
 // --------------------
 
 #if (!defined(SET_PSP_STACK))
-#define	SET_PSP_STACK(stack)	core_setPSP((uintptr_t)stack)
+#define	SET_PSP_STACK(stack)	core_setPSP((uintptr_t)(stack))
 #endif
 
 #if (!defined(SET_MSP_STACK))
-#define	SET_MSP_STACK(stack)	core_setMSP((uintptr_t)stack)
+#define	SET_MSP_STACK(stack)	core_setMSP((uintptr_t)(stack))
 #endif
 
 #if (!defined(SET_THREAD_STACK))

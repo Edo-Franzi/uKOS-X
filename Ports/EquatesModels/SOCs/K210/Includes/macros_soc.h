@@ -74,9 +74,11 @@
 // --------------
 
 #define	BAUDRATE(ck, baudrate, H, L, F)																							\
-								H = (ck / baudrate)>>12u; 																		\
-								L = ((ck / baudrate) - (H<<12u)) / 16u;															\
-								F = ((ck / baudrate) - (H<<12u)) - (L * 16u)
+								do {																							\
+									(H) = ((ck) / (baudrate))>>12u;																\
+									(L) = (((ck) / (baudrate)) - ((H)<<12u)) / 16u;												\
+									(F) = (((ck) / (baudrate)) - ((H)<<12u)) - ((L) * 16u);										\
+								} while (0)
 
 // Interruption macros
 // -------------------

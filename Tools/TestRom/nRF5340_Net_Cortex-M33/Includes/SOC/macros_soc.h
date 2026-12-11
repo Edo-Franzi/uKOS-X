@@ -72,7 +72,7 @@
 
 // bd = (baudrate * 2'32 / 16000000) + 0x800 & 0xFFFFF000
 
-#define	BAUDRATE_NRF(baudrate)	(((baudrate * 268u) + 0x800u) & 0xFFFFF000u)
+#define	BAUDRATE_NRF(baudrate)	((((uint32_t)(baudrate) * 268u) + 0x800u) & 0xFFFFF000u)
 
 // Interruption macros
 // -------------------
@@ -130,7 +130,7 @@ enum {
 #define	BKERN_PREEMPTION		28u
 
 #define	EXCEPTION_VECTOR(vectorNb, address)																						\
-								vExce_indExcVectors[GET_RUNNING_CORE][(int32_t)vectorNb + (int32_t)KNB_EXCEPTIONS] = address
+								(vExce_indExcVectors[GET_RUNNING_CORE][(int32_t)(vectorNb) + (int32_t)(KNB_EXCEPTIONS)] = (address))
 
 #define	INTERRUPT_VECTOR(vectorNb, address)																						\
-								vExce_indIntVectors[GET_RUNNING_CORE][vectorNb] = address
+								(vExce_indIntVectors[GET_RUNNING_CORE][(vectorNb)] = (address))

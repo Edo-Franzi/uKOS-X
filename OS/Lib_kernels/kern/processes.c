@@ -322,7 +322,7 @@ int32_t	kern_createProcess(const spec_t *specification, const void *argument, pr
  * int32_t    status;
  * proc_t     *process;
  *
- *    status = kern_killProcess();
+ *    status = kern_killProcess(process);
  * \endcode
  *
  * - Disconnect a process from the list to which it is connected
@@ -490,9 +490,9 @@ int32_t	kern_setPriority(proc_t *handle, priority_t priority) {
  * Call example in C:
  *
  * \code{.c}
- * int32_t    status;
- * uint8_t    priority
- * proc_t     *process;
+ * int32_t       status;
+ * priority_t    priority
+ * proc_t        *process;
  *
  *    status = kern_getPriority(process, &priority);
  * \endcode

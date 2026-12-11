@@ -49,6 +49,8 @@
 
 #pragma	once
 
+// NOLINTBEGIN(bugprone-reserved-identifier)
+
 // TIMER devices number
 // --------------------
 
@@ -105,3 +107,5 @@ typedef	struct	[[gnu::packed, gnu::aligned(4)]] _kendryte_timer {
 #define	timer0	((volatile	kendryte_timer_t *)0x502D0000u)
 #define	timer1	((volatile	kendryte_timer_t *)0x502E0000u)
 #define	timer2	((volatile	kendryte_timer_t *)0x502F0000u)
+
+// NOLINTEND(bugprone-reserved-identifier)

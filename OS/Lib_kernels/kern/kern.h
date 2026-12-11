@@ -52,7 +52,7 @@
 ;			int32_t	kern_waitSemaphore(sema_t *handle, uint32_t timeout);
 ;			int32_t	kern_killSemaphore(sema_t *handle);
 ;			int32_t	kern_restartSemaphore(sema_t *handle);
-;			int32_t	kern_getSemaphoreById(const char_t identifier, sema_t **handle);
+;			int32_t	kern_getSemaphoreById(const char_t *identifier, sema_t **handle);
 ;
 ; 			Mutex system calls
 ; 			------------------
@@ -62,7 +62,7 @@
 ;			int32_t	kern_lockMutex(mutx_t *handle, uint32_t timeout);
 ;			int32_t	kern_killMutex(mutx_t *handle);
 ;			int32_t	kern_restartMutex(mutx_t *handle);
-;			int32_t	kern_getMutexById(const char_t identifier, mutx_t **handle);
+;			int32_t	kern_getMutexById(const char_t *identifier, mutx_t **handle);
 ;
 ;			Mailbox system calls
 ;			--------------------
@@ -87,7 +87,7 @@
 ;			int32_t	kern_clearPendingSignal(sign_t *handle, uint32_t toClearMask);
 ;			int32_t	kern_killSignalGroup(sign_t *handle);
 ;			int32_t	kern_killBitSignal(sign_t *handle, uint8_t bitSignal);
-;			int32_t	kern_getSignalGroupById(char_t *identifier, sign_t **handle);
+;			int32_t	kern_getSignalGroupById(const char_t *identifier, sign_t **handle);
 ;
 ;			Software timer system calls
 ;			---------------------------
@@ -141,7 +141,7 @@
 ;			pools					POOL				pool_t
 ;			preciseSignals			PRCS				prcs_t
 ;			privileges				-					-
-;			processes				PROC				proc_t, spec_t, work_t, stts
+;			processes				PROC				proc_t, spec_t, work_t, stts_t
 ;			scheduler				-					-
 ;			semaphores				SEMA				sema_t
 ;			signals					SIGN				sign_t
@@ -253,7 +253,7 @@ static_assert((KKERN_NB_SIGNALS >= 1u), "KKERN_NB_SIGNALS shall be >= 1");
 #define	KKERN_NB_PRECISE_SIGNALS	8u
 #endif
 
-#define	KKERN_NB_PRCS_CHECK(x)		((x * KKERN_NB_SIGNALS) >= x)
+#define	KKERN_NB_PRCS_CHECK(x)		(((x) * KKERN_NB_SIGNALS) >= (x))
 static_assert(KKERN_NB_PRCS_CHECK(KKERN_NB_PRECISE_SIGNALS), "KKERN_NB_SIGNALS cannot be 0 when KKERN_NB_PRECISE_SIGNALS > 0");
 
 // The kernel temporal (in ms)
@@ -289,7 +289,7 @@ static_assert(KKERN_NB_PRCS_CHECK(KKERN_NB_PRECISE_SIGNALS), "KKERN_NB_SIGNALS c
 enum {
 		KKERN_NOT_READY	= 0u,									// Kernel not ready
 		KKERN_INITIALISED,										// Kernel Initialised
-		KKERN_RUNNING											// KernelRunning
+		KKERN_RUNNING											// Kernel Running
 };
 
 // Critical sections
@@ -530,9 +530,9 @@ extern	int32_t	kern_setSerialForProcess(proc_t *handle, serialManager_t serialMa
  * Call example in C:
  *
  * \code{.c}
- * int32_t    status;
- * proc_t     *process;
- *            uint32_t    serialManager;
+ * int32_t            status;
+ * proc_t             *process;
+ * serialManager_t    serialManager;
  *
  *    status = kern_getSerialForProcess(process, &serialManager);
  * \endcode
@@ -561,6 +561,7 @@ extern	int32_t	kern_getSerialForProcess(proc_t *handle, serialManager_t *serialM
  *        case: KKERN_NOT_READY    { … break; }
  *        case: KKERN_INITIALISED  { … break; }
  *        case: KKERN_RUNNING      { … break; }
+ *    }
  * \endcode
  *
  * - This function returns the state of the uKernel

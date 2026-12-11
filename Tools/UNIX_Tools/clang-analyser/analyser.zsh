@@ -15,7 +15,7 @@
 #			and use clang-tidy as linter tool.
 #
 #			Usage:
-#				alias run-analyser='$PATH_UKOS_X_PACKAGE/Tools/UNIX_Tools/clang-analyser/analyser.sh'
+#				alias run-analyser='$PATH_UKOS_X_PACKAGE/Tools/UNIX_Tools/clang-analyser/analyser.zsh'
 #				cd variant
 #				run-analyser
 #
