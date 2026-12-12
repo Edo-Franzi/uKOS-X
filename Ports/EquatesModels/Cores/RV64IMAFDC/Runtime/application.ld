@@ -74,7 +74,7 @@
 ;------------------------------------------------------------------------
 */
 
-_lnApplication	= (linker_enDATA - linker_stTEXT);	/* Length of the application 	*/
+lnApplication	= (linker_enDATA - linker_stTEXT);	/* Length of the application 	*/
 
 SECTIONS {
 	.text : {

@@ -187,10 +187,10 @@ MAIN_ENTRY(argc, argv[]) {
 
 	CPP_INIT_ARRAYS;
 
+// NOLINTBEGIN(misc-const-correctness)
+
 // Specifications for the processes
 
-// NOLINTBEGIN(misc-const-correctness)
-//
 	PROCESS_STACKMALLOC(
 		0,									// Index
 		specification_0,					// Specifications (just use vSpecification_x)
@@ -201,6 +201,8 @@ MAIN_ENTRY(argc, argv[]) {
 		KSYST,								// Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
 		KKERN_PRIORITY_HIGH_02				// KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14. KKERN_PRIORITY_LOW_15 is reserved for the idle process
 	);
+
+// NOLINTEND(misc-const-correctness)
 
 	if (kern_createProcess(&specification_0, nullptr, &process_0) != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
 	return (EXIT_OS_SUCCESS_CLI);

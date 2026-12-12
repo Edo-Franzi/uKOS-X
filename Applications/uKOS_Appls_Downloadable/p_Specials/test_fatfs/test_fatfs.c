@@ -325,21 +325,21 @@ static	void	aProcess_0([[maybe_unused]] const void *argument) {
 // ----------------
 
 	#if (defined(WITH_SDCARD_S))
-	test_create(&fp_sdcard_1,	DRIVE_SDCARD	"/Poppett/test_1.txt", FA_CREATE_ALWAYS | FA_WRITE);
-	test_create(&fp_sdcard_2,	DRIVE_SDCARD	"/Muppett/test_2.txt", FA_CREATE_ALWAYS | FA_WRITE);
-	test_create(&fp_sdcard_3,	DRIVE_SDCARD	"/Floppet/test_3.txt", FA_CREATE_ALWAYS | FA_WRITE);
+	test_create(&fp_sdcard_1,	DRIVE_SDCARD	"/Poppett/test_1.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+	test_create(&fp_sdcard_2,	DRIVE_SDCARD	"/Muppett/test_2.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+	test_create(&fp_sdcard_3,	DRIVE_SDCARD	"/Floppet/test_3.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
 	#endif
 
 	#if (defined(WITH_SDNAND_S))
-	test_create(&fp_sdnand_1,	DRIVE_SDNAND	"/Buzz/test_1.txt",	   FA_CREATE_ALWAYS | FA_WRITE);
-	test_create(&fp_sdnand_2,	DRIVE_SDNAND	"/Neil/test_2.txt",	   FA_CREATE_ALWAYS | FA_WRITE);
-	test_create(&fp_sdnand_3,	DRIVE_SDNAND	"/Collins/test_3.txt", FA_CREATE_ALWAYS | FA_WRITE);
+	test_create(&fp_sdnand_1,	DRIVE_SDNAND	"/Buzz/test_1.txt",	   (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+	test_create(&fp_sdnand_2,	DRIVE_SDNAND	"/Neil/test_2.txt",	   (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+	test_create(&fp_sdnand_3,	DRIVE_SDNAND	"/Collins/test_3.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
 	#endif
 
 	#if (defined(WITH_FLASH_S))
-	test_create(&fp_flash_1,	DRIVE_FLASH		"/Snuppet/test_1.txt", FA_CREATE_ALWAYS | FA_WRITE);
-	test_create(&fp_flash_2,	DRIVE_FLASH		"/Bloopet/test_2.txt", FA_CREATE_ALWAYS | FA_WRITE);
-	test_create(&fp_flash_3,	DRIVE_FLASH		"/Truppet/test_3.txt", FA_CREATE_ALWAYS | FA_WRITE);
+	test_create(&fp_flash_1,	DRIVE_FLASH		"/Snuppet/test_1.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+	test_create(&fp_flash_2,	DRIVE_FLASH		"/Bloopet/test_2.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+	test_create(&fp_flash_3,	DRIVE_FLASH		"/Truppet/test_3.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
 	#endif
 
 // Write into the files
@@ -715,7 +715,7 @@ static	void	test_listDirectory(const char_t *path) {
 			UNUSED(res);
 
 			if (fno.fname[0] == 0) { break; }
-			if (fno.fattrib & AM_DIR) {
+			if ((uint32_t)fno.fattrib & (uint32_t)AM_DIR) {
 				(void)dprintf(KSYST, "   <DIR>   %s\n", fno.fname); nbDir++;
 			}
 			else {
@@ -737,15 +737,18 @@ static	void	test_listDirectory(const char_t *path) {
  * - Display the directory tree
  *
  */
+
+// NOLINTBEGIN(misc-no-recursion)
+
 static	void	print_date(uint16_t date, uint16_t time) {
 	uint16_t	years, months, days, hours, minutes, seconds;
 
-	years	= ((date>>9u) + 1980u);
-	months	= (date>>5u) & 0xFu;
-	days	= date & 0x1Fu;
-	hours	= time>>11u;
-	minutes = (time>>5) & 0x3Fu;
-	seconds	= (time & 0x1Fu) * 2u;
+	years	= (uint16_t)(((uint32_t)date>>9u) + 1980u);
+	months	= (uint16_t)(((uint32_t)date>>5u) & 0xFu);
+	days	= (uint16_t)((uint32_t)date & 0x1Fu);
+	hours	= (uint16_t)((uint32_t)time>>11u);
+	minutes	= (uint16_t)(((uint32_t)time>>5u) & 0x3Fu);
+	seconds	= (uint16_t)(((uint32_t)time & 0x1Fu) * 2u);
 
 	(void)dprintf(KSYST, "%02d-%02d-%04d   %02d:%02d:%02d", days, months, years, hours, minutes, seconds);
 }
@@ -768,12 +771,12 @@ static	void	listDirectoryTree(const char *path, uint8_t depth) {
 
 // Directory or file
 
-		if ((localFile.fattrib & AM_DIR) != 0u) { (void)dprintf(KSYST, "  %s/\n",   name); }
-		else									{ (void)dprintf(KSYST, "     %s\n", name); }
+		if (((uint32_t)localFile.fattrib & (uint32_t)AM_DIR) != 0u) { (void)dprintf(KSYST, "  %s/\n", name); }
+		else														{ (void)dprintf(KSYST, "     %s\n", name); }
 
 // Build the next path and check its length
 
-		if ((localFile.fattrib & AM_DIR) != 0u) {
+		if (((uint32_t)localFile.fattrib & (uint32_t)AM_DIR) != 0u) {
 			lnPath = strlen(path);
 			lnName = strlen(name);
 
@@ -798,3 +801,5 @@ static	void	test_listDirectoryTree(const char *path, uint8_t depth) {
 	listDirectoryTree(path, depth);
 	(void)dprintf(KSYST, "\n");
 }
+
+// NOLINTEND(misc-no-recursion)

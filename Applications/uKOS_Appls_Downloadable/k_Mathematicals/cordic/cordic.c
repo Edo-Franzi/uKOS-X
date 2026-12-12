@@ -251,6 +251,8 @@ static	float64_t local_atan2(int32_t y, int32_t x) {
 
 // Rotate the vector and compute the angle
 
+// NOLINTBEGIN(bugprone-signed-bitwise)
+
 	for (i = 0; i < KNB_ITERATION; i++) {
 		if (ly < 0) {
 			yi = ly + (lx>>i);
@@ -264,6 +266,8 @@ static	float64_t local_atan2(int32_t y, int32_t x) {
 			ly = yi;
 			angle_f += tabAtan_f[i];
 		}
+// NOLINTEND(bugprone-signed-bitwise)
+
 	}
 	return (angle_f);
 }

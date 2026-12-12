@@ -249,9 +249,12 @@ MAIN_ENTRY(argc, argv[]) {
  */
 static	void	local_printStatus(decContext set) {
 
-	if ((set.status & DEC_Errors) == 0u) { return; }
+	// NOLINTNEXTLINE(bugprone-signed-bitwise)
+	const	uint32_t	errors = (uint32_t)DEC_Errors;
 
-	set.status &= DEC_Errors;
+	if ((set.status & errors) == 0u) { return; }
+
+	set.status &= errors;
 
 	(void)dprintf(KSYST, "Problem: %s\n", decContextStatusToString(&set));
 }

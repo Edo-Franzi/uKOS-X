@@ -50,13 +50,13 @@
 #include	"uKOS.h"
 
 extern	int32_t			aStart(uint32_t argc, const char_t *argv[]);
-extern	uintptr_t		_lnApplication;
+extern	uintptr_t		lnApplication;
 extern	uKOS_module_t	aUserAppl_Specifications;
 
 [[gnu::section(".header")]]
 const	uKOS_header_t	appHeader = {
 							KMEMU,
 							aStart,
-							(uintptr_t)&_lnApplication,
+							(uintptr_t)&lnApplication,
 							&aUserAppl_Specifications
 						};

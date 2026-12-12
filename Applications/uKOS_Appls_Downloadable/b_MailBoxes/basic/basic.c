@@ -196,7 +196,7 @@ static	void	aProcess_0([[maybe_unused]] const void *argument) {
 // Copy it into a local buffer before to "free" the memory
 
 
-		snprintf((char_t *)bufPtr, sizeRec, "%s", bufRec);
+		(void)snprintf((char_t *)bufPtr, sizeRec, "%s", bufRec);
 		memo_free(bufRec);
 		(void)dprintf(KSYST, "Message size = %"PRIu32"; 0x%016"PRIXPTR" message -> %s\n", sizeRec, (uintptr_t)bufRec, bufPtr);
 		led_toggle(KLED_1);
@@ -234,7 +234,7 @@ static	void	aProcess_1([[maybe_unused]] const void *argument) {
 			exit(EXIT_OS_FAILURE);
 		}
 
-		snprintf((char_t *)bufSnd, sizeSnd, "%s", message);
+		(void)snprintf((char_t *)bufSnd, sizeSnd, "%s", message);
 
 // Send a the message (wait until the FIFO is not full)
 
@@ -279,7 +279,7 @@ static	void	aProcess_2([[maybe_unused]] const void *argument) {
 			exit(EXIT_OS_FAILURE);
 		}
 
-		snprintf((char_t *)bufSnd, sizeSnd, "%s", message);
+		(void)snprintf((char_t *)bufSnd, sizeSnd, "%s", message);
 
 // Send a the message (wait until the FIFO is not full)
 
@@ -324,7 +324,7 @@ static	void	aProcess_3([[maybe_unused]] const void *argument) {
 			exit(EXIT_OS_FAILURE);
 		}
 
-		snprintf((char_t *)bufSnd, sizeSnd, "%s", message);
+		(void)snprintf((char_t *)bufSnd, sizeSnd, "%s", message);
 
 // Send a the message (wait until the FIFO is not full)
 

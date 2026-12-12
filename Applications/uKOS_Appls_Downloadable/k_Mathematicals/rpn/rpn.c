@@ -230,6 +230,8 @@ static	void	aProcess([[maybe_unused]] const void *argument) {
 // If decNumberFromString returns a problem, the command line
 // could be a command. If no, indicate a syntax error.
 
+// NOLINTBEGIN(bugprone-signed-bitwise)
+
 		if ((vSet.status & DEC_Errors) == 0u)  {
 			if (vEnter == true) {				vRpnStack.oX = x; local_printStack(); vEnter = false; }
 			else				{ local_push(); vRpnStack.oX = x; local_printStack(); vEnter = false; }
@@ -237,6 +239,9 @@ static	void	aProcess([[maybe_unused]] const void *argument) {
 		else {
 			local_getCommand(argc, argv);
 		}
+
+// NOLINTEND(bugprone-signed-bitwise)
+
 	}
 
 	memo_free(commandLine);
@@ -285,28 +290,29 @@ MAIN_ENTRY(argc, argv[]) {
 // Local routines
 // ==============
 
-#define	X_Y_OPERATIONS(op, argc, argv)															\
-			do {																				\
-				decNumber	x, y, r;															\
-				decimal64	rd64;																\
-																								\
-				(x) = vRpnStack.oX;																\
-				(y) = vRpnStack.oY;																\
-																								\
-				vSet.status = 0u;																\
-				decNumber##op(&(r), &(y), &(x), &(vSet));										\
-				local_printStatus(1u, &(vSet));													\
-				vSet.status = 0u;																\
-				decimal64FromNumber(&(rd64), &(r), &(vSet));									\
-				local_printStatus(2u, &(vSet));													\
-				vSet.status = 0u;																\
-				decimal64ToString(&(rd64), (vResult));											\
-				local_printStatus(3u, &(vSet));													\
-																								\
-				(void)dprintf(KSYST, "Result = %s\n\n", (vResult));								\
-																								\
-				if (((vSet.status) & DEC_Errors) == 0u) { local_pop(); vRpnStack.oX = (r); }	\
-			} while (0)
+#define X_Y_OPERATIONS(op, argc, argv)																\
+		do {																						\
+			decNumber       x, y, r;																\
+			decimal64       rd64;																	\
+			const uint32_t  errors = (uint32_t)DEC_Errors; /* NOLINT(bugprone-signed-bitwise) */	\
+																									\
+			(x) = vRpnStack.oX;																		\
+			(y) = vRpnStack.oY;																		\
+																									\
+			vSet.status = 0u;																		\
+			decNumber##op(&(r), &(y), &(x), &(vSet));												\
+			local_printStatus(1u, &(vSet));															\
+			vSet.status = 0u;																		\
+			decimal64FromNumber(&(rd64), &(r), &(vSet));											\
+			local_printStatus(2u, &(vSet));															\
+			vSet.status = 0u;																		\
+			decimal64ToString(&(rd64), (vResult));													\
+			local_printStatus(3u, &(vSet));															\
+																									\
+			(void)dprintf(KSYST, "Result = %s\n\n", (vResult));										\
+																									\
+			if (((vSet.status) & errors) == 0u) { local_pop(); vRpnStack.oX = (r); }				\
+		} while (0)
 
 /*
  * \brief local_printStatus
@@ -314,6 +320,9 @@ MAIN_ENTRY(argc, argv[]) {
  * - Display the status of the operation
  *
  */
+
+// NOLINTBEGIN(bugprone-signed-bitwise)
+
 static	void	local_printStatus(uint8_t n, decContext *set) {
 
 	if ((set->status & DEC_Errors) == 0u) { return; }
@@ -322,6 +331,8 @@ static	void	local_printStatus(uint8_t n, decContext *set) {
 
 	(void)dprintf(KSYST, "Problem: n = %d %s\n", n, decContextStatusToString(set));
 }
+
+// NOLINTEND(bugprone-signed-bitwise)
 
 /*
  * \brief local_getCommand

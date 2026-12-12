@@ -146,20 +146,20 @@ static	void	local_LCD_SetWindow(uint16_t start_x, uint16_t start_y, uint16_t end
 
 // X
 
-	data[0] = (uint8_t)((start_x>>8) & 0xFFu);
-	data[1] = (uint8_t)(start_x & 0xFFu);
-	data[2] = (uint8_t)((end_x>>8) & 0xFFu);
-	data[3] = (uint8_t)(end_x & 0xFFu);
+	data[0] = (uint8_t)((uint32_t)start_x>>8u);
+	data[1] = (uint8_t)start_x;
+	data[2] = (uint8_t)((uint32_t)end_x>>8u);
+	data[3] = (uint8_t)end_x;
 
 	tft0_writeCommand(KHORIZONTAL_ADDRESS_SET);
 	tft0_write8(&data[0], 4u);
 
 // Y
 
-	data[0] = (uint8_t)((start_y>>8) & 0xFFu);
-	data[1] = (uint8_t)(start_y & 0xFFu);
-	data[2] = (uint8_t)((end_y>>8) & 0xFFu);
-	data[3] = (uint8_t)(end_y & 0xFFu);
+	data[0] = (uint8_t)((uint32_t)start_y>>8u);
+	data[1] = (uint8_t)start_y;
+	data[2] = (uint8_t)((uint32_t)end_y>>8u);
+	data[3] = (uint8_t)end_y;
 
 	tft0_writeCommand(KVERTICAL_ADDRESS_SET);
 	tft0_write8(&data[0], 4u);

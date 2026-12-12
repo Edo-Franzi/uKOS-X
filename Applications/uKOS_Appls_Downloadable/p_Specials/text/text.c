@@ -51,14 +51,14 @@
 #include	"uKOS.h"
 
 extern	const	char_t			aText[];
-extern			uintptr_t		_lnApplication;
+extern			uintptr_t		lnApplication;
 extern			uKOS_module_t	aUserAppl_Specifications;
 
 [[gnu::section(".header")]]
 const	uKOS_header_t	appHeader = {
 							KMEMU,
 							nullptr,
-							(uintptr_t)&_lnApplication,
+							(uintptr_t)&lnApplication,
 							(const uKOS_module_t *)(const void *)aText
 						};
 

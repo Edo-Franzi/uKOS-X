@@ -154,7 +154,7 @@ static	_ssize_t	local_read(serialManager_t serialManager, void *buf, size_t coun
 extern	void		crt0_exit(int number);
 
 // NOLINTBEGIN(bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp)
-//
+
 // Newlib open - close - read - write functions
 // --------------------------------------------
 
@@ -697,6 +697,7 @@ static	uint8_t	local_inbyte(serialManager_t serialManager) {
 
 	return (byte);
 }
+
 // NOLINTEND(bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp)
 
 #endif

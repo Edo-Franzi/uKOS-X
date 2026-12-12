@@ -432,15 +432,15 @@ static	void	aTest_3(void) {
 
 // Print the supported voltages
 
-		if ((sdCard.oVoltage & 0x001) != 0) { (void)dprintf(KSYST, " - Supported voltage  2.7 to 2.8V\n");   }
-		if ((sdCard.oVoltage & 0x002) != 0) { (void)dprintf(KSYST, " - Supported voltage  2.8 to 2.9V\n");   }
-		if ((sdCard.oVoltage & 0x004) != 0) { (void)dprintf(KSYST, " - Supported voltage  2.9 to 3.0V\n");   }
-		if ((sdCard.oVoltage & 0x008) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.0 to 3.1V\n");   }
-		if ((sdCard.oVoltage & 0x010) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.1 to 3.2V\n");   }
-		if ((sdCard.oVoltage & 0x020) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.2 to 3.3V\n");   }
-		if ((sdCard.oVoltage & 0x040) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.3 to 3.4V\n");   }
-		if ((sdCard.oVoltage & 0x080) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.4 to 3.5V\n");   }
-		if ((sdCard.oVoltage & 0x100) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.5 to 3.6V\n\n"); }
+		if ((sdCard.oVoltage & 0x001u) != 0) { (void)dprintf(KSYST, " - Supported voltage  2.7 to 2.8V\n");   }
+		if ((sdCard.oVoltage & 0x002u) != 0) { (void)dprintf(KSYST, " - Supported voltage  2.8 to 2.9V\n");   }
+		if ((sdCard.oVoltage & 0x004u) != 0) { (void)dprintf(KSYST, " - Supported voltage  2.9 to 3.0V\n");   }
+		if ((sdCard.oVoltage & 0x008u) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.0 to 3.1V\n");   }
+		if ((sdCard.oVoltage & 0x010u) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.1 to 3.2V\n");   }
+		if ((sdCard.oVoltage & 0x020u) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.2 to 3.3V\n");   }
+		if ((sdCard.oVoltage & 0x040u) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.3 to 3.4V\n");   }
+		if ((sdCard.oVoltage & 0x080u) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.4 to 3.5V\n");   }
+		if ((sdCard.oVoltage & 0x100u) != 0) { (void)dprintf(KSYST, " - Supported voltage  3.5 to 3.6V\n\n"); }
 	}
 }
 

@@ -210,6 +210,8 @@ static	void	local_BarEvent_cb(lv_event_t *event) {
 	dscLabel.font = LV_FONT_DEFAULT;
 
     lv_snprintf(buffer, sizeof(buffer), "%d", (int)lv_bar_get_value(bar));
+
+	// NOLINTNEXTLINE(bugprone-signed-bitwise)
 	lv_text_get_size(&textSize, buffer, dscLabel.font, dscLabel.letter_space, dscLabel.line_space, LV_COORD_MAX, dscLabel.flag);
 
 	textArea.x1 = 0;				textArea.y1 = 0;

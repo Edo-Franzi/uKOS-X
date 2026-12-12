@@ -208,17 +208,17 @@ static	void	aProcess_1([[maybe_unused]] const void *argument) {
 // Waiting for 4 integers
 // If we enter garbage, the length will be 0 and we need to empty the buffer
 
-// NOLINTBEGIN(cert-err34-c)
-//
-		if (scanf("%"PRId32" %"PRId32" %"PRId32" %"PRId32"", &a, &b, &c, &d) != 4) {
+// NOLINTBEGIN(bugprone-unchecked-string-to-number-conversion,cert-err34-c)
+
+		if (scanf("%"SCNd32" %"SCNd32" %"SCNd32" %"SCNd32, &a, &b, &c, &d) != 4) {
 			while (getchar() != '\n') { ; }
 		}
 		else {
 			(void)dprintf(KURT1, "a = %"PRId32", b = %"PRId32", c = %"PRId32", d = %"PRId32"\n", a, b, c, d);
 		}
 
-// NOLINTEND(cert-err34-c)
-//
+// NOLINTEND(bugprone-unchecked-string-to-number-conversion,cert-err34-c)
+
 	}
 }
 

@@ -67,4 +67,4 @@
 #define	KBAR_GAP_Y			6u																	// Bar gap
 #define	KBAR_LABEL_WIDTH	80u																	// Bar label max width
 #define	KBAR_HEIGHT			20u																	// Bar height
-#define	KBAR_WIDTH			(KLCD_WIDTH - (2 * KBAR_POS_Y) - KBAR_LABEL_WIDTH - KBAR_GAP_Y)		// Bar width
+#define	KBAR_WIDTH			(KLCD_WIDTH - (2u * KBAR_POS_Y) - KBAR_LABEL_WIDTH - KBAR_GAP_Y)	// Bar width

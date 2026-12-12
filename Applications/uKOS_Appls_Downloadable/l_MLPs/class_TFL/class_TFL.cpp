@@ -308,10 +308,10 @@ MAIN_ENTRY(argc, argv[]) {
 
 	CPP_INIT_ARRAYS;
 
+// NOLINTBEGIN(misc-const-correctness)
+
 // Specifications for the processes
 
-// NOLINTBEGIN(misc-const-correctness)
-//
 	PROCESS_STACKMALLOC(
 		0,									// Index
 		specification_0,					// Specifications (just use vSpecification_x)
@@ -324,7 +324,6 @@ MAIN_ENTRY(argc, argv[]) {
 	);
 
 // NOLINTEND(misc-const-correctness)
-//
 
 	if (kern_createProcess(&specification_0, nullptr, &process_0) != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
 

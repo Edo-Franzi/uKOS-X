@@ -184,7 +184,7 @@ int32_t	asmp_send(uint32_t toCore, uint32_t order, uint32_t size, const uint8_t 
 // Verify if the previous message was read
 
 // NOLINTBEGIN(clang-analyzer-security.ArrayBound)
-//
+
 	INTERRUPTION_OFF;
 	if (vAsmp_InterCore->oStatusTX[toCore] == KASMP_FREE) {
 		vAsmp_InterCore->oStatusTX[toCore]  = KASMP_LOCK;
@@ -202,7 +202,7 @@ int32_t	asmp_send(uint32_t toCore, uint32_t order, uint32_t size, const uint8_t 
 	}
 
 // NOLINTEND(clang-analyzer-security.ArrayBound)
-//
+
 	INTERRUPTION_RESTORE;
 	PRIVILEGE_RESTORE;
 	return (KERR_ASMP_SBFUL);

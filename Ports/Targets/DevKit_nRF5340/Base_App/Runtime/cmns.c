@@ -138,7 +138,7 @@ void	cmns_send(serialManager_t serialManager, const char_t *ascii) {
  */
 
 // NOLINTBEGIN(readability-non-const-parameter)
-//
+
 void	cmns_receive(serialManager_t serialManager, char_t *data) {
 
 	switch (serialManager) {
@@ -157,8 +157,8 @@ void	cmns_receive(serialManager_t serialManager, char_t *data) {
 		}
 	}
 }
+
 // NOLINTEND(readability-non-const-parameter)
-//
 
 /*
  * \brief cmns_wait

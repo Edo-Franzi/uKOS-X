@@ -115,9 +115,9 @@ struct uKOS_module {
 												.oIdModule		 = ( ((uint32_t)(family)<<24u) | ((uint32_t)(idModule)<<8u) | ((uint32_t)(uint8_t)'_')),	\
 												.oStrApplication = aStrApplication,																			\
 												.oStrHelp		 = aStrHelp,																				\
-												.oInit			 = (int32_t (*)(uint32_t argc, const char_t *argv[]))(init),								\
-												.oExecution		 = (int32_t (*)(uint32_t argc, const char_t *argv[]))(execution),							\
-												.oClean			 = (int32_t (*)(uint32_t argc, const char_t *argv[]))(clean),								\
+												.oInit			 = (int32_t (*)(uint32_t argc, const char_t **argv))(init),									\
+												.oExecution      = (int32_t (*)(uint32_t argc, const char_t **argv))(execution),							\
+												.oClean          = (int32_t (*)(uint32_t argc, const char_t **argv))(clean),								\
 												.oStrRevision	 = (revision),																				\
 												.oFlag			 = (flag),																					\
 												.oExecutionCore	 = (executionCore)																			\

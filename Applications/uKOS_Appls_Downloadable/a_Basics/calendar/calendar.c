@@ -149,6 +149,7 @@ static	void	aProcess_0([[maybe_unused]] const void *argument) {
 			uint64_t	unixTime;
 			float64_t	totalTime_f;
 			tm_t		localTime, currentTime;
+			char_t		buffer[32];
 	static	char_t		formattedTime[100];
 
 // Time now (uinxtime)
@@ -159,7 +160,9 @@ static	void	aProcess_0([[maybe_unused]] const void *argument) {
 // Convert to local time
 
 	localtime_r(&now, &localTime);
-	(void)dprintf(KSYST, "Local time: %s", asctime(&localTime));
+	if (strftime(buffer, sizeof(buffer), "%a %b %e %H:%M:%S %Y\n", &localTime) != 0u) {
+		(void)dprintf(KSYST, "Local time: %s", buffer);
+	}
 
 // Calculate a new time (add 1 minute)
 
@@ -170,11 +173,11 @@ static	void	aProcess_0([[maybe_unused]] const void *argument) {
 // Format the time
 
 // NOLINTBEGIN(cert-err33-c)
-//
+
 	strftime(formattedTime, sizeof(formattedTime), "%I %p", &localTime);
 
 // NOLINTEND(cert-err33-c)
-//
+
 	(void)dprintf(KSYST, "Formatted time: %s\n", formattedTime);
 
 // Measure the execution time
@@ -220,7 +223,9 @@ static	void	aProcess_0([[maybe_unused]] const void *argument) {
 
 		now = time(nullptr);
 		localtime_r(&now, &localTime);
-		(void)dprintf(KSYST, "Local time: %s", asctime(&localTime));
+		if (strftime(buffer, sizeof(buffer), "%a %b %e %H:%M:%S %Y\n", &localTime) != 0u) {
+			(void)dprintf(KSYST, "Local time: %s", buffer);
+		}
 		led_toggle(KLED_1);
 	}
 }

@@ -85,7 +85,7 @@ void	stub_LCD_flush_cb(lv_display_t *lv_display, const lv_area_t *area, uint8_t 
 		x = area->x1;
 
 		src = &pixelMapping[(size_t)line * (size_t)w * 4u];
-		dst = &frameBuffer[((size_t)y * (size_t)L1_W + (size_t)x) * 4u];
+		dst = &frameBuffer[(((size_t)y * (size_t)L1_W) + (size_t)x) * 4u];
 
 		memcpy(dst, src, (size_t)w * 4u);
 	}
