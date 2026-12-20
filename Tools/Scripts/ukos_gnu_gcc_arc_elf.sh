@@ -87,13 +87,14 @@ esac
 export TARGET="arc-elf32"
 export MACHINE="arc"
 export GCC_VER="${GCC_ARC_VER}"
+export NEWLIB_VER="${NLB_VER}"
 
 # Environment
 # -----------
 
 export PACKS_GCC="${PATH_TOOLS_GCC}/Packages/gcc-${GCC_VER}"
 export PACKS_BIN="${PATH_TOOLS_GCC}/Packages/binutils-${BIN_VER}"
-export PACKS_NBL="${PATH_TOOLS_GCC}/Packages/newlib-${NLB_VER}"
+export PACKS_NLB="${PATH_TOOLS_GCC}/Packages/newlib-${NLB_VER}"
 export PACKS_GDB="${PATH_TOOLS_GCC}/Packages/gdb-${GDB_VER}"
 
 export PATCH="${PATH_SCRIPTS}/Patches"
@@ -188,7 +189,14 @@ mkdir -p "${build_machine}"
 
 echo "Start of build: $(date)" > "${LOG_FILE}"
 
-cd "${PACKS_GCC}"
+cd "${PACKS_NLB}"
+
+"${PATH_SCRIPTS}/_gnu_newlib_patch.sh"
+if [[ ! -f "${build_machine}/gnu_newlib_patch_ready.txt" ]]; then
+	echo "Failed to pass newlib patches"
+	exit 1
+fi
+cat "${build_machine}/gnu_newlib_patch_ready.txt" >> "${LOG_FILE}"
 
 "${PATH_SCRIPTS}/_gnu_binutils_build.sh"
 if [[ ! -f "${build_machine}/gnu_binutils_ready.txt" ]]; then

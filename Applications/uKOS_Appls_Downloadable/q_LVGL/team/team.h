@@ -50,11 +50,11 @@
 
 #pragma	once
 
-#ifndef	LV_ATTRIBUTE_MEM_ALIGN
+#if (!defined(LV_ATTRIBUTE_MEM_ALIGN))
 #define	LV_ATTRIBUTE_MEM_ALIGN
 #endif
 
-#ifndef	LV_ATTRIBUTE_IMAGE_TEAM
+#if (!defined(LV_ATTRIBUTE_IMAGE_TEAM))
 #define	LV_ATTRIBUTE_IMAGE_TEAM
 #endif
 

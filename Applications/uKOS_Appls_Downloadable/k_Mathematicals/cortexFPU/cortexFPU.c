@@ -259,7 +259,7 @@ MAIN_ENTRY(argc, argv[]) {
 		0,									// Index
 		specification_0,					// Specifications (just use specification_x)
 		aStrText_0,							// Info string (nullptr if anonymous)
-		KKERN_SZ_STACK_MM,					// KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
+		KKERN_SZ_STACK_XL,					// KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
 		aProcess_0,							// Code of the process
 		aStrIden_0,							// Identifier (nullptr if anonymous)
 		KSYST,								// Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
@@ -270,7 +270,7 @@ MAIN_ENTRY(argc, argv[]) {
 		1,									// Index
 		specification_1,					// Specifications (just use specification_x)
 		aStrText_1,							// Info string (nullptr if anonymous)
-		KKERN_SZ_STACK_MM,					// KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
+		KKERN_SZ_STACK_XL,					// KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
 		aProcess_1,							// Code of the process
 		aStrIden_1,							// Identifier (nullptr if anonymous)
 		CHANNEL,							// Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)

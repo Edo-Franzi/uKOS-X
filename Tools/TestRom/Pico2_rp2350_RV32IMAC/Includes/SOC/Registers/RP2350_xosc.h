@@ -61,7 +61,7 @@ typedef struct {
 	volatile	uint32_t	COUNT;
 } XOSC_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	XOSC_NS	reinterpret_cast<XOSC_TypeDef *>(0x40048000u)
 #define	XOSC_S	reinterpret_cast<XOSC_TypeDef *>(0x40048000u)
 #else

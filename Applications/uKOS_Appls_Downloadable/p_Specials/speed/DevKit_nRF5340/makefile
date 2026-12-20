@@ -64,4 +64,7 @@ SOC				=  nRF5340
 CORE			=  CORTEX_M33
 OPTIMISATION	=  -Os
 
+CFLAGS			+= -D$(BOARD)
+CFLAGS			+= -DBOARD=\"$(BOARD)\"
+
 include ../../../../Mkfiles/common.mk

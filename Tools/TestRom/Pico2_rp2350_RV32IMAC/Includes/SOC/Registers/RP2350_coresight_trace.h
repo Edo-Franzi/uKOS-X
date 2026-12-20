@@ -58,7 +58,7 @@ typedef struct {
 	volatile	uint32_t	CAPTURE_FIFO;
 } CORESIGHT_TRACE_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	CORESIGHT_TRACE_NS	reinterpret_cast<CORESIGHT_TRACE_TypeDef *>(0x50700000u)
 #define	CORESIGHT_TRACE_S	reinterpret_cast<CORESIGHT_TRACE_TypeDef *>(0x50700000u)
 #else

@@ -129,6 +129,9 @@ build_core CORTEX_M85
 printf '\n%bBuilding for RV32IMAC! ...%b\n' "${BOLD}" "${NC}"
 build_core RV32IMAC
 
+printf '\n%bBuilding for HAZARD3! ...%b\n' "${BOLD}" "${NC}"
+build_core HAZARD3
+
 printf '\n%bBuilding for RV64IMAFDC! ...%b\n' "${BOLD}" "${NC}"
 build_core RV64IMAFDC
 

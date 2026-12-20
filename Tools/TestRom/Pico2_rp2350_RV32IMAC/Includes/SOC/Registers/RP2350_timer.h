@@ -75,7 +75,7 @@ typedef struct {
 	volatile	uint32_t	INTS;
 } TIMER_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	TIMER0_NS	reinterpret_cast<TIMER_TypeDef *>(0x400B0000u)
 #define	TIMER0_S	reinterpret_cast<TIMER_TypeDef *>(0x400B0000u)
 #define	TIMER1_NS	reinterpret_cast<TIMER_TypeDef *>(0x400B8000u)

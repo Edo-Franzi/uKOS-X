@@ -86,11 +86,13 @@ function(derive_soc_properties SOC_NAME)
 	endif()
 
 	# Raspberry Pi
-	# Pattern: rp[0-9]...
-	if(SOC_NAME MATCHES "^rp([0-9]+)")
+    # Pattern: rp<digits>_<core>, one SoC directory per core of the rp2350:
+    # rp2350_m33 (Cortex-M33) -> pico2m33, rp2350_rv32 (Hazard3) -> pico2rv32.
+    # The SoC name alone selects the family; CORE is not consulted.
+    if(SOC_NAME MATCHES "^rp[0-9]+_(m33|rv32)$")
 		set(PROVIDER "raspberrypi" PARENT_SCOPE)
-		set(FAMILY "pico2" PARENT_SCOPE)
-		message(STATUS "Derived properties for ${SOC_NAME}: PROVIDER=raspberrypi, FAMILY=pico2")
+        set(FAMILY "pico2${CMAKE_MATCH_1}" PARENT_SCOPE)
+        message(STATUS "Derived properties for ${SOC_NAME}: PROVIDER=raspberrypi, FAMILY=pico2${CMAKE_MATCH_1}")
 		return()
 	endif()
 
@@ -113,11 +115,10 @@ option(CANARY "Canary stack protection" ON)
 option(USER_MODE "User mode activated" ON)
 
 add_library(core_compiler_flags INTERFACE)
-if(${USER_MODE} AND (${CMAKE_SYSTEM_PROCESSOR} STREQUAL "ARM"))
+if(${USER_MODE})
 	set(MODE _pu)
 	target_compile_definitions(core_compiler_flags INTERFACE PRIVILEGED_USER_S)
 else()
-	# RISC-V does not support privileged/user spaces
 	set(MODE _p)
 endif()
 
@@ -234,6 +235,21 @@ function(configure_riscv_core)
 			"-Wno-format-security"
 		)
 		set(EXTRA_FLAGS_GNU "-fstrict-volatile-bitfields")
+        # K210 FPU (the only RV64IMAFDC part): a single-precision value written by
+        # fmv.w.x - or copied from one with fmv.s - is stored as 0 by fsd, while one
+        # loaded by flw or produced by arithmetic survives fsd/fld. The ABI saves the
+        # callee-saved fs registers, and the trap entry every ft/fa register, with
+        # fsd/fld, so such a value is lost across any call that uses its register and
+        # across any interrupt. Clang builds every float constant with lui + fmv.w.x;
+        # this makes it load them from the constant pool with flw, as GCC does. Doubles
+        # (fmv.d.x) are not affected. Measured on the board; see Tools/Developer/tests/DEFECTS.md.
+        set(EXTRA_FLAGS_CLANG "-mllvm=--riscv-lower-fpimm-cost=0")
+    elseif(${CORE} STREQUAL "HAZARD3")
+        set(LLVM_TARGET "riscv32-unknown-elf")
+		set(MARCH_GNU "rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb_zcb")
+        set(MARCH_LLVM "rv32imac")
+        set(MABI "ilp32")
+        set(EXTRA_FLAGS "-gdwarf-4")
 	else()
 		message(FATAL_ERROR "Unsupported RISC-V core: ${CORE}")
 	endif()
@@ -259,6 +275,9 @@ function(configure_riscv_core)
 	if(DEFINED EXTRA_FLAGS_GNU)
 		list(APPEND COMPILE_FLAGS "$<$<C_COMPILER_ID:GNU>:${EXTRA_FLAGS_GNU}>")
 	endif()
+    if(DEFINED EXTRA_FLAGS_CLANG)
+        list(APPEND COMPILE_FLAGS "$<$<C_COMPILER_ID:Clang>:${EXTRA_FLAGS_CLANG}>")
+    endif()
 
 	# Build link flags
 	set(LINK_FLAGS

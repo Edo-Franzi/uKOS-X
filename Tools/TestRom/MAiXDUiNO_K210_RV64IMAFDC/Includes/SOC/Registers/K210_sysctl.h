@@ -678,7 +678,7 @@ typedef	struct	[[gnu::packed, gnu::aligned(4)]] _sysctl_general_pll {
 	uint32_t	reserved     : 4;					//
 } sysctl_general_pll_t;
 
-#if 0
+#if (defined(KTEST_K210))
 const	uint8_t	get_select_pll2[] = {
 	[SYSCTL_SOURCE_IN0]  = 0u,						//
 	[SYSCTL_SOURCE_PLL0] = 1u,						//

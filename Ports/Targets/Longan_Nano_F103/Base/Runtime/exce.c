@@ -82,8 +82,8 @@ void	(*vExce_indIntVectors[KNB_CORES][KNB_INTERRUPTIONS])(void);
 
 // Prototypes
 
-static	void	model_coreDump_displayExceptions(void);
-static	void	model_coreDump_displayInterruptions(void);
+extern	void	model_coreDump_displayExceptions(void);
+extern	void	model_coreDump_displayInterruptions(void);
 static	void	local_setLEDs(uint8_t ledNb);
 static	void	local_clrLEDs(uint8_t ledNb);
 static	void	local_cpyLEDs(uint8_t value);
@@ -91,6 +91,9 @@ static	void	local_cpyLEDs(uint8_t value);
 /*
  * \brief exce_init
  *
+ * - Register coreDump handlers in all exception and interrupt vector slots
+ *	 for the running core.	Any unhandled exception or interrupt will produce
+ *	 a full register dump on the UART before halting with a blinking LED.
  *
  * \note This function does not return a value (None).
  *

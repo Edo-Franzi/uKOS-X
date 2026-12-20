@@ -27,6 +27,7 @@
 ;			- model_kernel_readTickCount
 ;			- model_kernel_newProcessTimeout
 ;			- model_kernel_stopProcessTimeout
+;			- model_kernel_gotoKernel
 ;
 ;   (c) 2025-2026, Edo. Franzi
 ;   --------------------------
@@ -312,6 +313,18 @@ void	model_kernel_newProcessTimeout(void) {
 void	model_kernel_stopProcessTimeout(void) {
 
 	ECLIC->CLICINT[TIMER2_C0_IRQn].IE = 0u;
+}
+
+/*
+ * \brief Transfer control to the kernel
+ *
+ * - Transfer control to the kernel
+ *
+ */
+[[gnu::naked, gnu::noinline]]
+void	model_kernel_gotoKernel([[maybe_unused]] uint32_t message, [[maybe_unused]] uintptr_t address) {
+
+	GOTO_KERN;
 }
 
 // Local routines

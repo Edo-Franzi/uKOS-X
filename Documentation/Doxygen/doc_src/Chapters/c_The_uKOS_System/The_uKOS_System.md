@@ -409,14 +409,14 @@ static int32_t prgm(uint32_t argc, char_t *argv[]) {
 #include    "uKOS.h"
 
 extern int32_t      a_start(uint32_t argc, const char_t *argv[]);
-extern uintptr_t    lnApplication;
+extern uintptr_t    linker_lnApplication;
 extern module_t     aUserAppl_Specifications;
 
 [[gnu::section(".header")]]
 const  header_t     appHeader = {
                         KMEMU,
                         a_start,
-                        (uintptr_t)&lnApplication,
+                        (uintptr_t)&linker_lnApplication,
                         (module_t *)&aUserAppl_Specifications
                     };
 ```
@@ -775,7 +775,7 @@ MEMORY {
     prgm_data (rwx) : ORIGIN = 0x70600000, LENGTH = 2048K
 }
 
-lnApplication = (linker_enDATA - linker_stTEXT);    /* Length of the application     */
+linker_lnApplication = (linker_enDATA - linker_stTEXT);
 
 SECTIONS {
     .text : {

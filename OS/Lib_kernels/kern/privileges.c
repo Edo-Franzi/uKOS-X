@@ -239,7 +239,7 @@ static	void	local_elevate(uintptr_t callAddress) {
 [[gnu::always_inline]]
 static	inline	bool	local_inHandlerMode(void) {
 
-	#if defined(__ARM_ARCH)
+	#if (defined(__ARM_ARCH))
 	const	uint32_t	ipsr = core_getIPSR();
 
 	return ((ipsr & 0x1FFu) != 0u);

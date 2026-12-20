@@ -126,8 +126,8 @@
 // If tool (romable application):
 // static	int32_t	prgm(uint32_t argc, const char_t *argv[]);
 
-#if defined(ROMABLE_S)
-#if defined(__cplusplus)
+#if (defined(ROMABLE_S))
+#if (defined(__cplusplus))
 #define	CPP_INTERNAL_SCOPE_BEGIN	namespace {
 #define	CPP_INTERNAL_SCOPE_END		}
 #define	MAIN_ENTRY(argc, argv)			int32_t	prgm(uint32_t argc, const char_t *argv)

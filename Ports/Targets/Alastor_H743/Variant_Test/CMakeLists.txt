@@ -172,6 +172,7 @@ add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/urt2/urt2.c CONFIG_MAN_UR
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/urt3/urt3.c CONFIG_MAN_URT3_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/flash0/flash0.c CONFIG_MAN_FLASH0_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/sdcard/sdcard.c CONFIG_MAN_SDCARD_S)
+add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/fsys/fsys.c CONFIG_MAN_FSYS_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/storage/storage.c CONFIG_MAN_STORAGE_S)
 target_sources(libx_p PRIVATE
 	${PATH_BASE}/Lib_cryptographics/random/stub_random.c
@@ -194,6 +195,11 @@ target_sources(libx_p PRIVATE
 	${PATH_VARI}/Lib_peripherals/imager/stub_imager_mt9v03x.c
 	${PATH_VARI}/Lib_peripherals/imu/stub_imu_lsm9ds1.c
 	${PATH_VARI}/Lib_peripherals/temperature/stub_temperature_lsm9ds1.c
+)
+target_include_directories(libx_p PUBLIC
+    ${PATH_UKOS}/Third_Parties/FatFs/Construction/Interface/Models
+    ${PATH_UKOS}/Third_Parties/FatFs/Construction/System
+    ${PATH_UKOS}/Third_Parties/FatFs/FatFs-current/source
 )
 target_link_libraries(libx_p PUBLIC system_compiler_flags)
 

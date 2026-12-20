@@ -109,7 +109,7 @@ typedef struct {
 	volatile	uint32_t	INTS;
 } CLOCKS_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	CLOCKS_NS	reinterpret_cast<CLOCKS_TypeDef *>(0x40010000u)
 #define	CLOCKS_S	reinterpret_cast<CLOCKS_TypeDef *>(0x40010000u)
 #else

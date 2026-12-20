@@ -57,15 +57,15 @@
 
 // For the stack sanity
 
-#ifndef KMAGICSTACK
+#if (!defined(KMAGICSTACK))
 #define KMAGICSTACK				(((uint32_t)'u'<<24U) | ((uint32_t)'K'<<16U) | ((uint32_t)'O'<<8U) | (uint32_t)'S')
 #endif
 
-#ifndef BREAK_IFDEBUGGING
+#if (!defined(BREAK_IFDEBUGGING))
 #define	BREAK_IFDEBUGGING
 #endif
 
-#ifndef CHECK_STACK_SANITY
+#if (!defined(CHECK_STACK_SANITY))
 #define CHECK_STACK_SANITY(core)																								\
 								if ((vKern_runProc[(core)]->oInternal.oState != 0u) && 											\
 									((vKern_runProc[(core)]->oInternal.oState & (1u<<BPROC_FIRST)) == 0u)) {					\
@@ -80,7 +80,7 @@
 
 // Stack alignment (see processes.h)
 
-#ifndef KSTACK_ALIGNMENT
+#if (!defined(KSTACK_ALIGNMENT))
 #define	KSTACK_ALIGNMENT		(16U)
 #define	KSTACK_ALIGNMENT_MASK	(~(KSTACK_ALIGNMENT - 1U))
 #define	KSTACK_ALIGNMENT_MEMO	(KMEMO_ALIGN_16)
@@ -88,31 +88,31 @@
 
 // Critical stack size when < (35+10) 32-bit words (stack frame + reserve)
 
-#ifndef KKERN_CRITICAL_SZ_STACK
+#if (!defined(KKERN_CRITICAL_SZ_STACK))
 #define	KKERN_CRITICAL_SZ_STACK		(35U + 10U)
 #endif
 
 // Stack sizes (in machine words of 32-bit)
 
-#ifndef KKERN_SZ_STACK_SS
+#if (!defined(KKERN_SZ_STACK_SS))
 #define	KKERN_SZ_STACK_SS			200U
 #endif
-#ifndef KKERN_SZ_STACK_MM
+#if (!defined(KKERN_SZ_STACK_MM))
 #define	KKERN_SZ_STACK_MM			400U
 #endif
-#ifndef KKERN_SZ_STACK_LL
+#if (!defined(KKERN_SZ_STACK_LL))
 #define	KKERN_SZ_STACK_LL			600U
 #endif
-#ifndef KKERN_SZ_STACK_XL
+#if (!defined(KKERN_SZ_STACK_XL))
 #define	KKERN_SZ_STACK_XL			1000U
 #endif
-#ifndef KKERN_SZ_STACK_MIN
+#if (!defined(KKERN_SZ_STACK_MIN))
 #define	KKERN_SZ_STACK_MIN			300U
 #endif
-#ifndef KKERN_SZ_STACK_XLIB
+#if (!defined(KKERN_SZ_STACK_XLIB))
 #define	KKERN_SZ_STACK_XLIB			(400U + 1000U)
 #endif
-#ifndef KKERN_SZ_STACK_MPY
+#if (!defined(KKERN_SZ_STACK_MPY))
 #define	KKERN_SZ_STACK_MPY			(400U + 1000U)
 #endif
 
@@ -161,7 +161,7 @@
 //	+4		mcause			=
 //	+0		mepc			= process address
 
-#ifndef KERN_PREPARE_FRAME
+#if (!defined(KERN_PREPARE_FRAME))
 #define KERN_PREPARE_FRAME(stack, code, core, argument, priority)										  						\
 								*(--(stack)) = KMAGICSTACK;							/* "uKOS"			*/						\
 								*(--(stack)) = (uintptr_t)exit_terminate;			/* x1 ra			*/						\
@@ -246,7 +246,7 @@
 // a0 -> *stack
 // a1 -> message
 
-#ifndef KERN_RECOVER_MESSAGE
+#if (!defined(KERN_RECOVER_MESSAGE))
 #define	KERN_RECOVER_MESSAGE	__asm volatile ("																			 \n \
 								lw			t0,35*4(sp)																	 	 \n \
 								add			a1,x0,t0"																			\
@@ -295,7 +295,7 @@
 //
 // a0 -> *stack
 
-#ifndef KERN_SAVE_FRAME
+#if (!defined(KERN_SAVE_FRAME))
 #define	KERN_SAVE_FRAME			__asm volatile ("																			 \n \
 								addi		sp,sp,-(35*4)																	 \n \
 								sw			ra,34*4(sp)																		 \n \
@@ -384,7 +384,7 @@
 //
 // a0 -> *stack
 
-#ifndef KERN_SAVE_FRAME_NO_VECT
+#if (!defined(KERN_SAVE_FRAME_NO_VECT))
 #define	KERN_SAVE_FRAME_NO_VECT	__asm volatile ("																			 \n \
 								addi		sp,sp,-(18*4)																	 \n \
 								sw			gp,16*4(sp)																		 \n \
@@ -452,7 +452,7 @@
 //
 // a0 -> *stack
 
-#ifndef KERN_NEW_FRAME
+#if (!defined(KERN_NEW_FRAME))
 #define	KERN_NEW_FRAME			__asm volatile ("																			 \n \
 								add			sp,x0,a0																		 \n \
 								lw			t0,0*4(sp)																		 \n \
@@ -497,7 +497,7 @@
 
 // Return to a new context
 
-#ifndef KERN_RETURN
+#if (!defined(KERN_RETURN))
 #define	KERN_RETURN				__asm volatile ("																			 \n \
 								mret"																							\
 								)
@@ -505,7 +505,7 @@
 
 // Messages: _I (immediate) _M (memory)
 
-#ifndef GOTO_KERN_I
+#if (!defined(GOTO_KERN_I))
 #define	GOTO_KERN_I(msg)		__asm	volatile ("																			 \n \
 								lui			t0,%%hi(%0)																		 \n \
 								li			t0,%%lo(%0)																		 \n \
@@ -522,7 +522,7 @@
 								)
 #endif
 
-#ifndef GOTO_KERN_M
+#if (!defined(GOTO_KERN_M))
 #define	GOTO_KERN_M(msg)		__asm volatile ("																			 \n \
 								add			t0,x0,%0																		 \n \
 								addi		sp,sp,-8																		 \n \
@@ -541,7 +541,7 @@
 // Interruption macros (IN / OUT)
 // Position 0*4 is an empty space ()
 
-#ifndef INTERRUPTION_IN
+#if (!defined(INTERRUPTION_IN))
 #define	INTERRUPTION_IN			__asm volatile ("																			 \n \
 								addi		sp,sp,-(17*4)																	 \n \
 								sw			ra,16*4(sp)																		 \n \
@@ -564,7 +564,7 @@
 								)
 #endif
 
-#ifndef INTERRUPTION_OUT
+#if (!defined(INTERRUPTION_OUT))
 #define	INTERRUPTION_OUT		__asm volatile ("																			 \n \
 								lw			ra,16*4(sp)																		 \n \
 								lw			t0,15*4(sp)																		 \n \
@@ -654,7 +654,7 @@ enum {
 // the value of the stack before and after the stacking
 // to comply with the ABI of local_processException(uintptr_t *stackBefore, uintptr_t *stackAfter)
 
-#ifndef CORE_DUMP_SAVE_STACK_FRAME
+#if (!defined(CORE_DUMP_SAVE_STACK_FRAME))
 #define CORE_DUMP_SAVE_STACK_FRAME																								\
 								__asm volatile ("																			 \n \
 								addi		sp,sp,-(19*4)																	 \n \

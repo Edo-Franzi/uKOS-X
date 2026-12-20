@@ -65,10 +65,10 @@
 // ---------------------------------
 // For SOCs with secure/non-secure peripherals (e.g., RP2350)
 
-#ifndef REG
-#if defined(SECURE_S)
+#if (!defined(REG))
+#if (defined(SECURE_S))
 #define	REG(x)					(x ## _S)
-#elif defined(SECURE_NS)
+#elif (defined(SECURE_NS))
 #define	REG(x)					(x ## _NS)
 #else
 #define	REG(x)					(x ## _S)		// Default to secure
@@ -77,7 +77,7 @@
 
 // Preemptions
 
-#ifndef PREEMPTION_THRESHOLD
+#if (!defined(PREEMPTION_THRESHOLD))
 #define	PREEMPTION_THRESHOLD(core)																								\
 								do {																							\
 									extern	proc_t	*vKern_runProc[KNB_CORES]; 													\
@@ -91,70 +91,70 @@
 // Elevation macros
 // ----------------
 
-#ifndef PRIVILEGE_ELEVATE
+#if (!defined(PRIVILEGE_ELEVATE))
 #define	PRIVILEGE_ELEVATE
 #endif
 
-#ifndef PRIVILEGE_RESTORE
+#if (!defined(PRIVILEGE_RESTORE))
 #define	PRIVILEGE_RESTORE
 #endif
 
-#ifndef RIGHTS_ELEVATION
+#if (!defined(RIGHTS_ELEVATION))
 #define	RIGHTS_ELEVATION
 #endif
 
-#ifndef SET_USER_MODE
+#if (!defined(SET_USER_MODE))
 #define	SET_USER_MODE
 #endif
 
-#ifndef SET_PRIVILEGED_MODE
+#if (!defined(SET_PRIVILEGED_MODE))
 #define	SET_PRIVILEGED_MODE
 #endif
 
-#ifndef GET_ADDRESS_ELEVATION_CALLER
+#if (!defined(GET_ADDRESS_ELEVATION_CALLER))
 #define GET_ADDRESS_ELEVATION_CALLER
 #endif
 
-#ifndef GET_ADDRESS_CALLER
+#if (!defined(GET_ADDRESS_CALLER))
 #define GET_ADDRESS_CALLER(address)
 #endif
 
-#ifndef CALL_FNCT_ELEVATION
+#if (!defined(CALL_FNCT_ELEVATION))
 #define CALL_FNCT_ELEVATION(function)
 #endif
 
-#ifndef KERN_RETURN_ELEVATION
+#if (!defined(KERN_RETURN_ELEVATION))
 #define	KERN_RETURN_ELEVATION
 #endif
 
 // Interruption macros
 // -------------------
 
-#ifndef KPROCESS_INIT_MCAUSE
+#if (!defined(KPROCESS_INIT_MCAUSE))
 #define	KPROCESS_INIT_MCAUSE	(MCAUSE_INTERRUPT | RVBB_MCAUSE_MPP(3U) | RVBB_MCAUSE_MPIE | 11U)
 #endif
 
-#ifndef INTERRUPTION_OFF_HARD
+#if (!defined(INTERRUPTION_OFF_HARD))
 #define	INTERRUPTION_OFF_HARD	core_clrBitCSR(RV_CSR_MSTATUS, MSTATUS_MIE)
 #endif
 
-#ifndef INTERRUPTION_ON_HARD
+#if (!defined(INTERRUPTION_ON_HARD))
 #define	INTERRUPTION_ON_HARD	core_setBitCSR(RV_CSR_MSTATUS, MSTATUS_MIE)
 #endif
 
-#ifndef WAITING_INTERRUPTION
+#if (!defined(WAITING_INTERRUPTION))
 #define	WAITING_INTERRUPTION	__asm volatile ("																			 \n \
 								wfi"																						 	\
 								)
 #endif
 
-#ifndef RETURN_INT_RESTORE
+#if (!defined(RETURN_INT_RESTORE))
 #define	RETURN_INT_RESTORE(status)																								\
 								INTERRUPTION_RESTORE;																			\
 								return (status)
 #endif
 
-#ifndef GET_CURRENT_PROCESS_STACK
+#if (!defined(GET_CURRENT_PROCESS_STACK))
 #define GET_CURRENT_PROCESS_STACK(stack)										 												\
 								__asm volatile ("																			 \n \
 								add			%0,x0,sp"																			\
@@ -164,8 +164,8 @@
 								)
 #endif
 
-#ifndef EXCEPTION_SPECIFIC_HANDLER
-#define KEXCEPTION				0U
+#if (!defined(EXCEPTION_SPECIFIC_HANDLER))
+#define KEXCEPTION				0u
 
 extern	void	(*vExce_indExcVectors[KNB_CORES][KNB_EXCEPTIONS])(void);
 extern	bool	vExce_isException[KNB_CORES];
@@ -174,7 +174,7 @@ extern	bool	vExce_isException[KNB_CORES];
 // ------------------------------------------------------------
 
 #define EXCLUDE_CPPCHECK
-#ifdef EXCLUDE_CPPCHECK
+#if (defined(EXCLUDE_CPPCHECK))
 
 #define	EXCEPTION_SPECIFIC_HANDLER(irq)																							\
 								void irq##_local_IRQHandler(void) {																\
@@ -201,7 +201,7 @@ extern	bool	vExce_isException[KNB_CORES];
 #define	EXCEPTION_SPECIFIC_HANDLER(irq)
 #endif
 
-#ifndef INTERRUPT_SPECIFIC_HANDLER
+#if (!defined(INTERRUPT_SPECIFIC_HANDLER))
 #define KINTERRUPTION			1U
 
 extern	void	(*vExce_indIntVectors[KNB_CORES][KNB_INTERRUPTIONS])(void);
@@ -211,7 +211,7 @@ extern	bool	vExce_isException[KNB_CORES];
 // ------------------------------------------------------------
 
 #define EXCLUDE_CPPCHECK
-#ifdef EXCLUDE_CPPCHECK
+#if (defined(EXCLUDE_CPPCHECK))
 
 #define	INTERRUPT_SPECIFIC_HANDLER(irq)																							\
 								void irq##_local_IRQHandler(void) {																\
@@ -251,20 +251,20 @@ extern	bool	vExce_isException[KNB_CORES];
 // Misc assembler macro
 // --------------------
 
-#ifndef NOP
+#if (!defined(NOP))
 #define	NOP 					__asm volatile ("																			 \n \
 								nop"																						 	\
 								)
 #endif
 
-#ifndef JUMP_FNCT
+#if (!defined(JUMP_FNCT))
 #define JUMP_FNCT(function)																										\
 								__asm volatile ("																			 \n \
 								j			"#function																			\
 								)
 #endif
 
-#ifndef CALL_FNCT
+#if (!defined(CALL_FNCT))
 #define CALL_FNCT(function)																										\
 								__asm volatile ("																			 \n \
 								jal			"#function																			\

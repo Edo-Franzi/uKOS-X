@@ -32,7 +32,9 @@ ${PATH_UKOS_X_PACKAGE}/Third_Parties/Cppcheck/code_analysis.sh
 
 ```makefile
 # Usage
-cd ${PATH_UKOS_X_PACKAGE}/Ports/Nucleo_H743/Variant_Test
-${PATH_UKOS_X_PACKAGE}/Tools/UNIX_Tools/clang-analyser/analyser.sh
+cd ${PATH_UKOS_X_PACKAGE}/Ports/Targets/Nucleo_H743/Variant_Test
+${PATH_UKOS_X_PACKAGE}/Tools/UNIX_Tools/clang-analyser/analyser-from-makefile.zsh
 ```
+
+See [USAGE_analyser.md](USAGE_analyser.md) for the prerequisites, the use with a makefile and the reports.
 

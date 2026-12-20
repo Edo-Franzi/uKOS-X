@@ -495,8 +495,9 @@ INTERRUPT_SPECIFIC_HANDLER(LTDC_UP_ERR_C0)
  */
 void	Reset_C0_Handler(void) {
 
-	#if defined(OZONE_S)
+	#if (defined(OZONE_S))
 	register	volatile	uint32_t	wait = 1u;
+
 	while (wait) { NOP; }
 	#endif
 

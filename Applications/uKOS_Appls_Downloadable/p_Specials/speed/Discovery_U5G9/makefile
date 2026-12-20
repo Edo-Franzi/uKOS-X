@@ -58,4 +58,7 @@ SOC				=  STM32U5G9
 CORE			=  CORTEX_M33
 OPTIMISATION	=  -Os
 
+CFLAGS			+= -D$(BOARD)
+CFLAGS			+= -DBOARD=\"$(BOARD)\"
+
 include ../../../../Mkfiles/common.mk

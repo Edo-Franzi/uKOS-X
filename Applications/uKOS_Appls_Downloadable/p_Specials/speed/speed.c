@@ -173,7 +173,7 @@ static	void	aProcess_0([[maybe_unused]] const void *argument) {
 
 	if (kern_createSignalGroup("Synchro", &group) != KERR_KERN_NOERR) { LOG(KFATAL_USER, "Create proc"); exit(EXIT_OS_FAILURE); }
 
-	(void)dprintf(KSYST, "Target: "STRG(BOARD)"\n");
+	(void)dprintf(KSYST, "Target: "BOARD"\n");
 
 	while (true) {
 		kern_suspendProcess(1000u);

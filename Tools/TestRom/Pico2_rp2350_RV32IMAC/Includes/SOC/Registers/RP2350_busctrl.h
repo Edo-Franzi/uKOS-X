@@ -68,7 +68,7 @@ typedef struct {
 	volatile	uint32_t	PERFSEL3;
 } BUSCTRL_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	BUSCTRL_NS	reinterpret_cast<BUSCTRL_TypeDef *>(0x40068000u)
 #define	BUSCTRL_S	reinterpret_cast<BUSCTRL_TypeDef *>(0x40068000u)
 #else

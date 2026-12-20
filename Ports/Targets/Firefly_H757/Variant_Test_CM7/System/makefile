@@ -238,7 +238,7 @@ LIBX_P			+= $(PATH_OSYS)/Lib_serials/cdc1/cdc1.c
 # With the SERIAL communication manager
 CONF_SYSTEM		+= -DCONFIG_MAN_SERIAL_S
 LIBX_P			+= $(PATH_OSYS)/Lib_serials/serial/serial.c
-# With the FLASH manager
+# With the FLASH0 manager
 CONF_SYSTEM		+= -DCONFIG_MAN_FLASH0_S
 LIBX_P			+= $(PATH_OSYS)/Lib_storages/flash0/flash0.c
 # With the SDCARD manager

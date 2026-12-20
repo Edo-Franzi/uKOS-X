@@ -47,6 +47,7 @@
 
 PROJECT			=  text
 
+PATH_UKOS_X_PACKAGE = $(abspath ../../../../..)
 PATH_MKFILE		=  $(shell pwd)
 PATH_MYPR		=  $(abspath $(PATH_MKFILE)/..)
 PATH_PORT		=  $(PATH_UKOS_X_PACKAGE)/Ports

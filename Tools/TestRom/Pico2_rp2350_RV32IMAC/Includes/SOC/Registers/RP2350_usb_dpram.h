@@ -120,7 +120,7 @@ typedef struct {
 	volatile	uint32_t	EP15_OUT_BUFFER_CONTROL;
 } USB_DPRAM_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	USB_DPRAM_NS	reinterpret_cast<USB_DPRAM_TypeDef *>(0x50100000u)
 #define	USB_DPRAM_S		reinterpret_cast<USB_DPRAM_TypeDef *>(0x50100000u)
 #else

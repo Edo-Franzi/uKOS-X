@@ -79,7 +79,7 @@ CFLAGS			+= -I$(PATH_LVGL)/Library/$(DISPLAY)/$(CORE)
 CXXFLAGS		+= -isystem $(PATH_LVGL)/LVGL-current
 CXXFLAGS		+= -I$(PATH_LVGL)/Library/$(DISPLAY)
 CXXFLAGS		+= -I$(PATH_LVGL)/Library/$(DISPLAY)/$(CORE)
-CXXFLAGS		+= -DTF_LITE_STATIC_MEMORY=1
+CXXFLAGS		+= -DTF_LITE_STATIC_MEMORY=1 -DCORTEX
 
 MYLIB			=			$(PATH_UKOS)/Third_Parties/Tflite-micro/Library/$(CORE)/libTFLite.a
 PATH_INCLUDES	+= -isystem $(PATH_UKOS)/Third_Parties/Tflite-micro/Library/Generic/CORTEX_M_generic

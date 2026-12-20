@@ -316,8 +316,9 @@ static	void	aProcess([[maybe_unused]] const void *argument) {
 // Crash the system
 
 	LOG(KFATAL_USER, "... and now the crash!");
+	kern_suspendProcess(1000u);
 	*(LOC_CRASH);
-	while (true) { ; }
+	while (true) { kern_suspendProcess(1); }
 }
 
 /*

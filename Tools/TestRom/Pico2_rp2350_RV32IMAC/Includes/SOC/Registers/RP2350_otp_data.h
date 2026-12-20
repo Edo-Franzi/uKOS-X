@@ -203,7 +203,7 @@ typedef struct {
 	volatile	uint16_t	KEY6_7;
 } OTP_DATA_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	OTP_DATA_NS	reinterpret_cast<OTP_DATA_TypeDef *>(0x40130000u)
 #define	OTP_DATA_S	reinterpret_cast<OTP_DATA_TypeDef *>(0x40130000u)
 #else

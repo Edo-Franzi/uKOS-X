@@ -137,7 +137,7 @@ int32_t	stub_asmp_init(void) {
 // ------------------------------------------------------------
 
 	#define EXCLUDE_CPPCHECK
-	#ifdef EXCLUDE_CPPCHECK
+	#if (defined(EXCLUDE_CPPCHECK))
 	INTERRUPT_VECTOR(irqNumber, local_hsem_interruptionChannel);
 	NVIC_SetPriority(irqNumber, KINT_LEVEL_PERIPHERALS);
 	NVIC_EnableIRQ(irqNumber);

@@ -48,20 +48,20 @@
 ;------------------------------------------------------------------------
 */
 
-#ifdef __clang__
+#if (defined(__clang__))
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wconversion"
 
-#elif defined(__GNUC__)
+#elif (defined(__GNUC__))
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wconversion"
 #endif
 
 #include "lvgl.h"
 
-#ifdef __clang__
+#if (defined(__clang__))
 #pragma clang diagnostic pop
 
-#elif defined(__GNUC__)
+#elif (defined(__GNUC__))
 #pragma GCC diagnostic pop
 #endif

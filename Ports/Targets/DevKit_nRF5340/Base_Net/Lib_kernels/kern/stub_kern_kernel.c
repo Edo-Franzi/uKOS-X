@@ -59,5 +59,6 @@
 #define	model_kernel_readTickCount			stub_kern_readTickCount
 #define	model_kernel_newProcessTimeout		stub_kern_newProcessTimeout
 #define	model_kernel_stopProcessTimeout		stub_kern_stopProcessTimeout
+#define	model_kernel_gotoKernel				stub_kern_gotoKernel
 
 #include	"model_kernel_tickless_tim_rtc_0_1_svc.c_inc"

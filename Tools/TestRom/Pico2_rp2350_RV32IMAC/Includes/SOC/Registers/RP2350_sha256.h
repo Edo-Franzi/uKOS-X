@@ -66,7 +66,7 @@ typedef struct {
 	volatile	uint32_t	SUM7;
 } SHA256_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	SHA256_NS	reinterpret_cast<SHA256_TypeDef *>(0x400F8000u)
 #define	SHA256_S	reinterpret_cast<SHA256_TypeDef *>(0x400F8000u)
 #else

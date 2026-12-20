@@ -63,7 +63,7 @@ typedef struct {
 	volatile	uint32_t	GPIO_QSPI_SS;
 } PADS_QSPI_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	PADS_QSPI_NS	reinterpret_cast<PADS_QSPI_TypeDef *>(0x40040000u)
 #define	PADS_QSPI_S		reinterpret_cast<PADS_QSPI_TypeDef *>(0x40040000u)
 #else

@@ -121,3 +121,12 @@ void	stub_kern_stopProcessTimeout(void) {
 	if (core == KCORE_0) { model_kernel_stopProcessTimeout_C0(); }
 	else				 { model_kernel_stopProcessTimeout_C1(); }
 }
+
+void	stub_kern_gotoKernel(uint64_t message) {
+	uint32_t	core;
+
+	core = GET_RUNNING_CORE;
+
+	if (core == KCORE_0) { model_kernel_gotoKernel_C0(message); }
+	else				 { model_kernel_gotoKernel_C1(message); }
+}

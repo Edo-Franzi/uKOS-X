@@ -1,6 +1,6 @@
 # Third-Party Notices — uKOS-X
 
-(c) 2025-2026, Edo. Franzi, 2026-12-12
+(c) 2025-2026, Edo. Franzi, 2026-12-20
 
 
 
@@ -71,7 +71,7 @@ the third-party components shipped in this repository.
 ### 2.6) LVGL
 - Location: `Third_Parties/LVGL/`
 - Upstream: https://github.com/lvgl/lvgl.git
-- Version: 9.6.0
+- Version: 9.6.1
 - License: MIT
 - Copyright:
   -  Copyright (c) LVGL Kft and contributors
@@ -97,7 +97,7 @@ the third-party components shipped in this repository.
 
 - Location: `Third_Parties/Tflite-micro/`
 - Upstream: https://github.com/tensorflow/tflite-micro.git
-- Version: commit dfa2fe5
+- Version: commit eef8939
 - License: Apache-2.0
 - Copyright:
   -  Copyright (c) 2020 The TensorFlow Authors. All rights reserved.
@@ -105,7 +105,7 @@ the third-party components shipped in this repository.
 ### 2.10) TinyUSB-micro
 - Location: `Third_Parties/TinyUSB/`
 - Upstream: https://github.com/hathach/tinyusb.git
-- Version: 0.21.0 / commit f2710fc
+- Version: 0.21.0 / commit c904222
 - License: MIT
 - Copyright:
   -  Copyright (c) 2018, hathach (tinyusb.org)

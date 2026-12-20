@@ -49,9 +49,9 @@
 
 #include	"uKOS.h"
 
-#define KTTIM100US		100u									// For 100-us (10000-Hz)
+#define KTTIM1000US		1000u									// For 1000-us (1000-Hz)
 #define	KFPRET7			1000000u								// 1'000'000-Hz
-#define	KFINTT7			KTTIM100US								// 10'000-Hz
+#define	KFINTT7			KTTIM1000US								// 1'000-Hz
 #define KPSCT7			((KFREQUENCY_TIM / KFPRET7) - 1u)		// Prescaler for 1'000'000-Hz
 #define KARRT7			((KFPRET7 / KFINTT7) - 1u)				// Autoreload
 

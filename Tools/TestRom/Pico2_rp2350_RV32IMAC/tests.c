@@ -75,7 +75,7 @@
 
 #if (defined(TEST_00_S))
 	void	test_00(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_00.c"
 	#endif
 	#define	test_current()	test_00()
@@ -83,7 +83,7 @@
 
 #if (defined(TEST_01_S))
 	void	test_01(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_01.c"
 	#endif
 	#define	test_current()	test_01()
@@ -91,7 +91,7 @@
 
 #if (defined(TEST_02_S))
 	void	test_02(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_02.c"
 	#endif
 	#define	test_current()	test_02()
@@ -99,7 +99,7 @@
 
 #if (defined(TEST_03_S))
 	void	test_03(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_03.c"
 	#endif
 	#define	test_current()	test_03()
@@ -107,7 +107,7 @@
 
 #if (defined(TEST_04_S))
 	void	test_04(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_04.c"
 	#endif
 	#define	test_current()	test_04()
@@ -115,7 +115,7 @@
 
 #if (defined(TEST_05_S))
 	void	test_05(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_05.c"
 	#endif
 	#define	test_current()	test_05()
@@ -123,7 +123,7 @@
 
 #if (defined(TEST_06_S))
 	void	test_06(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_06.c"
 	#endif
 	#define	test_current()	test_06()
@@ -131,7 +131,7 @@
 
 #if (defined(TEST_07_S))
 	void	test_07(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_07.c"
 	#endif
 	#define	test_current()	test_07()
@@ -139,7 +139,7 @@
 
 #if (defined(TEST_08_S))
 	void	test_08(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_08.c"
 	#endif
 	#define	test_current()	test_08()
@@ -147,7 +147,7 @@
 
 #if (defined(TEST_09_S))
 	void	test_09(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_09.c"
 	#endif
 	#define	test_current()	test_09()
@@ -155,7 +155,7 @@
 
 #if (defined(TEST_10_S))
 	void	test_10(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_10.c"
 	#endif
 	#define	test_current()	test_10()
@@ -163,7 +163,7 @@
 
 #if (defined(TEST_11_S))
 	void	test_11(void);
-	#ifndef USING_CMAKE
+	#if (!defined(USING_CMAKE))
 		#include	"tests_11.c"
 	#endif
 	#define	test_current()	test_11()

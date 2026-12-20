@@ -65,6 +65,17 @@ option(USER_MODE "User mode activated" ON)
 
 add_library(core_compiler_flags INTERFACE)
 
+# Features a core always has, prepended to CPU_FEATURES so that a variant lists only
+# what its port adds. Must precede the user_mode pre-scan below.
+#   HAZARD3 (RP2350): the ISA extensions of the RP2350 datasheet, and M+U mode + PMP,
+#   which the rp2350_rv32 port implements (USER_MODE=OFF still builds it privileged).
+#   Resulting -march: rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb
+set(HAZARD3_IMPLIED_FEATURES "zicsr;zifencei;zba;zbb;zbs;zbkb;user_mode")
+if(DEFINED CORE AND DEFINED ${CORE}_IMPLIED_FEATURES)
+    list(PREPEND CPU_FEATURES ${${CORE}_IMPLIED_FEATURES})
+    list(REMOVE_DUPLICATES CPU_FEATURES)
+endif()
+
 # RISC-V "user_mode" capability pre-scan.
 # The privilege-split gate below runs before configure_riscv_core(), so the
 # capability has to be detected from CPU_FEATURES here. Only cores/ports that
@@ -130,7 +141,8 @@ set(TARGET_TRIPLE_MIDDLE unknown-none)
 #	  (No configurable features)
 #
 #	RV32IMAC (ilp32), RV32IMAFDC (ilp32d), RV32EMAC (ilp32e),
-#	RV64IMAFC (lp64f), RV64IMAFDC (lp64d):
+#   RV64IMAFC (lp64f), RV64IMAFDC (lp64d), HAZARD3 (ilp32, implies
+#   zicsr;zifencei;zba;zbb;zbs;zbkb;user_mode):
 #	  <z...>		  - Any RISC-V Z-extension (zicsr, zifencei, zba, zbb, zbs, zbkb,
 #						zca, zcb, zcmp, ...), appended to -march in the listed order for
 #						both GCC and Clang. Requesting any Zc* code-size extension drops
@@ -164,10 +176,14 @@ set(TARGET_TRIPLE_MIDDLE unknown-none)
 #	set(CPU_FEATURES "nodsp;nofp")
 #	include(proj_config)
 #
-#	# RISC-V with ISA extensions and the privileged/user split (RP2350)
+#   # RISC-V with ISA extensions and the privileged/user split
 #	set(CORE RV32IMAC)
 #	set(CPU_FEATURES "zicsr;zifencei;zba;zbb;zbs;zbkb;user_mode")
 #	include(proj_config)
+#
+#   # RP2350 Hazard3: the same features come with the core (HAZARD3_IMPLIED_FEATURES)
+#   set(CORE HAZARD3)
+#   include(proj_config)
 #
 #	# Cortex-M55 with scalar FPU only (default behaviour)
 #	set(SOC STM32N657)
@@ -516,6 +532,11 @@ function(configure_riscv_core)
 			"-ffunction-sections"
 			"-fdata-sections"
 		)
+    elseif(${CORE} STREQUAL "HAZARD3")
+        set(LLVM_TARGET "riscv32-unknown-elf")
+        set(MARCH_BASE "rv32imac")
+        set(MABI "ilp32")
+        set(EXTRA_FLAGS "-gdwarf-4")
 	else()
 		message(FATAL_ERROR "Unsupported RISC-V core: ${CORE}")
 	endif()
@@ -573,6 +594,9 @@ function(configure_riscv_core)
 	if(DEFINED EXTRA_FLAGS_GNU)
 		list(APPEND COMPILE_FLAGS "$<$<C_COMPILER_ID:GNU>:${EXTRA_FLAGS_GNU}>")
 	endif()
+    if(DEFINED EXTRA_FLAGS_CLANG)
+        list(APPEND COMPILE_FLAGS "$<$<C_COMPILER_ID:Clang>:${EXTRA_FLAGS_CLANG}>")
+    endif()
 
 	# Privileged/user split (_pu): privileged and user small-data sit farther apart than
 	# the ±2 KiB gp window, so gp-relative access to the other domain would silently hit

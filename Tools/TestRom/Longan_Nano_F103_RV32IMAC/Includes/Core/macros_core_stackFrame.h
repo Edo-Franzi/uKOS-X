@@ -243,8 +243,8 @@
 // a1 -> message
 
 #if (!defined(KERN_RECOVER_MESSAGE))
-#define	KERN_RECOVER_MESSAGE	__asm volatile ("																			 \n \
-								lw			t0,35*4(sp)																	 	 \n \
+#define	KERN_RECOVER_MESSAGE	__asm volatile ("																		     \n \
+								lw			t0,35*4(sp)																	     \n \
 								add			a1,x0,t0"																			\
 								)
 #endif
@@ -330,7 +330,7 @@
 								sw			t0,1*4(sp)																		 \n \
 								csrr		t0,mepc																			 \n \
 								sw			t0,0*4(sp)																		 \n \
-								add			a0,x0,sp"																		    \
+								add			a0,x0,sp"																			\
 								)
 #endif
 
@@ -402,7 +402,7 @@
 								sw			t0,1*4(sp)																		 \n \
 								csrr		t0,mepc																			 \n \
 								sw			t0,0*4(sp)																		 \n \
-								add			a0,x0,sp"																		    \
+								add			a0,x0,sp"																			\
 								);
 #endif
 
@@ -501,36 +501,36 @@
 
 // Messages: _I (immediate) _M (memory)
 
+extern	void	stub_kern_gotoKernel(uint32_t message, uintptr_t address);
+
 #if (!defined(GOTO_KERN_I))
-#define	GOTO_KERN_I(msg)		__asm	volatile ("																			 \n \
-								lui			t0,%%hi(%0)																		 \n \
-								li			t0,%%lo(%0)																		 \n \
-								addi		sp,sp,-8																		 \n \
-								sw			t0,0(sp)																		 \n \
-								sw			t0,4(sp)"																		 	\
-								:																							 	\
-								: "i" (msg)																					 	\
-								: "t0"																						 	\
-								);																							 	\
-								SET_MESSAGE;																				 	\
-								__asm volatile ("																			 \n \
-								addi		sp,sp,8"																		 	\
-								)
+#define	GOTO_KERN_I(msg)																										\
+								do {																							\
+									stub_kern_gotoKernel((uint32_t)(msg), (uintptr_t)&EXTI->SWIEV);								\
+								} while (0)
 #endif
 
 #if (!defined(GOTO_KERN_M))
-#define	GOTO_KERN_M(msg)		__asm volatile ("																			 \n \
-								add			t0,x0,%0																		 \n \
+#define	GOTO_KERN_M(msg)																										\
+								do {																							\
+									stub_kern_gotoKernel((uint32_t)(msg), (uintptr_t)&EXTI->SWIEV);								\
+								} while (0)
+#endif
+
+#if (!defined(GOTO_KERN))
+#define	GOTO_KERN				__asm volatile ("																			 \n \
 								addi		sp,sp,-8																		 \n \
-								sw			t0,0(sp)																		 \n \
-								sw			t0,4(sp)"																		 	\
-								:																							 	\
-								: "r" (msg)																					 	\
-								: "t0"																						 	\
-								);																							 	\
-								SET_MESSAGE;																				 	\
-								__asm volatile ("																			 \n \
-								addi		sp,sp,8"																		 	\
+								sw			a0,0(sp)																		 \n \
+								sw			a0,4(sp)																		 \n \
+								fence		rw,io																			 \n \
+								lw			t0,0(a1)																		 \n \
+								ori			t0,t0,1																			 \n \
+								sw			t0,0(a1)																		 \n \
+							1:	lw			t0,0(a1)																		 \n \
+								andi		t0,t0,1																			 \n \
+								bnez		t0,1b																			 \n \
+								addi		sp,sp,8																			 \n \
+								ret"																							\
 								)
 #endif
 
@@ -580,7 +580,7 @@
 								lw			t5,1*4(sp)																		 \n \
 								lw			t6,0*4(sp)																		 \n \
 								addi		sp,sp,(17*4)																	 \n \
-								mret"																						 	\
+								mret"																							\
 								)
 #endif
 
@@ -680,6 +680,6 @@ enum {
 								sw			t0,0*4(sp)																		 \n \
 								add			a1,x0,((19 + 4 + 17)*4)															 \n \
 								add			a1,a1,sp																		 \n \
-								add			a0,x0,sp"																		 	\
+								add			a0,x0,sp"																			\
 								)
 #endif

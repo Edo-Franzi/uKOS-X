@@ -49,23 +49,23 @@
 
 #pragma	once
 
-#ifndef	WORDS_BIGENDIAN
+#if (!defined(WORDS_BIGENDIAN))
 #define	WORDS_BIGENDIAN	0
 #endif
 
-#ifndef	HAVE_STRING_H
+#if (!defined(HAVE_STRING_H))
 #define	HAVE_STRING_H	1
 #endif
-#ifndef	HAVE_STDLIB_H
+#if (!defined(HAVE_STDLIB_H))
 #define	HAVE_STDLIB_H	1
 #endif
-#ifndef	HAVE_STDINT_H
+#if (!defined(HAVE_STDINT_H))
 #define	HAVE_STDINT_H	1
 #endif
 
-#ifndef	PACKAGE
+#if (!defined(PACKAGE))
 #define	PACKAGE	"libdecnumber"
 #endif
-#ifndef	PACKAGE_VERSION
+#if (!defined(PACKAGE_VERSION))
 #define	PACKAGE_VERSION	"uKOS embedded"
 #endif

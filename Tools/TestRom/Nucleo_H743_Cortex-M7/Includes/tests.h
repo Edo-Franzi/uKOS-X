@@ -64,7 +64,7 @@
 #include	<inttypes.h>
 #include	<stdio.h>
 
-#ifndef USING_CMAKE
+#if (!defined(USING_CMAKE))
 #undef	TEST_00_S			// Test blink the RED & YELLOW Leds
 #undef	TEST_01_S			// Test of the timer 2 interruption
 #undef	TEST_02_S			// Test send data via the cnms manager

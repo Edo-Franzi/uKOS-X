@@ -89,7 +89,7 @@ typedef struct {
 	volatile	uint32_t	DORMANT_WAKE_INTS;
 } IO_QSPI_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	IO_QSPI_NS	reinterpret_cast<IO_QSPI_TypeDef *>(0x40030000u)
 #define	IO_QSPI_S	reinterpret_cast<IO_QSPI_TypeDef *>(0x40030000u)
 #else

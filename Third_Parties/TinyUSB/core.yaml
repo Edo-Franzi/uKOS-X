@@ -1,12 +1,12 @@
 pico2m33:
   - dependency: null
-    soc: rp2350
+    soc: rp2350_m33
     profiles:
       - cdc_cdc
 
-pico2riscv:
+pico2rv32:
   - dependency: null
-    soc: rp2350
+    soc: rp2350_rv32
     profiles:
       - cdc_cdc
 

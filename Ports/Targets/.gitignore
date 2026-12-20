@@ -1,1 +1,10 @@
+build/
+*.elf
+*.ck
+*.bin
 *.map
+*.s3
+FLASH.cnf
+*.hex
+*.dis
+*.lst

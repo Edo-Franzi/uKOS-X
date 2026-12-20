@@ -49,9 +49,9 @@
 
 #include	"uKOS.h"
 
-#define KTTIM100US		100u									// For 100-us (10000-Hz)
+#define KTTIM1000US		1000u									// For 1000-us (10000-Hz)
 #define	KFPRET7			1000000u								// 1'000'000-Hz
-#define	KFINTT7			KTTIM100US								// 10'000-Hz
+#define	KFINTT7			KTTIM1000US								// 1'000-Hz
 #define KPSCT7			((KFREQUENCY_TIM / KFPRET7) - 1u)		// Prescaler for 1'000'000-Hz
 #define KARRT7			((KFPRET7 / KFINTT7) - 1u)				// Autoreload
 
@@ -67,7 +67,7 @@ void	stub_intr_timer_init(void) {
 
 	RCC->APB1LENR |= RCC_APB1LENR_TIM7EN;
 
-// Timer 7 (100-us)
+// Timer 7 (1000-us)
 
 	INTERRUPT_VECTOR(TIM7_C0_IRQn, stub_intr_timer_interruption);
 	NVIC_SetPriority(TIM7_C0_IRQn, KHW_PRIORITY_MODERATE);

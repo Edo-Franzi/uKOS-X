@@ -54,7 +54,7 @@
 
 #if	1
 
-#ifndef LV_CONF_H
+#if (!defined(LV_CONF_H))
 #define	LV_CONF_H
 
 // COLOR SETTINGS

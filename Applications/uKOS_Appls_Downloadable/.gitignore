@@ -1,1 +1,10 @@
+*.elf
+*.bin
+*.hex
+*.s3
+*.lst
 *.map
+*.dis
+*.stack
+*.su
+build*/

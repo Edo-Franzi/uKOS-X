@@ -74,7 +74,7 @@ typedef struct {
 	volatile	uint32_t	RISCV_COUNT;
 } TICKS_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	TICKS_NS	reinterpret_cast<TICKS_TypeDef *>(0x40108000u)
 #define	TICKS_S		reinterpret_cast<TICKS_TypeDef *>(0x40108000u)
 #else

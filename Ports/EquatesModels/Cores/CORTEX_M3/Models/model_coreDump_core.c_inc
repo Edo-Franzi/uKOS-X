@@ -101,7 +101,7 @@ static	void	local_printStackFrame(void);
  * BASEPRI  = 0x00000070
  *
  */
-[[gnu::naked, noreturn]]
+[[gnu::naked, gnu::used, noreturn]]
 void	model_coreDump_displayExceptions([[maybe_unused]] uintptr_t lr, [[maybe_unused]] uintptr_t *msp) {
 
 	CORE_DUMP_SAVE_STACK_FRAME;

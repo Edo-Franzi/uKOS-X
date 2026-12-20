@@ -86,7 +86,7 @@
 // ----------------
 
 #if (!defined(PRIVILEGE_ELEVATE))
-#ifdef PRIVILEGED_USER_S
+#if (defined(PRIVILEGED_USER_S))
 #define	PRIVILEGE_ELEVATE		kern_setPrivilegeMode(KPROC_PRIVILEGED)
 #else
 #define	PRIVILEGE_ELEVATE
@@ -94,7 +94,7 @@
 #endif
 
 #if (!defined(PRIVILEGE_RESTORE))
-#ifdef PRIVILEGED_USER_S
+#if (defined(PRIVILEGED_USER_S))
 #define	PRIVILEGE_RESTORE		kern_setPrivilegeMode(KPROC_USER)
 #else
 #define	PRIVILEGE_RESTORE
@@ -150,7 +150,7 @@
 #define	KPROCESS_INIT_MCAUSE	(MCAUSE_INTERRUPT | RVBB_MCAUSE_MPP(3u) | RVBB_MCAUSE_MPIE | 11u)
 #endif
 
-#ifndef RETURN_INT_RESTORE
+#if (!defined(RETURN_INT_RESTORE))
 #define	RETURN_INT_RESTORE(status)																								\
 								INTERRUPTION_RESTORE;																			\
 								return (status)
@@ -190,7 +190,7 @@ extern	bool	vExce_isException[KNB_CORES];
 // ------------------------------------------------------------
 
 #define EXCLUDE_CPPCHECK
-#ifdef EXCLUDE_CPPCHECK
+#if (defined(EXCLUDE_CPPCHECK))
 
 #define	EXCEPTION_SPECIFIC_HANDLER(exc)																							\
 								void exc##_local_IRQHandler(void) {																\
@@ -227,7 +227,7 @@ extern	bool	vExce_isException[KNB_CORES];
 // ------------------------------------------------------------
 
 #define EXCLUDE_CPPCHECK
-#ifdef EXCLUDE_CPPCHECK
+#if (defined(EXCLUDE_CPPCHECK))
 
 #define	INTERRUPT_SPECIFIC_HANDLER(irq)																							\
 								void irq##_local_IRQHandler(void) {																\
@@ -257,8 +257,6 @@ extern	bool	vExce_isException[KNB_CORES];
 // Vector registration macros
 // --------------------------
 
-// Moved from macros_soc.h for IWYU compliance (eliminates circular dependency)
-
 #define	EXCEPTION_VECTOR(vectorNb, address)																						\
 								(vExce_indExcVectors[GET_RUNNING_CORE][(vectorNb)] = (address))
 
@@ -282,7 +280,7 @@ extern	bool	vExce_isException[KNB_CORES];
 #endif
 #endif
 
-#ifndef DATA_SYNC_BARRIER
+#if (!defined(DATA_SYNC_BARRIER))
 #define DATA_SYNC_BARRIER		__asm volatile ("																			 \n \
 								fence"																							\
 								:																								\

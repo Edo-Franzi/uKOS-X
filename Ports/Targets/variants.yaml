@@ -58,6 +58,6 @@ MAiXDUiNO_K210:
   - name: Test
     core: riscv
 
-Pico2_rp2350:
+Pico2_rp2350_m33:
   - name: Test
     core: arm

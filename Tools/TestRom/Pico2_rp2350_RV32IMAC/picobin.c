@@ -59,7 +59,7 @@
 
 #define	PICOBIN_HDR(size_words, id)		(uint16_t)(((size_words)<<8u) | (id))
 
-#ifdef	__riscv
+#if (defined(__riscv))
 extern	void	Reset_C0_Handler(void);
 extern	uint8_t	linker_topStackFirst_C0[];
 

@@ -70,7 +70,7 @@
 #include	"uKOS.h"
 #include	"FLASH.ck"
 
-#ifndef	KSYSTEM_CRT0_CHECK_OS_VERSION_S
+#if (!defined(KSYSTEM_CRT0_CHECK_OS_VERSION_S))
 #define	KSYSTEM_CRT0_CHECK_OS_VERSION_S		true
 #endif
 

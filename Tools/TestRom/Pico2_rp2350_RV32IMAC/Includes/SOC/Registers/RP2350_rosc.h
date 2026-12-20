@@ -66,7 +66,7 @@ typedef struct {
 	volatile	uint32_t	COUNT;
 } ROSC_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	ROSC_NS	reinterpret_cast<ROSC_TypeDef *>(0x400E8000u)
 #define	ROSC_S	reinterpret_cast<ROSC_TypeDef *>(0x400E8000u)
 #else

@@ -65,7 +65,7 @@ STRG_LOC_CONST(aStrHelp[])		  = "flash1 manager\n"
 									"Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-	Flash,							// Module name (the first letter has to be upper case)
+	Flash1,							// Module name (the first letter has to be upper case)
 	KID_FAM_STORAGE,				// Family (defined in the module.h)
 	KNUM_FLASH1,					// Module identifier (defined in the module.h)
 	nullptr,						// Address of the initialisation code (early pre-init)

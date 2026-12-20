@@ -141,6 +141,41 @@ enum {
 #define	BKERN_MESSAGES			0u
 #define	BKERN_PREEMPTION		1u
 
+// Messages: _I (immediate) _M (memory)
+
+extern	void	stub_kern_gotoKernel(uint32_t message, uintptr_t address);
+
+#if (!defined(GOTO_KERN_I))
+#define	GOTO_KERN_I(msg)																										\
+								do {																							\
+									stub_kern_gotoKernel((uint32_t)(msg), (uintptr_t)&EXTI->SWIEV);								\
+								} while (0)
+#endif
+
+#if (!defined(GOTO_KERN_M))
+#define	GOTO_KERN_M(msg)																										\
+								do {																							\
+									stub_kern_gotoKernel((uint32_t)(msg), (uintptr_t)&EXTI->SWIEV);								\
+								} while (0)
+#endif
+
+#if (!defined(GOTO_KERN))
+#define	GOTO_KERN				__asm volatile ("																			 \n \
+								addi		sp,sp,-8																		 \n \
+								sw			a0,0(sp)																		 \n \
+								sw			a0,4(sp)																		 \n \
+								fence		rw,io																			 \n \
+								lw			t0,0(a1)																		 \n \
+								ori			t0,t0,1																			 \n \
+								sw			t0,0(a1)																		 \n \
+							1:	lw			t0,0(a1)																		 \n \
+								andi		t0,t0,1																			 \n \
+								bnez		t0,1b																			 \n \
+								addi		sp,sp,8																			 \n \
+								ret"																							\
+								)
+#endif
+
 #if (!defined(SET_MESSAGE))
 #define	SET_MESSAGE				EXTI->SWIEV |= (1u<<BKERN_MESSAGES);															\
 								while ((EXTI->SWIEV & (1u<<BKERN_MESSAGES)) != 0u) { ; }

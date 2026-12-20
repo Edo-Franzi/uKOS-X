@@ -198,7 +198,7 @@ SHAR_P			=
 
 PROC_P			=
 PROC_P			+= $(PATH_OSYS)/Daemons/idle/idle.c
-PROC_P			+= $(PATH_OSYS)/Daemons/stimer/stimer.c
+#PROC_P			+= $(PATH_OSYS)/Daemons/stimer/stimer.c
 
 # The process components (user)
 
@@ -213,8 +213,9 @@ PROC_U			+= 												$(PATH_VARI)/Processes/startUp/stub_startUp.c
 
 CLI_U			=
 CLI_U			+= $(PATH_OSYS)/CLI/console/console.c
-CLI_U			+= $(PATH_OSYS)/CLI/date/date.c
+#CLI_U			+= $(PATH_OSYS)/CLI/date/date.c
 CLI_U			+= $(PATH_OSYS)/CLI/list/list.c
+CLI_U			+= $(PATH_OSYS)/CLI/memory/memory.c
 CLI_U			+= $(PATH_OSYS)/CLI/process/process.c
 
 # All the uKOS-X library components
@@ -232,8 +233,8 @@ include	$(PATH_PORT)/Mkfiles/$(COMPILER_FAMILY)_system_$(CORE).mk
 CONF_SYSTEM		+= -DKKERN_WITH_STATISTICS_S=false
 
 # Reco Log & trace
-CONF_SYSTEM		+= -DKRECORD_SZ_LOG_BUF=20
-CONF_SYSTEM		+= -DKRECORD_SZ_TRACE_FIFO=20
+CONF_SYSTEM		+= -DKRECORD_SZ_LOG_BUF=10
+CONF_SYSTEM		+= -DKRECORD_SZ_TRACE_FIFO=10
 
 # With the software RND generator
 CONF_SYSTEM		+= -DGLOB_RND_SOFT_S

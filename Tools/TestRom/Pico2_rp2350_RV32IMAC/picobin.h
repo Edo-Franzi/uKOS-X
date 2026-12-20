@@ -83,14 +83,14 @@
 
 #pragma	once
 
-#ifndef	_BOOT_PICOBIN_H
+#if (!defined(_BOOT_PICOBIN_H))
 #define	_BOOT_PICOBIN_H
 
-#ifndef	NO_PICO_PLATFORM
+#if (!defined(NO_PICO_PLATFORM))
 #include	"pico/platform.h"
 #else
-#ifndef	_u
-#ifdef	__ASSEMBLER__
+#if (!defined(_u))
+#if (defined(__ASSEMBLER__))
 #define	_u(x)	x
 #else
 #define	_u(x)	x ## u
@@ -226,7 +226,7 @@
 #define	PICOBIN_HASH_SHA256														_u(0x01)
 #define	PICOBIN_SIGNATURE_SECP256K1												_u(0x01)
 
-#ifndef	__ASSEMBLER__
+#if (!defined(__ASSEMBLER__))
 
 #include	<stdbool.h>
 #include	<stdint.h>

@@ -63,7 +63,7 @@
 #include	<inttypes.h>
 #include	<stdio.h>
 
-#ifndef USING_CMAKE
+#if (!defined(USING_CMAKE))
 #undef	TEST_00_S			// Test blink the RED, BLUE & GREEN Leds
 #undef	TEST_01_S			// Test of the RTC interruption
 #undef	TEST_02_S			// Tesat send data via the cnms manager

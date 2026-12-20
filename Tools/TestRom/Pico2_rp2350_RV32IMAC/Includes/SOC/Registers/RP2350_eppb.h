@@ -59,7 +59,7 @@ typedef struct {
 	volatile	uint32_t	SLEEPCTRL;
 } EPPB_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	EPPB_NS	reinterpret_cast<EPPB_TypeDef *>(0xE0080000u)
 #define	EPPB_S	reinterpret_cast<EPPB_TypeDef *>(0xE0080000u)
 #else

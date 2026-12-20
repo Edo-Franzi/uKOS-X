@@ -59,7 +59,7 @@ typedef struct {
 	volatile	uint32_t	QMI_DIRECT_RX;
 } XIP_AUX_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	XIP_AUX_NS	reinterpret_cast<XIP_AUX_TypeDef *>(0x50500000u)
 #define	XIP_AUX_S	reinterpret_cast<XIP_AUX_TypeDef *>(0x50500000u)
 #else

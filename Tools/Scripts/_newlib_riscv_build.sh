@@ -59,7 +59,7 @@ echo "Start building newlib: $(date)" > "${log_file}"
 mkdir -p "${build_machine}/newlib-${NLB_RVXX_VER}"
 cd "${build_machine}/newlib-${NLB_RVXX_VER}"
 
-"${PACKS_NBL}/configure" \
+"${PACKS_NLB}/configure" \
 	--target="${TARGET}" \
 	--prefix="${prefix}" \
 	--enable-multilib \

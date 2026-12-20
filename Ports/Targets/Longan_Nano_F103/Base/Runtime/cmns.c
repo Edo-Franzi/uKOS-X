@@ -101,7 +101,7 @@ void	cmns_init(void) {
  * \note This function does not return a value (None).
  *
  */
-void	cmns_send(serialManager_t serialManager, const char_t *ascii) {
+void	cmns_send([[maybe_unused]] serialManager_t serialManager, const char_t *ascii) {
 			uint8_t		data;
 	const	char_t		*wkAscii = ascii;
 
@@ -137,7 +137,7 @@ void	cmns_send(serialManager_t serialManager, const char_t *ascii) {
  * \note This function does not return a value (None).
  *
  */
-void	cmns_receive(serialManager_t serialManager, char_t *data) {
+void	cmns_receive([[maybe_unused]] serialManager_t serialManager, char_t *data) {
 
 	switch (serialManager) {
 
@@ -156,7 +156,9 @@ void	cmns_receive(serialManager_t serialManager, char_t *data) {
 /*
  * \brief cmns_wait
  *
- * \param[in]	us		Delay in us
+ * - Simple delay loop
+ *
+ * \param[in]	us		Delay in microseconds (approximate)
  *
  * \note This function does not return a value (None).
  *

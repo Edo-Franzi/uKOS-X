@@ -64,7 +64,7 @@ typedef struct {
 	volatile	uint32_t	STREAM_FIFO;
 } XIP_CTRL_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	XIP_CTRL_NS	reinterpret_cast<XIP_CTRL_TypeDef *>(0x400C8000u)
 #define	XIP_CTRL_S	reinterpret_cast<XIP_CTRL_TypeDef *>(0x400C8000u)
 #else

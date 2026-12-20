@@ -49,8 +49,6 @@
 ;------------------------------------------------------------------------
 */
 
-#include	"syscallDispatcher.h"
-
 #include	"uKOS.h"
 
 // Weak stubs — overridden by the RISC-V kernel model in Phase 3.3
@@ -71,9 +69,11 @@ void	kernel_message_C1(void) { }
  *
  */
 void	syscallDispatcher(void) {
-	uint32_t	core = GET_RUNNING_CORE;
+	uint32_t	core;
 
-	#ifdef PRIVILEGED_USER_S
+	core = GET_RUNNING_CORE;
+
+	#if (defined(PRIVILEGED_USER_S))
 
 // Privilege elevation / restoration (R5). RISC-V ecall carries no immediate (unlike ARM's
 // svc #N), so the RIGHTS_ELEVATION / SET_USER_MODE ecalls in kern_setPrivilegeMode() are
@@ -93,7 +93,7 @@ void	syscallDispatcher(void) {
 	if (mepc == (uintptr_t)priv_returnElevation) {
 
 // elevate: MPP = 3 (M-mode)
-			
+
 		frame[2] |= (uint32_t)MSTATUS_MPP;
 		return;
 	}
@@ -114,6 +114,7 @@ void	syscallDispatcher(void) {
 	else {
 		kernel_message_C1();
 	}
+
 	#else
 	kernel_message_C0();
 	#endif

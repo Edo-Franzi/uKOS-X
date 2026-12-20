@@ -307,52 +307,35 @@
 
 // Messages: _I (immediate) _M (memory)
 
+extern void stub_kern_gotoKernel(uint32_t message);
+
 #if (!defined(GOTO_KERN_I))
-#define	GOTO_KERN_I(msg)		stub_kern_stopProcessTimeout();																	\
-								__asm volatile ("																			 \n \
-								movw		r0,%0																			 \n \
-								movt		r0,%1																			 \n \
-								push		{r0}																			 \n \
-								push		{r0}"																				\
-								:																								\
-								: "i" ((msg) & 0x0000FFFFu), "i" ((msg)>>16u)													\
-								: "r0"																							\
-								);																								\
-								__asm volatile ("																			 \n \
-								svc			%0																				 \n \
-								dmb																							 \n \
-								dsb																							 \n \
-								isb																							 \n \
-								mrs			r0,psp																			 \n \
-								add			r0,r0,#8																		 \n \
-								msr			psp,r0"																				\
-								:																								\
-								: "i" (KKERN_MESSAGE)																			\
-								: "r0"																							\
-								)
+#define	GOTO_KERN_I(msg)																										\
+								do {																							\
+									stub_kern_stopProcessTimeout();																\
+									stub_kern_gotoKernel((uint32_t)(msg));														\
+								} while (0)
 #endif
 
 #if (!defined(GOTO_KERN_M))
-#define	GOTO_KERN_M(msg)		stub_kern_stopProcessTimeout();																	\
-								__asm volatile ("																			 \n \
-								push		{%0}																			 \n \
-								push		{%0}"																				\
-								:																								\
-								: "r" (msg)																						\
-								:																								\
-								);																								\
-								__asm volatile ("																			 \n \
-								svc			%0																				 \n \
+#define	GOTO_KERN_M(msg)																										\
+								do {																							\
+									stub_kern_stopProcessTimeout();																\
+									stub_kern_gotoKernel((uint32_t)(msg));														\
+								} while (0)
+#endif
+
+#if (!defined(GOTO_KERN))
+#define	GOTO_KERN				__asm volatile ("																			 \n \
+								push		{r0}																			 \n \
+								push		{r0}																			 \n \
+								svc			" STRG(KKERN_MESSAGE) "															 \n \
 								dmb																							 \n \
 								dsb																							 \n \
 								isb																							 \n \
-								mrs			r0,psp																			 \n \
-								add			r0,r0,#8																		 \n \
-								msr			psp,r0"																				\
-								:																								\
-								: "i" (KKERN_MESSAGE)																			\
-								: "r0"																							\
-								)
+								add			sp,sp,#8																		 \n \
+								bx			lr"																					\
+								);
 #endif
 
 // Dispatcher macros

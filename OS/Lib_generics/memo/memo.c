@@ -371,9 +371,9 @@ void	memo_free(void *address) {
 	PRIVILEGE_ELEVATE;
 	if ((IS_EXCEPTION) || (address == nullptr)) { PRIVILEGE_RESTORE; return; }
 
-	SPIN_LOCK(vMemo);
-
 	local_init();
+
+	SPIN_LOCK(vMemo);
 
 	curBlock = (memoMab_t *)((uintptr_t)address - (uintptr_t)sizeof(memoMab_t));
 	stHeap	 = ALIGNED_PTR(uintptr_t, linker_stHeap);
@@ -499,7 +499,6 @@ static	void	local_init(void) {
 			vMemo_heapInfo.oUsdMemory	 = sizeof(memoMab_t);
 			vMemo_heapInfo.oUsdMaxMemory = sizeof(memoMab_t);
 		}
-		INTERRUPTION_RESTORE;
 	}
 
 // Delayed memo_free

@@ -128,7 +128,7 @@ static	void		local_printStackFrame(void);
  */
 		void	local_displayIntInt(int32_t core, uint64_t number);
 
-[[gnu::naked]]
+[[gnu::naked, gnu::used, noreturn]]
 static	void	coreDump_displayInt_Interruption([[maybe_unused]] uint32_t core, [[maybe_unused]] uint64_t number) {
 
 	CORE_DUMP_SAVE_STACK_FRAME;
@@ -136,7 +136,7 @@ static	void	coreDump_displayInt_Interruption([[maybe_unused]] uint32_t core, [[m
 	JUMP_FNCT(local_processIntInt);
 }
 
-[[gnu::noinline]]
+[[gnu::noinline, gnu::used, noreturn]]
 void	local_processIntInt(uint32_t core, uint64_t number, uintptr_t *stackBefore, uintptr_t *stackAfter) {
 
 	vExceptionNb[core] = number;
@@ -148,7 +148,7 @@ void	local_processIntInt(uint32_t core, uint64_t number, uintptr_t *stackBefore,
 
 		void	local_displayIntExt(int32_t core, uint64_t number);
 
-[[gnu::naked]]
+[[gnu::naked, gnu::used, noreturn]]
 static	void	coreDump_displayInt_Exceptions([[maybe_unused]] uint32_t core, [[maybe_unused]] uint64_t number) {
 
 	CORE_DUMP_SAVE_STACK_FRAME;
@@ -156,7 +156,7 @@ static	void	coreDump_displayInt_Exceptions([[maybe_unused]] uint32_t core, [[may
 	JUMP_FNCT(local_processIntExt);
 }
 
-[[gnu::noinline]]
+[[gnu::noinline, gnu::used, noreturn]]
 void	local_processIntExt(uint32_t core, uint64_t number, uintptr_t *stackBefore, uintptr_t *stackAfter) {
 
 	vExceptionNb[core] = number;
@@ -176,7 +176,7 @@ void	local_processIntExt(uint32_t core, uint64_t number, uintptr_t *stackBefore,
  * - Display the stack frame
  *
  */
-[[gnu::noinline]]
+[[gnu::noinline, gnu::used, noreturn]]
 static	void	local_processInt_Interruption(void) {
 			uint32_t	core, i;
 	const	uintptr_t	*ptr;
@@ -212,7 +212,7 @@ static	void	local_processInt_Interruption(void) {
  * - Display the stack frame
  *
  */
-[[gnu::noinline]]
+[[gnu::noinline, gnu::used, noreturn]]
 static	void	local_processInt_Exceptions(void) {
 			uint32_t	core, i;
 	const	uintptr_t	*ptr;

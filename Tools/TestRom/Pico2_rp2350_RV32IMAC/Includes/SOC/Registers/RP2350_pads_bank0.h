@@ -107,7 +107,7 @@ typedef struct {
 	volatile	uint32_t	SWD;
 } PADS_BANK0_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	PADS_BANK0_NS	reinterpret_cast<PADS_BANK0_TypeDef *>(0x40038000u)
 #define	PADS_BANK0_S	reinterpret_cast<PADS_BANK0_TypeDef *>(0x40038000u)
 #else

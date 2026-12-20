@@ -479,7 +479,7 @@ typedef enum IRQn {
 
 // Prototypes
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 extern	"C" {
 #endif
 
@@ -667,6 +667,6 @@ void	PLL_USB_IRQ_C1_IRQHandler(void);
 void	POWMAN_IRQ_POW_C1_IRQHandler(void);
 void	POWMAN_IRQ_TIMER_C1_IRQHandler(void);
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 }
 #endif

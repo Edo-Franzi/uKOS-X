@@ -81,7 +81,7 @@ fi
 # Packages
 # --------
 
-readonly hash=dfa2fe5
+readonly hash=0afb624
 
 printf '\n%bDownload the Tflite-micro package ...%b\n\n' "${BOLD}" "${NC}"
 
@@ -136,25 +136,49 @@ do
 	if [[ ${model} == cortex_m_generic ]]; then
 		make -f tensorflow/lite/micro/tools/make/Makefile \
 			TARGET=cortex_m_generic TARGET_ARCH="${target_arch}" \
-			OPTIMIZED_KERNEL_DIR=cmsis_nn microlite -j8 FLOAT="${fpu}" BUILD_TYPE=debug
+			OPTIMIZED_KERNEL_DIR=cmsis_nn \
+			CFLAGS_EXTRA='-fshort-enums' \
+			CXXFLAGS_EXTRA='-fshort-enums' \
+			microlite -j8 FLOAT="${fpu}" BUILD_TYPE=debug
 		mkdir -p "../Library/${core}"
 		cp "./gen/cortex_m_generic_${target_arch}_debug_cmsis_nn_gcc/lib/libtensorflow-microlite.a" \
-			"../Library/${core}/libTFLite.a"
+		   "../Library/${core}/libTFLite.a"
 	fi
 
 	if [[ ${model} == riscv32_generic ]]; then
+
+		case "${target_arch}" in
+			rv32*)
+				riscv_arch="${target_arch}"
+				riscv_abi=ilp32
+				;;
+			rv64*)
+				riscv_arch="${target_arch}"
+				riscv_abi=lp64d
+				;;
+			*)
+				echo "Unsupported RISC-V architecture: ${target_arch}"
+				exit 1
+				;;
+		esac
+
+		rm -rf "./gen/riscv32_generic_${target_arch}_debug_gcc"
+
 		make -f tensorflow/lite/micro/tools/make/Makefile \
 			TARGET=riscv32_generic TARGET_ARCH="${target_arch}" \
-			RISCV_ARCH=rv64imafdc \
-			RISCV_ABI=lp64d \
+			TARGET_TOOLCHAIN_ROOT="${PATH_GCC_RVXX}/bin/" \
+			SKIP_DOWNLOADS=1 \
+			RISCV_ARCH="${riscv_arch}" \
+			RISCV_ABI="${riscv_abi}" \
 			DISABLE_PRINTF=true \
 			microlite -j8 FLOAT="${fpu}" BUILD_TYPE=debug \
-			CFLAGS_EXTRA='-march=rv64imafdc -mabi=lp64d' \
-			RISCV_EXTRA_CFLAGS='-march=rv64imafdc -mabi=lp64d -Wno-attributes' \
-			LDFLAGS_EXTRA='-march=rv64imafdc -mabi=lp64d'
+			CFLAGS_EXTRA='-fshort-enums' \
+			CXXFLAGS_EXTRA='-fshort-enums' \
+			RISCV_EXTRA_CFLAGS='-Wno-attributes -fshort-enums'
+
 		mkdir -p "../Library/${core}"
 		cp "./gen/riscv32_generic_${target_arch}_debug_gcc/lib/libtensorflow-microlite.a" \
-			"../Library/${core}/libTFLite.a"
+		   "../Library/${core}/libTFLite.a"
 	fi
 done < <(parse_core_yaml)
 

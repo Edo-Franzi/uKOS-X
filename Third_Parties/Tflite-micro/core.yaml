@@ -21,3 +21,6 @@ riscv32_generic:
   - core: RV64IMAFDC
     target_arch: rv64imafdc
     fpu: hard
+  - core: HAZARD3
+    target_arch: rv32imac_zicsr_zifencei
+    fpu: soft

@@ -368,7 +368,7 @@ typedef struct {
 	volatile	uint32_t	PAGE63_LOCK1;
 } OTP_DATA_RAW_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	OTP_DATA_RAW_NS	reinterpret_cast<OTP_DATA_RAW_TypeDef *>(0x40134000u)
 #define	OTP_DATA_RAW_S	reinterpret_cast<OTP_DATA_RAW_TypeDef *>(0x40134000u)
 #else

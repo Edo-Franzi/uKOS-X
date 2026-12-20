@@ -101,11 +101,32 @@ export IDF_PYTHON_ENV_PATH
 printf '\n%bDownload the esp-idf package ...%b\n\n' "${BOLD}" "${NC}"
 
 cd "${PATH_UKOS_X_PACKAGE}/Third_Parties/esp32"
-rm -rf "esp-idf-${package}"
-git clone https://github.com/espressif/esp-idf.git "esp-idf-${package}"
+
+if [[ ! -d "esp-idf-${package}/.git" ]]; then
+	git -c http.version=HTTP/1.1 clone \
+		--branch "${idf_tag}" \
+		https://github.com/espressif/esp-idf.git \
+		"esp-idf-${package}"
+else
+	printf '%bExisting esp-idf package found.%b\n' "${GREEN}" "${NC}"
+fi
+
 cd "esp-idf-${package}"
 git checkout "${idf_tag}"
-git submodule update --init --recursive
+
+for attempt in 1 2 3; do
+	if git -c http.version=HTTP/1.1 submodule update --init --recursive; then
+		break
+	fi
+
+	if [[ "${attempt}" -eq 3 ]]; then
+		printf '%bERROR: Unable to download Git submodules.%b\n' "${RED}" "${NC}"
+		exit 1
+	fi
+
+	printf '%bDownload failed. Retrying in 5 seconds...%b\n' "${YELLOW}" "${NC}"
+	sleep 5
+done
 
 # Update path links
 

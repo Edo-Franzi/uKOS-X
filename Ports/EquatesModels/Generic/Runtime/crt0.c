@@ -359,7 +359,7 @@ static	void	local_panicStackUnderflow(void) {
 	(void)snprintf(&string[0], 200u, "Start of Stack:     0x%016"PRIXPTR"\n", (uintptr_t)vKern_runProc[core]->oSpecification.oStackStart);
 	cmns_send(KDEF0, &string[0]);
 
-	#if (!defined(RV32IMAC_S))
+	#if (!(defined(RV32IMAC_S) || defined(HAZARD3_S)))
 	uintptr_t	value;
 
 	value = core_getPSP();

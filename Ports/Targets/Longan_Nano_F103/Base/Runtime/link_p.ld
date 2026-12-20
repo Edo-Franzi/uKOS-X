@@ -79,8 +79,6 @@ INCLUDE		GD32VF103CBT.ld
 /* RAM:		stPrgmData			0x20000000					*/
 /*			16K												*/
 /*			stHeap				0x20004000					*/
-/*			13K												*/
-/*			stUMemo				0x20007400					*/
 /*			16K												*/
 
 /* IMPORTANT:												*/
@@ -96,15 +94,15 @@ linker_sizeStackFirst_C0	= (768);												/* Length of the First stack  					
 linker_stEXRAM				= 0;													/* 0x00000000: EXRAM, start of the external memory			*/
 linker_lnEXRAM				= (0);													/* Length of the external memory	  						*/
 
-linker_stUMemo				= (linker_stHeap + linker_lnHeap);						/* 0x20007400: UMemo, start of the user memory 				*/
-linker_lnUMemo				= (3K);													/* Length of the user memory	  							*/
+linker_stUMemo				= 0;													/* 0x00000000: UMemo, start of the user memory 				*/
+linker_lnUMemo				= (0);													/* Length of the user memory	  							*/
 
 /* IMPORTANT:												*/
 /* The heap has to be maintained aligned					*/
 /* on a boundary of 8-bytes									*/
 
 linker_stHeap				= (linker_stPrgmData + linker_lnPrgmData);				/* 0x20004000: start of the heap							*/
-linker_lnHeap				= (14K);												/* Length of the heap										*/
+linker_lnHeap				= (16K);												/* Length of the heap										*/
 
 /* IMPORTANT:												*/
 /* uKOS OS Flash + memory									*/

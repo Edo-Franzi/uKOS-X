@@ -64,7 +64,7 @@
 #include	<inttypes.h>
 #include	<stdio.h>
 
-#ifndef USING_CMAKE
+#if (!defined(USING_CMAKE))
 #undef	TEST_00_S			// Test of the clocks via MCO1-2
 #undef	TEST_01_S			// Test blink the RED, GREEN & BLUE Leds
 #undef	TEST_02_S			// Test sending data via the cnms manager

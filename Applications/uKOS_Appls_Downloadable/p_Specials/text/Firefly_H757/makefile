@@ -51,6 +51,7 @@ PROJECT			=  text
 
 # - PATH_BASE	PATH_BASE ?= $(PATH_UKOS)/Ports/Targets/$(BOARD)/Base
 
+PATH_UKOS_X_PACKAGE = $(abspath ../../../../..)
 PATH_BASE		=  $(PATH_UKOS_X_PACKAGE)/Ports/Targets/$(BOARD)/Base_CM7
 PATH_MKFILE		=  $(shell pwd)
 PATH_MYPR		=  $(abspath $(PATH_MKFILE)/..)

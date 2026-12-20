@@ -59,7 +59,7 @@ typedef struct {
 	volatile	uint32_t	RESET_DONE;
 } RESETS_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	RESETS_NS	reinterpret_cast<RESETS_TypeDef *>(0x40020000u)
 #define	RESETS_S	reinterpret_cast<RESETS_TypeDef *>(0x40020000u)
 #else

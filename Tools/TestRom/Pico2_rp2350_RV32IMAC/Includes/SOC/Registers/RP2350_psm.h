@@ -60,7 +60,7 @@ typedef struct {
 	volatile	uint32_t	DONE;
 } PSM_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	PSM_NS	reinterpret_cast<PSM_TypeDef *>(0x40018000u)
 #define	PSM_S	reinterpret_cast<PSM_TypeDef *>(0x40018000u)
 #else

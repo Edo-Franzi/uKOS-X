@@ -62,7 +62,7 @@ typedef struct {
 	volatile	uint32_t	AUXCTRL;
 } SYSCFG_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	SYSCFG_NS	reinterpret_cast<SYSCFG_TypeDef *>(0x40008000u)
 #define	SYSCFG_S	reinterpret_cast<SYSCFG_TypeDef *>(0x40008000u)
 #else

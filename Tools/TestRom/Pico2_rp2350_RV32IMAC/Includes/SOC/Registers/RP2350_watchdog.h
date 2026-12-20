@@ -67,7 +67,7 @@ typedef struct {
 	volatile	uint32_t	SCRATCH7;
 } WATCHDOG_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	WATCHDOG_NS	reinterpret_cast<WATCHDOG_TypeDef *>(0x400D8000u)
 #define	WATCHDOG_S	reinterpret_cast<WATCHDOG_TypeDef *>(0x400D8000u)
 #else

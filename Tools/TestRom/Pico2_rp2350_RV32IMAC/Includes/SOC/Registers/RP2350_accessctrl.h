@@ -115,7 +115,7 @@ typedef struct {
 	volatile	uint32_t	XIP_AUX;
 } ACCESSCTRL_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	ACCESSCTRL_NS	reinterpret_cast<ACCESSCTRL_TypeDef *>(0x40060000u)
 #define	ACCESSCTRL_S	reinterpret_cast<ACCESSCTRL_TypeDef *>(0x40060000u)
 #else

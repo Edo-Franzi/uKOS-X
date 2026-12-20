@@ -118,10 +118,13 @@ build_core CORTEX_M55
 printf '\n%bBuilding for cortex M85! ...%b\n' "${BOLD}" "${NC}"
 build_core CORTEX_M85
 
-printf '\n%bBuilding for RISC-V 32! ...%b\n' "${BOLD}" "${NC}"
+printf '\n%bBuilding for RISC-V RV32IMAC! ...%b\n' "${BOLD}" "${NC}"
 build_core RV32IMAC
 
-printf '\n%bBuilding for RISC-V 64! ...%b\n' "${BOLD}" "${NC}"
+printf '\n%bBuilding for RISC-V HAZARD3! ...%b\n' "${BOLD}" "${NC}"
+build_core HAZARD3
+
+printf '\n%bBuilding for RISC-V RV64IMAFDC! ...%b\n' "${BOLD}" "${NC}"
 build_core RV64IMAFDC
 
 printf '\n🎉 %bBuild Complete%b\n\n' "${GREEN}" "${NC}"

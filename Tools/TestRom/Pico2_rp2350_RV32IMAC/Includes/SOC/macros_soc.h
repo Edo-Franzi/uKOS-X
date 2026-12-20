@@ -58,7 +58,7 @@
 #define	KCORE_0					0u
 #define	KCORE_1					1u
 
-#ifndef GET_RUNNING_CORE
+#if (!defined(GET_RUNNING_CORE))
 #if defined(__riscv)
 	// RISC-V: Use mhartid CSR to get the hardware thread ID (core ID)
 	#define GET_RUNNING_CORE	({ \
@@ -68,7 +68,7 @@
 	})
 #else
 	// ARM: Use SIO CPUID register
-	#ifdef SECURE_S
+	#if (defined(SECURE_S))
 	#define	GET_RUNNING_CORE		(SIO_S->CPUID & 1u)
 	#elif (defined(SECURE_NS))
 	#define	GET_RUNNING_CORE		(SIO_NS->CPUID & 1u)
@@ -78,7 +78,7 @@
 #endif
 #endif
 
-#ifndef MCSET
+#if (!defined(MCSET))
 #if		(KNB_CORES == 1)
 #define MCSET(v)				{ (v) }
 #elif	(KNB_CORES == 2)
@@ -180,55 +180,55 @@ enum {
 // Note: RP2350 RISC-V uses standard machine-mode interrupt enable
 // Using inline assembly to avoid circular dependency with core.h
 
-#ifndef INTERRUPTION_OFF
+#if (!defined(INTERRUPTION_OFF))
 #define	INTERRUPTION_OFF			[[maybe_unused]] volatile	uint32_t	__saveMIE_msk;										\
 									__asm volatile ("csrr %0, mstatus" : "=r"(__saveMIE_msk));									\
 									__asm volatile ("csrci mstatus, 0x8")	// Clear MIE bit (bit 3)
 #endif
 
-#ifndef INTERRUPTION_RESTORE
+#if (!defined(INTERRUPTION_RESTORE))
 #define	INTERRUPTION_RESTORE		__asm volatile ("csrw mstatus, %0" :: "r"(__saveMIE_msk) : "memory")
 #endif
 
-#ifndef INTERRUPTION_SET
+#if (!defined(INTERRUPTION_SET))
 #define	INTERRUPTION_SET			__asm volatile ("csrsi mstatus, 0x8")	// Set MIE bit (bit 3)
 #endif
 
-#ifndef INTERRUPTION_OFF_HARD
+#if (!defined(INTERRUPTION_OFF_HARD))
 #define	INTERRUPTION_OFF_HARD		__asm volatile ("csrci mstatus, 0x8")	// Clear MIE bit (bit 3)
 #endif
 
-#ifndef INTERRUPTION_ON_HARD
+#if (!defined(INTERRUPTION_ON_HARD))
 #define	INTERRUPTION_ON_HARD		__asm volatile ("csrsi mstatus, 0x8")	// Set MIE bit (bit 3)
 #endif
 
-#ifndef INTERRUPTION_OFF_CRITICAL
+#if (!defined(INTERRUPTION_OFF_CRITICAL))
 #define	INTERRUPTION_OFF_CRITICAL(savemMask)																					\
 									__asm volatile ("csrr %0, mstatus" : "=r"(savemMask));										\
 									__asm volatile ("csrci mstatus, 0x8")
 #endif
 
-#ifndef INTERRUPTION_RESTORE_CRITICAL
+#if (!defined(INTERRUPTION_RESTORE_CRITICAL))
 #define	INTERRUPTION_RESTORE_CRITICAL(savemMask)																				\
 									__asm volatile ("csrw mstatus, %0" :: "r"(savemMask) : "memory")
 #endif
 
-#ifndef IS_EXCEPTION
+#if (!defined(IS_EXCEPTION))
 #define	IS_EXCEPTION				(vExce_isException[GET_RUNNING_CORE])
 #endif
 
-#ifndef INTERRUPTION_SET_PERIPH
+#if (!defined(INTERRUPTION_SET_PERIPH))
 // RP2350 RISC-V doesn't have ECLIC interrupt threshold like GD32VF103
 // Just enable interrupts (peripherals already configured via individual enable bits)
 #define	INTERRUPTION_SET_PERIPH		do { } while (0)
 #endif
 
-#ifndef INST_SYNC_BARRIER
+#if (!defined(INST_SYNC_BARRIER))
 // RISC-V instruction synchronization barrier
 #define	INST_SYNC_BARRIER		__asm volatile ("fence.i" ::: "memory")
 #endif
 
-#ifndef DATA_SYNC_BARRIER
+#if (!defined(DATA_SYNC_BARRIER))
 // RISC-V data synchronization barrier
 #define	DATA_SYNC_BARRIER		__asm volatile ("fence" ::: "memory")
 #endif

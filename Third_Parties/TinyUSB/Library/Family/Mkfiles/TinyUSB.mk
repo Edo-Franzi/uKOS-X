@@ -83,6 +83,7 @@ PATH_INCLUDES		+= -I$(PATH_UKOS)/Ports/EquatesModels/SOCs/$(SOC)/Includes
 PATH_INCLUDES		+= -I$(PATH_UKOS)/Ports/EquatesModels/SOCs/$(SOC)/Runtime
 PATH_INCLUDES		+= -I$(PATH_UKOS)/Ports/EquatesModels/SOCs/$(SOC)/Models
 PATH_INCLUDES		+= -I$(PATH_UKOS)/Ports/EquatesModels/Cores/$(CORE)/Includes
+PATH_INCLUDES		+= -I$(PATH_UKOS)/Ports/EquatesModels/Cores/$(CORE)/Runtime
 PATH_INCLUDES		+= -I$(PATH_TINYUSB)/Construction/Interface/Includes/mcu/$(PROVIDER)
 PATH_INCLUDES		+= -isystem $(PATH_TINYUSB)/TinyUSB-current/lib/CMSIS_5/CMSIS/Core/Include
 PATH_INCLUDES		+= -isystem $(PATH_TINYUSB)/TinyUSB-current/hw/mcu/st/cmsis_device_$(FAMILY)/Include
@@ -194,7 +195,8 @@ CFLAGS				+= -D__not_in_flash\(x\)=
 # of strict c23. Hazard3 IRQ array CSRs are accessed via inline asm and
 # work on real silicon, but mainline GCC does not accept
 # '-march=...xh3irq', so define the macro manually.
-ifeq ($(CORE), RV32IMAC)
+
+ifeq ($(CORE), HAZARD3)
 STANDARD			:= -std=gnu23
 CFLAGS				+= -D__hazard3_extension_xh3irq=1
 endif
@@ -213,6 +215,7 @@ OBJ_A_HS			= $(OBJ_A:.o=.hs.o)
 CFLAGS				+= $(OPTIMISATION)
 CFLAGS				+= $(CPU_SPEC) $(FLAGS_FP)
 CFLAGS				+= $(STANDARD)
+CFLAGS              += -fshort-enums
 CFLAGS				+= $(FLAGS_UKOS)
 CFLAGS				+= -MMD
 CFLAGS				+= $(PATH_INCLUDES)

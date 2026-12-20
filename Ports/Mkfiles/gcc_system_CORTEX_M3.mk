@@ -129,7 +129,7 @@ LDFLAGS			+= -L$(PATH_CORE)/Runtime
 LDFLAGS			+= $(CPU_SPEC) $(FLAGS_FP)
 LDFLAGS			+= -Wall -nostartfiles
 LDFLAGS			+= -T$(LINKS_LD)
-LDFLAGS			+= -Wl,-Map=$(TARGET).map,--cref,--print-memory-usage -Wl,--no-warn-rwx-segment
+LDFLAGS			+= -Wl,-Map=$(TARGET).map,--cref,--print-memory-usage,--no-print-map-discarded -Wl,--no-warn-rwx-segment
 
 # Generate some useful & necessary files
 

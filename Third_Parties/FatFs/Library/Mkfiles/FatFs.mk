@@ -75,6 +75,7 @@ CFLAGS				+= $(OPTIMISATION)
 CFLAGS				+= -MMD
 CFLAGS				+= $(CPU_SPEC) $(FLAGS_FP)
 CFLAGS				+= $(STANDARD)
+CFLAGS				+= -fshort-enums
 CFLAGS				+= $(FLAGS_UKOS)
 CFLAGS				+= $(PATH_INCLUDES)
 

@@ -58,7 +58,7 @@ typedef struct {
 	volatile	uint32_t	FIFO;
 } HSTX_FIFO_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	HSTX_FIFO_NS	reinterpret_cast<HSTX_FIFO_TypeDef *>(0x50600000u)
 #define	HSTX_FIFO_S		reinterpret_cast<HSTX_FIFO_TypeDef *>(0x50600000u)
 #else

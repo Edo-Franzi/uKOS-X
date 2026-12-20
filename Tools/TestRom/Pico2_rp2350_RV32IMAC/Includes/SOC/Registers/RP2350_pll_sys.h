@@ -64,7 +64,7 @@ typedef struct {
 	volatile	uint32_t	INTS;
 } PLL_SYS_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	PLL_SYS_NS	reinterpret_cast<PLL_SYS_TypeDef *>(0x40050000u)
 #define	PLL_SYS_S	reinterpret_cast<PLL_SYS_TypeDef *>(0x40050000u)
 #define	PLL_USB_NS	reinterpret_cast<PLL_SYS_TypeDef *>(0x40058000u)

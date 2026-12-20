@@ -59,6 +59,7 @@
 #define	model_kernel_readTickCount			stub_kern_readTickCount
 #define	model_kernel_newProcessTimeout		stub_kern_newProcessTimeout
 #define	model_kernel_stopProcessTimeout		stub_kern_stopProcessTimeout
+#define	model_kernel_gotoKernel				stub_kern_gotoKernel
 
 #define	KFREQUENCY_T2						KFREQUENCY_APB1
 #define	KFREQUENCY_T3						KFREQUENCY_APB1

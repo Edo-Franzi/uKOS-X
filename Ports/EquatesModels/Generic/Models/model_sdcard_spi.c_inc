@@ -225,7 +225,7 @@ int32_t	model_sdcard_initialise(sdcard_specification_t *specification) {
 	}
 
 	while (cb_writeRead(0xFFu) != KDATA_TOKEN_FE) { ; }
-	for (i = 0u; i < 16u; i++) { cid[i] = cb_writeRead(0xFFu);				  }
+	for (i = 0u; i < 16u; i++) { cid[i] = cb_writeRead(0xFFu);				   }
 	for (i = 0u; i <  5u; i++) { specification->oProductName[i] = cid[3u + i]; }
 	specification->oProductName[5] = 0u;
 	specification->oManufacturer   = cid[0];
@@ -233,7 +233,7 @@ int32_t	model_sdcard_initialise(sdcard_specification_t *specification) {
 								   | ( (uint32_t)cid[9] <<16u)
 								   | ( (uint32_t)cid[10]<<8u)
 								   |   (uint32_t)cid[11]);
-									
+
 // Read the CSD (sdcard size)
 
 	if (local_writeCommand(KSEND_CSD, 0) != KR1_OK) {

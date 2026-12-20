@@ -225,7 +225,7 @@ typedef struct {
 	volatile	uint32_t	DORMANT_WAKE_INTS5;
 } IO_BANK0_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	IO_BANK0_NS	reinterpret_cast<IO_BANK0_TypeDef *>(0x40028000u)
 #define	IO_BANK0_S	reinterpret_cast<IO_BANK0_TypeDef *>(0x40028000u)
 #else

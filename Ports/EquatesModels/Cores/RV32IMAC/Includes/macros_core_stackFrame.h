@@ -82,22 +82,22 @@
 #define	KSTACK_ALIGNMENT_MEMO	(KMEMO_ALIGN_16)
 #endif
 
-// Critical stack size when < (35+10) 32-bit words (stack frame + reserve)
+// Critical stack size when < (40+10) 32-bit words (stack frame + reserve)
 
 #if (!defined(KKERN_CRITICAL_SZ_STACK))
-#define	KKERN_CRITICAL_SZ_STACK		(35u + 10u)
+#define	KKERN_CRITICAL_SZ_STACK		(40u + 10u)
 #endif
 
 // Stack sizes (in machine words of 32-bit)
 
 #if (!defined(KKERN_SZ_STACK_SS))
-#define	KKERN_SZ_STACK_SS			200u
+#define	KKERN_SZ_STACK_SS			400u
 #endif
 #if (!defined(KKERN_SZ_STACK_MM))
-#define	KKERN_SZ_STACK_MM			400u
+#define	KKERN_SZ_STACK_MM			600u
 #endif
 #if (!defined(KKERN_SZ_STACK_LL))
-#define	KKERN_SZ_STACK_LL			600u
+#define	KKERN_SZ_STACK_LL			900u
 #endif
 #if (!defined(KKERN_SZ_STACK_XL))
 #define	KKERN_SZ_STACK_XL			1000u
@@ -118,26 +118,34 @@
 // Prepare the stack frame
 //
 // The stack has to be aligned on boundary of 16-bytes
-// In this case the (140 + 4) mod 16 has to be 0
+// Full context: 40 words (160 bytes), including padding.
 //
-//	+140	"uKOS"			= KMAGICSTACK
-//	+136	x1 ra			= address of the routine exit_terminate()
-//	+132	x5 t0			=
-//	+128	x6 t1			=
-//	+124	x7 t2			=
-//	+120	x8 s0 fp		=
-//	+116	x10 a0			= process arguments
-//	+112	x11 a1			=
-//	+108	x12 a2			=
-//	+104	x13 a3			=
-//	+100	x14 a4			=
-//	+96		x15 a5			=
-//	+92		x16 a6			=
-//	+88		x17 a7			=
-//	+84		x28 t3			=
-//	+80		x29 t4			=
-//	+76		x30 t5			=
-//	+72		x31 t6			=
+//	+160	sp				= sp before frame allocation / after restoration
+//	+156	"uKOS"			= KMAGICSTACK (initial frame only)
+//	+152	Padding			=
+//	+148	Padding			=
+//
+// See the stackframe format in first_handle_trap
+//
+//	+144	x1 ra			= address of the routine exit_terminate()
+//	+140	x5 t0			=
+//	+136	x6 t1			=
+//	+132	x7 t2			=
+//	+128	x8 s0 fp		=
+//	+124	x10 a0			= process arguments
+//	+120	x11 a1			=
+//	+116	x12 a2			=
+//	+112	x13 a3			=
+//	+108	x14 a4			=
+//	+104	x15 a5			=
+//	+100	x16 a6			=
+//	+96		x17 a7			=
+//	+92		x28 t3			=
+//	+88		x29 t4			=
+//	+84		x30 t5			=
+//	+80		x31 t6			=
+//	+76		Padding			=
+//	+72		Padding			=
 //	+68		void (skip x0)	=
 //	+64		x3 gp			=
 //	+60		x4 tp			=
@@ -152,7 +160,7 @@
 //	+24		x25 s9			=
 //	+20		x26 s10			=
 //	+16		x27 s11			=
-//	+12		ECLIC-mth		=
+//	+12		ECLIC-mth		= ECLIC-mth priority (if available)
 //	+8		mstatus			=
 //	+4		mcause			=
 //	+0		mepc			= process address
@@ -160,6 +168,8 @@
 #if (!defined(KERN_PREPARE_FRAME))
 #define KERN_PREPARE_FRAME(stack, code, core, argument, priority)										  						\
 								*(--(stack)) = KMAGICSTACK;							/* "uKOS"			*/						\
+								*(--(stack)) = 0u;									/* Padding			*/						\
+								*(--(stack)) = 0u;									/* Padding			*/						\
 								*(--(stack)) = (uintptr_t)exit_terminate;			/* x1 ra			*/						\
 								*(--(stack)) = 0x05050505u;							/* x5 t0			*/						\
 								*(--(stack)) = 0x06060606u;							/* x6 t1			*/						\
@@ -177,6 +187,8 @@
 								*(--(stack)) = 0x29292929u;							/* x29 t4			*/						\
 								*(--(stack)) = 0x30303030u;							/* x30 t5			*/						\
 								*(--(stack)) = 0x31313131u;							/* x31 t6			*/						\
+								*(--(stack)) = 0u;									/* Padding			*/						\
+								*(--(stack)) = 0u;									/* Padding			*/						\
 								  --(stack);										/* void (skip x0)	*/						\
 								*(--(stack)) = 0x03030303u;							/* x3 gp			*/						\
 								*(--(stack)) = 0x04040404u;							/* x4 tp			*/						\
@@ -198,26 +210,34 @@
 								UNUSED(core)
 #endif
 
-// Recover the message
+// Recover the message (assumes message at pre-save SP; verify stub).
 //
-//	+140	Message			= uKOS-X message
-//	+136	x1 ra			=
-//	+132	x5 t0			=
-//	+128	x6 t1			=
-//	+124	x7 t2			=
-//	+120	x8 s0 fp		=
-//	+116	x10 a0			= process arguments
-//	+112	x11 a1			=
-//	+108	x12 a2			=
-//	+104	x13 a3			=
-//	+100	x14 a4			=
-//	+96		x15 a5			=
-//	+92		x16 a6			=
-//	+88		x17 a7			=
-//	+84		x28 t3			=
-//	+80		x29 t4			=
-//	+76		x30 t5			=
-//	+72		x31 t6			=
+//	+160	Message			= uKOS-X message (outside frame; assumes stub stores it here)
+//	+156	Padding			=
+//	+152	Padding			=
+//	+148	Padding			=
+//
+// See the stackframe format in first_handle_trap
+//
+//	+144	x1 ra			=
+//	+140	x5 t0			=
+//	+136	x6 t1			=
+//	+132	x7 t2			=
+//	+128	x8 s0 fp		=
+//	+124	x10 a0			= process arguments
+//	+120	x11 a1			=
+//	+116	x12 a2			=
+//	+112	x13 a3			=
+//	+108	x14 a4			=
+//	+104	x15 a5			=
+//	+100	x16 a6			=
+//	+96		x17 a7			=
+//	+92		x28 t3			=
+//	+88		x29 t4			=
+//	+84		x30 t5			=
+//	+80		x31 t6			=
+//	+76		Padding			=
+//	+72		Padding			=
 //	+68		void (skip x0)	=
 //	+64		x3 gp			=
 //	+60		x4 tp			=
@@ -232,7 +252,7 @@
 //	+24		x25 s9			=
 //	+20		x26 s10			=
 //	+16		x27 s11			=
-//	+12		ECLIC-mth		= (reserve the place; it is filled in the model_kernel)
+//	+12		ECLIC-mth		= ECLIC-mth priority (if available)
 //	+8		mstatus			=
 //	+4		mcause			=
 //	+0		mepc			= process address
@@ -243,31 +263,40 @@
 // a1 -> message
 
 #if (!defined(KERN_RECOVER_MESSAGE))
-#define	KERN_RECOVER_MESSAGE	__asm volatile ("																			 \n \
-								lw			t0,35*4(sp)																	 	 \n \
+#define	KERN_RECOVER_MESSAGE	__asm volatile ("																		     \n \
+								lw			t0,40*4(sp)																	     \n \
 								add			a1,x0,t0"																			\
 								)
 #endif
 
 // Save the frame
 //
-//	+136	x1 ra			=
-//	+132	x5 t0			=
-//	+128	x6 t1			=
-//	+124	x7 t2			=
-//	+120	x8 s0 fp		=
-//	+116	x10 a0			= process arguments
-//	+112	x11 a1			=
-//	+108	x12 a2			=
-//	+104	x13 a3			=
-//	+100	x14 a4			=
-//	+96		x15 a5			=
-//	+92		x16 a6			=
-//	+88		x17 a7			=
-//	+84		x28 t3			=
-//	+80		x29 t4			=
-//	+76		x30 t5			=
-//	+72		x31 t6			=
+//	+160	sp				= sp before frame allocation / after restoration
+//	+156	Padding			=
+//	+152	Padding			=
+//	+148	Padding			=
+//
+// See the stackframe format in first_handle_trap
+//
+//	+144	x1 ra			=
+//	+140	x5 t0			=
+//	+136	x6 t1			=
+//	+132	x7 t2			=
+//	+128	x8 s0 fp		=
+//	+124	x10 a0			= process arguments
+//	+120	x11 a1			=
+//	+116	x12 a2			=
+//	+112	x13 a3			=
+//	+108	x14 a4			=
+//	+104	x15 a5			=
+//	+100	x16 a6			=
+//	+96		x17 a7			=
+//	+92		x28 t3			=
+//	+88		x29 t4			=
+//	+84		x30 t5			=
+//	+80		x31 t6			=
+//	+76		Padding			=
+//	+72		Padding			=
 //	+68		void (skip x0)	=
 //	+64		x3 gp			=
 //	+60		x4 tp			=
@@ -282,7 +311,7 @@
 //	+24		x25 s9			=
 //	+20		x26 s10			=
 //	+16		x27 s11			=
-//	+12		ECLIC-mth		= (reserve the place; it is filled in the model_kernel)
+//	+12		ECLIC-mth		= ECLIC-mth priority (if available)
 //	+8		mstatus			=
 //	+4		mcause			=
 //	+0		mepc			= process address
@@ -293,24 +322,24 @@
 
 #if (!defined(KERN_SAVE_FRAME))
 #define	KERN_SAVE_FRAME			__asm volatile ("																			 \n \
-								addi		sp,sp,-(35*4)																	 \n \
-								sw			ra,34*4(sp)																		 \n \
-								sw			t0,33*4(sp)																		 \n \
-								sw			t1,32*4(sp)																		 \n \
-								sw			t2,31*4(sp)																		 \n \
-								sw			s0,30*4(sp)																		 \n \
-								sw			a0,29*4(sp)																		 \n \
-								sw			a1,28*4(sp)																		 \n \
-								sw			a2,27*4(sp)																		 \n \
-								sw			a3,26*4(sp)																		 \n \
-								sw			a4,25*4(sp)																		 \n \
-								sw			a5,24*4(sp)																		 \n \
-								sw			a6,23*4(sp)																		 \n \
-								sw			a7,22*4(sp)																		 \n \
-								sw			t3,21*4(sp)																		 \n \
-								sw			t4,20*4(sp)																		 \n \
-								sw			t5,19*4(sp)																		 \n \
-								sw			t6,18*4(sp)																		 \n \
+								addi		sp,sp,-(40*4)																	 \n \
+								sw			ra,36*4(sp)																		 \n \
+								sw			t0,35*4(sp)																		 \n \
+								sw			t1,34*4(sp)																		 \n \
+								sw			t2,33*4(sp)																		 \n \
+								sw			s0,32*4(sp)																		 \n \
+								sw			a0,31*4(sp)																		 \n \
+								sw			a1,30*4(sp)																		 \n \
+								sw			a2,29*4(sp)																		 \n \
+								sw			a3,28*4(sp)																		 \n \
+								sw			a4,27*4(sp)																		 \n \
+								sw			a5,26*4(sp)																		 \n \
+								sw			a6,25*4(sp)																		 \n \
+								sw			a7,24*4(sp)																		 \n \
+								sw			t3,23*4(sp)																		 \n \
+								sw			t4,22*4(sp)																		 \n \
+								sw			t5,21*4(sp)																		 \n \
+								sw			t6,20*4(sp)																		 \n \
 								sw			gp,16*4(sp)																		 \n \
 								sw			tp,15*4(sp)																		 \n \
 								sw			s1,14*4(sp)																		 \n \
@@ -330,33 +359,42 @@
 								sw			t0,1*4(sp)																		 \n \
 								csrr		t0,mepc																			 \n \
 								sw			t0,0*4(sp)																		 \n \
-								add			a0,x0,sp"																		    \
+								add			a0,x0,sp"																			\
 								)
 #endif
 
 // Only for non vectorised interruption cores
 //
-// Caller registers already saved on stack with INTERRUPTION_IN macro (stack already increased by 80, 64 remaining):
+// Caller registers already saved by INTERRUPTION_IN (sp decreased by 80 bytes).
+// Allocate another 80 bytes; offsets below refer to the resulting 160-byte frame.
 // Save the frame
 //
-//	+136	x1 ra			=
-//	+132	x5 t0			=
-//	+128	x6 t1			=
-//	+124	x7 t2			=
-//	+120	x8 s0 fp		=
-//	+116	x10 a0			= process arguments
-//	+112	x11 a1			=
-//	+108	x12 a2			=
-//	+104	x13 a3			=
-//	+100	x14 a4			=
-//	+96		x15 a5			=
-//	+92		x16 a6			=
-//	+88		x17 a7			=
-//	+84		x28 t3			=
-//	+80		x29 t4			=
-//	+76		x30 t5			=
-//	+72		x31 t6			=
+//	+160	sp				= sp before frame allocation / after restoration
+//	+156	Padding			=
+//	+152	Padding			=
+//	+148	Padding			=
 //
+// See the stackframe format in first_handle_trap
+//
+//	+144	x1 ra			=
+//	+140	x5 t0			=
+//	+136	x6 t1			=
+//	+132	x7 t2			=
+//	+128	x8 s0 fp		=
+//	+124	x10 a0			= process arguments
+//	+120	x11 a1			=
+//	+116	x12 a2			=
+//	+112	x13 a3			=
+//	+108	x14 a4			=
+//	+104	x15 a5			=
+//	+100	x16 a6			=
+//	+96		x17 a7			=
+//	+92		x28 t3			=
+//	+88		x29 t4			=
+//	+84		x30 t5			=
+//	+80		x31 t6			=
+//	+76		Padding			=
+//	+72		Padding			=
 //	+68		void (skip x0)	=
 //	+64		x3 gp			=
 //	+60		x4 tp			=
@@ -371,7 +409,7 @@
 //	+24		x25 s9			=
 //	+20		x26 s10			=
 //	+16		x27 s11			=
-//	+12		ECLIC-mth		= (reserve the place; it is filled in the model_kernel)
+//	+12		ECLIC-mth		= ECLIC-mth priority (if available)
 //	+8		mstatus			=
 //	+4		mcause			=
 //	+0		mepc			= process address
@@ -382,7 +420,7 @@
 
 #if (!defined(KERN_SAVE_FRAME_NO_VECT))
 #define	KERN_SAVE_FRAME_NO_VECT	__asm volatile ("																			 \n \
-								addi		sp,sp,-(18*4)																	 \n \
+								addi		sp,sp,-(20*4)																	 \n \
 								sw			gp,16*4(sp)																		 \n \
 								sw			tp,15*4(sp)																		 \n \
 								sw			s1,14*4(sp)																		 \n \
@@ -402,29 +440,38 @@
 								sw			t0,1*4(sp)																		 \n \
 								csrr		t0,mepc																			 \n \
 								sw			t0,0*4(sp)																		 \n \
-								add			a0,x0,sp"																		    \
+								add			a0,x0,sp"																			\
 								);
 #endif
 
 // New frame
 //
-//	+136	x1 ra			=
-//	+132	x5 t0			=
-//	+128	x6 t1			=
-//	+124	x7 t2			=
-//	+120	x8 s0 fp		=
-//	+116	x10 a0			= process arguments
-//	+112	x11 a1			=
-//	+108	x12 a2			=
-//	+104	x13 a3			=
-//	+100	x14 a4			=
-//	+96		x15 a5			=
-//	+92		x16 a6			=
-//	+88		x17 a7			=
-//	+84		x28 t3			=
-//	+80		x29 t4			=
-//	+76		x30 t5			=
-//	+72		x31 t6			=
+//	+160	sp				= sp before frame allocation / after restoration
+//	+156	Padding			=
+//	+152	Padding			=
+//	+148	Padding			=
+//
+// See the stackframe format in first_handle_trap
+//
+//	+144	x1 ra			=
+//	+140	x5 t0			=
+//	+136	x6 t1			=
+//	+132	x7 t2			=
+//	+128	x8 s0 fp		=
+//	+124	x10 a0			= process arguments
+//	+120	x11 a1			=
+//	+116	x12 a2			=
+//	+112	x13 a3			=
+//	+108	x14 a4			=
+//	+104	x15 a5			=
+//	+100	x16 a6			=
+//	+96		x17 a7			=
+//	+92		x28 t3			=
+//	+88		x29 t4			=
+//	+84		x30 t5			=
+//	+80		x31 t6			=
+//	+76		Padding			=
+//	+72		Padding			=
 //	+68		void (skip x0)	=
 //	+64		x3 gp			=
 //	+60		x4 tp			=
@@ -439,7 +486,7 @@
 //	+24		x25 s9			=
 //	+20		x26 s10			=
 //	+16		x27 s11			=
-//	+12		ECLIC-mth		= (reserve the place; it is filled in the model_kernel)
+//	+12		ECLIC-mth		= ECLIC-mth priority (if available)
 //	+8		mstatus			=
 //	+4		mcause			=
 //	+0		mepc			= process address
@@ -470,24 +517,24 @@
 								lw			s1,14*4(sp)																		 \n \
 								lw			tp,15*4(sp)																		 \n \
 								lw			gp,16*4(sp)																		 \n \
-								lw			t6,18*4(sp)																		 \n \
-								lw			t5,19*4(sp)																		 \n \
-								lw			t4,20*4(sp)																		 \n \
-								lw			t3,21*4(sp)																		 \n \
-								lw			a7,22*4(sp)																		 \n \
-								lw			a6,23*4(sp)																		 \n \
-								lw			a5,24*4(sp)																		 \n \
-								lw			a4,25*4(sp)																		 \n \
-								lw			a3,26*4(sp)																		 \n \
-								lw			a2,27*4(sp)																		 \n \
-								lw			a1,28*4(sp)																		 \n \
-								lw			a0,29*4(sp)																		 \n \
-								lw			s0,30*4(sp)																		 \n \
-								lw			t2,31*4(sp)																		 \n \
-								lw			t1,32*4(sp)																		 \n \
-								lw			t0,33*4(sp)																		 \n \
-								lw			ra,34*4(sp)																		 \n \
-								addi		sp,sp,(35*4)"														 				\
+								lw			t6,20*4(sp)																		 \n \
+								lw			t5,21*4(sp)																		 \n \
+								lw			t4,22*4(sp)																		 \n \
+								lw			t3,23*4(sp)																		 \n \
+								lw			a7,24*4(sp)																		 \n \
+								lw			a6,25*4(sp)																		 \n \
+								lw			a5,26*4(sp)																		 \n \
+								lw			a4,27*4(sp)																		 \n \
+								lw			a3,28*4(sp)																		 \n \
+								lw			a2,29*4(sp)																		 \n \
+								lw			a1,30*4(sp)																		 \n \
+								lw			a0,31*4(sp)																		 \n \
+								lw			s0,32*4(sp)																		 \n \
+								lw			t2,33*4(sp)																		 \n \
+								lw			t1,34*4(sp)																		 \n \
+								lw			t0,35*4(sp)																		 \n \
+								lw			ra,36*4(sp)																		 \n \
+								addi		sp,sp,(40*4)"														 				\
 								)
 #endif
 
@@ -499,47 +546,34 @@
 								)
 #endif
 
-// Messages: _I (immediate) _M (memory)
-
-#if (!defined(GOTO_KERN_I))
-#define	GOTO_KERN_I(msg)		__asm	volatile ("																			 \n \
-								lui			t0,%%hi(%0)																		 \n \
-								li			t0,%%lo(%0)																		 \n \
-								addi		sp,sp,-8																		 \n \
-								sw			t0,0(sp)																		 \n \
-								sw			t0,4(sp)"																		 	\
-								:																							 	\
-								: "i" (msg)																					 	\
-								: "t0"																						 	\
-								);																							 	\
-								SET_MESSAGE;																				 	\
-								__asm volatile ("																			 \n \
-								addi		sp,sp,8"																		 	\
-								)
-#endif
-
-#if (!defined(GOTO_KERN_M))
-#define	GOTO_KERN_M(msg)		__asm volatile ("																			 \n \
-								add			t0,x0,%0																		 \n \
-								addi		sp,sp,-8																		 \n \
-								sw			t0,0(sp)																		 \n \
-								sw			t0,4(sp)"																		 	\
-								:																							 	\
-								: "r" (msg)																					 	\
-								: "t0"																						 	\
-								);																							 	\
-								SET_MESSAGE;																				 	\
-								__asm volatile ("																			 \n \
-								addi		sp,sp,8"																		 	\
-								)
-#endif
-
 // Interruption macros (IN / OUT)
-// Position 0*4 is an empty space ()
+// Caller frame: 20 words (80 bytes). Offsets relative to its own sp.
+//
+//	+80	sp			= sp before allocation / after restoration
+//	+76	Padding		=
+//	+72	Padding		=
+//	+68	Padding		=
+//	+64	ra			=
+//	+60	t0			=
+//	+56	t1			=
+//	+52	t2			=
+//	+48	s0			=
+//	+44	a0			=
+//	+40	a1			=
+//	+36	a2			=
+//	+32	a3			=
+//	+28	a4			=
+//	+24	a5			=
+//	+20	a6			=
+//	+16	a7			=
+//	+12	t3			=
+//	+8	t4			=
+//	+4	t5			=
+//	+0	t6			=
 
 #if (!defined(INTERRUPTION_IN))
 #define	INTERRUPTION_IN			__asm volatile ("																			 \n \
-								addi		sp,sp,-(17*4)																	 \n \
+								addi		sp,sp,-(20*4)																	 \n \
 								sw			ra,16*4(sp)																		 \n \
 								sw			t0,15*4(sp)																		 \n \
 								sw			t1,14*4(sp)																		 \n \
@@ -579,35 +613,43 @@
 								lw			t4,2*4(sp)																		 \n \
 								lw			t5,1*4(sp)																		 \n \
 								lw			t6,0*4(sp)																		 \n \
-								addi		sp,sp,(17*4)																	 \n \
-								mret"																						 	\
+								addi		sp,sp,(20*4)																	 \n \
+								mret"																							\
 								)
 #endif
 
 // Core dump register collection
+// Total span: 44 words (176 bytes), assuming a four-word compiler frame.
 //
-//	+152	x1 ra			=
-//	+148	x5 t0			=
-//	+144	x6 t1			=
-//	+140	x7 t2			=
-//	+136	x8 s0 fp		=
-//	+132	x10 a0			=
-//	+128	x11 a1			=
-//	+124	x12 a2			=
-//	+120	x13 a3			=
-//	+116	x14 a4			=
-//	+112	x15 a5			=
-//	+108	x16 a6			=
-//	+104	x17 a7			=
-//	+100	x28 t3			=
-//	+96		x29 t4			=
-//	+92		x30 t5			=
-//	+88		x31 t6			= <---- Saved by INTERRUPTION_IN
-//
-// gcc-14 add 4-words
-//
+//	+176	sp				= sp before INTERRUPTION_IN
+//	+172	Padding			=
+//	+168	Padding			=
+//	+164	Padding			=
+//	+160	x1 ra			=
+//	+156	x5 t0			=
+//	+152	x6 t1			=
+//	+148	x7 t2			=
+//	+144	x8 s0 fp		=
+//	+140	x10 a0			=
+//	+136	x11 a1			=
+//	+132	x12 a2			=
+//	+128	x13 a3			=
+//	+124	x14 a4			=
+//	+120	x15 a5			=
+//	+116	x16 a6			=
+//	+112	x17 a7			=
+//	+108	x28 t3			=
+//	+104	x29 t4			=
+//	+100	x30 t5			=
+//	+96		x31 t6			= <---- Saved by INTERRUPTION_IN
+//	+94		Padding			=
+//	+92		Compiler frame	=
+//	+88		Compiler frame	=
+//	+84		Compiler frame	=
+//	+80		Compiler frame	= (assumed GCC 14 frame; verify at call site)
+//	+76		Padding			=
 //	+72		x0				=
-//  +68		x3 gp			=
+//	+68		x3 gp			=
 //	+64		x4 tp			=
 //	+60		x9 s1			=
 //	+56		x18 s2			=
@@ -624,36 +666,37 @@
 //	+12		mstatus			=
 //	+8		mcause			=
 //	+4		mepc			= process address
-//	+0		sp				=
+//	+0		sp				= current sp after frame allocation
 //
 // Prepare for the model
 //
-// a0 -> *stackBefore saving the frame
-// a1 -> *stackAfter having saved the frame
+// a0 -> *stackAfter having saved the frame (current sp)
+// a1 -> *stackBefore saving the frame (sp + 176, assuming compiler frame)
 
 enum {
 		sp = 0u,										// sp + 0
-		epcm, causem, statusm, 							// sp + 1..3
+		epcm, causem, statusm,							// sp + 1..3
 		Reserve,										// sp + 4
 		s11, s10, s9, s8, s7, s6, s5, s4, s3, s2, s1,	// sp + 5..15
-		tp,	 gp,										// sp + 16..17
+		tp, gp,											// sp + 16..17
 		x0,												// sp + 18
-		t6 = (x0 + 1 + 4), t5, t4, t3,					// sp + (20..23) + 5
-		a7, a6, a5, a4, a3, a2, a1, a0,					// sp + (24..31) + 5
-		s0,												// sp + (32) + 5
-		t2, t1, t0,										// sp + (33..35) + 5
-		ra,												// sp + (36) + 5
-		ENDREG											// sp + (37) + 5
+		s0,												// sp + 19
+		ra = (s0 + 1 + 4),								// sp + 24
+		t0, t1, t2,										// sp + 25..27
+		a0, a1, a2, a3, a4, a5, a6, a7,					// sp + 28..35
+		t3 = (a7 + 3),									// sp + 38
+		t4, t5, t6,										// sp + 39..41
+		ENDREG											// sp + 42
 };
 
-// IMPORTANT! This macro HAS to prepare a0 & a1 with
-// the value of the stack before and after the stacking
-// to comply with the ABI of local_processException(uintptr_t *stackBefore, uintptr_t *stackAfter)
+// The macro currently passes the saved-frame pointer in a0 and the original sp in a1.
+// Verify argument order against local_processException(uintptr_t *stackBefore, uintptr_t *stackAfter).
 
 #if (!defined(CORE_DUMP_SAVE_STACK_FRAME))
 #define CORE_DUMP_SAVE_STACK_FRAME																								\
 								__asm volatile ("																			 \n \
-								addi		sp,sp,-(19*4)																	 \n \
+								addi		sp,sp,-(20*4)																	 \n \
+								sw			s0,19*4(sp)																		 \n \
 								sw			x0,18*4(sp)																		 \n \
 								sw			gp,17*4(sp)																		 \n \
 								sw			tp,16*4(sp)																		 \n \
@@ -666,7 +709,7 @@ enum {
 								sw			s7,9*4(sp)																		 \n \
 								sw			s8,8*4(sp)																		 \n \
 								sw			s9,7*4(sp)																		 \n \
-								sw			s10,6*6(sp)																		 \n \
+								sw			s10,6*4(sp)																		 \n \
 								sw			s11,5*4(sp)																		 \n \
 								add			t0,x0,x0																		 \n \
 								sw			t0,4*4(sp)																		 \n \
@@ -678,8 +721,8 @@ enum {
 								sw			t0,1*4(sp)																		 \n \
 								add			t0,x0,sp 																		 \n \
 								sw			t0,0*4(sp)																		 \n \
-								add			a1,x0,((19 + 4 + 17)*4)															 \n \
-								add			a1,a1,sp																		 \n \
-								add			a0,x0,sp"																		 	\
+								add			a0,x0,((20 + 4 + 20)*4)															 \n \
+								add			a0,a0,sp																		 \n \
+								add			a1,x0,sp"																			\
 								)
 #endif

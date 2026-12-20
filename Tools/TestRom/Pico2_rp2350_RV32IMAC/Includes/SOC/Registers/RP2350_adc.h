@@ -65,7 +65,7 @@ typedef struct {
 	volatile	uint32_t	INTS;
 } ADC_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	ADC_NS	reinterpret_cast<ADC_TypeDef *>(0x400A0000u)
 #define	ADC_S	reinterpret_cast<ADC_TypeDef *>(0x400A0000u)
 #else

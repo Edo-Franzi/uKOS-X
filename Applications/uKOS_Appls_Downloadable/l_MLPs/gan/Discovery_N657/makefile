@@ -82,7 +82,7 @@ CXXFLAGS		+= $(NN_DEFINES)
 CXXFLAGS		+= -isystem $(PATH_LVGL)/LVGL-current
 CXXFLAGS		+= -I$(PATH_LVGL)/Library/$(DISPLAY)
 CXXFLAGS		+= -I$(PATH_LVGL)/Library/$(DISPLAY)/$(CORE)
-CXXFLAGS		+= -DTF_LITE_STATIC_MEMORY=1
+CXXFLAGS		+= -DTF_LITE_STATIC_MEMORY=1 -DCORTEX
 
 MYLIB			= 			$(PATH_UKOS)/Third_Parties/Tflite-micro/Library/$(CORE)/libTFLite.a
 MYLIB			+=			$(PATH_UKOS)/Third_Parties/STM32/STM32N6/Library/AI/$(PROJECT)/libNN_Hardware.a

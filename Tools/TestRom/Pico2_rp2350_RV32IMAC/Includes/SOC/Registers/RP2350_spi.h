@@ -75,7 +75,7 @@ typedef struct {
 	volatile	uint32_t	SSPPCELLID3;
 } SPI_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	SPI0_NS	reinterpret_cast<SPI_TypeDef *>(0x40080000u)
 #define	SPI0_S	reinterpret_cast<SPI_TypeDef *>(0x40080000u)
 #define	SPI1_NS	reinterpret_cast<SPI_TypeDef *>(0x40088000u)

@@ -67,7 +67,7 @@ typedef struct {
 	volatile	uint32_t	EXPAND_TMDS;
 } HSTX_CTRL_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	HSTX_CTRL_NS	reinterpret_cast<HSTX_CTRL_TypeDef *>(0x400C0000u)
 #define	HSTX_CTRL_S		reinterpret_cast<HSTX_CTRL_TypeDef *>(0x400C0000u)
 #else

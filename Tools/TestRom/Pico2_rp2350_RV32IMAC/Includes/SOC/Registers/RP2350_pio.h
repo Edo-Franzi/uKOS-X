@@ -154,7 +154,7 @@ typedef struct {
 	volatile	uint32_t	IRQ1_INTS;
 } PIO_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	PIO0_NS	reinterpret_cast<PIO_TypeDef *>(0x50200000u)
 #define	PIO0_S	reinterpret_cast<PIO_TypeDef *>(0x50200000u)
 #define	PIO1_NS	reinterpret_cast<PIO_TypeDef *>(0x50300000u)

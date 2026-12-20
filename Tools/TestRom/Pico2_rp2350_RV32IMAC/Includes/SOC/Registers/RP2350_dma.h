@@ -427,7 +427,7 @@ typedef struct {
 	volatile	uint32_t	CH15_DBG_TCR;
 } DMA_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	DMA_NS	reinterpret_cast<DMA_TypeDef *>(0x50000000u)
 #define	DMA_S	reinterpret_cast<DMA_TypeDef *>(0x50000000u)
 #else

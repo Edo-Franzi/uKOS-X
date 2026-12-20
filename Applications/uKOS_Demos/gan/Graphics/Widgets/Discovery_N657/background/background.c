@@ -51,11 +51,11 @@
 #include	"uKOS.h"
 #include	"ulvgl.h"
 
-#ifndef LV_ATTRIBUTE_MEM_ALIGN
+#if (!defined(LV_ATTRIBUTE_MEM_ALIGN))
 #define LV_ATTRIBUTE_MEM_ALIGN
 #endif
 
-#ifndef LV_ATTRIBUTE_BACKGROUND
+#if (!defined(LV_ATTRIBUTE_BACKGROUND))
 #define LV_ATTRIBUTE_BACKGROUND
 #endif
 

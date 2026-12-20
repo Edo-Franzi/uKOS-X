@@ -193,7 +193,7 @@ static	void	local_process_TX(const void *argument) {
 	while (kern_getMailboxById(idSendMbox, &mailBox) != KERR_KERN_NOERR) { kern_suspendProcess(1u); }
 
 	while (*killRequest == false) {
-
+ 
 // Length of the message + the appended counter
 // Prepare the sending buffer (+1 ' ', +1 counter, +1 \0) (strlen skip the \0)
 

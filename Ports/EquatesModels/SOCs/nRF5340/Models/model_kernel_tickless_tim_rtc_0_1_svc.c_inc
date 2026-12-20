@@ -30,6 +30,7 @@
 ;			- model_kernel_readTickCount
 ;			- model_kernel_newProcessTimeout
 ;			- model_kernel_stopProcessTimeout
+;			- model_kernel_gotoKernel
 ;
 ;   (c) 2025-2026, Edo. Franzi
 ;   --------------------------
@@ -317,6 +318,18 @@ void	model_kernel_stopProcessTimeout(void) {
 	NVIC_DisableIRQ(TIMER1_C0_IRQn);
 }
 
+/*
+ * \brief Transfer control to the kernel
+ *
+ * - Transfer control to the kernel
+ *
+ */
+[[gnu::naked, gnu::noinline]]
+void	model_kernel_gotoKernel([[maybe_unused]] uint32_t message) {
+
+	GOTO_KERN;
+}
+
 // Local routines
 // ==============
 
@@ -487,7 +500,7 @@ static	void	local_nextTime(uint64_t absTime) {
 uintptr_t	*local_newContextPRE(uintptr_t *stack);
 
 [[gnu::naked]]
-void		PendSV_C0_IRQHandler(void) {
+void	PendSV_C0_IRQHandler(void) {
 
 	KERN_SAVE_FRAME_NORMAL;
 

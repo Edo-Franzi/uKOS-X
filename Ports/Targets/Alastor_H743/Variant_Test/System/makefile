@@ -232,7 +232,7 @@ LIBX_P			+= $(PATH_OSYS)/Lib_serials/urt2/urt2.c
 # With the URT3 communication manager
 CONF_SYSTEM		+= -DCONFIG_MAN_URT3_S
 LIBX_P			+= $(PATH_OSYS)/Lib_serials/urt3/urt3.c
-# With the FLASH manager
+# With the FLASH0 manager
 CONF_SYSTEM		+= -DCONFIG_MAN_FLASH0_S
 LIBX_P			+= $(PATH_OSYS)/Lib_storages/flash0/flash0.c
 # With the SDCARD manager

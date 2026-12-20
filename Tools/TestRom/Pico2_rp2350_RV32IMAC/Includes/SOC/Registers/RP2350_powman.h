@@ -116,7 +116,7 @@ typedef struct {
 	volatile	uint32_t	INTS;
 } POWMAN_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	POWMAN_NS	reinterpret_cast<POWMAN_TypeDef *>(0x40100000u)
 #define	POWMAN_S	reinterpret_cast<POWMAN_TypeDef *>(0x40100000u)
 #else

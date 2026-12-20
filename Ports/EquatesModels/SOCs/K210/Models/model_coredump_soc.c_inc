@@ -111,7 +111,7 @@ static	void	local_printExt_Interruption(const char_t **vectorName);
  */
 		void	local_processExt(uint32_t core, uint64_t number, uintptr_t *stackBefore, uintptr_t *stackAfter);
 
-[[gnu::naked]]
+[[gnu::naked, gnu::used, noreturn]]
 static	void	coreDump_displayExt_Interruption([[maybe_unused]] uint32_t core, [[maybe_unused]] uint64_t number) {
 
 	CORE_DUMP_SAVE_STACK_FRAME;
@@ -130,7 +130,7 @@ static	void	coreDump_displayExt_Interruption([[maybe_unused]] uint32_t core, [[m
  * - Display the stack frame
  *
  */
-[[gnu::noinline]]
+[[gnu::noinline, gnu::used, noreturn]]
 void	local_processExt(uint32_t core, uint64_t number, uintptr_t *stackBefore, uintptr_t *stackAfter) {
 			uint32_t	i;
 	const	uintptr_t	*ptr;

@@ -62,7 +62,7 @@ typedef struct {
 	volatile	uint32_t	TRIG_FORCE;
 } GLITCH_DETECTOR_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	GLITCH_DETECTOR_NS	reinterpret_cast<GLITCH_DETECTOR_TypeDef *>(0x40158000u)
 #define	GLITCH_DETECTOR_S	reinterpret_cast<GLITCH_DETECTOR_TypeDef *>(0x40158000u)
 #else

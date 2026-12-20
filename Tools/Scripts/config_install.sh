@@ -144,7 +144,7 @@ export PICOTOOL_VER=2.3.1
 # Not used for the uKOS-X project
 
 export GCC_ARC_VER=16.2.0
-export BOOST_VER=1.92.0
+export BOOST_VER=1.93.0
 export IMAGEMAGICK_VER=7.1.2-37
 export PK2CMD_VER=1.27.01
 export SDCC_VER=4.6.0

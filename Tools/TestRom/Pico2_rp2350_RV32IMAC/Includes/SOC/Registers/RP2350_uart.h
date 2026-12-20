@@ -81,7 +81,7 @@ typedef struct {
 	volatile	uint32_t	UARTPCELLID3;
 } UART_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	UART0_NS	reinterpret_cast<UART_TypeDef *>(0x40070000u)
 #define	UART0_S		reinterpret_cast<UART_TypeDef *>(0x40070000u)
 #define	UART1_NS	reinterpret_cast<UART_TypeDef *>(0x40078000u)

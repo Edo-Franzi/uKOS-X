@@ -79,6 +79,7 @@ CFLAGS				+= -fno-strict-aliasing
 CFLAGS				+= -fno-builtin
 CFLAGS				+= $(CPU_SPEC) $(FLAGS_FP)
 CFLAGS				+= $(STANDARD)
+CFLAGS				+= -fshort-enums
 CFLAGS				+= $(FLAGS_UKOS)
 CFLAGS				+= $(PATH_INCLUDES)
 

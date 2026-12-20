@@ -68,7 +68,7 @@ case "$(uname)" in
 			--prefix="${prefix}" \
 			--with-native-system-header-dir="${CROSS}/${MACHINE}/${TARGET}/include" \
 			--with-sysroot \
-			--with-headers="${PACKS_NBL}/newlib/libc/include" \
+			--with-headers="${PACKS_NLB}/newlib/libc/include" \
 			--with-system-zlib \
 			--disable-werror \
 			--disable-libgloss \

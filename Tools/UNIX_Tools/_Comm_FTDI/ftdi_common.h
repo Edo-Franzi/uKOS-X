@@ -25,7 +25,7 @@
  * 0.3 - 20111103 - Added MPSSE command definations for fullduplex transfers
  */
 
-#ifndef FTDI_COMMON_H
+#if (!defined(FTDI_COMMON_H))
 #define FTDI_COMMON_H
 
 

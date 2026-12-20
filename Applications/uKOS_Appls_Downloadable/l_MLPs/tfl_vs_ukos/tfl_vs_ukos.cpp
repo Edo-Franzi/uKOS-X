@@ -197,10 +197,10 @@ void	RegisterOps(tflite::MicroMutableOpResolver<3> &resolver) {
 }
 }
 
-#if (defined(RISCV))
-extern "C"	char_t	putchar_(char_t ch) {
+#if (defined(__riscv))
+extern "C"	void	putchar_(char ch) {
 
-	return (ch);
+	(void)ch;
 }
 #endif
 

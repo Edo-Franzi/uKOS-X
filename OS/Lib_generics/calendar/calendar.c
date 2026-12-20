@@ -82,11 +82,11 @@ MODULE(
 // Library specific
 // ================
 
-#ifndef	TZ_UTC_SHIFT
+#if (!defined(TZ_UTC_SHIFT))
 #define	TZ_UTC_SHIFT		"CET-1"
 #endif
 
-#ifndef	TZ_DST_SPEC
+#if (!defined(TZ_DST_SPEC))
 #define	TZ_DST_SPEC			"CEST,M3.5.0/2,M10.5.0/2"
 #endif
 

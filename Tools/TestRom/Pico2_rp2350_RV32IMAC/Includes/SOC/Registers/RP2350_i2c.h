@@ -102,7 +102,7 @@ typedef struct {
 	volatile	uint32_t	COMP_TYPE;
 } I2C_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	I2C0_NS	reinterpret_cast<I2C_TypeDef *>(0x40090000u)
 #define	I2C0_S	reinterpret_cast<I2C_TypeDef *>(0x40090000u)
 #define	I2C1_NS	reinterpret_cast<I2C_TypeDef *>(0x40098000u)

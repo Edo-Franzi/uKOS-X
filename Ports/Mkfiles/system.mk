@@ -91,8 +91,8 @@ else
 CXXFLAGS			+= -std=c++23
 endif
 
-CFLAGS				+= -D_POSIX_C_SOURCE=200809L
-CXXFLAGS			+= -D_POSIX_C_SOURCE=200809L
+CFLAGS				+= -D_GNU_SOURCE
+CXXFLAGS			+= -D_GNU_SOURCE
 
 LDFLAGS				+= -Wl,--wrap=_malloc_r
 LDFLAGS				+= -Wl,--wrap=_free_r
@@ -143,7 +143,9 @@ PATH_INCLUDES		+= -I$(PATH_PORT)/EquatesModels/Devices
 PATH_INCLUDES		+= -I$(PATH_SOC)/Models
 PATH_INCLUDES		+= -I$(PATH_PORT)/EquatesModels/Generic/Models
 PATH_INCLUDES		+= -I$(PATH_CORE)/Includes
+PATH_INCLUDES		+= -I$(PATH_CORE)/Includes/Registers
 PATH_INCLUDES		+= -I$(PATH_SOC)/Includes
+PATH_INCLUDES		+= -I$(PATH_SOC)/Includes/Registers
 PATH_INCLUDES		+= -I$(PATH_SOC)/Runtime
 PATH_INCLUDES		+= -I$(PATH_CORE)/Runtime
 PATH_INCLUDES		+= -I$(PATH_CORE)/Models

@@ -57,7 +57,7 @@ typedef struct {
 	volatile	uint32_t	PLATFORM;
 } TBMAN_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	TBMAN_NS	reinterpret_cast<TBMAN_TypeDef *>(0x40160000u)
 #define	TBMAN_S		reinterpret_cast<TBMAN_TypeDef *>(0x40160000u)
 #else

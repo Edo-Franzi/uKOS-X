@@ -68,7 +68,7 @@ typedef struct {
 	volatile	uint32_t	BOOTLOCK7;
 } BOOTRAM_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	BOOTRAM_NS	reinterpret_cast<BOOTRAM_TypeDef *>(0x400E0000u)
 #define	BOOTRAM_S	reinterpret_cast<BOOTRAM_TypeDef *>(0x400E0000u)
 #else

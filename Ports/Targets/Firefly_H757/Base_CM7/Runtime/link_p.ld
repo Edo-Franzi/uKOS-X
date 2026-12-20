@@ -139,6 +139,9 @@ linker_SZ_RAM_EXT_0			= 23;													/* 16-M = 2^(SZ + 1), SZ = log2(16-M) - 
 linker_ST_RAM_INT_1_SHARED	= linker_stShare;										/* 0x38000000: Privileged/User RAM							*/
 linker_SZ_RAM_INT_1_SHARED	= 15;													/* 64-K = 2^(SZ + 1), SZ = log2(64-K) - 1					*/
 
+linker_ST_RAM_EXT_1			= linker_stLCD_F_BUFFER;								/* 0xD1000000: Privileged/User RAM (no cache)				*/
+linker_SZ_RAM_EXT_1			= 23;													/* 16-M = 2^(SZ + 1), SZ = log2(16-M) - 1					*/
+
 MEMORY {
 	prgm_code (rx)	: ORIGIN = linker_stPrgmCode, LENGTH = linker_lnPrgmCode
 	prgm_data (rwx)	: ORIGIN = linker_stPrgmData, LENGTH = linker_lnPrgmData

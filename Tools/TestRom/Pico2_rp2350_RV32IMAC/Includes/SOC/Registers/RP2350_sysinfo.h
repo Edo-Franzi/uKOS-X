@@ -61,7 +61,7 @@ typedef struct {
 	volatile	uint32_t	GITREF_RP2350;
 } SYSINFO_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	SYSINFO_NS	reinterpret_cast<SYSINFO_TypeDef *>(0x40000000u)
 #define	SYSINFO_S	reinterpret_cast<SYSINFO_TypeDef *>(0x40000000u)
 #else

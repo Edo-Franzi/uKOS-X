@@ -149,7 +149,7 @@ typedef struct {
 	volatile	uint32_t	INTS;
 } OTP_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	OTP_NS	reinterpret_cast<OTP_TypeDef *>(0x40120000u)
 #define	OTP_S	reinterpret_cast<OTP_TypeDef *>(0x40120000u)
 #else

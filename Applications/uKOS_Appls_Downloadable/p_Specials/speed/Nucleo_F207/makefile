@@ -58,4 +58,7 @@ SOC				=  STM32F207
 CORE			=  CORTEX_M3
 OPTIMISATION	=  -Os
 
+CFLAGS			+= -D$(BOARD)
+CFLAGS			+= -DBOARD=\"$(BOARD)\"
+
 include ../../../../Mkfiles/common.mk

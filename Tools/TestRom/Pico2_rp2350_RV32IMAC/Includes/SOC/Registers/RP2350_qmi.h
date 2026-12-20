@@ -77,7 +77,7 @@ typedef struct {
 	volatile	uint32_t	ATRANS7;
 } QMI_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	QMI_NS	reinterpret_cast<QMI_TypeDef *>(0x400D0000u)
 #define	QMI_S	reinterpret_cast<QMI_TypeDef *>(0x400D0000u)
 #else

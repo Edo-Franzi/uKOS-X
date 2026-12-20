@@ -27,9 +27,7 @@
 ;			- model_kernel_readTickCount_C0
 ;			- model_kernel_newProcessTimeout_C0
 ;			- model_kernel_stopProcessTimeout_C0
-;			- kernel_interruptionFast_C0
-;			- kernel_switcher_C0
-;			- kernel_message_C0
+;			- model_kernel_gotoKernel_C0
 ;
 ;   (c) 2025-2026, Edo. Franzi
 ;   --------------------------
@@ -280,6 +278,18 @@ static	void	model_kernel_stopProcessTimeout_C0(void) {
 
 	timer2->channel[0].eoi;
 	timer2->channel[0].control &= (uint32_t)~TIMER_CR_ENABLE;
+}
+
+/*
+ * \brief Transfer control to the kernel
+ *
+ * - Transfer control to the kernel
+ *
+ */
+[[gnu::naked, gnu::noinline]]
+void	model_kernel_gotoKernel_C0([[maybe_unused]] uint64_t message) {
+
+	GOTO_KERN;
 }
 
 // Local routines

@@ -76,8 +76,8 @@ static	void	local_printCore(void);
  * BFAR     = 0x001FFFFF
  *
  */
-[[gnu::naked, noreturn]]
-void model_coreDump_displayExceptions([[maybe_unused]] uintptr_t lr, [[maybe_unused]] uintptr_t *msp) {
+[[gnu::naked, gnu::used, noreturn]]
+void	model_coreDump_displayExceptions([[maybe_unused]] uintptr_t lr, [[maybe_unused]] uintptr_t *msp) {
 
 	CORE_DUMP_SAVE_STACK_FRAME;
 

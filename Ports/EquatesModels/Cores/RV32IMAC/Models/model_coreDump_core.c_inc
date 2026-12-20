@@ -108,8 +108,8 @@ static	void	local_printStackFrame(void);
  * x17 - a7   = 0x00000070
  *
  */
-[[gnu::naked]]
-static	void	model_coreDump_displayExceptions(void) {
+[[gnu::naked, gnu::used, noreturn]]
+void	model_coreDump_displayExceptions(void) {
 
 	CORE_DUMP_SAVE_STACK_FRAME;
 

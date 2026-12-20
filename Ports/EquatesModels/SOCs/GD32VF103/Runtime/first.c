@@ -88,7 +88,7 @@ void	Reset_C0_Handler(void) {
 // Initialise the first stack
 // Continue with the crt0
 
-	__asm volatile ("la	sp,linker_topStackFirst_C0");
+	__asm volatile ("la		sp,linker_topStackFirst_C0");
 
 	CALL_FNCT(crt0);
 }

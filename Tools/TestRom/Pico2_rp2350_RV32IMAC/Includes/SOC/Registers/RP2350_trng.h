@@ -83,7 +83,7 @@ typedef struct {
 	volatile	uint32_t	RNG_BIST_CNTR_2;
 } TRNG_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	TRNG_NS	reinterpret_cast<TRNG_TypeDef *>(0x400F0000u)
 #define	TRNG_S	reinterpret_cast<TRNG_TypeDef *>(0x400F0000u)
 #else

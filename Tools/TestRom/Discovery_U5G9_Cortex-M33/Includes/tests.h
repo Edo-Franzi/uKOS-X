@@ -64,7 +64,7 @@
 #include	<inttypes.h>
 #include	<stdio.h>
 
-#ifndef USING_CMAKE
+#if (!defined(USING_CMAKE))
 #define	TEST_00_S			// Test blink the RED & YELLOW Leds
 #endif
 

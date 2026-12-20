@@ -124,7 +124,7 @@ typedef struct {
 	volatile	uint32_t	IRQ1_INTS;
 } PWM_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	PWM_NS	reinterpret_cast<PWM_TypeDef *>(0x400A8000u)
 #define	PWM_S	reinterpret_cast<PWM_TypeDef *>(0x400A8000u)
 #else

@@ -58,4 +58,7 @@ SOC				=  K210
 CORE			=  RV64IMAFDC
 OPTIMISATION	=  -Os
 
+CFLAGS			+= -D$(BOARD)
+CFLAGS			+= -DBOARD=\"$(BOARD)\"
+
 include ../../../../Mkfiles/common.mk

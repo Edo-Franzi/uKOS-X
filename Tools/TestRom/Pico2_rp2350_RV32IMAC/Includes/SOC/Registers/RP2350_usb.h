@@ -102,7 +102,7 @@ typedef struct {
 	volatile	uint32_t	DEV_SM_WATCHDOG;
 } USB_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	USB_NS	reinterpret_cast<USB_TypeDef *>(0x50110000u)
 #define	USB_S	reinterpret_cast<USB_TypeDef *>(0x50110000u)
 #else

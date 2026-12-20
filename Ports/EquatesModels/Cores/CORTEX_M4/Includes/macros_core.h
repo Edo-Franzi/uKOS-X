@@ -166,6 +166,14 @@
 // Interruption macros
 // -------------------
 
+#define KEXCEPTION				0u
+#define KINTERRUPTION			1u
+
+				extern	void	(*vExce_indIntVectors[KNB_CORES][KNB_INTERRUPTIONS])(void);
+				extern	void	(*vExce_indExcVectors[KNB_CORES][KNB_EXCEPTIONS])(void);
+[[noreturn]]	extern	void	model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp);
+[[noreturn]]	extern	void	model_coreDump_displayExceptions(uintptr_t lr, uintptr_t *msp);
+
 #if (!defined(INTERRUPTION_SET))
 #define	INTERRUPTION_SET		core_setBASEPRI((uint32_t)(KINT_IMASK_ALL)<<(uint32_t)(KNVIC_PRIORITY_SHIFT))
 #endif
@@ -245,13 +253,6 @@
 #endif
 
 #if (!defined(EXCEPTION_SPECIFIC_HANDLER))
-#define KEXCEPTION				0u
-
-extern	void	(*vExce_indExcVectors[KNB_CORES][KNB_EXCEPTIONS])(void);
-
-[[noreturn]]
-extern	void	model_coreDump_displayExceptions(uintptr_t lr, uintptr_t *msp);
-
 #define	EXCEPTION_SPECIFIC_HANDLER(exc)																							\
 								void exc##_local_IRQHandler(uintptr_t lr, uintptr_t *msp) {										\
 									uint32_t	core = GET_RUNNING_CORE;														\
@@ -278,13 +279,6 @@ extern	void	model_coreDump_displayExceptions(uintptr_t lr, uintptr_t *msp);
 #endif
 
 #if (!defined(INTERRUPT_SPECIFIC_HANDLER))
-#define KINTERRUPTION			1u
-
-extern	void	(*vExce_indIntVectors[KNB_CORES][KNB_INTERRUPTIONS])(void);
-
-[[noreturn]]
-extern	void	model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp);
-
 #define	INTERRUPT_SPECIFIC_HANDLER(irq)																							\
 								void irq##_local_IRQHandler(uintptr_t lr, uintptr_t *msp) {										\
 									uint32_t	core = GET_RUNNING_CORE;														\

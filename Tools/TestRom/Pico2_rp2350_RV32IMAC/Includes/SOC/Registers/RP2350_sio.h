@@ -168,7 +168,7 @@ typedef struct {
 	volatile	uint32_t	TMDS_POP_DOUBLE_L2;
 } SIO_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	SIO_NS	reinterpret_cast<SIO_TypeDef *>(0xD0020000u)
 #define	SIO_S	reinterpret_cast<SIO_TypeDef *>(0xD0000000u)
 #else

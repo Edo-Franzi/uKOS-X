@@ -79,19 +79,13 @@ function(derive_soc_properties SOC_NAME)
 	endif()
 
 	# Raspberry Pi
-	# Pattern: rp[0-9]...
-	# rp2350 has both ARM Cortex-M33 and Hazard3 RV32IMAC variants; the SOC
-	# name alone is ambiguous. Disambiguate via the CORE variable that the
-	# variant CMakeLists.txt sets before calling add_TinyUSB().
-	if(SOC_NAME MATCHES "^rp([0-9]+)")
+    # Pattern: rp<digits>_<core>, one SoC directory per core of the rp2350:
+    # rp2350_m33 (Cortex-M33) -> pico2m33, rp2350_rv32 (Hazard3) -> pico2rv32.
+    # The SoC name alone selects the family; CORE is not consulted.
+    if(SOC_NAME MATCHES "^rp[0-9]+_(m33|rv32)$")
 		set(PROVIDER "raspberrypi" PARENT_SCOPE)
-		if(DEFINED CORE AND CORE STREQUAL "RV32IMAC")
-			set(FAMILY "pico2riscv" PARENT_SCOPE)
-			message(STATUS "Derived properties for ${SOC_NAME}: PROVIDER=raspberrypi, FAMILY=pico2riscv")
-		else()
-			set(FAMILY "pico2m33" PARENT_SCOPE)
-			message(STATUS "Derived properties for ${SOC_NAME}: PROVIDER=raspberrypi, FAMILY=pico2")
-		endif()
+        set(FAMILY "pico2${CMAKE_MATCH_1}" PARENT_SCOPE)
+        message(STATUS "Derived properties for ${SOC_NAME}: PROVIDER=raspberrypi, FAMILY=pico2${CMAKE_MATCH_1}")
 		return()
 	endif()
 

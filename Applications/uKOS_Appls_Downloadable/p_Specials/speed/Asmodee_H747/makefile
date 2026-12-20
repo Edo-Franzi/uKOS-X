@@ -64,4 +64,7 @@ SOC				=  STM32H747
 CORE			=  CORTEX_M7
 OPTIMISATION	=  -Os
 
+CFLAGS			+= -D$(BOARD)
+CFLAGS			+= -DBOARD=\"$(BOARD)\"
+
 include ../../../../Mkfiles/common.mk

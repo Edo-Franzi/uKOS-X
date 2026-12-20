@@ -440,7 +440,7 @@ typedef struct {
 	volatile	uint32_t	CIDR3;
 } PPB_TypeDef;
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 #define	PPB_NS	reinterpret_cast<PPB_TypeDef *>(0xE0020000u)
 #define	PPB_S	reinterpret_cast<PPB_TypeDef *>(0xE0000000u)
 #else

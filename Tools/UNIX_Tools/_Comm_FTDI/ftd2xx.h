@@ -38,10 +38,10 @@ kernel & user mode
 --*/
 
 
-#ifndef FTD2XX_H
+#if (!defined(FTD2XX_H))
 #define FTD2XX_H
 
-#ifdef _WIN32
+#if (defined(_WIN32))
 // Compiling on Windows
 #include	<windows.h>
 
@@ -53,7 +53,7 @@ kernel & user mode
 // FTD2XX_API functions as being imported from a DLL, whereas this DLL
 // sees symbols defined with this macro as being exported.
 
-#ifdef FTD2XX_EXPORTS
+#if (defined(FTD2XX_EXPORTS))
 #define FTD2XX_API __declspec(dllexport)
 #elif defined(FTD2XX_STATIC)
 // Avoid decorations when linking statically to D2XX.
@@ -310,12 +310,12 @@ enum {
 
 
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 extern "C" {
 #endif
 
 
-#ifdef FTD2XX_STATIC
+#if (defined(FTD2XX_STATIC))
     FTD2XX_API
         FT_STATUS WINAPI FT_Initialise(
         void
@@ -1023,7 +1023,7 @@ extern "C" {
 		ULONG ulDeadmanTimeout
 		);
 
-#ifndef _WIN32
+#if (!defined(_WIN32))
 	// Extra functions for non-Windows platforms to compensate
 	// for lack of .INF file to specify Vendor and Product IDs.
 
@@ -1434,7 +1434,7 @@ extern "C" {
 		USHORT Len
 		);
 
-#ifdef __cplusplus
+#if (defined(__cplusplus))
 }
 #endif
 
