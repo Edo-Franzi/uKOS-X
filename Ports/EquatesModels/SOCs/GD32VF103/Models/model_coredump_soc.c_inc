@@ -128,7 +128,7 @@ static	void	local_processInterruption(uintptr_t *stackBefore, uintptr_t *stackAf
 // Collect the stack frame
 
 	ptr = vStackAfter[core];
-	for (i = sp; i < ENDREG; i++) {
+	for (i = KFRM_SP; i < KFRM_ENDREG; i++) {
 		vStackCoreDump[core][i] = *ptr;
 		ptr++;
 	}

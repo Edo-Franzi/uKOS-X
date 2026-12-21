@@ -58,7 +58,13 @@
 #define	KCORE_1					1u
 
 #if (!defined(GET_RUNNING_CORE))
-#define	GET_RUNNING_CORE		(REG(SIO)->CPUID & 1u)
+#if (defined(SECURE_S))
+#define	GET_RUNNING_CORE		(SIO_S->CPUID & 1u)
+#elif (defined(SECURE_NS))
+#define	GET_RUNNING_CORE		(SIO_NS->CPUID & 1u)
+#else
+#define	GET_RUNNING_CORE		(SIO_S->CPUID & 1u)
+#endif
 #endif
 
 #if (!defined(MCSET))
@@ -74,16 +80,16 @@
 // Baudrate macro
 // --------------
 
-#define	BAUDRATE(UART, ck, baudrate)																							\
-	do {																														\
-		const uint32_t _den  = 16u * (uint32_t)(baudrate);																		\
-		const uint32_t _ibrd = (uint32_t)((uint32_t)(ck) / _den);																\
-		const uint32_t _rem  = (uint32_t)((uint32_t)(ck) % _den);																\
-																																\
-		const uint32_t _fbrd = (uint32_t)((((uint64_t)_rem * (uint64_t)64u) + ((uint64_t)_den / 2u)) / (uint64_t)_den);			\
-		REG(UART)->UARTIBRD = _ibrd;																							\
-		REG(UART)->UARTFBRD = _fbrd;																							\
-	} while (0)
+#define	BAUDRATE(UART, ck, baudrate)																												\
+								do {																												\
+									const uint32_t _den  = 16u * (uint32_t)(baudrate);																\
+									const uint32_t _ibrd = (uint32_t)((uint32_t)(ck) / _den);														\
+									const uint32_t _rem  = (uint32_t)((uint32_t)(ck) % _den);														\
+																																					\
+									const uint32_t _fbrd = (uint32_t)((((uint64_t)_rem * (uint64_t)64u) + ((uint64_t)_den / 2u)) / (uint64_t)_den);	\
+									REG(UART)->UARTIBRD = _ibrd;																					\
+									REG(UART)->UARTFBRD = _fbrd;																					\
+								} while (0)
 
 // Interruption macros
 // -------------------

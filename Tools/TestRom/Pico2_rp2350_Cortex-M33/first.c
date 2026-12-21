@@ -4,6 +4,7 @@
 ;
 ; SPDX-License-Identifier: MIT
 ; SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+; SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
 ;
 ;------------------------------------------------------------------------
 ; Author:	Edo. Franzi		The 2025-01-01
@@ -134,6 +135,9 @@ const	uintptr_t	g_pfnVectors_C0[] = {
 	(uintptr_t)POWMAN_IRQ_TIMER_C0_IRQHandler					// Address: 0x0000_00F4
 };
 
+// cppcheck-suppress-begin premium-unreadVariable
+//
+
 EXCEPTION_SPECIFIC_HANDLER(NonMaskableInt_C0)
 EXCEPTION_SPECIFIC_HANDLER(HardFault_C0)
 EXCEPTION_SPECIFIC_HANDLER(MemoryManagement_C0)
@@ -145,8 +149,6 @@ EXCEPTION_SPECIFIC_HANDLER(DebugMonitor_C0)
 EXCEPTION_SPECIFIC_HANDLER(PendSV_C0)
 EXCEPTION_SPECIFIC_HANDLER(SysTick_C0)
 
-// cppcheck-suppress-begin premium-unreadVariable
-//
 INTERRUPT_SPECIFIC_HANDLER(TIMER0_IRQ_0_C0)
 INTERRUPT_SPECIFIC_HANDLER(TIMER0_IRQ_1_C0)
 INTERRUPT_SPECIFIC_HANDLER(TIMER0_IRQ_2_C0)
@@ -192,6 +194,8 @@ INTERRUPT_SPECIFIC_HANDLER(PLL_USB_IRQ_C0)
 INTERRUPT_SPECIFIC_HANDLER(POWMAN_IRQ_POW_C0)
 INTERRUPT_SPECIFIC_HANDLER(POWMAN_IRQ_TIMER_C0)
 
+// cppcheck-suppress-end premium-unreadVariable
+
 [[gnu::used, gnu::aligned(512)]]
 const	uintptr_t	g_pfnVectors_C1[] = {
 
@@ -199,7 +203,7 @@ const	uintptr_t	g_pfnVectors_C1[] = {
 
 // Cortex-M33 Processor Exceptions Numbers
 
-	(uintptr_t)nullptr,											// Address: 0x0000_0004
+	(uintptr_t)0,												// Address: 0x0000_0004
 	(uintptr_t)NonMaskableInt_C1_IRQHandler,					// Address: 0x0000_0008
 	(uintptr_t)HardFault_C1_IRQHandler,							// Address: 0x0000_000C
 	(uintptr_t)MemoryManagement_C1_IRQHandler,					// Address: 0x0000_0010
@@ -265,6 +269,9 @@ const	uintptr_t	g_pfnVectors_C1[] = {
 	(uintptr_t)POWMAN_IRQ_TIMER_C1_IRQHandler					// Address: 0x0000_00F4
 };
 
+// cppcheck-suppress-begin premium-unreadVariable
+//
+
 EXCEPTION_SPECIFIC_HANDLER(NonMaskableInt_C1)
 EXCEPTION_SPECIFIC_HANDLER(HardFault_C1)
 EXCEPTION_SPECIFIC_HANDLER(MemoryManagement_C1)
@@ -276,8 +283,6 @@ EXCEPTION_SPECIFIC_HANDLER(DebugMonitor_C1)
 EXCEPTION_SPECIFIC_HANDLER(PendSV_C1)
 EXCEPTION_SPECIFIC_HANDLER(SysTick_C1)
 
-// cppcheck-suppress-begin premium-unreadVariable
-//
 INTERRUPT_SPECIFIC_HANDLER(TIMER0_IRQ_0_C1)
 INTERRUPT_SPECIFIC_HANDLER(TIMER0_IRQ_1_C1)
 INTERRUPT_SPECIFIC_HANDLER(TIMER0_IRQ_2_C1)

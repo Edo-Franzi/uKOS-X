@@ -438,16 +438,22 @@ extern void stub_kern_gotoKernel(uint32_t message);
 // r1 -> *stackAfter having saved the frame
 
 enum {
-		SPP = 0u,																			// spp + 0
-		PSP, MSP,																			// spp + 1..2
-		LR,																					// spp + 3
-		s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31,		// spp + 4..19
-		BASEPRI,																			// spp + 20
-		r04, r05, r06, r07, r08, r09, r10, r11, r00, r01, r02, r03, r12, r14,				// spp + 21..34
-		PC, xPSR,																			// spp + 35..36
-		s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15,		// spp + 37..52
-		FPSCR,																				// spp + 53
-		ENDREG																				// spp + 54
+		KFRM_SPP = 0u,														// spp + 0
+		KFRM_PSP, KFRM_MSP,													// spp + 1..2
+		KFRM_LR,															// spp + 3
+		KFRM_S16, KFRM_S17, KFRM_S18, KFRM_S19, KFRM_S20, KFRM_S21,			// spp + 4..9
+		KFRM_S22, KFRM_S23, KFRM_S24, KFRM_S25, KFRM_S26, KFRM_S27,			// spp + 10..15
+		KFRM_S28, KFRM_S29, KFRM_S30, KFRM_S31,								// spp + 16..19
+		KFRM_BASEPRI,														// spp + 20
+		KFRM_R04, KFRM_R05, KFRM_R06, KFRM_R07, KFRM_R08, KFRM_R09,			// spp + 21..26
+		KFRM_R10, KFRM_R11, KFRM_R00, KFRM_R01, KFRM_R02, KFRM_R03,			// spp + 27..32
+		KFRM_R12, KFRM_R14,													// spp + 33..34
+		KFRM_PC, KFRM_XPSR,													// spp + 35..36
+		KFRM_S00, KFRM_S01, KFRM_S02, KFRM_S03, KFRM_S04, KFRM_S05,			// spp + 37..42
+		KFRM_S06, KFRM_S07, KFRM_S08, KFRM_S09, KFRM_S10, KFRM_S11,			// spp + 43..48
+		KFRM_S12, KFRM_S13, KFRM_S14, KFRM_S15,								// spp + 49..52
+		KFRM_FPSCR,															// spp + 53
+		KFRM_ENDREG															// spp + 54
 };
 
 // IMPORTANT!

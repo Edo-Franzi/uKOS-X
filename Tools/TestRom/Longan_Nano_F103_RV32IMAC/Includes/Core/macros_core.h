@@ -86,41 +86,19 @@
 // ----------------
 
 #if (!defined(PRIVILEGE_ELEVATE))
-#if (defined(PRIVILEGED_USER_S))
-#define	PRIVILEGE_ELEVATE		kern_setPrivilegeMode(KPROC_PRIVILEGED)
-#else
 #define	PRIVILEGE_ELEVATE
-#endif
 #endif
 
 #if (!defined(PRIVILEGE_RESTORE))
-#if (defined(PRIVILEGED_USER_S))
-#define	PRIVILEGE_RESTORE		kern_setPrivilegeMode(KPROC_USER)
-#else
 #define	PRIVILEGE_RESTORE
-#endif
 #endif
 
 #if (!defined(RIGHTS_ELEVATION))
-// Elevate the current process to M-mode (R5). The ecall traps to syscallDispatcher, which
-// recognises the elevation by the saved mepc (== priv_returnElevation, the label right
-// after the ecall) and sets the returning frame's mstatus.MPP = 3 — no context switch;
-// mret returns to this same process now in M-mode. All registers are frame-restored, so
-// the ecall is transparent to kern_setPrivilegeMode.
-#define	RIGHTS_ELEVATION		__asm volatile (												\
-								"ecall							\n"								\
-								".global priv_returnElevation	\n"								\
-								"priv_returnElevation:" ::: "memory")
+#define	RIGHTS_ELEVATION
 #endif
 
 #if (!defined(SET_USER_MODE))
-// Drop the current process back to U-mode (R5). Mirror of RIGHTS_ELEVATION: syscallDispatcher
-// recognises this ecall by mepc == priv_returnRestore and clears the returning frame's
-// mstatus.MPP (-> U-mode). Used by kern_setPrivilegeMode() when nested privilege reaches 0.
-#define	SET_USER_MODE			__asm volatile (												\
-								"ecall							\n"								\
-								".global priv_returnRestore	\n"								\
-								"priv_returnRestore:" ::: "memory")
+#define	SET_USER_MODE
 #endif
 
 #if (!defined(SET_PRIVILEGED_MODE))
@@ -145,6 +123,14 @@
 
 // Interruption macros
 // -------------------
+
+#define KEXCEPTION				0u
+#define KINTERRUPTION			1u
+
+				extern	void	(*vExce_indIntVectors[KNB_CORES][KNB_INTERRUPTIONS])(void);
+				extern	void	(*vExce_indExcVectors[KNB_CORES][KNB_EXCEPTIONS])(void);
+[[noreturn]]	extern	void	model_coreDump_displayInterruptions(void);
+[[noreturn]]	extern	void	model_coreDump_displayExceptions(void);
 
 #if (!defined(KPROCESS_INIT_MCAUSE))
 #define	KPROCESS_INIT_MCAUSE	(MCAUSE_INTERRUPT | RVBB_MCAUSE_MPP(3u) | RVBB_MCAUSE_MPIE | 11u)
@@ -181,10 +167,6 @@
 #endif
 
 #if (!defined(EXCEPTION_SPECIFIC_HANDLER))
-#define KEXCEPTION				0u
-
-extern	void	(*vExce_indExcVectors[KNB_CORES][KNB_EXCEPTIONS])(void);
-extern	bool	vExce_isException[KNB_CORES];
 
 // Suppress the cppcheck warning for the following code portion
 // ------------------------------------------------------------
@@ -218,10 +200,6 @@ extern	bool	vExce_isException[KNB_CORES];
 #endif
 
 #if (!defined(INTERRUPT_SPECIFIC_HANDLER))
-#define KINTERRUPTION			1u
-
-extern	void	(*vExce_indIntVectors[KNB_CORES][KNB_INTERRUPTIONS])(void);
-extern	bool	vExce_isException[KNB_CORES];
 
 // Suppress the cppcheck warning for the following code portion
 // ------------------------------------------------------------
@@ -273,16 +251,26 @@ extern	bool	vExce_isException[KNB_CORES];
 #endif
 
 #if (!defined(INST_SYNC_BARRIER))
-#if (defined(__riscv_zifencei))
-#define INST_SYNC_BARRIER		__asm volatile ("fence.i" ::: "memory")
-#else
-#define INST_SYNC_BARRIER		__asm volatile ("fence" ::: "memory")  // fallback, weaker
-#endif
+#define INST_SYNC_BARRIER		__asm volatile ("																			 \n \
+								fence.i"																						\
+								:																								\
+								:																								\
+								: "memory"																						\
+								)
 #endif
 
 #if (!defined(DATA_SYNC_BARRIER))
 #define DATA_SYNC_BARRIER		__asm volatile ("																			 \n \
 								fence"																							\
+								:																								\
+								:																								\
+								: "memory"																						\
+								)
+#endif
+
+#if (!defined(IO_SYNC_BARRIER))
+#define IO_SYNC_BARRIER			__asm volatile ("																			 \n \
+								fence iorw,iorw"																				\
 								:																								\
 								:																								\
 								: "memory"																						\

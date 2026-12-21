@@ -662,25 +662,30 @@ extern void stub_kern_gotoKernel(uint64_t message);
 // a3 -> *stackAfter
 
 enum {
-		sp = 0u,														// sp + 0
-		Reserve,														// sp + 1
-		coreId,															// sp + 2
-		statusm, causem, pcm,											// sp + 3..5
-		fcsr,															// sp + 6
-		dummy_1,														// sp + 7
-		gp, tp,															// sp + 8..9
-		s1,	s2, s3, s4, s5, s6, s7, s8, s9, s10, s11,					// sp + 10..20
-		dummy_2,														// sp + 21
-		fs11, fs10, fs9, fs8, fs7, fs6, fs5, fs4, fs3, fs2, fs1, fs0,	// sp + 22..33
-		ft11, ft10, ft9, ft8,											// sp + 34..37
-		fa7, fa6, fa5, fa4, fa3, fa2, fa1, fa0,							// sp + 38..45
-		ft7, ft6, ft5, ft4, ft3, ft2, ft1, ft0,							// sp + 46..53
-		t6, t5, t4, t3,													// sp + 54..57
-		a7, a6, a5, a4, a3, a2, a1, a0,									// sp + 58..65
-		s0,																// sp + 66
-		t2, t1, t0,														// sp + 67..69
-		ra,																// sp + 70
-		ENDREG															// sp + 71
+	KFRM_SP = 0u,															// sp + 0
+	KFRM_RESERVE,															// sp + 1
+	KFRM_COREID,															// sp + 2
+	KFRM_STATUSM, KFRM_CAUSEM, KFRM_PCM,									// sp + 3..5
+	KFRM_FCSR,																// sp + 6
+	KFRM_DUMMY_1,															// sp + 7
+	KFRM_GP, KFRM_TP,														// sp + 8..9
+	KFRM_S1, KFRM_S2, KFRM_S3, KFRM_S4, KFRM_S5, KFRM_S6,					// sp + 10..15
+	KFRM_S7, KFRM_S8, KFRM_S9, KFRM_S10, KFRM_S11,							// sp + 16..20
+	KFRM_DUMMY_2,															// sp + 21
+	KFRM_FS11, KFRM_FS10, KFRM_FS9, KFRM_FS8, KFRM_FS7, KFRM_FS6,			// sp + 22..27
+	KFRM_FS5, KFRM_FS4, KFRM_FS3, KFRM_FS2, KFRM_FS1, KFRM_FS0,				// sp + 28..33
+	KFRM_FT11, KFRM_FT10, KFRM_FT9, KFRM_FT8,								// sp + 34..37
+	KFRM_FA7, KFRM_FA6, KFRM_FA5, KFRM_FA4,									// sp + 38..41
+	KFRM_FA3, KFRM_FA2, KFRM_FA1, KFRM_FA0,									// sp + 42..45
+	KFRM_FT7, KFRM_FT6, KFRM_FT5, KFRM_FT4,									// sp + 46..49
+	KFRM_FT3, KFRM_FT2, KFRM_FT1, KFRM_FT0,									// sp + 50..53
+	KFRM_T6, KFRM_T5, KFRM_T4, KFRM_T3,										// sp + 54..57
+	KFRM_A7, KFRM_A6, KFRM_A5, KFRM_A4,										// sp + 58..61
+	KFRM_A3, KFRM_A2, KFRM_A1, KFRM_A0,										// sp + 62..65
+	KFRM_S0,																// sp + 66
+	KFRM_T2, KFRM_T1, KFRM_T0,												// sp + 67..69
+	KFRM_RA,																// sp + 70
+	KFRM_ENDREG																// sp + 71
 };
 
 // IMPORTANT! This macro HAS to prepare a0, a1, a2, a3 with

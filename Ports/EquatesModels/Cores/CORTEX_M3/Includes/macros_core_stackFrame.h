@@ -414,13 +414,15 @@ extern void stub_kern_gotoKernel(uint32_t message);
 // r1 -> *stackAfter having saved the frame
 
 enum {
-		SPP = 0u,																// spp + 0
-		PSP, MSP,																// spp + 1..2
-		LR,																		// spp + 3
-		BASEPRI,																// spp + 4
-		r04, r05, r06, r07, r08, r09, r10, r11, r00, r01, r02, r03, r12, r14,	// spp + 5..18
-		PC, xPSR,																// spp + 19..20
-		ENDREG																	// spp + 21
+		KFRM_SPP = 0u,														// spp + 0
+		KFRM_PSP, KFRM_MSP,													// spp + 1..2
+		KFRM_LR,															// spp + 3
+		KFRM_BASEPRI,														// spp + 4
+		KFRM_R04, KFRM_R05, KFRM_R06, KFRM_R07, KFRM_R08, KFRM_R09,			// spp + 5..10
+		KFRM_R10, KFRM_R11, KFRM_R00, KFRM_R01, KFRM_R02, KFRM_R03,			// spp + 11..16
+		KFRM_R12, KFRM_R14,													// spp + 17..18
+		KFRM_PC, KFRM_XPSR,													// spp + 19..20
+		KFRM_ENDREG															// spp + 21
 };
 
 // IMPORTANT!

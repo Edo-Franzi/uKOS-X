@@ -13,7 +13,7 @@
 # Project:	uKOS-X
 # Goal:		Burn the K210_M1 chip.
 #
-#			usage:
+#			- Usage:
 #			./burn.sh
 #
 #   (c) 2025-2026, Edo. Franzi
@@ -49,6 +49,8 @@
 #   SOFTWARE.
 #
 #------------------------------------------------------------------------
+
+set -e
 
 case "$(uname)" in
 	"Darwin")

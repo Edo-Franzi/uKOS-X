@@ -234,7 +234,7 @@ static	void	aProcess_1([[maybe_unused]] const void *argument) {
 			exit(EXIT_OS_FAILURE);
 		}
 
-		(void)snprintf((char_t *)bufSnd, sizeSnd, "%s", message);
+		(void)snprintf((char_t *)bufSnd, (sizeSnd + 1u), "%s", message);
 
 // Send a the message (wait until the FIFO is not full)
 
@@ -279,7 +279,7 @@ static	void	aProcess_2([[maybe_unused]] const void *argument) {
 			exit(EXIT_OS_FAILURE);
 		}
 
-		(void)snprintf((char_t *)bufSnd, sizeSnd, "%s", message);
+		(void)snprintf((char_t *)bufSnd, (sizeSnd + 1u), "%s", message);
 
 // Send a the message (wait until the FIFO is not full)
 
@@ -324,7 +324,7 @@ static	void	aProcess_3([[maybe_unused]] const void *argument) {
 			exit(EXIT_OS_FAILURE);
 		}
 
-		(void)snprintf((char_t *)bufSnd, sizeSnd, "%s", message);
+		(void)snprintf((char_t *)bufSnd, (sizeSnd + 1u), "%s", message);
 
 // Send a the message (wait until the FIFO is not full)
 

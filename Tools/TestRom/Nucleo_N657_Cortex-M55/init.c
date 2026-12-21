@@ -170,9 +170,9 @@ static	void	local_PWR_Configuration(void) {
 
 	REG(PWR)->SVMCR3 |= PWR_SVMCR3_ASV;
 	(void)(REG(PWR)->SVMCR3);
-	REG(PWR)->SVMCR3 |= PWR_SVMCR3_VDDIO2SV;
+	REG(PWR)->SVMCR3 |= (PWR_SVMCR3_VDDIO2SV | PWR_SVMCR3_VDDIO2VRSEL);
 	(void)(REG(PWR)->SVMCR3);
-	REG(PWR)->SVMCR3 |= PWR_SVMCR3_VDDIO3SV;
+	REG(PWR)->SVMCR3 |= (PWR_SVMCR3_VDDIO3SV | PWR_SVMCR3_VDDIO3VRSEL);
 	(void)(REG(PWR)->SVMCR3);
 	REG(PWR)->SVMCR1 |= PWR_SVMCR1_VDDIO4SV;
 	(void)(REG(PWR)->SVMCR1);
@@ -266,27 +266,27 @@ static	void	local_GPIO_Configuration(void) {
  *
  * Constraints:
  *
- * Fcpu:			800-MHz		sysa_ck (ic1)
- * Fnpu:			800-MHz		sysc_ck (ic6)
- * Faxi:			400-MHz		sysb_ck (ic2)
- * FaxiRAMNPU:		400-MHz		sysd_ck (1c11)
+ * Fcpu:			600-MHz		sysa_ck (ic1)
+ * Fnpu:			600-MHz		sysc_ck (ic6)
+ * Faxi:			300-MHz		sysb_ck (ic2)
+ * FaxiRAMNPU:		300-MHz		sysd_ck (1c11)
  *
  * Faxi, 400-MHz, FBusMax
- * - Timer group 1, 100-MHz
- * - Timer group 2, 100-MHz
- * - sys_bus2_ck (pclkx), 200-MHz, Faxi / 2
+ * - Timer group 1, 75-MHz
+ * - Timer group 2, 75-MHz
+ * - sys_bus2_ck (pclkx), 150-MHz, Faxi / 2
  *		- APB1,2,4,5, 50-MHz, sys_bus2_ck / 8
  *
  * Simple peripherals
- * Fadc12, 		pclk5 50-MHz
- * Fi2cx, 		pclk5 50-MHz (x=1, 2, 3 ,4)
- * Fi3cx, 		pclk5 50-MHz (x=1, 2)
- * Fsaix, 		pclk2 50-MHz (x=1, 2)
- * Fspix, 		pclk4 50-MHz (x=1, 2, 3, 4, 5, 6)
- * Flptimx,		pclk4 50-MHz (x=1, 2, 3, 4, 5)
- * Fusartx,		pclk1 50-MHz (x=1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
- * Flpusartx,	pclk4 50-MHz (x=1, 2)
- * Flpuartx,	pclk4 50-MHz (x=1)
+ * Fadc12, 		pclk5 37-MHz
+ * Fi2cx, 		pclk5 37-MHz (x=1, 2, 3 ,4)
+ * Fi3cx, 		pclk5 37-MHz (x=1, 2)
+ * Fsaix, 		pclk2 37-MHz (x=1, 2)
+ * Fspix, 		pclk4 37-MHz (x=1, 2, 3, 4, 5, 6)
+ * Flptimx,		pclk4 37-MHz (x=1, 2, 3, 4, 5)
+ * Fusartx,		pclk1 37-MHz (x=1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+ * Flpusartx,	pclk4 37-MHz (x=1, 2)
+ * Flpuartx,	pclk4 37-MHz (x=1)
  *
  */
 static	void	local_RCC_Configuration(void) {
@@ -299,19 +299,21 @@ static	void	local_RCC_Configuration(void) {
 	while ((REG(RCC)->SR & RCC_SR_HSERDY) == 0u) { ; }			// Waiting for the HSE stable
 	STRONG_BARRIER;
 
-// PLL 1, 800-MHz, clocks to the CPU, buses, and storage (XSPI, SDMMC)
+	cmns_wait(10000);
+
+// PLL 1, 608-MHz, clocks to the CPU, buses, and storage (XSPI, SDMMC)
 // -------------------------------------------------------------------
 
 // FVCO min..max, 800-MHz..3200-MHz
 // For f(ck in) = 64-MHz (HSI)
 // f(vco) = f(ck in) * (N / M)
-// f(vco) = 1600-MHz, N/M = 25
-// N = 125, M = 5
+// f(vco) = 1216-MHz, N/M = 19
+// N = 95, M = 5
 
-	REG(RCC)->PLL1CFGR1 = (0u   * RCC_PLL1CFGR1_PLL1SEL_0)		// f(input) HSI
-						| (0u   * RCC_PLL1CFGR1_PLL1BYP)		// No bypass
-						| (5u   * RCC_PLL1CFGR1_PLL1DIVM_0)		// M = 5
-						| (125u * RCC_PLL1CFGR1_PLL1DIVN_0);	// N = 125
+	REG(RCC)->PLL1CFGR1 = (0u  * RCC_PLL1CFGR1_PLL1SEL_0)		// f(input) HSI
+						| (0u  * RCC_PLL1CFGR1_PLL1BYP)			// No bypass
+						| (5u  * RCC_PLL1CFGR1_PLL1DIVM_0)		// M = 5
+						| (95u * RCC_PLL1CFGR1_PLL1DIVN_0);		// N = 95
 
 	REG(RCC)->PLL1CFGR2 = 0u;									// No fractional
 
@@ -330,19 +332,19 @@ static	void	local_RCC_Configuration(void) {
 	(void)(REG(RCC)->CR);										//
 	while ((REG(RCC)->SR & RCC_SR_PLL1RDY) == 0u) { ; }			// Waiting for the PLL 1 stable
 
-// PLL 2, 800-MHz, clocks to NPU and audio peripherals
+// PLL 2, 608-MHz, clocks to NPU and audio peripherals
 // ---------------------------------------------------
 
 // FVCO min..max, 800-MHz..3200-MHz
 // For f(ck in) = 64-MHz (HSI)
 // f(vco) = f(ck in) * (N / M)
-// f(vco) = 1600-MHz, N/M = 25
-// N = 125, M = 5
+// f(vco) = 1216-MHz, N/M = 19
+// N = 95, M = 5
 
-	REG(RCC)->PLL2CFGR1 = (0u   * RCC_PLL2CFGR1_PLL2SEL_0)		// f(input) HSI
-						| (0u   * RCC_PLL2CFGR1_PLL2BYP)		// No bypass
-						| (5u   * RCC_PLL2CFGR1_PLL2DIVM_0)		// M = 5
-						| (125u * RCC_PLL2CFGR1_PLL2DIVN_0);	// N = 125
+	REG(RCC)->PLL2CFGR1 = (0u  * RCC_PLL2CFGR1_PLL2SEL_0)		// f(input) HSI
+						| (0u  * RCC_PLL2CFGR1_PLL2BYP)			// No bypass
+						| (5u  * RCC_PLL2CFGR1_PLL2DIVM_0)		// M = 5
+						| (95u * RCC_PLL2CFGR1_PLL2DIVN_0);		// N = 95
 
 	REG(RCC)->PLL2CFGR2 = 0u;									// No fractional
 
@@ -361,19 +363,19 @@ static	void	local_RCC_Configuration(void) {
 	(void)(REG(RCC)->CR);										//
 	while ((REG(RCC)->SR & RCC_SR_PLL2RDY) == 0u) { ; }			// Waiting for the PLL 2 stable
 
-// PLL 3, 400-MHz, clocks to CACHEAXI RAM and Ethernet
+// PLL 3, 300-MHz, clocks to CACHEAXI RAM and Ethernet
 // ---------------------------------------------------
 
 // FVCO min..max, 800-MHz..3200-MHz
 // For f(ck in) = 64-MHz (HSI)
 // f(vco) = f(ck in) * (N / M)
-// f(vco) = 1600-MHz, N/M = 25
-// N = 125, M = 5
+// f(vco) = 1216-MHz, N/M = 19
+// N = 95, M = 5
 
-	REG(RCC)->PLL3CFGR1 = (0u   * RCC_PLL3CFGR1_PLL3SEL_0)		// f(input) HSI
-						| (0u   * RCC_PLL3CFGR1_PLL3BYP)		// No bypass
-						| (5u   * RCC_PLL3CFGR1_PLL3DIVM_0)		// M = 5
-						| (125u * RCC_PLL3CFGR1_PLL3DIVN_0);	// N = 125
+	REG(RCC)->PLL3CFGR1 = (0u  * RCC_PLL3CFGR1_PLL3SEL_0)		// f(input) HSI
+						| (0u  * RCC_PLL3CFGR1_PLL3BYP)			// No bypass
+						| (5u  * RCC_PLL3CFGR1_PLL3DIVM_0)		// M = 5
+						| (95u * RCC_PLL3CFGR1_PLL3DIVN_0);		// N = 95
 
 	REG(RCC)->PLL3CFGR2 = 0u;									// No fractional
 
@@ -392,19 +394,19 @@ static	void	local_RCC_Configuration(void) {
 	(void)(REG(RCC)->CR);										//
 	while ((REG(RCC)->SR & RCC_SR_PLL3RDY) == 0u) { ; }			// Waiting for the PLL 3 stable
 
-// PLL 4, 400-MHz, clocks to display, camera, FDCAN, and other peripherals
+// PLL 4, 300-MHz, clocks to display, camera, FDCAN, and other peripherals
 // -----------------------------------------------------------------------
 
 // FVCO min..max, 800-MHz..3200-MHz
 // For f(ck in) = 64-MHz (HSI)
 // f(vco) = f(ck in) * (N / M)
-// f(vco) = 1600-MHz, N/M = 25
-// N = 125, M = 5
+// f(vco) = 1216-MHz, N/M = 19
+// N = 95, M = 5
 
-	REG(RCC)->PLL4CFGR1 = (0u   * RCC_PLL4CFGR1_PLL4SEL_0)		// f(input) HSI
-						| (0u   * RCC_PLL4CFGR1_PLL4BYP)		// No bypass
-						| (5u   * RCC_PLL4CFGR1_PLL4DIVM_0)		// M = 5
-						| (125u * RCC_PLL4CFGR1_PLL4DIVN_0);	// N = 125
+	REG(RCC)->PLL4CFGR1 = (0u  * RCC_PLL4CFGR1_PLL4SEL_0)		// f(input) HSI
+						| (0u  * RCC_PLL4CFGR1_PLL4BYP)			// No bypass
+						| (5u  * RCC_PLL4CFGR1_PLL4DIVM_0)		// M = 5
+						| (95u * RCC_PLL4CFGR1_PLL4DIVN_0);		// N = 95
 
 	REG(RCC)->PLL4CFGR2 = 0u;									// No fractional
 
@@ -429,7 +431,7 @@ static	void	local_RCC_Configuration(void) {
 // System clock (IC1 mux)
 
 	REG(RCC)->IC1CFGR = (0u * RCC_IC1CFGR_IC1SEL_0)				// PLL1
-					  | ((1u - 1u) * RCC_IC1CFGR_IC1INT_0);		// IC1 = PLL1 / 1, ~800-MHz
+					  | ((1u - 1u) * RCC_IC1CFGR_IC1INT_0);		// IC1 = PLL1 / 1, ~600-MHz
 	STRONG_BARRIER;												//
 	REG(RCC)->DIVENR |= RCC_DIVENR_IC1EN;						//
 	(void)(REG(RCC)->DIVENR);									//
@@ -437,7 +439,7 @@ static	void	local_RCC_Configuration(void) {
 // System clock (IC2 mux)
 
 	REG(RCC)->IC2CFGR = (3u * RCC_IC2CFGR_IC2SEL_0)				// PLL4
-					  | ((1u - 1u) * RCC_IC2CFGR_IC2INT_0);		// IC2 = PLL4 / 1, ~400_MHz
+					  | ((2u - 1u) * RCC_IC2CFGR_IC2INT_0);		// IC2 = PLL4 / 2, ~150_MHz
 	STRONG_BARRIER;												//
 	REG(RCC)->DIVENR |= RCC_DIVENR_IC2EN;						//
 	(void)(REG(RCC)->DIVENR);									//
@@ -445,7 +447,7 @@ static	void	local_RCC_Configuration(void) {
 // System clock (IC15 mux) (for MCO2)
 
 	REG(RCC)->IC15CFGR = (0u * RCC_IC15CFGR_IC15SEL_0)			// PLL1
-					   | ((2u - 1u) * RCC_IC15CFGR_IC15INT_0);	// IC15 = PLL1 / 2, ~400-MHz
+					   | ((2u - 1u) * RCC_IC15CFGR_IC15INT_0);	// IC15 = PLL1 / 2, ~300-MHz
 	STRONG_BARRIER;												//
 	REG(RCC)->DIVENR |= RCC_DIVENR_IC15EN;						//
 	(void)(REG(RCC)->DIVENR);									//
@@ -453,7 +455,7 @@ static	void	local_RCC_Configuration(void) {
 // System clock (IC20 mux) (for MCO2)
 
 	REG(RCC)->IC20CFGR = (2u * RCC_IC20CFGR_IC20SEL_0)			// PLL3
-					   | ((10u - 1u) * RCC_IC20CFGR_IC20INT_0);	// IC20 = PLL3 / 10, ~40-MHz
+					   | ((10u - 1u) * RCC_IC20CFGR_IC20INT_0);	// IC20 = PLL3 / 10, ~30-MHz
 	STRONG_BARRIER;												//
 	REG(RCC)->DIVENR |= RCC_DIVENR_IC20EN;						//
 	(void)(REG(RCC)->DIVENR);									//
@@ -461,7 +463,7 @@ static	void	local_RCC_Configuration(void) {
 // System clock (IC9 mux) (for ....)
 
 	REG(RCC)->IC9CFGR = (2u * RCC_IC9CFGR_IC9SEL_0)				// PLL3
-					  | ((4u - 1u) * RCC_IC9CFGR_IC9INT_0);		// IC9 = PLL3 / 4, ~100-MHz
+					  | ((4u - 1u) * RCC_IC9CFGR_IC9INT_0);		// IC9 = PLL3 / 4, ~75-MHz
 	STRONG_BARRIER;												//
 	REG(RCC)->DIVENR |= RCC_DIVENR_IC9EN;						//
 	(void)(REG(RCC)->DIVENR);									//
@@ -470,25 +472,25 @@ static	void	local_RCC_Configuration(void) {
 // ----------
 
 // CPU & AXI clocks
-// - CPU -> 800-MHz (sysa_ck)
-// - SYS -> 400-MHz (sysb_ck)
+// - CPU -> 600-MHz (sysa_ck)
+// - SYS -> 300-MHz (sysb_ck)
 //					(sysc_ck) not used
 //					(sysd_ck) not used
 // - PERCK -> HSI
 
 // Bus peripheral clocks
-// - Timers					-> 100-MHz
-// - HPRE					-> 100-MHz
-// - PBx (x, 1, 2, 4, 5)	-> 100-MHz
+// - Timers					-> 75-MHz
+// - HPRE					-> 75-MHz
+// - PBx (x, 1, 2, 4, 5)	-> 75-MHz
 // !!! Silicon limitation. PBx HAS to be = to AHB
 // !!! ES0620 - Rev 1: errata 2.2.1 Incorrect APB prescaler setting
 
-	REG(RCC)->CFGR2 = (KTIMPRE * RCC_CFGR2_TIMPRE_0)			// sys_bus_ck / 4
-					| (KHPRE   * RCC_CFGR2_HPRE_0)				// sys_bus_ck / 4
-					| (KPPRE1  * RCC_CFGR2_PPRE1_0)				// sys_bus_ck2 / 1
-					| (KPPRE2  * RCC_CFGR2_PPRE2_0)				// sys_bus_ck2 / 1
-					| (KPPRE4  * RCC_CFGR2_PPRE4_0)				// sys_bus_ck2 / 1
-					| (KPPRE5  * RCC_CFGR2_PPRE5_0);			// sys_bus_ck2 / 1
+	REG(RCC)->CFGR2 = (0 * RCC_CFGR2_TIMPRE_0)					// sys_bus_ck
+					| (0 * RCC_CFGR2_HPRE_0)					// sys_bus_ck
+					| (0 * RCC_CFGR2_PPRE1_0)					// sys_bus_ck2
+					| (0 * RCC_CFGR2_PPRE2_0)					// sys_bus_ck2
+					| (0 * RCC_CFGR2_PPRE4_0)					// sys_bus_ck2
+					| (0 * RCC_CFGR2_PPRE5_0);					// sys_bus_ck2
 	STRONG_BARRIER;
 	(void)(REG(RCC)->CFGR2);
 
@@ -564,5 +566,5 @@ static	void	local_CACHE_Enable(void) {
 	cache_D_Invalidate();
 	cache_D_Enable();
 	#endif
-	
+
 }

@@ -50,7 +50,7 @@
 #include	"record/private/private_record.h"
 #include	"kern/private/private_processes.h"
 
-static	uintptr_t	*vStackBefore[KNB_CORES], *vStackAfter[KNB_CORES], vStackCoreDump[KNB_CORES][ENDREG];
+static	uintptr_t	*vStackBefore[KNB_CORES], *vStackAfter[KNB_CORES], vStackCoreDump[KNB_CORES][KFRM_ENDREG];
 static	uint32_t	vExceptionNb[KNB_CORES];
 
 // Prototypes
@@ -140,7 +140,7 @@ static	void	local_processException(uintptr_t *stackBefore, uintptr_t *stackAfter
 // Collect the stack frame
 
 	ptr = vStackAfter[core];
-	for (i = sp; i < ENDREG; i++) {
+	for (i = KFRM_SP; i < KFRM_ENDREG; i++) {
 		vStackCoreDump[core][i] = *ptr;
 		ptr++;
 	}
@@ -296,61 +296,61 @@ static	void	local_printStackFrame(void) {
 
 	offset = 0u;
 
-	stack = &vStackBefore[core][sp];
+	stack = &vStackBefore[core][KFRM_SP];
 
-	(void)snprintf(&string[0], 80u, "Stack content before the fault: offset = 0x%08"PRIXPTR"\n", offset); 													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+31] = 0x%08"PRIXPTR"\n",   stack[offset + 31u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+30] = 0x%08"PRIXPTR"\n",   stack[offset + 30u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+29] = 0x%08"PRIXPTR"\n",   stack[offset + 29u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+28] = 0x%08"PRIXPTR"\n",   stack[offset + 28u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+27] = 0x%08"PRIXPTR"\n",   stack[offset + 27u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+26] = 0x%08"PRIXPTR"\n",   stack[offset + 26u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+25] = 0x%08"PRIXPTR"\n",   stack[offset + 25u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+24] = 0x%08"PRIXPTR"\n",   stack[offset + 24u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+23] = 0x%08"PRIXPTR"\n",   stack[offset + 23u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+22] = 0x%08"PRIXPTR"\n",   stack[offset + 22u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+21] = 0x%08"PRIXPTR"\n",   stack[offset + 21u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+20] = 0x%08"PRIXPTR"\n",   stack[offset + 20u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+19] = 0x%08"PRIXPTR"\n",   stack[offset + 19u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+18] = 0x%08"PRIXPTR"\n",   stack[offset + 18u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+17] = 0x%08"PRIXPTR"\n",   stack[offset + 17u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+16] = 0x%08"PRIXPTR"\n",   stack[offset + 16u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+15] = 0x%08"PRIXPTR"\n",   stack[offset + 15u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+14] = 0x%08"PRIXPTR"\n",   stack[offset + 14u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+13] = 0x%08"PRIXPTR"\n",   stack[offset + 13u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+12] = 0x%08"PRIXPTR"\n",   stack[offset + 12u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+11] = 0x%08"PRIXPTR"\n",   stack[offset + 11u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+10] = 0x%08"PRIXPTR"\n",   stack[offset + 10u]);			   													cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+09] = 0x%08"PRIXPTR"\n",   stack[offset + 9u]);			   														cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+08] = 0x%08"PRIXPTR"\n",   stack[offset + 8u]);			   														cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+07] = 0x%08"PRIXPTR"\n",   stack[offset + 7u]);			   														cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+06] = 0x%08"PRIXPTR"\n",   stack[offset + 6u]);			   														cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+05] = 0x%08"PRIXPTR"\n",   stack[offset + 5u]);			   														cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+04] = 0x%08"PRIXPTR"\n",   stack[offset + 4u]);			   														cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+03] = 0x%08"PRIXPTR"\n",   stack[offset + 3u]);			   														cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+02] = 0x%08"PRIXPTR"\n",   stack[offset + 2u]);			   														cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+01] = 0x%08"PRIXPTR"\n",   stack[offset + 1u]);			   														cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "stack[+00] = 0x%08"PRIXPTR"\n\n", stack[offset + 0u]);			   														cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "Stack content before the fault: offset = 0x%08"PRIXPTR"\n", offset); 																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+31] = 0x%08"PRIXPTR"\n",   stack[offset + 31u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+30] = 0x%08"PRIXPTR"\n",   stack[offset + 30u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+29] = 0x%08"PRIXPTR"\n",   stack[offset + 29u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+28] = 0x%08"PRIXPTR"\n",   stack[offset + 28u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+27] = 0x%08"PRIXPTR"\n",   stack[offset + 27u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+26] = 0x%08"PRIXPTR"\n",   stack[offset + 26u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+25] = 0x%08"PRIXPTR"\n",   stack[offset + 25u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+24] = 0x%08"PRIXPTR"\n",   stack[offset + 24u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+23] = 0x%08"PRIXPTR"\n",   stack[offset + 23u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+22] = 0x%08"PRIXPTR"\n",   stack[offset + 22u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+21] = 0x%08"PRIXPTR"\n",   stack[offset + 21u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+20] = 0x%08"PRIXPTR"\n",   stack[offset + 20u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+19] = 0x%08"PRIXPTR"\n",   stack[offset + 19u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+18] = 0x%08"PRIXPTR"\n",   stack[offset + 18u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+17] = 0x%08"PRIXPTR"\n",   stack[offset + 17u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+16] = 0x%08"PRIXPTR"\n",   stack[offset + 16u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+15] = 0x%08"PRIXPTR"\n",   stack[offset + 15u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+14] = 0x%08"PRIXPTR"\n",   stack[offset + 14u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+13] = 0x%08"PRIXPTR"\n",   stack[offset + 13u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+12] = 0x%08"PRIXPTR"\n",   stack[offset + 12u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+11] = 0x%08"PRIXPTR"\n",   stack[offset + 11u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+10] = 0x%08"PRIXPTR"\n",   stack[offset + 10u]);			   																cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+09] = 0x%08"PRIXPTR"\n",   stack[offset + 9u]);			   																	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+08] = 0x%08"PRIXPTR"\n",   stack[offset + 8u]);			   																	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+07] = 0x%08"PRIXPTR"\n",   stack[offset + 7u]);			   																	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+06] = 0x%08"PRIXPTR"\n",   stack[offset + 6u]);			   																	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+05] = 0x%08"PRIXPTR"\n",   stack[offset + 5u]);			   																	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+04] = 0x%08"PRIXPTR"\n",   stack[offset + 4u]);			   																	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+03] = 0x%08"PRIXPTR"\n",   stack[offset + 3u]);			   																	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+02] = 0x%08"PRIXPTR"\n",   stack[offset + 2u]);			   																	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+01] = 0x%08"PRIXPTR"\n",   stack[offset + 1u]);			   																	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "stack[+00] = 0x%08"PRIXPTR"\n\n", stack[offset + 0u]);			   																	cmns_send(KDEF0, string);
 
 // Display the CPU registers
 
 	cmns_send(KDEF0, "CPU registers: (PC after the fault instruction)\n");
-	(void)snprintf(&string[0], 80u, "x0  - zero = 0x%08"PRIXPTR"    x18 - s2  = 0x%08"PRIXPTR"\n", regX0,					  vStackCoreDump[core][s2]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x1  - ra   = 0x%08"PRIXPTR"    x19 - s3  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][ra],  vStackCoreDump[core][s3]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x2  - sp   = 0x%08"PRIXPTR"    x20 - s4  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][sp],  vStackCoreDump[core][s4]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x3  - gp   = 0x%08"PRIXPTR"    x21 - s5  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][gp],  vStackCoreDump[core][s5]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x4  - tp   = 0x%08"PRIXPTR"    x22 - s6  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][tp],  vStackCoreDump[core][s6]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x5  - t0   = 0x%08"PRIXPTR"    x23 - s7  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][t0],  vStackCoreDump[core][s7]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x6  - t1   = 0x%08"PRIXPTR"    x24 - s8  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][t1],  vStackCoreDump[core][s8]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x7  - t2   = 0x%08"PRIXPTR"    x25 - s9  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][t2],  vStackCoreDump[core][s9]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x8  - fp   = 0x%08"PRIXPTR"    x26 - s10 = 0x%08"PRIXPTR"\n", vStackCoreDump[core][s0],  vStackCoreDump[core][s10]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x9  - s1   = 0x%08"PRIXPTR"    x27 - s11 = 0x%08"PRIXPTR"\n", vStackCoreDump[core][s1],  vStackCoreDump[core][s11]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x10 - a0   = 0x%08"PRIXPTR"    x28 - t3  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][a0],  vStackCoreDump[core][t3]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x11 - a1   = 0x%08"PRIXPTR"    x29 - t4  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][a1],  vStackCoreDump[core][t4]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x12 - a2   = 0x%08"PRIXPTR"    x30 - t5  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][a2],  vStackCoreDump[core][t5]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x13 - a3   = 0x%08"PRIXPTR"    x31 - t6  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][a3],  vStackCoreDump[core][t6]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x14 - a4   = 0x%08"PRIXPTR"    pc        = 0x%08"PRIXPTR"\n", vStackCoreDump[core][a4],  vStackCoreDump[core][epcm]);	cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x15 - a5   = 0x%08"PRIXPTR"\n",							   vStackCoreDump[core][a5]);								cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x16 - a6   = 0x%08"PRIXPTR"\n",							   vStackCoreDump[core][a6]);								cmns_send(KDEF0, string);
-	(void)snprintf(&string[0], 80u, "x17 - a7   = 0x%08"PRIXPTR"\n",							   vStackCoreDump[core][a7]);								cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x0  - zero = 0x%08"PRIXPTR"    x18 - s2  = 0x%08"PRIXPTR"\n", regX0,							vStackCoreDump[core][KFRM_S2]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x1  - ra   = 0x%08"PRIXPTR"    x19 - s3  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_RA],	vStackCoreDump[core][KFRM_S3]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x2  - sp   = 0x%08"PRIXPTR"    x20 - s4  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_SP],	vStackCoreDump[core][KFRM_S4]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x3  - gp   = 0x%08"PRIXPTR"    x21 - s5  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_GP],	vStackCoreDump[core][KFRM_S5]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x4  - tp   = 0x%08"PRIXPTR"    x22 - s6  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_TP],	vStackCoreDump[core][KFRM_S6]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x5  - t0   = 0x%08"PRIXPTR"    x23 - s7  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_T0],	vStackCoreDump[core][KFRM_S7]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x6  - t1   = 0x%08"PRIXPTR"    x24 - s8  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_T1],	vStackCoreDump[core][KFRM_S8]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x7  - t2   = 0x%08"PRIXPTR"    x25 - s9  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_T2],	vStackCoreDump[core][KFRM_S9]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x8  - fp   = 0x%08"PRIXPTR"    x26 - s10 = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_S0],	vStackCoreDump[core][KFRM_S10]);	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x9  - s1   = 0x%08"PRIXPTR"    x27 - s11 = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_S1],	vStackCoreDump[core][KFRM_S11]);	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x10 - a0   = 0x%08"PRIXPTR"    x28 - t3  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_A0],	vStackCoreDump[core][KFRM_T3]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x11 - a1   = 0x%08"PRIXPTR"    x29 - t4  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_A1],	vStackCoreDump[core][KFRM_T4]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x12 - a2   = 0x%08"PRIXPTR"    x30 - t5  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_A2],	vStackCoreDump[core][KFRM_T5]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x13 - a3   = 0x%08"PRIXPTR"    x31 - t6  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_A3],	vStackCoreDump[core][KFRM_T6]);		cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x14 - a4   = 0x%08"PRIXPTR"    pc        = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_A4],	vStackCoreDump[core][KFRM_EPCM]);	cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x15 - a5   = 0x%08"PRIXPTR"\n",							   vStackCoreDump[core][KFRM_A5]);										cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x16 - a6   = 0x%08"PRIXPTR"\n",							   vStackCoreDump[core][KFRM_A6]);										cmns_send(KDEF0, string);
+	(void)snprintf(&string[0], 80u, "x17 - a7   = 0x%08"PRIXPTR"\n",							   vStackCoreDump[core][KFRM_A7]);										cmns_send(KDEF0, string);
 }

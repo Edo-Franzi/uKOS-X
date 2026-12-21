@@ -47,7 +47,7 @@
 ;------------------------------------------------------------------------
 */
 
-static		uintptr_t	*vStackBefore[KNB_CORES], *vStackAfter[KNB_CORES], vStackCoreDump[KNB_CORES][ENDREG];
+static		uintptr_t	*vStackBefore[KNB_CORES], *vStackAfter[KNB_CORES], vStackCoreDump[KNB_CORES][KFRM_ENDREG];
 static		uint32_t	vExceptionNb[KNB_CORES];
 
 // Prototypes
@@ -109,14 +109,14 @@ static	void	local_processException(uintptr_t *stackBefore, uintptr_t *stackAfter
 // Collect the stack frame
 
 	ptr = vStackAfter[core];
-	vStackCoreDump[core][SPP] = (uintptr_t)vStackAfter[core];
-	for (i = PSP; i < ENDREG; i++) {
+	vStackCoreDump[core][KFRM_SPP] = (uintptr_t)vStackAfter[core];
+	for (i = KFRM_PSP; i < KFRM_ENDREG; i++) {
 		vStackCoreDump[core][i] = *ptr;
 		ptr++;
 	}
 
 	local_printException(&vectorName);
-	local_printFunction(vStackCoreDump[core][PC], vectorName, "Exception:    ");
+	local_printFunction(vStackCoreDump[core][KFRM_PC], vectorName, "Exception:    ");
 	local_printCore();
 	while (true) { ; }
 }
@@ -141,8 +141,8 @@ static	void	local_printException(const char_t **vectorName) {
 
 	if (((uint32_t)cfsr & (1u<<(4u + 16u))) != 0u) {
 		cmns_send(KDEF0, "Stack overflow, the following registers are not available! r0..r3, r12, lr, pc, xPSR, s0..s15, FPSCR\n\n");
-		vStackCoreDump[core][SPP] = (uintptr_t)vStackAfter[core];
-		for (i = r00; i < ENDREG; i++) {
+		vStackCoreDump[core][KFRM_SPP] = (uintptr_t)vStackAfter[core];
+		for (i = KFRM_R00; i < KFRM_ENDREG; i++) {
 			vStackCoreDump[core][i] = 0u;
 		}
 	}

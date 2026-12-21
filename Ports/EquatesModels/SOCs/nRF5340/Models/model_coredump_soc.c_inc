@@ -142,14 +142,14 @@ static	void	local_processInterruption(uintptr_t *stackBefore, uintptr_t *stackAf
 // Collect the stack frame
 
 	ptr = vStackAfter[core];
-	vStackCoreDump[core][SPP] = (uintptr_t)vStackAfter[core];
-	for (i = PSP; i < ENDREG; i++) {
+	vStackCoreDump[core][KFRM_SPP] = (uintptr_t)vStackAfter[core];
+	for (i = KFRM_PSP; i < KFRM_ENDREG; i++) {
 		vStackCoreDump[core][i] = *ptr;
 		ptr++;
 	}
 
 	local_printInterruption(&vectorName);
-	local_printFunction(vStackCoreDump[core][PC], vectorName, "Interruption: ");
+	local_printFunction(vStackCoreDump[core][KFRM_PC], vectorName, "Interruption: ");
 	local_printCore();
 	local_printTrace();
 	local_printLog();

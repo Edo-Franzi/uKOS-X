@@ -51,8 +51,8 @@
 #
 #------------------------------------------------------------------------
 
-set -euo pipefail
-setopt KSH_ARRAYS  # Use 0-indexed arrays like bash
+emulate -L zsh
+setopt ERR_EXIT NO_UNSET PIPE_FAIL EXTENDED_GLOB
 
 # Determine script directory (works if executed via ./script.sh or bash script.sh)
 
@@ -167,13 +167,13 @@ do
 	cd "${PATH_PRG}/${CURRENT_TARGET}"
 	make clean_all >/dev/null;
 
-# Normal output on the stdout, error/warnings on comp.log
-# If comp.log empty		-> "PASS"
-# If comp.log not empty -> "WARNING"
+# Normal output on the stdout, error/warnings on ${LOG_FILE}
+# If ${LOG_FILE} empty		-> "PASS"
+# If ${LOG_FILE} not empty -> "WARNING"
 # If make error			-> "FAIL"
 
 	if make -j ${CANARY_MODE} ${USER_MODE} >/dev/null 2>"${LOG_FILE}"; then
-		if [[ ! -s "comp.log" ]]; then
+		if [[ ! -s "${LOG_FILE}" ]]; then
 			build_success+=$'\n'"${CURRENT_TARGET}"
 			printf '%bPASS%b\n' "${GREEN}" "${NC}"
 			rm -f "${LOG_FILE}"

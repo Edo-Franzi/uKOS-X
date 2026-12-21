@@ -692,19 +692,21 @@ extern	void	stub_kern_gotoKernel(uint32_t message);
 // a1 -> *stackBefore saving the frame (sp + 176, assuming compiler frame)
 
 enum {
-		sp = 0u,										// sp + 0
-		epcm, causem, statusm,							// sp + 1..3
-		Reserve,										// sp + 4
-		s11, s10, s9, s8, s7, s6, s5, s4, s3, s2, s1,	// sp + 5..15
-		tp, gp,											// sp + 16..17
-		x0,												// sp + 18
-		s0,												// sp + 19
-		ra = (s0 + 1 + 4),								// sp + 24
-		t0, t1, t2,										// sp + 25..27
-		a0, a1, a2, a3, a4, a5, a6, a7,					// sp + 28..35
-		t3 = (a7 + 3),									// sp + 38
-		t4, t5, t6,										// sp + 39..41
-		ENDREG											// sp + 42
+		KFRM_SP = 0u,														// sp + 0
+		KFRM_EPCM, KFRM_CAUSEM, KFRM_STATUSM,								// sp + 1..3
+		KFRM_RESERVE,														// sp + 4
+		KFRM_S11, KFRM_S10, KFRM_S9, KFRM_S8, KFRM_S7, KFRM_S6,				// sp + 5..10
+		KFRM_S5, KFRM_S4, KFRM_S3, KFRM_S2, KFRM_S1,						// sp + 11..15
+		KFRM_TP, KFRM_GP,													// sp + 16..17
+		KFRM_X0,															// sp + 18
+		KFRM_S0,															// sp + 19
+		KFRM_RA = (KFRM_S0 + 1 + 4),										// sp + 24
+		KFRM_T0, KFRM_T1, KFRM_T2,											// sp + 25..27
+		KFRM_A0, KFRM_A1, KFRM_A2, KFRM_A3,									// sp + 28..31
+		KFRM_A4, KFRM_A5, KFRM_A6, KFRM_A7,									// sp + 32..35
+		KFRM_T3 = (KFRM_A7 + 3),											// sp + 38
+		KFRM_T4, KFRM_T5, KFRM_T6,											// sp + 39..41
+		KFRM_ENDREG															// sp + 42
 };
 
 // The macro currently passes the saved-frame pointer in a0 and the original sp in a1.

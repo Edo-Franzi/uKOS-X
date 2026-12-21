@@ -143,7 +143,7 @@ void	local_processExt(uint32_t core, uint64_t number, uintptr_t *stackBefore, ui
 // Collect the stack frame
 
 	ptr = vStackAfter[core];
-	for (i = sp; i < ENDREG; i++) {
+	for (i = KFRM_SP; i < KFRM_ENDREG; i++) {
 		vStackCoreDump[core][i] = *ptr;
 		ptr++;
 	}

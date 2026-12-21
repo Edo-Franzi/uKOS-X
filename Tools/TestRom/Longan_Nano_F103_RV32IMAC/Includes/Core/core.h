@@ -166,9 +166,9 @@ static	inline	void	core_clrBitCSR(uint32_t reg, uint32_t mask) {
 /*
  * \brief core_getNextExternalIRQ
  *
- * - Read the Hazard3 meinext CSR (0xBE4) to claim the highest-priority
- *   pending external interrupt. Returns MEINEXT_NOIRQ (bit 0 set) when
- *   the queue is empty; otherwise bits [9:2] hold the IRQ index.
+ * - Read the Hazard3 meinext CSR (0xBE4) to get the highest-priority
+ *   eligible external interrupt. Bit 31 (MEINEXT_NOIRQ) is set when
+ *   no eligible interrupt is pending; otherwise bits [10:2] hold the IRQ index.
  *
  */
 [[gnu::always_inline]]
