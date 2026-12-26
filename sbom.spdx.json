@@ -2,8 +2,8 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "uKOS-X SBOM (0.7.3)",
-  "documentNamespace": "https://github.com/Edo-Franzi/uKOS-X/spdx/sbom-0.7.3-2026-12-21",
+  "name": "uKOS-X SBOM (0.7.5)",
+  "documentNamespace": "https://github.com/Edo-Franzi/uKOS-X/spdx/sbom-0.7.5-2026-12-26",
   "creationInfo": {
     "created": "2026-02-11T00:00:00Z",
     "creators": [
@@ -27,7 +27,7 @@
     {
       "name": "uKOS-X",
       "SPDXID": "SPDXRef-Package-uKOS-X",
-      "versionInfo": "0.7.3",
+      "versionInfo": "0.7.5",
       "downloadLocation": "https://github.com/Edo-Franzi/uKOS-X",
       "filesAnalyzed": false,
       "licenseDeclared": "MIT",
@@ -37,7 +37,7 @@
       "externalRefs": [
         {
           "referenceType": "purl",
-          "referenceLocator": "pkg:github/Edo-Franzi/uKOS-X@0.7.3",
+          "referenceLocator": "pkg:github/Edo-Franzi/uKOS-X@0.7.5",
           "referenceCategory": "PACKAGE-MANAGER"
         }
       ]
@@ -92,6 +92,24 @@
         {
           "referenceType": "purl",
           "referenceLocator": "pkg:github/jothepro/doxygen-awesome-css@2.5.0",
+          "referenceCategory": "PACKAGE-MANAGER"
+        }
+      ]
+    },
+	{
+      "name": "EigenMath",
+      "SPDXID": "SPDXRef-Package-EigenMath",
+      "versionInfo": "352 commit 6d91121",
+      "downloadLocation": "https://github.com/georgeweigt/eigenmath.git",
+      "filesAnalyzed": false,
+      "licenseDeclared": "BSD-2-Clause",
+      "licenseConcluded": "BSD-2-Clause",
+      "copyrightText": "Copyright (c) 2024, George Weigt",
+      "comment": "Location: Third_Parties/eigenMath/. License: BSD 2-Clause. Adapted for uKOS-X.",
+      "externalRefs": [
+        {
+          "referenceType": "purl",
+          "referenceLocator": "pkg:github/georgeweigt/eigenmath@6d91121",
           "referenceCategory": "PACKAGE-MANAGER"
         }
       ]
@@ -207,7 +225,7 @@
     {
       "name": "TinyUSB",
       "SPDXID": "SPDXRef-Package-TinyUSB",
-      "versionInfo": "0.21.0 commit 90a3b7c",
+      "versionInfo": "0.21.0 commit 2d09fd9",
       "downloadLocation": "https://github.com/hathach/tinyusb.git",
       "filesAnalyzed": false,
       "licenseDeclared": "MIT",

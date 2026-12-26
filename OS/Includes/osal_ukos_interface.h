@@ -371,6 +371,9 @@ struct	sema {
 // The exported API
 // ----------------
 
+extern	int32_t	kern_setPrivilegeMode(uint8_t mode);
+extern	int32_t	kern_getProcessRun(proc_t **handle);
+extern	int32_t	kern_getSerialForProcess(proc_t *handle, serialManager_t *serialManager);
 extern	int32_t	kern_readTickCount(uint64_t *tickCount);
 extern	int32_t	kern_suspendProcess(uint32_t time);
 extern	int32_t	kern_createSemaphore(const char_t *identifier, int32_t iniCounter, int32_t maxCounter, sema_t **handle);

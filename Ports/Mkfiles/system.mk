@@ -358,6 +358,11 @@ $(TFLITE).a :
 	cp -f $(PATH_LIB_TFLITE)/$(TFLITE).a $(TFLITE).a
 endif
 
+ifneq ($(EIGENMATH),)
+$(EIGENMATH).a :
+	cp -f $(PATH_LIB_EIGENMATH)/$(EIGENMATH).a $(EIGENMATH).a
+endif
+
 # Build the additional useful file rules
 # --------------------------------------
 

@@ -115,6 +115,9 @@ PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/LVGL/Library/$(DISPLAY)
 PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/LVGL/Library/$(DISPLAY)/$(CORE)
 PATH_INCLUDES			+= -I$(PATH_OSYS)/Processes/splash
 
+PATH_LIB_EIGENMATH		=  $(PATH_UKOS)/Third_Parties/EigenMath/Library/$(CORE)
+EIGENMATH				=  libEigenMath
+
 # Target & Infrastructure
 
 # - VERSIONING	--> SVN
@@ -326,6 +329,7 @@ CLI_U			+= $(PATH_OSYS)/CLI/dump/dump.c
 CLI_U			+= $(PATH_OSYS)/CLI/dumplog/dumplog.c
 CLI_U			+= $(PATH_OSYS)/CLI/dumptrace/dumptrace.c
 CLI_U			+= $(PATH_OSYS)/CLI/echo/echo.c
+CLI_U			+= $(PATH_OSYS)/CLI/eigenMath/eigenMath.c
 CLI_U			+= $(PATH_OSYS)/CLI/fill/fill.c
 CLI_U			+= $(PATH_OSYS)/CLI/fs/fs.c
 CLI_U			+= $(PATH_OSYS)/CLI/hexloader/hexloader.c
@@ -356,18 +360,25 @@ CLI_U			+= $(PATH_OSYS)/CLI/wkspi/wkspi.c
 UKOS_FIRST_P	=  first.c
 UKOS_COMPONENTS	=  librtcb_p.a libkern_p.a libkern_u.a liblibx_p.a liblibx_u.a libproc_p.a libproc_u.a libtool_u.a
 
-# With the TinyUSB library
-CONF_SYSTEM		+= -DSYSTEM_TINYUSB_$(SPEED)_S
-UKOS_COMPONENTS	+= $(TINYUSB).a
-# With the MicroPython manager (MicroPython Engine)
-CONF_SYSTEM		+= -DCONFIG_MAN_MICROPYTHON_S
-UKOS_COMPONENTS	+= $(MICROPYTHON).a
-# With the LVGL library
-CONF_SYSTEM		+= -DSYSTEM_LVGL_S
-UKOS_COMPONENTS	+= $(LVGL).a
+# With the EIGENMATH manager (File system)
+CONF_SYSTEM		+= -DCONFIG_MAN_EIGENMATH_S
+UKOS_COMPONENTS	+= $(EIGENMATH).a
+
 # With the FATFS manager (File system)
 CONF_SYSTEM		+= -DCONFIG_MAN_FATFS_S
 UKOS_COMPONENTS	+= $(FATFS).a
+
+# With the LVGL library
+CONF_SYSTEM		+= -DSYSTEM_LVGL_S
+UKOS_COMPONENTS	+= $(LVGL).a
+
+# With the MicroPython manager (MicroPython Engine)
+CONF_SYSTEM		+= -DCONFIG_MAN_MICROPYTHON_S
+UKOS_COMPONENTS	+= $(MICROPYTHON).a
+
+# With the TinyUSB library
+CONF_SYSTEM		+= -DSYSTEM_TINYUSB_$(SPEED)_S
+UKOS_COMPONENTS	+= $(TINYUSB).a
 
 # The included makefiles
 

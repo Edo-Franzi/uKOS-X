@@ -160,7 +160,7 @@ static	void	aProcess_0([[maybe_unused]] const void *argument) {
  */
 [[noreturn]]
 static	void	aProcess_1([[maybe_unused]] const void *argument) {
-			uint32_t			size;
+			size_t				size;
 			uint8_t				*memory;
 			microPythonCnf_t	configure;
 	const	char_t				pyProgram[] = "import switch\n"

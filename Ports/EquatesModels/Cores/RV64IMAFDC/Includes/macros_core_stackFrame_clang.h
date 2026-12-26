@@ -111,6 +111,9 @@
 #if (!defined(KKERN_SZ_STACK_MPY))
 #define	KKERN_SZ_STACK_MPY			(KKERN_SZ_STACK_XL + 400u)
 #endif
+#if (!defined(KKERN_SZ_STACK_EIG))
+#define	KKERN_SZ_STACK_EIG			(KKERN_SZ_STACK_XL + 400u)
+#endif
 
 // Stack frame macros
 // ------------------

@@ -266,11 +266,12 @@ enum : uint32_t {
 			KNUM_TEST_MCORE		   = (((uint32_t)'4'<<8u) + (uint32_t)'0'),									// test of the multi-core mcore layer
 			KNUM_UKOS			   = (((uint32_t)'4'<<8u) + (uint32_t)'1'),									// uKOS-X module
 			KNUM_VIEWER			   = (((uint32_t)'4'<<8u) + (uint32_t)'2'),									// viewer module
-			KNUM_WK_MICROPYTHON	   = (((uint32_t)'4'<<8u) + (uint32_t)'3'),									// micropython module
-			KNUM_WK_SERIAL		   = (((uint32_t)'4'<<8u) + (uint32_t)'4'),									// serial module
-			KNUM_WK_I2C			   = (((uint32_t)'4'<<8u) + (uint32_t)'5'),									// i2c module
-			KNUM_WK_SPI			   = (((uint32_t)'4'<<8u) + (uint32_t)'6'),									// spi module
-			KNUM_X				   = (((uint32_t)'4'<<8u) + (uint32_t)'7')									// X module
+			KNUM_WK_EIGENMATH	   = (((uint32_t)'4'<<8u) + (uint32_t)'3'),									// micropython module
+			KNUM_WK_MICROPYTHON	   = (((uint32_t)'4'<<8u) + (uint32_t)'4'),									// micropython module
+			KNUM_WK_SERIAL		   = (((uint32_t)'4'<<8u) + (uint32_t)'5'),									// serial module
+			KNUM_WK_I2C			   = (((uint32_t)'4'<<8u) + (uint32_t)'6'),									// i2c module
+			KNUM_WK_SPI			   = (((uint32_t)'4'<<8u) + (uint32_t)'7'),									// spi module
+			KNUM_X				   = (((uint32_t)'4'<<8u) + (uint32_t)'8')									// X module
 };
 
 // Startups
@@ -346,7 +347,8 @@ enum : uint32_t {
 			KNUM_TINYUSB		   = (((uint32_t)'0'<<8u) + (uint32_t)'3'),									// tinyusb library
 			KNUM_LVGL			   = (((uint32_t)'0'<<8u) + (uint32_t)'4'),									// lvgl library
 			KNUM_DEC_NUMBER		   = (((uint32_t)'0'<<8u) + (uint32_t)'5'),									// decnumber library
-			KNUM_INTEL_RDF_MATH	   = (((uint32_t)'0'<<8u) + (uint32_t)'6')									// IntelRDFMath library
+			KNUM_INTEL_RDF_MATH	   = (((uint32_t)'0'<<8u) + (uint32_t)'6'),									// IntelRDFMath library
+			KNUM_EIGENMATH		   = (((uint32_t)'0'<<8u) + (uint32_t)'7')									// eigenmath library
 };
 
 #if (defined(__cplusplus))

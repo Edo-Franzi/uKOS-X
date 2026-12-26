@@ -92,7 +92,7 @@ static	void	local_commandLine(const char_t *src, mp_parse_input_kind_t input_kin
  * Call example in C:
  *
  * \code{.c}
- * int32_t              status;
+ * int32_t             status;
  * microPythonCnf_t    configure;
  *
  *    configure.oSize = 90000;

@@ -317,6 +317,7 @@ UKOS_COMPONENTS	=  librtcb_p.a libkern_p.a libkern_u.a liblibx_p.a liblibx_u.a l
 # With the MicroPython manager (MicroPython Engine)
 CONF_SYSTEM		+= -DCONFIG_MAN_MICROPYTHON_S
 UKOS_COMPONENTS	+= $(MICROPYTHON).a
+
 # With the TinyUSB library
 CONF_SYSTEM		+= -DSYSTEM_TINYUSB_$(SPEED)_S
 UKOS_COMPONENTS	+= $(TINYUSB).a

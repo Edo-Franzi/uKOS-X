@@ -88,6 +88,9 @@ PATH_INCLUDES			+= -I$(PATH_UKOS)/Third_Parties/FatFs/FatFs-current/source
 PATH_LIB_FATFS			=  $(PATH_UKOS)/Third_Parties/FatFs/Library/$(CORE)
 FATFS					=  libFatFs
 
+PATH_LIB_EIGENMATH		=  $(PATH_UKOS)/Third_Parties/EigenMath/Library/$(CORE)
+EIGENMATH				=  libEigenMath
+
 # Target & Infrastructure
 
 # - VERSIONING	--> SVN
@@ -321,6 +324,7 @@ CLI_U			+= $(PATH_OSYS)/CLI/dump/dump.c
 CLI_U			+= $(PATH_OSYS)/CLI/dumplog/dumplog.c
 CLI_U			+= $(PATH_OSYS)/CLI/dumptrace/dumptrace.c
 CLI_U			+= $(PATH_OSYS)/CLI/echo/echo.c
+CLI_U			+= $(PATH_OSYS)/CLI/eigenMath/eigenMath.c
 CLI_U			+= $(PATH_OSYS)/CLI/fill/fill.c
 CLI_U			+= $(PATH_OSYS)/CLI/fs/fs.c
 CLI_U			+= $(PATH_OSYS)/CLI/gdb/gdb.c
@@ -355,13 +359,17 @@ CLI_U			+= $(PATH_BASE)/CLI/esp32/esp32.c
 UKOS_FIRST_P	=  first.c
 UKOS_COMPONENTS	=  librtcb_p.a libkern_p.a libkern_u.a liblibx_p.a liblibx_u.a libshar_p.a libproc_p.a libproc_u.a libtool_u.a
 
-# With the MicroPython manager (MicroPython Engine)
-CONF_SYSTEM		+= -DCONFIG_MAN_MICROPYTHON_S
-UKOS_COMPONENTS	+= $(MICROPYTHON).a
+# With the EIGENMATH manager (File system)
+CONF_SYSTEM		+= -DCONFIG_MAN_EIGENMATH_S
+UKOS_COMPONENTS	+= $(EIGENMATH).a
 
 # With the FATFS manager (File system)
 CONF_SYSTEM		+= -DCONFIG_MAN_FATFS_S
 UKOS_COMPONENTS	+= $(FATFS).a
+
+# With the MicroPython manager (MicroPython Engine)
+CONF_SYSTEM		+= -DCONFIG_MAN_MICROPYTHON_S
+UKOS_COMPONENTS	+= $(MICROPYTHON).a
 
 # The included makefiles
 

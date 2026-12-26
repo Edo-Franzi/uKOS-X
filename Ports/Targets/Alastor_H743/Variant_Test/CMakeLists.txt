@@ -259,6 +259,7 @@ target_sources(tool_u PRIVATE
 	${PATH_OSYS}/CLI/dumplog/dumplog.c
 	${PATH_OSYS}/CLI/dumptrace/dumptrace.c
 	${PATH_OSYS}/CLI/echo/echo.c
+	${PATH_OSYS}/CLI/eigenMath/eigenMath.c
 	${PATH_OSYS}/CLI/fill/fill.c
 	${PATH_OSYS}/CLI/gdb/gdb.c
 	${PATH_OSYS}/CLI/hexloader/hexloader.c
@@ -305,7 +306,8 @@ endif()
 # All library components
 set(UKOS_COMPONENTS rtcb_p kern_p kern_u libx_p libx_u shar_p proc_p proc_u tool_u)
 
-# Optional managers
+# Optional manager
+add_EigenMath()
 add_MicroPython()
 add_FatFs()
 

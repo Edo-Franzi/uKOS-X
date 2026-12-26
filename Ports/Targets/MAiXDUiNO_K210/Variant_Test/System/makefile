@@ -86,6 +86,9 @@ LVGL					=  libLVGL
 PATH_LIB_MICROPYTHON	=  $(PATH_UKOS)/Third_Parties/MicroPython/Library/$(CORE)
 MICROPYTHON				=  libMicroPython
 
+PATH_LIB_EIGENMATH		=  $(PATH_UKOS)/Third_Parties/EigenMath/Library/$(CORE)
+EIGENMATH				=  libEigenMath
+
 # Target & Infrastructure
 
 # - VERSIONING	--> SVN
@@ -256,6 +259,7 @@ CLI_U			+= $(PATH_OSYS)/CLI/dumplog/dumplog.c
 CLI_U			+= $(PATH_OSYS)/CLI/dumpshared/dumpshared.c
 CLI_U			+= $(PATH_OSYS)/CLI/dumptrace/dumptrace.c
 CLI_U			+= $(PATH_OSYS)/CLI/echo/echo.c
+CLI_U			+= $(PATH_OSYS)/CLI/eigenMath/eigenMath.c
 CLI_U			+= $(PATH_OSYS)/CLI/fill/fill.c
 CLI_U			+= $(PATH_OSYS)/CLI/gdb/gdb.c
 CLI_U			+= $(PATH_OSYS)/CLI/hexloader/hexloader.c
@@ -284,6 +288,10 @@ CLI_U			+= $(PATH_BASE)/CLI/test_lcd/test_lcd.c
 
 UKOS_FIRST_P	=  first.c vectors.c
 UKOS_COMPONENTS	=  librtcb_p.a libkern_p.a libkern_u.a liblibx_p.a liblibx_u.a libproc_p.a libproc_u.a libtool_u.a
+
+# With the EIGENMATH manager (File system)
+CONF_SYSTEM		+= -DCONFIG_MAN_EIGENMATH_S
+UKOS_COMPONENTS	+= $(EIGENMATH).a
 
 # With the LVGL library
 CONF_SYSTEM		+= -DSYSTEM_LVGL_S

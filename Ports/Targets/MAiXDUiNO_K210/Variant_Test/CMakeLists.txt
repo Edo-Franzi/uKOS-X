@@ -224,6 +224,7 @@ target_sources(tool_u PRIVATE
 	${PATH_OSYS}/CLI/dumpshared/dumpshared.c
 	${PATH_OSYS}/CLI/dumptrace/dumptrace.c
 	${PATH_OSYS}/CLI/echo/echo.c
+	${PATH_OSYS}/CLI/eigenMath/eigenMath.c
 	${PATH_OSYS}/CLI/fill/fill.c
 	${PATH_OSYS}/CLI/gdb/gdb.c
 	${PATH_OSYS}/CLI/hexloader/hexloader.c
@@ -254,6 +255,7 @@ target_link_libraries(tool_u PUBLIC system_compiler_flags)
 set(UKOS_COMPONENTS rtcb_p kern_p kern_u libx_p libx_u proc_p proc_u tool_u)
 
 # Optional manager
+add_EigenMath()
 add_LVGL(DISPLAY TFT_2_4_Inches)
 
 # Optional manager

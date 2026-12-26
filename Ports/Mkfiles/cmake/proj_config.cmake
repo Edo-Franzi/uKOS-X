@@ -670,6 +670,14 @@ macro(add_MicroPython)
 	list(APPEND UKOS_COMPONENTS ${MICROPYTHON})
 endmacro()
 
+# EIGENMATH integration (EIGENMATH manager)
+macro(add_EigenMath)
+	add_compile_definitions(CONFIG_MAN_EIGENMATH_S)
+	find_library(EIGENMATH EigenMath ${PATH_UKOS}/Third_Parties/EigenMath/Library/${CORE})
+	file(APPEND "${ARTEFACTS_DIR}/FLASH.cnf" "-DCONFIG_MAN_MICROPYTHON_S ")
+	list(APPEND UKOS_COMPONENTS ${EIGENMATH})
+endmacro()
+
 # FATFS (File system) integration
 # Usage example:
 #	add_FatFs()

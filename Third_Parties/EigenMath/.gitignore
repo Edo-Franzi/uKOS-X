@@ -1,0 +1,6 @@
+EigenMath-*/
+EigenMath-current
+eigenMath_version.h
+*.a
+*_ready.txt
+

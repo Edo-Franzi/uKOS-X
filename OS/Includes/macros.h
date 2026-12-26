@@ -52,8 +52,8 @@
 // System & compiler
 // -----------------
 
-#define	QUOTE(name)				#name
-#define	STRG(macro)				QUOTE(macro)
+#define	STRINGIFY(name)			#name
+#define	STRG(macro)				STRINGIFY(macro)
 
 #if (defined(__clang__))
 #define uKOS_COMPILER			"clang " STRG(__clang_major__) "." STRG(__clang_minor__) "." STRG(__clang_patchlevel__)

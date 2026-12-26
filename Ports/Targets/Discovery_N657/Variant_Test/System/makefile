@@ -349,18 +349,21 @@ CLI_U			+= $(PATH_OSYS)/CLI/wkspi/wkspi.c
 UKOS_FIRST_P	=  first.c
 UKOS_COMPONENTS	=  librtcb_p.a libkern_p.a libkern_u.a liblibx_p.a liblibx_u.a libproc_p.a libproc_u.a libtool_u.a
 
-# With the TinyUSB library
-CONF_SYSTEM		+= -DSYSTEM_TINYUSB_$(SPEED)_S
-UKOS_COMPONENTS	+= $(TINYUSB).a
-# With the MicroPython manager (MicroPython Engine)
-CONF_SYSTEM		+= -DCONFIG_MAN_MICROPYTHON_S
-UKOS_COMPONENTS	+= $(MICROPYTHON).a
-# With the LVGL library
-CONF_SYSTEM		+= -DSYSTEM_LVGL_S
-UKOS_COMPONENTS	+= $(LVGL).a
 # With the FATFS manager (File system)
 CONF_SYSTEM		+= -DCONFIG_MAN_FATFS_S
 UKOS_COMPONENTS	+= $(FATFS).a
+
+# With the LVGL library
+CONF_SYSTEM		+= -DSYSTEM_LVGL_S
+UKOS_COMPONENTS	+= $(LVGL).a
+
+# With the MicroPython manager (MicroPython Engine)
+CONF_SYSTEM		+= -DCONFIG_MAN_MICROPYTHON_S
+UKOS_COMPONENTS	+= $(MICROPYTHON).a
+
+# With the TinyUSB library
+CONF_SYSTEM		+= -DSYSTEM_TINYUSB_$(SPEED)_S
+UKOS_COMPONENTS	+= $(TINYUSB).a
 
 # The included makefiles
 

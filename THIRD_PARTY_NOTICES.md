@@ -1,6 +1,6 @@
 # Third-Party Notices — uKOS-X
 
-(c) 2025-2026, Edo. Franzi, 2026-12-21
+(c) 2025-2026, Edo. Franzi, 2026-12-26
 
 
 
@@ -50,7 +50,17 @@ the third-party components shipped in this repository.
 - Copyright:
   -  Copyright (c) 2021 - 2023 jothepro
 
-### 2.4) esp32
+### 2.4) EigenMath
+
+- Location: `Third_Parties/eigenMath/`
+- Upstream: [**https://github.com/georgeweigt/eigenmath.git**](https://github.com/georgeweigt/eigenmath.git)
+- Version: 352 commit 6d91121
+- License: BSD-2-Clause
+- Copyright:
+  - Copyright (c) 2024, George Weigt.
+- Notes: Symbolic computation engine (Computer Algebra System), adapted for uKOS-X and linked into firmware binaries.
+
+### 2.5) esp32
 
 - Location: `Third_Parties/Tflite-micro/`
 - Upstream: https://github.com/espressif/esp-idf.git
@@ -59,7 +69,7 @@ the third-party components shipped in this repository.
 - Copyright:
   -  Copyright (c) 2016-2024, Espressif Systems (Shanghai) Co., Ltd.
 
-### 2.5) FatFs
+### 2.6) FatFs
 
 - Location: `Third_Parties/FatFs/`
 - Upstream: https://github.com/abbrev/fatfs.git
@@ -68,7 +78,7 @@ the third-party components shipped in this repository.
 - Copyright:
   -  Copyright (c) 20xx, ChaN, all right reserved
 
-### 2.6) LVGL
+### 2.7) LVGL
 - Location: `Third_Parties/LVGL/`
 - Upstream: https://github.com/lvgl/lvgl.git
 - Version: 9.6.1
@@ -76,7 +86,7 @@ the third-party components shipped in this repository.
 - Copyright:
   -  Copyright (c) LVGL Kft and contributors
 
-### 2.7) MicroPython
+### 2.8) MicroPython
 - Location: `Third_Parties/MicroPython/`
 - Upstream: https://github.com/micropython/micropython.git
 - Version: 1.29.0
@@ -84,7 +94,7 @@ the third-party components shipped in this repository.
 - Copyright:
   -  Copyright (c) 2013-2019 Damien P. George
 
-### 2.8) STM32
+### 2.9) STM32
 
 - Location: `Third_Parties/STM32/`
 - Upstream: https://github.com/STMicroelectronics/STM32CubeN6.git
@@ -93,7 +103,7 @@ the third-party components shipped in this repository.
 - Copyright:
   -  Copyright (c) 2024, STMicroelectronics
 
-### 2.9) Tflite-micro
+### 2.10) Tflite-micro
 
 - Location: `Third_Parties/Tflite-micro/`
 - Upstream: https://github.com/tensorflow/tflite-micro.git
@@ -102,10 +112,10 @@ the third-party components shipped in this repository.
 - Copyright:
   -  Copyright (c) 2020 The TensorFlow Authors. All rights reserved.
 
-### 2.10) TinyUSB-micro
+### 2.11) TinyUSB-micro
 - Location: `Third_Parties/TinyUSB/`
 - Upstream: https://github.com/hathach/tinyusb.git
-- Version: 0.21.0 / commit 90a3b7c
+- Version: 0.21.0 / commit 2d09fd9
 - License: MIT
 - Copyright:
   -  Copyright (c) 2018, hathach (tinyusb.org)

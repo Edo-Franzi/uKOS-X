@@ -96,7 +96,7 @@ typedef	struct	microPythonPack	microPythonPack_t;
 struct	microPythonPack {
 			serialManager_t		oCLISerialManager;		// Serial Communication Manager (CLI process)
 			serialManager_t		oMPYSerialManager;		// Serial Communication Manager (MPY process)
-			uint32_t			oMPYSize;				// Size of the mpy memory
+			size_t				oMPYSize;				// Size of the mpy memory
 			uint8_t				*oMPYMemory;			// Ptr on the memory location for mpy
 			bool				*oReleasePack;			// Release the pack
 		};

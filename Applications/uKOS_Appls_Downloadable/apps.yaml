@@ -357,6 +357,12 @@ j_LowLevels:
     - Pico2_rp2350_rv32
 
 k_Mathematicals:
+  apollo_11:
+    - Alastor_H743
+    - Firefly_H743
+    - Firefly_H757
+    - MAiXDUiNO_K210
+
   bid64_xyz:
     - Alastor_H743
     - Asmodee_H747

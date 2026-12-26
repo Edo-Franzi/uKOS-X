@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"flash0       flash0 manager.                            (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"flash0       flash0 manager.                           (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "flash0 manager\n"
 									"=============\n\n"
 
