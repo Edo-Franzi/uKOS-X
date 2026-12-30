@@ -7,16 +7,16 @@
 | Base       |                      |
 | ---------- | -------------------- |
 | CPU        | 2 x rp2350 @ 150-MHz |
-| Core       | RV32IMAC             |
+| Core       | HAZARD3              |
 | Comm       | urt0, cdc0, cdc1     |
 | Periph     |                      |
 | Extensions |                      |
 
 ## Variants
 
-| Variant      | Description           | Specific                  |
-| ------------ | --------------------- | ------------------------- |
-| Variant_Test | For Initial tests     | With MicroPython embedded |
-|              | Building for RV32IMAC | make -j                   |
-|              |                       | With FS CDC TinyUSB       |
-|              |                       | With TensorFlow           |
+| Variant      | Description       | Specific                  |
+| ------------ | ----------------- | ------------------------- |
+| Variant_Test | For Initial tests | With MicroPython embedded |
+|              |                   | With FS CDC TinyUSB       |
+|              |                   | With TensorFlow           |
+|              |                   |                           |

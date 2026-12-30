@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"battery      battery manager.                          (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"battery      Battery manager.                          (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "battery manager\n"
 									"===============\n\n"
 

@@ -54,7 +54,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"adc          adc manager.                              (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"adc          ADC manager.                              (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "adc manager\n"
 									"===========\n\n"
 

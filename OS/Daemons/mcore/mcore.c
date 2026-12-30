@@ -55,7 +55,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"mcore        mcore process: manage the multi-core      (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"mcore        Mcore process: manage the multi-core      (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "mcore process\n"
 									"=============\n\n"
 

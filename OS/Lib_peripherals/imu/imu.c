@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"imu          imu manager.                              (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"imu          IMU manager.                              (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "imu manager\n"
 									"===========\n\n"
 

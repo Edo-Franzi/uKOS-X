@@ -58,7 +58,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"fsys         file system manager.                      (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"fsys         File system manager.                      (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "file system manager\n"
 									"===================\n\n"
 

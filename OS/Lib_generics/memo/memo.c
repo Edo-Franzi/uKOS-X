@@ -64,7 +64,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"memo         memo manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"memo         Memo manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "memo manager\n"
 									"============\n\n"
 

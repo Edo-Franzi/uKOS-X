@@ -140,7 +140,7 @@ static	bool		local_isApplication(int32_t (*code)(uint32_t argc, const char_t *ar
 static	int32_t	prgm(uint32_t argc, const char_t *argv[]) {
 						uint8_t			*address = nullptr, byte = 0u, checksum, counter;
 						int32_t			status, error = KERR_S_LOADER_NOT, (*code)(uint32_t argc, const char_t *argv[]);
-						bool			terminate = false, equals;
+						bool			terminate = false, equals, application;
 						uint8_t			run = KRUN;
 						uint32_t		size = 0u;
 						uKOS_header_t	ramHeader;
@@ -155,6 +155,10 @@ static	int32_t	prgm(uint32_t argc, const char_t *argv[]) {
 		(void)dprintf(KSYST, "\nS: The user memory is busy.\n\n");
 		return (EXIT_OS_FAILURE);
 	}
+
+// The download overwrites the user memory: what it holds can no longer be run again
+
+	system_sealUserApplication(nullptr);
 
 	RESERVE_SERIAL(KSYST, KMODE_READ);
 
@@ -233,6 +237,15 @@ static	int32_t	prgm(uint32_t argc, const char_t *argv[]) {
 			(void)dprintf(KSYST, "\nS: download terminated.\n\n");
 			system_setDownloadCodeAddress(address);
 			system_getDownloadCodeAddress((void **)&code);
+
+// Seal the application before anything touches it, so that the
+// run tool can launch it again once it has ended
+
+			application = local_isApplication(code);
+			if (application == true) {
+				system_sealUserApplication(address);
+			}
+
 			if (run == KRUN) {
 
 // Jump only to an application built for this system: a terminator alone
@@ -241,7 +254,7 @@ static	int32_t	prgm(uint32_t argc, const char_t *argv[]) {
 // Invalidate the header to prevent another execution, like after the reset
 // if the automatic execution from a debugger is installed.
 
-				if (local_isApplication(code) == true) {
+				if (application == true) {
 					ramHeader.oMemLocation	  = KNO_MEM;
 					ramHeader.oStart		  = nullptr;
 					ramHeader.oLnApplication  = 0u;
@@ -496,6 +509,12 @@ static	bool	local_isApplication(int32_t (*code)(uint32_t argc, const char_t *arg
 			size_t			ln, i = 0u;
 	const	uint8_t			*ptr = (const uint8_t *)linker_stUMemo;
 	const	char_t			*signature;
+
+// A core without a user memory (its length is 0) has nothing to read there
+
+	if ((uintptr_t)linker_lnUMemo < sizeof(header)) {
+		return (false);
+	}
 
 	memcpy(&header, (const void *)linker_stUMemo, sizeof(header));
 

@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"watchdog     watchdog manager.                         (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"watchdog     Watchdog manager.                         (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "watchdog manager\n"
 									"================\n\n"
 

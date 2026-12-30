@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"spi2         spi2 manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"spi2         SPI2 manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "spi2 manager\n"
 									"============\n\n"
 

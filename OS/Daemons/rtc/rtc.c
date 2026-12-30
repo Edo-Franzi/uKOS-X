@@ -57,7 +57,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"rtc          rtc: update the Unix time Timer.          (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"rtc          RTC: update the Unix time Timer.          (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "rtc deamon\n"
 									"==========\n\n"
 

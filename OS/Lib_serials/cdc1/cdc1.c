@@ -57,7 +57,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"cdc1         cdc1 manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"cdc1         CDC1 manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "cdc1 manager\n"
 									"============\n\n"
 

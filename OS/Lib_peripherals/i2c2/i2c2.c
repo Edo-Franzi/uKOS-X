@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"i2c2         i2c2 manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"i2c2         I2C2 manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "i2c2 manager\n"
 									"============\n\n"
 

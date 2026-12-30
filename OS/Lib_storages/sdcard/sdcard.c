@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"sdcard       sdcard manager.                           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"sdcard       SDCard manager.                           (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "sdcard manager\n"
 									"==============\n\n"
 

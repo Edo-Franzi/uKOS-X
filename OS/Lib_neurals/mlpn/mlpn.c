@@ -77,7 +77,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"mlpn         mlpn manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"mlpn         Mlpn manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "mlpn manager\n"
 									"============\n\n"
 

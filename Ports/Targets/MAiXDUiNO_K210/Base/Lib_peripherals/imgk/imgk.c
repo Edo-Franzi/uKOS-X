@@ -64,7 +64,7 @@ static	volatile	uint8_t		vPage = 1u;
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"imgk         imgk manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"imgk         IMGK manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "imgk manager\n"
 									"============\n\n"
 

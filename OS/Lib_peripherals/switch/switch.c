@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"switch       switch manager.                           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"switch       Switch manager.                           (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "switch manager\n"
 									"==============\n\n"
 

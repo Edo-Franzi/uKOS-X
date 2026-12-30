@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"temperature  temperature manager.                      (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"temperature  Temperature manager.                      (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "temperature manager\n"
 									"===================\n\n"
 

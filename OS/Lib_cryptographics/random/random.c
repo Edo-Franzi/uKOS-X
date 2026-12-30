@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"random       random manager.                           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"random       Random manager.                           (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "random manager\n"
 									"==============\n\n"
 

@@ -1,6 +1,6 @@
 # Third-Party Notices — uKOS-X
 
-(c) 2025-2026, Edo. Franzi, 2026-12-26
+(c) 2025-2026, Edo. Franzi, 2026-12-30
 
 
 
@@ -54,7 +54,7 @@ the third-party components shipped in this repository.
 
 - Location: `Third_Parties/eigenMath/`
 - Upstream: [**https://github.com/georgeweigt/eigenmath.git**](https://github.com/georgeweigt/eigenmath.git)
-- Version: 352 commit 6d91121
+- Version: 352 commit 652e142
 - License: BSD-2-Clause
 - Copyright:
   - Copyright (c) 2024, George Weigt.
@@ -115,7 +115,7 @@ the third-party components shipped in this repository.
 ### 2.11) TinyUSB-micro
 - Location: `Third_Parties/TinyUSB/`
 - Upstream: https://github.com/hathach/tinyusb.git
-- Version: 0.21.0 / commit 2d09fd9
+- Version: 0.21.0 / commit f13b33e
 - License: MIT
 - Copyright:
   -  Copyright (c) 2018, hathach (tinyusb.org)

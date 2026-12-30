@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"serial       serial manager.                           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"serial       Serial manager.                           (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "serial manager\n"
 									"==============\n\n"
 

@@ -62,9 +62,9 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"test_malloc  memo_malloc tests.                        (c) EFr-2026";
-STRG_LOC_CONST(aStrHelp[])		  = "memo_malloc tests\n"
-									"=================\n\n"
+STRG_LOC_CONST(aStrApplication[]) =	"test_malloc  Memory management tests.                  (c) EFr-2026";
+STRG_LOC_CONST(aStrHelp[])		  = "Memory management tests\n"
+									"=======================\n\n"
 
 									"Random test of the memo_malloc\n\n"
 

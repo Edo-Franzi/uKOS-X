@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"tft0         tft0 manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"tft0         TFT0 manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "tft0 manager\n"
 									"============\n\n"
 

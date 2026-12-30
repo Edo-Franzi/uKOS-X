@@ -57,7 +57,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"machine      machine manager.                          (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"machine      Machine manager.                          (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "machine manager\n"
 									"===============\n\n"
 

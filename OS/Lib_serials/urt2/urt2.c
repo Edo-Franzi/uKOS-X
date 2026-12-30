@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"urt2         urt2 manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"urt2         URT2 manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "urt2 manager\n"
 									"============\n\n"
 

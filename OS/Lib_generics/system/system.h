@@ -369,6 +369,52 @@ extern	int32_t	system_setDownloadCodeAddress(void *address);
  */
 extern	int32_t	system_getDownloadCodeAddress(void **address);
 
+/*!
+ * \brief Seal the application that a loader left in the user memory
+ *
+ * Call example in C:
+ *
+ * \code{.c}
+ * int32_t    status;
+ *
+ *    status = system_sealUserApplication(address);
+ * \endcode
+ *
+ * - This function records the entry point, the length and the checksum of the
+ *   application (its header excluded), so that the run tool can launch it more
+ *   than once. The caller has verified the application, and its header is intact
+ *
+ * \param[in]	*code				Ptr on the entry point of the application
+ *									nullptr, remove the seal
+ * \return		KERR_SYSTEM_NOERR	OK
+ *
+ */
+extern	int32_t	system_sealUserApplication(const void *code);
+
+/*!
+ * \brief Check if the sealed application can be launched (again)
+ *
+ * Call example in C:
+ *
+ * \code{.c}
+ * int32_t    status;
+ *
+ *    status = system_checkUserApplication(address);
+ * \endcode
+ *
+ * - This function looks for the processes and for the software timers whose code
+ *   is in the user memory. The other call-backs that an application may leave
+ *   behind (interruptions, managers) are not detected
+ *
+ * \param[in]	*code				Ptr on the entry point of the application
+ * \return		KERR_SYSTEM_NOERR	OK
+ * \return		KERR_SYSTEM_NOMOD	No sealed application with this entry point
+ * \return		KERR_SYSTEM_CHBSY	The application is still running
+ * \return		KERR_SYSTEM_GEERR	The application was modified since it was sealed
+ *
+ */
+extern	int32_t	system_checkUserApplication(const void *code);
+
 #if (defined(__cplusplus))
 }
 #endif

@@ -55,7 +55,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"getImage    get image process: image acquisition.     (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"getImage     Get image process: image acquisition.     (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "getImage process\n"
 									"=================\n\n"
 

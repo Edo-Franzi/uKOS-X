@@ -197,7 +197,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"kern         kern manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"kern         Kern manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "kern manager\n"
 									"============\n\n"
 

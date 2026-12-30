@@ -57,7 +57,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"lcd0         lcd0 manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"lcd0         LCD0 manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "lcd0 manager\n"
 									"============\n\n"
 

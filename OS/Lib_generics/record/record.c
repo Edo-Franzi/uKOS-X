@@ -60,7 +60,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"record       record manager.                           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"record       Record manager.                           (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "record manager\n"
 									"==============\n\n"
 

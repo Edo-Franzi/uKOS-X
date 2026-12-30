@@ -59,7 +59,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"calendar     calendar manager.                         (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"calendar     Calendar manager.                         (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "calendar manager\n"
 									"================\n\n"
 

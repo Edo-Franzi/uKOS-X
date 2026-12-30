@@ -57,7 +57,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"oct0         oct0 manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"oct0         OCT0 manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "oct0 manager\n"
 									"============\n\n"
 

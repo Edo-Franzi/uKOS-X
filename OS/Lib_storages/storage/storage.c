@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"storage      storage manager.                          (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"storage      Storage manager.                          (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "storage manager\n"
 									"===============\n\n"
 

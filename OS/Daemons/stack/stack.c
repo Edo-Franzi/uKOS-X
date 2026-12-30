@@ -55,7 +55,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"stack        stack: verify the stack integrity.        (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"stack        Stack: verify the stack integrity.        (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "stack deamon\n"
 									"============\n\n"
 

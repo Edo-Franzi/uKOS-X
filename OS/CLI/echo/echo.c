@@ -54,7 +54,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"echo         echo function.                            (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"echo         Echo function.                            (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "echo\n"
 									"====\n\n"
 

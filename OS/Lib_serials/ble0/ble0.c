@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"ble0         ble0 manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"ble0         BLE0 manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "ble0 manager\n"
 									"============\n\n"
 

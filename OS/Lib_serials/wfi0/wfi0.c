@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"wfi0         wfi0 manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"wfi0         WFI0 manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "wfi0 manager\n"
 									"============\n\n"
 

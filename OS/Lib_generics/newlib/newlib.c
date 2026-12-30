@@ -115,7 +115,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"newlib       newlib manager.                           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"newlib       Newlib manager.                           (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "newlib manager\n"
 									"==============\n\n"
 

@@ -89,7 +89,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"asmp         asmp manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"asmp         ASMP manager.                             (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "asmp manager\n"
 									"============\n\n"
 

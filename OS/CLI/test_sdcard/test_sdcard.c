@@ -54,7 +54,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"test_sdcard  sdcard R/W tests.                         (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"test_sdcard  SDCard R/W tests.                         (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "sdcard R/W tests\n"
 									"================\n\n"
 

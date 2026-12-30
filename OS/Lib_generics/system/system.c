@@ -67,6 +67,7 @@
 #include	"linker.h"
 #include	"version.h"
 #include	"kern/private/private_processes.h"
+#include	"kern/private/private_softwareTimer.h"
 
 #if (defined(CONFIG_MAN_SYSTEM_S))
 
@@ -75,7 +76,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"system       system manager.                           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"system       System manager.                           (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "system manager\n"
 									"==============\n\n"
 
@@ -105,9 +106,19 @@ STRG_LOC_CONST(KFAMILY[]) = STRG(BOARD);
 static	void	*vDoLoCode[KNB_CORES]	= MCSET(nullptr);	// Ptr on the execution code after the download
 static	bool	vUserRamBusy[KNB_CORES] = MCSET(false);		// Availability of the User Ram
 
+// The application that the run tool may launch again. The user memory
+// is shared by all the cores of an image, so there is only one seal
+
+static	const	void		*vSealedCode	= nullptr;		// Ptr on the entry point (nullptr, no seal)
+static			uintptr_t	vSealedLength	= 0u;			// Length of the application
+static			uint32_t	vSealedChecksum	= 0u;			// Checksum of the application
+
 // Prototypes
 
-static	int32_t	local_init(void);
+static	int32_t		local_init(void);
+static	bool		local_isInUserMemory(uintptr_t address);
+static	bool		local_isUserCodeInstalled(void);
+static	uint32_t	local_getChecksum(uintptr_t length);
 
 /*
  * \brief Reserve the system manager (only for the User RAM)
@@ -229,7 +240,7 @@ int32_t	system_release([[maybe_unused]] reserveMode_t reserveMode) {
  *
  */
 int32_t	system_getModuleId(uint32_t idModule, uint16_t *index, const uKOS_module_t **module) {
-	int32_t		status;
+				int32_t				status;
 	const		uKOS_directory_t	*aDirectory;
 
 	aDirectory = ALIGNED_PTR(uKOS_directory_t, linker_stDirectory);
@@ -389,8 +400,8 @@ int32_t	system_getModuleName(const char_t *name, uint16_t *index, const uKOS_mod
  *
  */
 int32_t	system_getModuleFamily(uint8_t family, uint32_t *idModule, uint16_t *index, const uKOS_module_t **module) {
-	int32_t		status;
-	const		uKOS_directory_t	*aDirectory;
+			int32_t				status;
+	const	uKOS_directory_t	*aDirectory;
 
 	aDirectory = ALIGNED_PTR(uKOS_directory_t, linker_stDirectory);
 
@@ -563,6 +574,98 @@ int32_t	system_getDownloadCodeAddress(void **address) {
 	return (KERR_SYSTEM_NOERR);
 }
 
+/*
+ * \brief Seal the application that a loader left in the user memory
+ *
+ * Call example in C:
+ *
+ * \code{.c}
+ * int32_t	  status;
+ *
+ *	  status = system_sealUserApplication(address);
+ * \endcode
+ *
+ * - This function records the entry point, the length and the checksum of the
+ *	 application (its header excluded), so that the run tool can launch it more
+ *	 than once. The caller has verified the application, and its header is intact
+ *
+ * \param[in]	*code				Ptr on the entry point of the application
+ *									nullptr, remove the seal
+ * \return		KERR_SYSTEM_NOERR	OK
+ *
+ */
+int32_t system_sealUserApplication(const void *code) {
+	int32_t			status;
+	uKOS_header_t	header;
+
+	PRIVILEGE_ELEVATE;
+	status = local_init();
+	if (status != KERR_SYSTEM_NOERR) { PRIVILEGE_RESTORE; return status; }
+
+	vSealedCode = nullptr;
+	if (code != nullptr) {
+		memcpy(&header, (const void *)linker_stUMemo, sizeof(header));
+
+		vSealedLength	= header.oLnApplication;
+		vSealedChecksum = local_getChecksum(header.oLnApplication);
+		vSealedCode		= code;
+	}
+	PRIVILEGE_RESTORE;
+	return (KERR_SYSTEM_NOERR);
+}
+
+/*
+ * \brief Check if the sealed application can be launched (again)
+ *
+ * Call example in C:
+ *
+ * \code{.c}
+ * int32_t	  status;
+ *
+ *	  status = system_checkUserApplication(address);
+ * \endcode
+ *
+ * - This function looks for the processes and for the software timers whose code
+ *	 is in the user memory. The other call-backs that an application may leave
+ *	 behind (interruptions, managers) are not detected
+ *
+ * \param[in]	*code				Ptr on the entry point of the application
+ * \return		KERR_SYSTEM_NOERR	OK
+ * \return		KERR_SYSTEM_NOMOD	No sealed application with this entry point
+ * \return		KERR_SYSTEM_CHBSY	The application is still running
+ * \return		KERR_SYSTEM_GEERR	The application was modified since it was sealed
+ *
+ */
+int32_t system_checkUserApplication(const void *code) {
+	int32_t		status;
+
+	PRIVILEGE_ELEVATE;
+	status = local_init();
+	if (status != KERR_SYSTEM_NOERR) { PRIVILEGE_RESTORE; return status; }
+
+	if ((code == nullptr) || (code != vSealedCode)) {
+		status = KERR_SYSTEM_NOMOD;
+	}
+
+// Before the checksum: an application that still runs may also write its data
+
+	else if (local_isUserCodeInstalled() == true) {
+		status = KERR_SYSTEM_CHBSY;
+	}
+
+// The .data section is loaded in place and aStart clears only the .bss one: an
+// application that wrote its initialised variables would start with the last values
+
+	else if (local_getChecksum(vSealedLength) != vSealedChecksum) {
+		status = KERR_SYSTEM_GEERR;
+	}
+	else {
+		status = KERR_SYSTEM_NOERR;
+	}
+	PRIVILEGE_RESTORE;
+	return (status);
+}
+
 // Local routines
 // ==============
 
@@ -585,6 +688,70 @@ static	int32_t	local_init(void) {
 		vInit[core] = true;
 	}
 	RETURN_INT_RESTORE(status);
+}
+
+/*
+ * \brief local_isInUserMemory
+ *
+ * - Verify if an address is in the user memory
+ *
+ */
+static	bool	local_isInUserMemory(uintptr_t address) {
+
+	return ((address >= (uintptr_t)linker_stUMemo) &&
+		   ((address -  (uintptr_t)linker_stUMemo) < (uintptr_t)linker_lnUMemo));
+}
+
+/*
+ * \brief local_isUserCodeInstalled
+ *
+ * - Look on all the cores for the installed processes and
+ *   software timers whose code is in the user memory
+ *
+ */
+static	bool	local_isUserCodeInstalled(void) {
+	uint32_t	core;
+	uint16_t	i;
+	bool		installed = false;
+
+	INTERRUPTION_OFF;
+	for (core = 0u; core < KNB_CORES; core++) {
+		for (i = 0u; i < KKERN_NB_PROCESSES; i++) {
+			if (((vKern_proc[core][i].oInternal.oState & (1u<<BPROC_INSTALLED)) != 0u) &&
+				local_isInUserMemory((uintptr_t)vKern_proc[core][i].oSpecification.oCode)) {
+				installed = true;
+			}
+		}
+
+		#if (KKERN_NB_SOFTWARE_TIMERS > 0)
+		for (i = 0u; i < KKERN_NB_SOFTWARE_TIMERS; i++) {
+			if (((vKern_stim[core][i].oState & (1u<<BSTIM_INSTALLED)) != 0u) &&
+				local_isInUserMemory((uintptr_t)vKern_stim[core][i].oTimerSpec.oCode)) {
+				installed = true;
+			}
+		}
+		#endif
+
+	}
+	RETURN_INT_RESTORE(installed);
+}
+
+/*
+ * \brief local_getChecksum
+ *
+ * - Compute the checksum (FNV-1a) of the application in the user memory
+ * - Its header is excluded: the loaders invalidate it before the launch
+ *
+ */
+static	uint32_t	local_getChecksum(uintptr_t length) {
+			uintptr_t	i;
+			uint32_t	checksum = 0x811C9DC5u;
+	const	uint8_t		*memory = (const uint8_t *)linker_stUMemo;
+
+	for (i = sizeof(uKOS_header_t); i < length; i++) {
+		checksum = (checksum ^ (uint32_t)memory[i]) * 0x01000193u;
+	}
+	return checksum;
 }
 
 #endif

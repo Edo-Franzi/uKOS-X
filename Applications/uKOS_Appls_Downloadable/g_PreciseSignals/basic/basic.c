@@ -107,7 +107,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"basic        test of a process with a state machine.   (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"basic        Test of a process with a state machine.   (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "This is a romable C application\n"
 									"===============================\n\n"
 

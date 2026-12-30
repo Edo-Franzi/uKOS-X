@@ -58,9 +58,9 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"stimer       stimer: software timer management.        (c) EFr-2026";
-STRG_LOC_CONST(aStrHelp[])		  = "stim deamon\n"
-									"===========\n\n"
+STRG_LOC_CONST(aStrApplication[]) =	"stimer       Software timer management.                (c) EFr-2026";
+STRG_LOC_CONST(aStrHelp[])		  = "software timer deamon\n"
+									"=====================\n\n"
 
 									"Install the stimer deamon\n\n"
 

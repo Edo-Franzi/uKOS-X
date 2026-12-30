@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"led          led manager.                              (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"led          LED manager.                              (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "led manager\n"
 									"===========\n\n"
 

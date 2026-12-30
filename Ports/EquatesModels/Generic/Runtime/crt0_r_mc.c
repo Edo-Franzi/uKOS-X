@@ -76,7 +76,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"crt0_r_mc    Runtime crt0.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"crt0_r_mc    Runtime crt0 (multi core).                (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "crt0_r_mc\n"
 									"=========\n\n"
 

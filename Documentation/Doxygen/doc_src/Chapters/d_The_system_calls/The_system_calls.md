@@ -358,6 +358,8 @@ This manager is essential for enabling µKOS-X to run on constrained embedded pl
 | system_systemVersion          | Get the pointer to the system version                        |
 | system_setDownloadCodeAddress | Set the address of the downloaded code                       |
 | system_getDownloadCodeAddress | Get the address of the downloaded code                       |
+| system_sealUserApplication    | Seal the application that a loader left in the user memory   |
+| system_checkUserApplication   | Check if the sealed application can be launched (again)      |
 |                               |                                                              |
 | **text System Calls**         |                                                              |
 | text_readArgs                 | Get the arguments (argc and argv) from the command line      |

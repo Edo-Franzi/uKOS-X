@@ -101,13 +101,39 @@ static	int32_t	prgm(uint32_t argc, const char_t *argv[]) {
 		status = (*code)(argc, argv);
 		return (status);
 	}
-	
+
 	(void)dprintf(KSYST, "Execute the downloaded application.\n");
 
 	system_getDownloadCodeAddress((void **)&code);
 	if (code == nullptr) {
 		(void)dprintf(KSYST, "No application in the memory!\n\n");
-		status = EXIT_OS_FAILURE;
+		return (EXIT_OS_FAILURE);
+	}
+
+// An application that a loader has verified and sealed can be launched as often as
+// asked, provided that nothing of it is still running and that its image is intact.
+// The address is kept: an application still running can be run again once killed
+
+	switch (system_checkUserApplication((const void *)(uintptr_t)code)) {
+		case KERR_SYSTEM_NOERR: {
+			(void)dprintf(KSYST, "Run the downloaded application...\n\n");
+			return ((*code)(argc, argv));
+		}
+		case KERR_SYSTEM_CHBSY: {
+			(void)dprintf(KSYST, "The application is still running!\n\n");
+			return (EXIT_OS_FAILURE);
+		}
+		case KERR_SYSTEM_GEERR: {
+			(void)dprintf(KSYST, "The application in the memory was modified; restart the system and download it again!\n\n");
+			system_setDownloadCodeAddress(nullptr);
+			return (EXIT_OS_FAILURE);
+		}
+		default: {
+
+// Not sealed: verify it below, and launch it only once
+
+			break;
+		}
 	}
 
 // A loader publishes an address even for a download that is not an application
@@ -115,7 +141,7 @@ static	int32_t	prgm(uint32_t argc, const char_t *argv[]) {
 // that an application for this system is really there before jumping to it,
 // and forget an address that is not one - the next run reports an empty memory
 
-	else if (local_isApplication(code) == false) {
+	if (local_isApplication(code) == false) {
 		(void)dprintf(KSYST, "The downloaded code is not an application for this system!\n\n");
 		system_setDownloadCodeAddress(nullptr);
 		status = EXIT_OS_FAILURE;

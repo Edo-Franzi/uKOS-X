@@ -418,6 +418,12 @@ k_Mathematicals:
     - Pico2_rp2350_m33
     - Pico2_rp2350_rv32
 
+  LEM_landing:
+    - Alastor_H743
+    - Firefly_H743
+    - Firefly_H757
+    - MAiXDUiNO_K210
+
   rpn:
     - Alastor_H743
     - Asmodee_H747

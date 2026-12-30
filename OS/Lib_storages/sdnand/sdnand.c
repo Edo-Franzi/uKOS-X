@@ -56,7 +56,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"sdnand       sdnand manager.                           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"sdnand       SDNand manager.                           (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "sdnand manager\n"
 									"==============\n\n"
 

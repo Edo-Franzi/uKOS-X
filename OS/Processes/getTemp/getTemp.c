@@ -64,7 +64,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) =	"getTemp      temperature acquisition process           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) =	"getTemp      Temperature acquisition process           (c) EFr-2026";
 STRG_LOC_CONST(aStrHelp[])		  = "temperature process\n"
 									"===================\n\n"
 
